@@ -138,15 +138,15 @@ def score_to_grade(score):
     """
     if score >= 85:
         return "A"
-    elif 80 <= score <= 84:
+    elif score >= 80:
         return "AB"
-    elif 75 <= score <= 79:
+    elif score >= 75:
         return "B"
-    elif 70 <= score <= 74:
+    elif score >= 70:
         return "BC"
-    elif 65 <= score <= 69:
+    elif score >= 65:
         return "C"
-    elif 50 <= score <= 64:
+    elif score >= 50:
         return "D"
     else:
         return "E"
