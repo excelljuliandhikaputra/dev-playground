@@ -129,6 +129,8 @@ def total_and_average(path):
             return 0, 0
 
         for row in reader:
+            if not row:
+                continue
             total += int(row[2])
             count+= 1
 
@@ -260,6 +262,8 @@ def save_passed(source_path, output_path, passing=65):
         header = next(reader)
         writer.writerow(header)
         for row in reader:
+            if not row:
+                continue
             if int(row[2]) >= passing:
                 writer.writerow(row)
                 count += 1
@@ -302,6 +306,8 @@ def write_report(source_path, report_path):
         reader = csv.reader(src)
         next(reader)
         for row in reader:
+            if not row:
+                continue
             students.append((row[0], int(row[2])))
 
     total = len(students)
