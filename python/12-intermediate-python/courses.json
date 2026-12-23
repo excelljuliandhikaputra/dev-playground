@@ -1,0 +1,12 @@
+{
+  "student": "Excell",
+  "campus": "UNAIR",
+  "semester": 1,
+  "courses": [
+    {"name": "Algorithms", "credits": 3, "score": 88},
+    {"name": "Discrete Mathematics", "credits": 3, "score": 76},
+    {"name": "English", "credits": 2, "score": 91},
+    {"name": "Pancasila", "credits": 2, "score": 83},
+    {"name": "Calculus", "credits": 3, "score": 62}
+  ]
+}

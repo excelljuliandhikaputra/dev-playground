@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F22-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F26-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -22,7 +22,7 @@ Hi! I'm **Excell**, a first-year **D4 Informatics Engineering** student at **Uni
 My course uses both **Python** and **Java**, so I practice the fundamentals of both here,
 one topic at a time, until they stick.
 
-Each topic has three parts:
+Each topic has three parts (topics 14-15 also need `python -m pip install numpy pandas`):
 
 | Part | What it is |
 |------|------------|
@@ -54,6 +54,10 @@ Each topic has three parts:
 | 09 | [File Handling](python/09-file-handling) | reading & writing `.txt` and `.csv` | ✅ |
 | 10 | [OOP](python/10-oop) | classes, objects, inheritance | ✅ |
 | 11 | [Mini Project: Student Grade Manager](python/11-mini-project) | everything above, combined | 📘 |
+| 12 | [Intermediate Python](python/12-intermediate-python) | comprehensions, `lambda`, modules, `json`, `datetime` | 📘 |
+| 13 | [SQL with SQLite](python/13-sql-with-sqlite) | `SELECT`, `WHERE`, `GROUP BY`, `JOIN` | 📘 |
+| 14 | [NumPy](python/14-numpy) | arrays, vectorized math, matrix `@` | 📘 |
+| 15 | [pandas](python/15-pandas) | DataFrame, filtering, `groupby`, `merge` | 📘 |
 
 ### ☕ Java
 
@@ -149,11 +153,12 @@ Java topic 07 onward, each exercise file has a built-in checker that prints `[TO
 
 ## 🛣️ What's Next
 
-- [x] Python basics: print, variables, data structures
-- [ ] Python: conditionals → OOP, then the Student Grade Manager project
-- [x] Java basics: output
-- [ ] Java: variables → OOP, then the Student Grade Manager project
-- [ ] Beyond the fundamentals: more languages and tools as I keep learning
+- [x] Python fundamentals: print → OOP (topics 01-10)
+- [ ] Python: Student Grade Manager mini project (topic 11)
+- [ ] Python for data & AI: intermediate Python, SQL, NumPy, pandas (topics 12-15)
+- [x] Java fundamentals: output → strings (topics 01-08)
+- [ ] Java: OOP and the Student Grade Manager project (topics 09-11)
+- [ ] Next language: JavaScript → TypeScript, to build web interfaces for my AI projects
 
 ---
 
