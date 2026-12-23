@@ -201,9 +201,9 @@ weekly_quiz = [70, 85, 64, 92, 88, 79]
 
 # Write your code below / Tulis kodemu di bawah ini:
 highest = weekly_quiz[0]
-highest_position = 0
+highest_position = 1
 lowest = weekly_quiz[0]
-lowest_position = 0
+lowest_position = 1
 
 for position, i in enumerate(weekly_quiz, start=1):
     if i < lowest:
