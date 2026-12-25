@@ -1,0 +1,296 @@
+# One question = a line "# topic | explanation" and the code below it. You can add your own questions.
+# Satu soal = satu baris "# topik | penjelasan" dan kode di bawahnya. Kamu boleh menambah soal sendiri.
+
+# 02 | `/` selalu menghasilkan float, juga kalau hasilnya bulat.
+print(8 / 2)
+
+# 02 | `//` membuang sisanya, `%` mengambil sisanya: 17 = 3 * 5 + 2.
+print(17 // 5, 17 % 5)
+
+# 02 | "3" adalah teks. Mengalikan teks dengan 4 berarti mengulanginya.
+print("3" * 4)
+
+# 02 | `int()` memotong angka di belakang koma, tidak membulatkan.
+print(int(7.9))
+
+# 03 | Index dimulai dari 0, dan -1 adalah elemen terakhir.
+marks = [70, 85, 64]
+print(marks[1], marks[-1])
+
+# 03 | Slice berhenti SEBELUM index akhir: index 1 dan 2.
+print([10, 20, 30, 40][1:3])
+
+# 03 | `b = a` tidak menyalin list. Keduanya menunjuk ke list yang sama.
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
+
+# 03 | `append` mengubah list-nya dan mengembalikan None.
+marks = [70]
+print(marks.append(80))
+
+# 03 | Set membuang isi yang dobel.
+print(len({3, 3, 5, 5, 5}))
+
+# 03 | `get` memberi nilai cadangan kalau key-nya tidak ada.
+print({"ani": 90}.get("budi", 0))
+
+# 04 | Hanya cabang PERTAMA yang cocok yang dijalankan.
+score = 90
+if score >= 60:
+    print("C")
+elif score >= 85:
+    print("A")
+
+# 04 | `and` butuh keduanya benar, `or` cukup salah satu.
+print(5 > 3 and 2 > 4, 5 > 3 or 2 > 4)
+
+# 04 | String kosong dan 0 dianggap False. "0" adalah teks yang tidak kosong, jadi True.
+print(bool(""), bool(0), bool("0"))
+
+# 05 | `range(2, 8, 3)` memberi 2 lalu 5. Angka 8 tidak ikut.
+print(list(range(2, 8, 3)))
+
+# 05 | `break` menghentikan loop sebelum 3 dijumlahkan: 1 + 2.
+total = 0
+for number in [1, 2, 3, 4]:
+    if number == 3:
+        break
+    total += number
+print(total)
+
+# 05 | `continue` hanya melewati angka 3: 1 + 2 + 4.
+total = 0
+for number in [1, 2, 3, 4]:
+    if number == 3:
+        continue
+    total += number
+print(total)
+
+# 05 | Dengan `start=1`, nomornya 1 lalu 2, bukan 0 lalu 1.
+for number, name in enumerate(["ani", "budi"], start=1):
+    last = number
+print(last)
+
+# 06 | Fungsi tanpa `return` mengembalikan None.
+def add(a, b):
+    a + b
+
+print(add(2, 3))
+
+# 06 | `return` langsung mengakhiri fungsi. Baris setelahnya tidak pernah jalan.
+def check(number):
+    if number > 0:
+        return "plus"
+    return "minus"
+
+print(check(5))
+
+# 06 | Variabel di dalam fungsi terpisah dari variabel di luar.
+x = 1
+
+def change():
+    x = 99
+
+change()
+print(x)
+
+# 06 | Nilai default dipakai kalau argumennya tidak diberikan.
+def price(amount, tax=10):
+    return amount + tax
+
+print(price(100), price(100, 0))
+
+# 07 | String tidak bisa berubah. `upper()` membuat string baru, dan hasilnya di sini dibuang.
+name = "ani"
+name.upper()
+print(name)
+
+# 07 | `split()` tanpa argumen membuang semua spasi berlebih.
+print("  a  b ".split())
+
+# 07 | `[::-1]` membalik urutan.
+print("data"[::-1])
+
+# 07 | `:.2f` membulatkan menjadi dua angka di belakang koma.
+print(f"{3.14159:.2f}")
+
+# 08 | `int("7.5")` gagal, karena teksnya bukan bilangan bulat.
+try:
+    print(int("7.5"))
+except ValueError:
+    print("salah")
+
+# 08 | `finally` selalu jalan, juga setelah error.
+steps = []
+try:
+    steps.append(1)
+    1 / 0
+    steps.append(2)
+except ZeroDivisionError:
+    steps.append(3)
+finally:
+    steps.append(4)
+print(steps)
+
+# 08 | Index terakhir list ini adalah 2.
+print([1, 2, 3][3])
+
+# 09 | Semua yang dibaca dari file CSV adalah teks, jadi `+` menyambungnya.
+row = "ani,80,90".split(",")
+print(row[1] + row[2])
+
+# 09 | Baris kosong di CSV menjadi list kosong. List kosong dianggap False.
+rows = [["ani", "80"], [], ["budi", "70"]]
+print(len([row for row in rows if row]))
+
+# 09 | `strip()` membuang `\n` di akhir baris.
+print(len("ani\n"), len("ani\n".strip()))
+
+# 10 | Setiap objek punya atributnya sendiri.
+class Student:
+    def __init__(self, name):
+        self.name = name
+        self.scores = []
+
+ani = Student("Ani")
+budi = Student("Budi")
+ani.scores.append(90)
+print(len(ani.scores), len(budi.scores))
+
+# 10 | `print` memakai `__str__` kalau ada.
+class Course:
+    def __init__(self, code):
+        self.code = code
+
+    def __str__(self):
+        return f"[{self.code}]"
+
+print(Course("DB1"))
+
+# 10 | Class anak memakai method miliknya sendiri kalau namanya sama.
+class Person:
+    def role(self):
+        return "person"
+
+class Lecturer(Person):
+    def role(self):
+        return "lecturer"
+
+print(Lecturer().role())
+
+# 11 | Rata-rata list kosong berarti membagi dengan 0. Karena itu fungsimu harus mengecek list kosong.
+scores = []
+print(sum(scores) / len(scores))
+
+# 11 | `max` dengan `key` membandingkan rata-ratanya, tapi mengembalikan elemen utuhnya.
+students = [("ani", 80), ("budi", 95)]
+print(max(students, key=lambda student: student[1])[0])
+
+# 12 | `if` di akhir comprehension menyaring.
+print([number * 2 for number in [1, 2, 3, 4] if number > 2])
+
+# 12 | `if ... else` di depan memilih nilainya. Tidak ada yang dibuang.
+print([number if number > 2 else 0 for number in [1, 2, 3, 4]])
+
+# 12 | `zip` berhenti di list yang paling pendek.
+print(len(list(zip([1, 2, 3], ["a", "b"]))))
+
+# 12 | Tuple dibandingkan dari depan. Tanda minus membuat nilai terbesar di depan, lalu nama menentukan kalau seri.
+data = [("citra", 80), ("ani", 80), ("budi", 90)]
+print([name for name, score in sorted(data, key=lambda item: (-item[1], item[0]))])
+
+# 12 | `all` dari list kosong adalah True: tidak ada yang melanggar.
+print(any([]), all([]))
+
+# 12 | `*args` mengumpulkan semua argumen dalam sebuah tuple.
+def count(*args):
+    return len(args)
+
+print(count(1, 2, 3), count([1, 2, 3]))
+
+# 13 | COUNT(*) menghitung baris, COUNT(kolom) melewati NULL.
+import sqlite3
+conn = sqlite3.connect(":memory:")
+conn.execute("CREATE TABLE marks (score INTEGER)")
+conn.executemany("INSERT INTO marks VALUES (?)", [(80,), (None,), (90,)])
+print(conn.execute("SELECT COUNT(*), COUNT(score) FROM marks").fetchone())
+
+# 13 | `fetchone()` memberi sebuah tuple, juga untuk satu kolom.
+import sqlite3
+conn = sqlite3.connect(":memory:")
+print(conn.execute("SELECT 5 + 5").fetchone())
+
+# 13 | WHERE menyaring baris sebelum dikelompokkan, HAVING menyaring kelompoknya.
+import sqlite3
+conn = sqlite3.connect(":memory:")
+conn.execute("CREATE TABLE marks (name TEXT, score INTEGER)")
+conn.executemany("INSERT INTO marks VALUES (?, ?)", [("ani", 80), ("ani", 90), ("budi", 70)])
+print(conn.execute("SELECT name FROM marks GROUP BY name HAVING COUNT(*) > 1").fetchall())
+
+# 14 | Array menghitung per elemen. List dikali 2 akan diulang.
+import numpy as np
+print(np.array([1, 2, 3]) * 2, [1, 2, 3] * 2)
+
+# 14 | shape adalah (baris, kolom).
+import numpy as np
+print(np.zeros((2, 5)).shape)
+
+# 14 | `axis=0` menghitung ke bawah: satu hasil per kolom.
+import numpy as np
+print(np.array([[1, 2], [3, 4]]).sum(axis=0))
+
+# 14 | Mask memilih elemen yang True.
+import numpy as np
+marks = np.array([50, 80, 65])
+print(marks[marks > 60])
+
+# 14 | True dihitung sebagai 1, jadi `sum` dari mask menghitung berapa yang cocok.
+import numpy as np
+print((np.array([50, 80, 65]) > 60).sum())
+
+# 15 | `mean()` melewati nilai kosong: (80 + 90) / 2.
+import pandas as pd
+print(pd.Series([80, None, 90]).mean())
+
+# 15 | Filter tidak mengubah tabel aslinya.
+import pandas as pd
+df = pd.DataFrame({"score": [50, 80, 90]})
+df[df["score"] > 60]
+print(len(df))
+
+# 15 | `groupby` membuat satu baris per kelompok.
+import pandas as pd
+df = pd.DataFrame({"city": ["A", "B", "A"], "score": [70, 80, 90]})
+print(df.groupby("city")["score"].mean().tolist())
+
+# 15 | `how="left"` mempertahankan semua baris dari tabel kiri.
+import pandas as pd
+left = pd.DataFrame({"id": [1, 2, 3]})
+right = pd.DataFrame({"id": [1], "city": ["A"]})
+print(len(left.merge(right, on="id", how="left")), len(left.merge(right, on="id")))
+
+# 17 | Satu outlier menarik mean jauh ke atas, median hampir tidak bergerak.
+import numpy as np
+print(np.mean([1, 2, 3, 94]), np.median([1, 2, 3, 94]))
+
+# 20 | MAE adalah rata-rata selisih mutlak: (5 + 5 + 2) / 3.
+import numpy as np
+real, guess = np.array([70, 80, 90]), np.array([75, 75, 88])
+print(np.abs(real - guess).mean())
+
+# 20 | `test_size=0.25` menyimpan seperempat baris untuk ujian. Model tidak boleh melihatnya saat `fit`.
+from sklearn.model_selection import train_test_split
+train, test = train_test_split(list(range(20)), test_size=0.25, random_state=0)
+print(len(train), len(test))
+
+# 21 | Akurasi 90% terdengar bagus, tapi model ini tidak menemukan satu pun yang gagal.
+import numpy as np
+real = np.array([0] * 9 + [1])
+guess = np.zeros(10)
+print((real == guess).mean(), guess[real == 1].sum())
+
+# 21 | Precision: dari 4 yang ditandai, 3 benar. Recall: dari 6 yang harus ditemukan, 3 ditemukan.
+found, false_alarms, missed = 3, 1, 3
+print(found / (found + false_alarms), found / (found + missed))

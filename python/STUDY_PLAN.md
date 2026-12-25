@@ -56,7 +56,8 @@ Program ini menjalankan semua file `*_solved.py` milikmu dari Topik 06 ke atas, 
 
 ## Supaya tidak cepat lupa
 
-- **Mulai setiap sesi dengan 5 menit mengingat.** Tanpa membuka file apa pun, tulis tiga hal dari sesi sebelumnya, lalu periksa di `*_basics.py`.
+- **Mulai setiap sesi dengan kuis 5 menit:** `python $HOME\GitHub\dev-playground\python\quiz.py`. Kamu menebak apa yang dicetak program pendek. Soal yang salah muncul lagi di kuis berikutnya, soal yang benar baru muncul lagi setelah 1, 3, 7, 14, lalu 30 hari. Kemajuan kuis disimpan per komputer dan tidak ikut di-push.
+- **Atau tanpa komputer:** tulis tiga hal dari sesi sebelumnya, lalu periksa di `*_basics.py`.
 - **Checkpoint** di folder [`checkpoints`](checkpoints) adalah ujian campuran 90 menit untuk materi beberapa minggu terakhir. Skornya menunjukkan topik mana yang perlu diulang.
 
 ## Kalau buntu
@@ -74,7 +75,7 @@ Kalau Petunjuk 2 kamu buka, kerjakan ulang soal itu dari kosong beberapa hari ke
 
 ## Jalur singkat
 
-Untuk minggu-minggu yang sibuk. Jalur ini tetap berakhir di program machine learning yang utuh (Topik 22), tapi hanya berisi soal yang paling sering dipakai di topik berikutnya. Perkiraannya 35 jam: dengan tiga sesi 45 menit per minggu, kira-kira 16 minggu.
+Untuk minggu-minggu yang sibuk. Jalur ini tetap berakhir di program machine learning yang utuh (Topik 22), tapi hanya berisi soal yang paling sering dipakai di topik berikutnya. Isinya 50 sesi, kira-kira 37 jam: dengan tiga sesi 45 menit per minggu, kira-kira 17 minggu. Soal yang wajib tidak bergantung pada soal yang dilewati.
 
 | Urutan | Topik | Materi | Soal yang wajib |
 |:-:|---|---|---|
@@ -87,7 +88,9 @@ Untuk minggu-minggu yang sibuk. Jalur ini tetap berakhir di program machine lear
 | 7 | 21 Klasifikasi | semua bagian | 2, 3, 4, 6, 7 |
 | 8 | 22 Proyek akhir | README dan materi | semua check |
 
-Topik 11 dalam sesi 30-45 menit. Satu baris adalah satu sesi:
+Satu baris di bawah ini adalah satu sesi 30-45 menit. "Materi" berarti bagian di file `*_basics.py`: jalankan, ubah satu angka, tebak hasilnya.
+
+**Topik 11, Student Grade Manager**
 
 - [ ] Check 1 dan 8: `Student.__init__` dan `score_to_grade`
 - [ ] Check 9-11: `grade_points`, `is_passing`, `average`
@@ -100,6 +103,66 @@ Topik 11 dalam sesi 30-45 menit. Satu baris adalah satu sesi:
 - [ ] Menu 0, 1, dan 2
 - [ ] Menu 3, 4, dan 5
 - [ ] Menu 6 dan 7, lalu daftar cek sendiri di README
+
+**Topik 12, Python menengah**
+
+- [ ] Materi 1-2, soal 1
+- [ ] Materi 3-4, soal 5
+- [ ] Materi 7 dan 10, soal 3
+- [ ] Materi 9, soal 8
+
+**Topik 13, SQL**
+
+- [ ] Materi 1-4
+- [ ] Materi 5, soal 1
+- [ ] Materi 6, soal 5
+- [ ] Materi 8, soal 6
+- [ ] Materi 10, soal 7
+
+**Topik 14, NumPy**
+
+- [ ] Materi 1-4
+- [ ] Materi 5, soal 4
+- [ ] Materi 6-7, soal 6
+- [ ] Materi 8, soal 7
+- [ ] Soal 8
+
+**Topik 15, Pandas**
+
+- [ ] Materi 1-3
+- [ ] Materi 4-5, soal 3
+- [ ] Materi 6, soal 5
+- [ ] Materi 7, soal 6
+- [ ] Materi 8, soal 8
+
+**Topik 20, regresi**
+
+- [ ] Materi 1-3, soal 1-2
+- [ ] Materi 4-5, soal 3
+- [ ] Materi 6, soal 5
+- [ ] Materi 7, soal 6
+- [ ] Materi 8 dan 11, tanpa soal
+
+**Topik 21, klasifikasi**
+
+- [ ] Materi 1-2, soal 2
+- [ ] Materi 3-4, soal 3
+- [ ] Materi 5, soal 4
+- [ ] Materi 6-7, soal 6
+- [ ] Ulangi materi 4, soal 7
+
+**Topik 22, proyek akhir**
+
+- [ ] Materi 1-4
+- [ ] Materi 5-8
+- [ ] Check 1-2: membaca data dan membaginya
+- [ ] Check 3: `build_pipeline`
+- [ ] Check 4-5: membandingkan model dan melatih yang terbaik
+- [ ] Check 6: laporan tes
+- [ ] Menu 1 dan 0, lalu simpan modelnya
+- [ ] Check 7-9: memuat model, membaca angka, tingkat risiko
+- [ ] Check 10-11: memprediksi satu mahasiswa dan satu file
+- [ ] Menu 2 dan 3, lalu daftar cek sendiri di README
 
 Tiga aturan untuk sesi pendek:
 
