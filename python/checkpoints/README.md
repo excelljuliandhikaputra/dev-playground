@@ -13,6 +13,7 @@ ID: Enam ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan 
 | `checkpoint_4_unsolved.py` | 6 tasks, after topics 29-32 | 6 soal, setelah Topik 29-32 |
 | `checkpoint_5_unsolved.py` | 6 tasks, after topics 34-40 | 6 soal, setelah Topik 34-40 |
 | `checkpoint_6_unsolved.py` | 6 tasks, after topics 41-44 | 6 soal, setelah Topik 41-44 |
+| `checkpoint_7_unsolved.py` | 6 tasks, after topics 45-47 | 6 soal, setelah Topik 45-47 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -117,5 +118,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 43 (decorators) |
 | 5 | Topic 43 (special methods, `@property`) |
 | 6 | Topic 44 (from back to front, adding all roads) |
+
+</details>
+
+<details><summary>Checkpoint 7</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 45 (a window that breathes) |
+| 2 | Topic 46 (Bayes, learning step by step) |
+| 3 | Topic 47 (bytes, "big", UTF-8, negative numbers) |
+| 4 | Topic 45 (a table from small to large) |
+| 5 | Topic 46 (testing while earning, simulation) |
+| 6 | Topic 47 (bits as switches) |
 
 </details>
