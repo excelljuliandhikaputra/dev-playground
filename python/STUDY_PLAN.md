@@ -4,7 +4,7 @@ EN: A twenty-five-week, self-paced plan in Indonesian. Every module has a lesson
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 30 modul (6 di antaranya proyek), 25 tantangan mingguan, dan 4 ujian campuran, dalam dua bagian.
+- **Isi:** 30 modul (6 di antaranya proyek), 25 tantangan mingguan, dan 5 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
 - **Bagian 2, minggu 10-25 (Topik 23-35 dan 38-40):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, dan aplikasi web utuh, kira-kira 135 jam.
 - **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 27 minggu; dengan 15 jam per minggu, dalam 14 minggu.
@@ -53,7 +53,7 @@ Python 3.12 atau lebih baru disarankan. Selalu pakai perintah `python`, bukan `p
 python $HOME\GitHub\dev-playground\python\progress.py
 ```
 
-Program ini menjalankan semua file `*_solved.py` milikmu dari Topik 06 ke atas, lalu menampilkan skornya, soal berikutnya, dan jawaban yang belum di-push. Jawabanmu tidak diubah. Untuk [jalur singkat](#jalur-singkat), tambahkan `--short`.
+Program ini menjalankan semua file `*_solved.py` milikmu dari Topik 06 ke atas, lalu menampilkan skornya, soal berikutnya, dan jawaban yang belum di-push. Jawabanmu tidak diubah. Topik JavaScript ikut ditampilkan kalau sudah kamu mulai. Untuk [jalur singkat](#jalur-singkat), tambahkan `--short`.
 
 ## Supaya tidak cepat lupa
 
@@ -403,6 +403,10 @@ Beberapa hari kemudian:
 - [ ] Sesi 4: soal 11-12
 - [ ] Sesi 5: jalankan aplikasinya, masukkan tugas aslimu, lalu kerjakan daftar cek sendiri di `README.md`
 - [ ] Tantangan 25
+
+Beberapa hari kemudian:
+
+- [ ] Checkpoint 5 (Topik 34-40, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 

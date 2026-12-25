@@ -1,7 +1,7 @@
 # Checkpoints / Ujian Campuran
 
-EN: Four exams for yourself. Each one mixes several topics, and the tasks don't say which topic they need, just like in real work.
-ID: Empat ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan soalnya tidak menyebutkan topik mana yang dibutuhkan, sama seperti pekerjaan sungguhan.
+EN: Five exams for yourself. Each one mixes several topics, and the tasks don't say which topic they need, just like in real work.
+ID: Lima ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan soalnya tidak menyebutkan topik mana yang dibutuhkan, sama seperti pekerjaan sungguhan.
 
 ## Files / File
 
@@ -11,6 +11,7 @@ ID: Empat ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan
 | `checkpoint_2_unsolved.py` | 6 tasks, after topics 16-22 | 6 soal, setelah Topik 16-22 |
 | `checkpoint_3_unsolved.py` | 6 tasks, after topics 23-28 | 6 soal, setelah Topik 23-28 |
 | `checkpoint_4_unsolved.py` | 6 tasks, after topics 29-32 | 6 soal, setelah Topik 29-32 |
+| `checkpoint_5_unsolved.py` | 6 tasks, after topics 34-40 | 6 soal, setelah Topik 34-40 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -89,5 +90,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 31 (chain rule), 19 (gradient descent) |
 | 5 | Topic 32 (language model) |
 | 6 | Topic 32 (attention, softmax) |
+
+</details>
+
+<details><summary>Checkpoint 5</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 39 (`findall` with groups) |
+| 2 | Topic 34 (`WITH`, `RANK`) |
+| 3 | Topic 38 (linked list, moving arrows) |
+| 4 | Topic 36 (the smallest failing input, one bug at a time) |
+| 5 | Topic 35 (limits, the best question) |
+| 6 | Topic 40 (status codes, checking input), 34 (`with conn:`) |
 
 </details>

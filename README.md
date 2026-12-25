@@ -31,7 +31,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✅ **Solved** | My own answers, checked against the expected output |
 
 Python topics 11-40 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
-and four mixed [checkpoint exams](python/checkpoints).
+and five mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
 > All explanations and comments are written in **English 🇬🇧 and Indonesian 🇮🇩**. The code itself is always in English.
