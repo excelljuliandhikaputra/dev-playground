@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PROJECTS = (11, 18, 22, 28, 33)      # these need every check, and the option --check
+PROJECTS = (11, 18, 22, 28, 33, 40)      # these need every check, and the option --check
 SHORT_PATH = {11: None, 12: (1, 3, 5, 8), 13: (1, 5, 6, 7), 14: (4, 6, 7, 8), 15: (3, 5, 6, 8),
               20: (1, 2, 3, 5, 6), 21: (2, 3, 4, 6, 7), 22: None}      # None = all exercises / semua soal
 EARLY = {"36": "11-z1", "37": "11-z2"}      # best right after Topic 11 / paling baik setelah Topik 11

@@ -641,3 +641,69 @@ def all_positive(numbers):
         return number > 0
 
 print(all_positive([5, -3]))
+
+# 38 | `node = node.next` hanya memindahkan variabel. Node pertama tidak berubah.
+class Node:
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+head = Node(1, Node(2))
+node = head
+node = node.next
+print(head.value, node.value)
+
+# 38 | `node.next = ...` mengubah panah, jadi node 2 tidak lagi ada di list.
+class Node:
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+head = Node(1, Node(2, Node(3)))
+head.next = head.next.next
+print(head.value, head.next.value)
+
+# 38 | Heap selalu memberi yang terkecil dulu. Tuple dibandingkan dari bagian pertamanya.
+import heapq
+heap = []
+for item in [(3, "c"), (1, "z"), (2, "a")]:
+    heapq.heappush(heap, item)
+print(heapq.heappop(heap)[1])
+
+# 38 | Tinggi sebuah tree: 1 + yang lebih tinggi dari kedua cabangnya.
+def height(tree):
+    if tree is None:
+        return 0
+    left, right = tree
+    return 1 + max(height(left), height(right))
+
+print(height(((None, None), None)))
+
+# 39 | `findall` dengan satu pasang kurung hanya memberi isi kurungnya.
+import re
+print(re.findall(r"(\w+)=\d", "a=1, bc=2"))
+
+# 39 | `search` puas kalau polanya ada di mana saja, `fullmatch` menuntut seluruh teks.
+import re
+print(re.search(r"\d{2}", "2026") is None, re.fullmatch(r"\d{2}", "2026") is None)
+
+# 39 | `.+` mengambil sebanyak mungkin, sampai tanda > yang terakhir.
+import re
+print(re.search(r"<.+>", "<a> and <b>").group())
+
+# 39 | Titik tanpa backslash berarti karakter apa pun.
+import re
+print(re.sub(r".", "-", "a.b"))
+
+# 39 | Tidak ada yang cocok, jadi hasilnya None, dan None tidak punya .group().
+import re
+print(re.search(r"\d", "abc").group())
+
+# 40 | Di Python True sama dengan 1, tapi 1 bukan sebuah bool.
+print(1 == True, isinstance(1, bool))
+
+# 40 | `rpartition` memotong di garis miring TERAKHIR.
+print("/api/tasks/3".rpartition("/")[0])
+
+# 40 | Tanggal yang ditulis tahun-bulan-hari bisa dibandingkan sebagai teks.
+print("2026-12-31" < "2027-01-01", "31-12-2026" < "01-01-2027")

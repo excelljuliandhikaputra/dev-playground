@@ -1,15 +1,15 @@
-# Study Plan: Python 11-37 / Jadwal Belajar: Python 11-37
+# Study Plan: Python 11-40 / Jadwal Belajar: Python 11-40
 
-EN: A twenty-two-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A twenty-five-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 27 modul (5 di antaranya proyek), 22 tantangan mingguan, dan 4 ujian campuran, dalam dua bagian.
+- **Isi:** 30 modul (6 di antaranya proyek), 25 tantangan mingguan, dan 4 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-22 (Topik 23-35):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, dan pohon keputusan, kira-kira 109 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 24 minggu; dengan 15 jam per minggu, dalam 12-13 minggu.
+- **Bagian 2, minggu 10-25 (Topik 23-35 dan 38-40):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, dan aplikasi web utuh, kira-kira 135 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 27 minggu; dengan 15 jam per minggu, dalam 14 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
-- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai. Topik 29 juga hanya butuh Python biasa, tapi lebih seru setelah Topik 21. Topik 31 bagian aljabar linier (soal 1-6 dan 9) bisa dikerjakan segera setelah Topik 14, bersamaan dengan kuliah Aljabar Linier. Topik 34 (desain database) hanya butuh Topik 13, jadi cocok dikerjakan bersamaan dengan kuliah basis data.
+- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai. Topik 29 juga hanya butuh Python biasa, tapi lebih seru setelah Topik 21. Topik 31 bagian aljabar linier (soal 1-6 dan 9) bisa dikerjakan segera setelah Topik 14, bersamaan dengan kuliah Aljabar Linier. Topik 34 (desain database) hanya butuh Topik 13, jadi cocok dikerjakan bersamaan dengan kuliah basis data. Topik 38 (struktur data) hanya butuh Topik 10 dan 24, dan Topik 39 (regex & otomasi) sudah bisa dikerjakan setelah Topik 12.
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
 - **Aturan utama:** jangan mengejar jadwal. Kalau satu minggu butuh dua minggu, geser saja semuanya.
 
@@ -44,7 +44,7 @@ Python 3.12 atau lebih baru disarankan. Selalu pakai perintah `python`, bukan `p
 
    Lakukan ini sekali saja. Kalau diulang, jawabanmu tertimpa file kosong.
 3. **Jalankan checker** setelah setiap soal, jangan menunggu semuanya selesai.
-4. **Boleh lanjut** ke modul berikutnya kalau skormu minimal 8/10. Soal 9 dan 10 adalah tantangan: coba dulu, dan kalau belum bisa, kembali lagi minggu depan. Untuk proyek (11, 18, 22, 28, 33), selesaikan semua check.
+4. **Boleh lanjut** ke modul berikutnya kalau skormu minimal 8/10. Soal 9 dan 10 adalah tantangan: coba dulu, dan kalau belum bisa, kembali lagi minggu depan. Untuk proyek (11, 18, 22, 28, 33, 40), selesaikan semua check.
 5. **Push** ke GitHub (lihat bagian Git di bawah).
 
 ## Harus mengerjakan apa sekarang?
@@ -378,6 +378,32 @@ Beberapa hari kemudian:
 - [ ] Sesi 4: `trees_basics.py` bagian 8-10, soal 9-10, lalu jalankan dengan `--compare`
 - [ ] Tantangan 22
 
+### Minggu 23: Topik 38, struktur data dari nol (±9 jam)
+
+- [ ] Sesi 1: `structures_basics.py` bagian 1-4, soal 1-2 dan 5
+- [ ] Sesi 2: `structures_basics.py` bagian 5-6, soal 3-4
+- [ ] Sesi 3: `structures_basics.py` bagian 7-8, soal 6-7
+- [ ] Sesi 4: `structures_basics.py` bagian 9-12, soal 8 dan 10
+- [ ] Sesi 5: soal 9, lalu tulis ulang `reverse` dari kosong tanpa melihat jawabanmu
+- [ ] Tantangan 23
+
+### Minggu 24: Topik 39, regex & otomasi (±7 jam)
+
+- [ ] Sesi 1: `automation_basics.py` bagian 1-5, soal 1-2
+- [ ] Sesi 2: `automation_basics.py` bagian 6-8, soal 3-6
+- [ ] Sesi 3: `automation_basics.py` bagian 9-12, soal 7-8
+- [ ] Sesi 4: soal 9-10, lalu coba `--tidy` di salinan sebuah folder
+- [ ] Tantangan 24
+
+### Minggu 25: Topik 40, proyek aplikasi tugas (±10 jam)
+
+- [ ] Sesi 1: `api_basics.py`, soal 1-3
+- [ ] Sesi 2: soal 4-6
+- [ ] Sesi 3: soal 7-8, lalu 10 dan 9
+- [ ] Sesi 4: soal 11-12
+- [ ] Sesi 5: jalankan aplikasinya, masukkan tugas aslimu, lalu kerjakan daftar cek sendiri di `README.md`
+- [ ] Tantangan 25
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -408,6 +434,9 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 20 | `project_check.md`: bedah satu proyek machine learning lamamu, tanpa menjalankannya. Tulis dalam kata-katamu sendiri: apa datanya, dari mana labelnya, bagaimana datanya dibagi, apa arti setiap langkah, dan apa skornya. Lalu jawab lima pertanyaan di `sentiment_basics.py` bagian 11 (untuk proyek gambar, lewati yang tentang stop word) | seorang teman paham proyekmu tanpa membuka kodenya; ada minimal satu kelemahan yang kamu temukan, dan cara memperbaikinya |
 | 21 | `club.py`: rancang database untuk sebuah UKM atau himpunan: anggota, kegiatan, dan siapa hadir di kegiatan mana. Gambar tabelnya di kertas dulu, lalu buat dengan aturan yang menolak data ngawur, isi dengan 10 anggota dan 5 kegiatan rekaan, dan jawab 3 pertanyaan dengan SQL (salah satunya dengan window function) | mencatat kehadiran yang sama dua kali ditolak database, bukan oleh `if` di Python; anggota yang tidak pernah hadir muncul di laporan dengan angka 0 |
 | 22 | `twenty_questions.py`: program menebak hewan yang kamu pikirkan dengan pertanyaan ya/tidak. Isi 12 hewan dengan 6 ciri (0 atau 1) di sebuah tabel, bangun pohonnya dengan `build_tree` dari Topik 35, lalu ajukan pertanyaannya dengan `input()` | setiap hewan di tabel ditebak dengan benar; jumlah pertanyaannya paling banyak 6; dua hewan dengan ciri yang sama persis tidak membuat program crash |
+| 23 | `emergency_room.py`: antrean IGD. Menu: pasien baru (nama dan prioritas 1-5), panggil berikutnya, lihat jumlah yang menunggu. Pakai `heapq` | prioritas 1 selalu dipanggil dulu; dua pasien dengan prioritas sama dipanggil sesuai urutan datang (tips: simpan juga nomor urutnya di tuple); memanggil saat antrean kosong memberi pesan |
+| 24 | `find_text.py`: alat pencari. `python find_text.py FOLDER POLA` menampilkan nama file, nomor baris, dan barisnya untuk setiap file `.py` di folder itu, dengan `argparse`, `rglob`, dan `re.search` | `python find_text.py .. "def \w+_unsolved"` tidak crash; pola yang salah seperti `"("` memberi pesan yang jelas (`re.error`); file yang bukan UTF-8 dilewati |
+| 25 | Tambahkan satu kolom baru ke aplikasi tugasmu, misalnya prioritas atau catatan, di ketiga lapisan: database, API, dan halaman | tugas lama masih ada setelah perubahan; nilai yang salah ditolak API dengan status 400, juga kalau dikirim tanpa halaman |
 
 ## Git
 
@@ -437,7 +466,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F54` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F57` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
@@ -475,7 +504,7 @@ Cara mencari penyebabnya ada di [Topik 36](36-debugging), dan pesan git dijelask
 
 ## Setelah semua topik
 
-Kamu sudah bisa menyiapkan data, melatih dan menilai model untuk tabel, teks, dan gambar kecil, menguji kodemu, kamu tahu apa yang terjadi di dalam neural network, CNN, dan attention, dan kamu bisa menampilkan model di halaman web. Langkah yang masuk akal setelah ini, pilih satu:
+Kamu sudah bisa menyiapkan data, melatih dan menilai model untuk tabel, teks, dan gambar kecil, menguji kodemu, kamu tahu apa yang terjadi di dalam neural network, CNN, dan attention, dan kamu bisa membuat aplikasi web lengkap dengan API dan database. Langkah yang masuk akal setelah ini, pilih satu:
 
 1. **Proyek sendiri** dengan data yang kamu minati, dari pertanyaan sampai laporan. Ini yang paling berharga untuk portofolio.
 2. **Deep learning** dengan Keras atau PyTorch. Topik 19, 27, 30, dan 32 adalah fondasinya: library itu menghitung backward pass untukmu.
