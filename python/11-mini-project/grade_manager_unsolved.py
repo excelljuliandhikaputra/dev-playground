@@ -52,6 +52,7 @@ Save your answers as grade_manager_solved.py.
 Simpan jawabanmu sebagai grade_manager_solved.py.
 """
 
+import ast
 import csv
 import sys
 from pathlib import Path
@@ -608,8 +609,6 @@ def _try(func, args):
         return func(*args)
     except ValueError:
         return RAISES
-    except AttributeError:
-        return None              # an attribute is missing: probably not done yet
     except Exception as error:
         return f"crashed: {type(error).__name__}: {error}"
 
@@ -623,12 +622,21 @@ def _case(func, args, expected, call_text=""):
     return (call_text, _try(func, args), expected)
 
 
+def _has_code(title):
+    """True when the function contains more than its docstring and `pass`."""
+    name = title.split(".")[-1]
+    for node in ast.walk(ast.parse(Path(__file__).read_text(encoding="utf-8"))):
+        if isinstance(node, ast.FunctionDef) and node.name == name:
+            for line in node.body:
+                is_docstring = isinstance(line, ast.Expr) and isinstance(line.value, ast.Constant)
+                if not is_docstring and not isinstance(line, ast.Pass):
+                    return True
+            return False
+    return True
+
+
 def _report(number, title, cases):
-    started = False
-    for call_text, got, expected in cases:
-        if got is not None:
-            started = True
-    if not started:
+    if not _has_code(title):
         print(f"[TODO] {number:>2}. {title}")
         return 0
     for call_text, got, expected in cases:
@@ -637,6 +645,8 @@ def _report(number, title, cases):
             print(f"         {call_text}")
             print(f"         expected: {expected!r}")
             print(f"         got:      {got!r}")
+            if got is None:
+                print("         Did you forget `return`? / Lupa `return`?")
             return 0
     print(f"[PASS] {number:>2}. {title}")
     return 1
