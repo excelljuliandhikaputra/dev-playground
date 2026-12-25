@@ -14,6 +14,7 @@ ID: Enam ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan 
 | `checkpoint_5_unsolved.py` | 6 tasks, after topics 34-40 | 6 soal, setelah Topik 34-40 |
 | `checkpoint_6_unsolved.py` | 6 tasks, after topics 41-44 | 6 soal, setelah Topik 41-44 |
 | `checkpoint_7_unsolved.py` | 6 tasks, after topics 45-47 | 6 soal, setelah Topik 45-47 |
+| `checkpoint_8_unsolved.py` | 6 tasks, after topics 48-50 | 6 soal, setelah Topik 48-50 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -131,5 +132,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 45 (a table from small to large) |
 | 5 | Topic 46 (testing while earning, simulation) |
 | 6 | Topic 47 (bits as switches) |
+
+</details>
+
+<details><summary>Checkpoint 8</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 48 (addresses, network bits) |
+| 2 | Topic 48 (messages in pieces), Topic 47 (bytes) |
+| 3 | Topic 49 (`gather`, a small async function inside) |
+| 4 | Topic 49 (locks, deadlock) |
+| 5 | Topic 48 (tickets, `compare_digest`) |
+| 6 | Topic 50 (one function per level) |
 
 </details>

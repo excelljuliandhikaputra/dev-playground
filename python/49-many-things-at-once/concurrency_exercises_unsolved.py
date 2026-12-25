@@ -511,8 +511,9 @@ def _test_account(t):
                 t.ok(t.current, False, "expected a ValueError")
             except ValueError:
                 pass
-    _limited(t, "deposit(7) after the ValueErrors", lambda: account.deposit(7))
-    _show(t, "the balance after the ValueErrors and deposit(7)", 7, account.balance)
+    for amount in (6, 1):
+        _limited(t, f"deposit({amount}) after the ValueErrors", lambda: account.deposit(amount))
+    _show(t, "the balance after the ValueErrors, deposit(6) and deposit(1)", 7, account.balance)
     for start, plan, balance, successes in ((100, [("withdraw", 30)] * 8, 10, 3), (0, [("deposit", 5)] * 10, 50, 0), (60, [("withdraw", 10), ("deposit", 10)] * 5, 60, 5)):
         if t.problem:
             return

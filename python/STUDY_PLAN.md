@@ -4,7 +4,7 @@ EN: A thirty-five-week, self-paced plan in Indonesian. Every module has a lesson
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 40 modul (7 di antaranya proyek), 35 tantangan mingguan, dan 7 ujian campuran, dalam dua bagian.
+- **Isi:** 40 modul (7 di antaranya proyek), 35 tantangan mingguan, dan 8 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
 - **Bagian 2, minggu 10-35 (Topik 23-35 dan 38-50):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, dan bahasa pemrograman buatanmu, kira-kira 231 jam.
 - **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 40 minggu; dengan 15 jam per minggu, dalam 20 minggu.
@@ -523,6 +523,7 @@ Beberapa hari kemudian:
 - [ ] Sesi 6: `run_program`, lalu jalankan `menu.kopi`
 - [ ] Sesi 7: tulis program Kopi-mu sendiri dan kerjakan Self-Check di README
 - [ ] Tantangan 35
+- [ ] Checkpoint 8 (Topik 48-50, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 
