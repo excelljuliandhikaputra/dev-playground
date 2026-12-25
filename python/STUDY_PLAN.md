@@ -437,7 +437,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F48` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F49` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
@@ -479,4 +479,4 @@ Kamu sudah bisa menyiapkan data, melatih dan menilai model untuk tabel, teks, da
 
 1. **Proyek sendiri** dengan data yang kamu minati, dari pertanyaan sampai laporan. Ini yang paling berharga untuk portofolio.
 2. **Deep learning** dengan Keras atau PyTorch. Topik 19, 27, 30, dan 32 adalah fondasinya: library itu menghitung backward pass untukmu.
-3. **JavaScript**, lalu TypeScript, untuk membuat halaman yang lebih interaktif. Bagian `<script>` di Topik 29 adalah contoh pertamamu.
+3. **JavaScript**, lalu TypeScript, untuk membuat halaman yang lebih interaktif. Materinya ada di folder [`javascript`](../javascript/01-javascript-for-python-people). Bagian `<script>` di Topik 29 adalah contoh pertamamu.
