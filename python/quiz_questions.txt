@@ -761,3 +761,20 @@ class Odd:
         return "surprise"
 
 print(Odd() + 5)
+
+# 44 | Kalau x dipakai dua kali, kedua jalannya dijumlahkan: slope x * x adalah x + x.
+x = 5
+grad = 0
+for slope in (x, x):
+    grad += slope
+print(grad)
+
+# 44 | Chain rule: slope di sepanjang jalan dikalikan. Mulai dari belakang dengan 1.
+grad = 1
+for slope in (4, -1, 3):
+    grad *= slope
+print(grad)
+
+# 44 | `reversed` membaca list dari belakang, tanpa mengubah list aslinya.
+order = ["x", "guess", "loss"]
+print(list(reversed(order)), order[0])
