@@ -1,0 +1,2151 @@
+student,dish,rating
+S068,soto betawi,5
+S130,sop ikan,3
+S090,ayam geprek,4
+S100,nasi goreng pedas,3
+S068,ceker mercon,4
+S144,es teler,5
+S045,puding,5
+S131,tumis kangkung,3
+S059,lotek,3
+S078,kolak,5
+S092,sayur lodeh,3
+S142,bubur ayam,4
+S109,ayam penyet,2
+S144,roti bakar coklat,4
+S005,serabi,5
+S089,tahu tempe,3
+S091,sop ikan,5
+S060,kolak,3
+S081,salad buah,2
+S031,kolak,3
+S149,mie pedas,3
+S034,mie pedas,2
+S116,pecel,3
+S070,pisang goreng,3
+S042,rawon,3
+S106,gado-gado,3
+S111,gado-gado,4
+S092,soto ayam,3
+S148,klepon,2
+S028,tahu gejrot,5
+S068,puding,5
+S143,roti bakar coklat,4
+S004,es teler,3
+S084,urap,4
+S091,mie pedas,4
+S024,seblak,4
+S092,pecel,4
+S014,es teler,4
+S012,karedok,4
+S013,soto betawi,4
+S105,gado-gado,4
+S096,mie ayam,2
+S123,kue lapis,5
+S001,ayam geprek,4
+S010,sop ikan,4
+S057,rawon pedas,1
+S019,sayur asem,5
+S037,bakso,5
+S027,puding,3
+S026,pisang goreng,2
+S093,sop ikan,2
+S104,sambal goreng,3
+S117,bubur ayam,5
+S010,bakso,4
+S076,bubur ayam,3
+S023,rica-rica,3
+S141,ceker mercon,4
+S024,pisang goreng,4
+S146,klepon,3
+S081,rawon,3
+S100,sayur asem,2
+S065,mie kuah,3
+S004,lotek,2
+S107,salad buah,5
+S098,es campur,4
+S135,rica-rica,5
+S129,kue lapis,4
+S115,sop buntut,2
+S129,serabi,5
+S123,salad buah,3
+S108,soto betawi,4
+S007,kue lapis,4
+S053,roti bakar coklat,3
+S135,es teler,5
+S147,es campur,2
+S077,rica-rica,3
+S145,pisang goreng,5
+S067,sop buntut,2
+S076,bakso,3
+S049,sayur asem,3
+S052,bakso,3
+S056,sop buntut,3
+S076,tahu gejrot,2
+S042,sayur lodeh,2
+S068,pecel,3
+S123,kolak,5
+S076,puding,3
+S055,bubur ayam,3
+S019,seblak,4
+S091,tumis kangkung,2
+S031,mie ayam,5
+S101,ayam penyet,3
+S001,pecel,3
+S064,nasi goreng pedas,5
+S074,nasi goreng pedas,3
+S042,mie ayam,3
+S120,soto betawi,5
+S038,kolak,5
+S091,soto ayam,5
+S061,pecel,5
+S092,mie ayam,4
+S135,mie kuah,3
+S073,capcay,3
+S030,soto betawi,3
+S008,tahu gejrot,4
+S129,gado-gado,4
+S076,serabi,3
+S104,bubur ayam,3
+S023,urap,2
+S043,pisang goreng,4
+S067,bubur ayam,4
+S067,salad buah,5
+S109,karedok,3
+S062,bubur ayam,4
+S041,klepon,5
+S142,mie pedas,3
+S120,sop buntut,4
+S110,sayur asem,3
+S148,sop buntut,5
+S004,bakso,4
+S130,rica-rica,3
+S101,pecel,5
+S115,sayur asem,3
+S126,pecel,3
+S115,es teler,4
+S010,gado-gado,3
+S068,sayur asem,5
+S025,rica-rica,4
+S092,kue lapis,3
+S051,soto ayam,2
+S008,nasi goreng pedas,3
+S080,mie pedas,2
+S066,es campur,2
+S076,sayur asem,4
+S014,rawon,1
+S042,puding,4
+S104,soto ayam,2
+S073,sayur asem,4
+S007,capcay,3
+S128,tumis kangkung,3
+S145,serabi,3
+S064,bakso,4
+S051,tahu gejrot,2
+S137,klepon,5
+S111,ayam geprek,4
+S025,es campur,4
+S028,martabak manis,4
+S095,sayur lodeh,4
+S061,ceker mercon,4
+S134,ceker mercon,4
+S054,bakso,4
+S108,rica-rica,4
+S040,mie kuah,3
+S006,pecel,4
+S036,klepon,4
+S102,sayur lodeh,3
+S006,bakso,4
+S126,tahu tempe,2
+S126,salad buah,2
+S040,sayur lodeh,4
+S031,es campur,3
+S020,nasi goreng pedas,3
+S017,mie pedas,1
+S036,capcay,4
+S014,seblak,2
+S145,ayam geprek,4
+S098,kue lapis,3
+S134,gado-gado,3
+S104,martabak manis,5
+S014,urap,1
+S145,seblak,4
+S071,ayam penyet,3
+S067,tumis kangkung,4
+S094,mie pedas,3
+S141,mie ayam,4
+S023,soto ayam,3
+S029,pecel,5
+S119,martabak manis,3
+S023,mie pedas,2
+S104,ayam geprek,5
+S051,capcay,1
+S064,sambal goreng,5
+S064,kue lapis,1
+S135,es campur,5
+S103,sop buntut,2
+S007,rawon,4
+S013,karedok,4
+S068,mie kuah,4
+S082,sop buntut,3
+S039,pisang goreng,4
+S120,mie pedas,4
+S039,seblak,3
+S123,rica-rica,4
+S010,rica-rica,3
+S138,klepon,5
+S107,urap,5
+S038,mie ayam,5
+S058,seblak,3
+S073,tumis kangkung,3
+S088,urap,4
+S089,rica-rica,2
+S138,puding,5
+S017,bakso,4
+S088,bubur ayam,2
+S084,kolak,4
+S136,rica-rica,1
+S055,pisang goreng,4
+S078,mie kuah,4
+S027,karedok,3
+S147,gado-gado,5
+S120,rawon,4
+S071,nasi goreng pedas,4
+S089,martabak manis,4
+S063,es teler,3
+S007,bakso,4
+S043,martabak manis,4
+S141,sayur lodeh,2
+S003,kue lapis,3
+S007,karedok,4
+S031,bubur ayam,5
+S106,puding,5
+S082,capcay,3
+S067,tahu gejrot,3
+S119,kolak,4
+S016,kolak,5
+S125,salad buah,3
+S148,capcay,5
+S111,puding,5
+S060,bakso,5
+S149,rica-rica,1
+S049,es teler,5
+S015,rica-rica,2
+S129,sayur asem,3
+S008,bakso,2
+S070,salad buah,3
+S062,martabak manis,3
+S148,soto ayam,5
+S083,bakso,3
+S122,tahu gejrot,5
+S143,kue lapis,5
+S105,puding,4
+S104,ceker mercon,4
+S111,pisang goreng,5
+S062,serabi,3
+S148,roti bakar coklat,2
+S063,bubur ayam,3
+S057,kue lapis,3
+S051,sop ikan,2
+S011,mie pedas,5
+S085,ayam geprek,3
+S033,sayur lodeh,4
+S089,soto ayam,5
+S025,puding,5
+S072,soto betawi,3
+S140,salad buah,1
+S047,mie pedas,4
+S148,martabak manis,1
+S104,tahu gejrot,4
+S129,ayam geprek,4
+S075,klepon,4
+S094,puding,3
+S028,klepon,5
+S046,ayam penyet,2
+S101,es teler,5
+S142,soto ayam,3
+S049,sop buntut,4
+S079,sop buntut,3
+S037,mie kuah,5
+S123,es teler,5
+S011,ayam penyet,4
+S046,rawon,3
+S031,pecel,2
+S112,serabi,3
+S110,capcay,4
+S042,kolak,4
+S044,soto ayam,3
+S043,sop buntut,5
+S107,pisang goreng,4
+S100,pecel,3
+S124,kue lapis,4
+S016,roti bakar coklat,5
+S079,bubur ayam,5
+S139,pisang goreng,3
+S001,gado-gado,4
+S149,sayur asem,2
+S086,pisang goreng,5
+S114,urap,5
+S142,kolak,3
+S057,rawon,2
+S081,capcay,1
+S124,rica-rica,3
+S100,tumis kangkung,2
+S054,urap,3
+S043,lotek,2
+S124,gado-gado,4
+S049,nasi goreng pedas,3
+S068,es teler,5
+S092,klepon,3
+S138,martabak manis,5
+S039,kue lapis,5
+S015,bakso,5
+S078,es campur,5
+S005,sayur lodeh,4
+S114,klepon,5
+S029,ceker mercon,1
+S105,ayam penyet,4
+S082,rawon,3
+S125,tahu gejrot,3
+S074,sambal goreng,2
+S096,roti bakar coklat,3
+S121,soto ayam,5
+S049,mie kuah,2
+S119,pisang goreng,4
+S123,seblak,4
+S097,klepon,5
+S027,roti bakar coklat,2
+S101,puding,4
+S004,seblak,2
+S018,sop buntut,3
+S060,roti bakar coklat,2
+S098,tahu gejrot,2
+S007,martabak manis,4
+S067,seblak,3
+S043,roti bakar coklat,4
+S144,tumis kangkung,3
+S057,pecel,3
+S044,klepon,2
+S026,sayur asem,1
+S084,bakso,4
+S032,gado-gado,4
+S116,salad buah,3
+S036,sayur lodeh,5
+S076,mie pedas,1
+S085,pecel,3
+S098,ceker mercon,3
+S001,sop buntut,1
+S023,sayur asem,3
+S140,es teler,4
+S109,rawon,3
+S007,sayur lodeh,4
+S116,rica-rica,5
+S034,tahu tempe,3
+S018,karedok,5
+S029,kue lapis,2
+S117,rawon,5
+S028,karedok,3
+S068,capcay,4
+S053,pecel,4
+S118,es campur,5
+S027,rica-rica,1
+S021,capcay,3
+S009,rawon,4
+S078,es teler,5
+S044,kolak,3
+S139,rawon,2
+S096,kolak,4
+S090,ceker mercon,3
+S015,capcay,3
+S082,pecel,3
+S039,nasi goreng pedas,3
+S106,tumis kangkung,1
+S021,tahu gejrot,2
+S094,nasi goreng pedas,2
+S108,tahu tempe,3
+S013,rica-rica,5
+S107,tumis kangkung,5
+S048,ayam penyet,3
+S096,klepon,4
+S034,mie ayam,2
+S091,klepon,4
+S008,martabak manis,2
+S024,sop buntut,1
+S126,sayur asem,2
+S088,karedok,4
+S122,kolak,4
+S010,sayur asem,4
+S004,rawon,3
+S131,pecel,3
+S074,karedok,3
+S129,salad buah,3
+S100,bubur ayam,3
+S122,roti bakar coklat,4
+S093,kolak,3
+S055,mie ayam,2
+S105,soto ayam,4
+S065,serabi,3
+S090,sop ikan,3
+S089,sayur asem,4
+S032,sambal goreng,4
+S087,pecel,4
+S010,lotek,3
+S078,mie ayam,4
+S063,pisang goreng,3
+S085,es campur,1
+S108,gado-gado,4
+S009,klepon,4
+S020,tumis kangkung,3
+S022,seblak,4
+S096,mie pedas,3
+S010,sayur lodeh,3
+S034,puding,2
+S089,rawon pedas,1
+S071,es campur,4
+S085,gado-gado,3
+S018,nasi goreng pedas,5
+S087,sayur asem,4
+S120,sop ikan,4
+S030,sayur asem,2
+S010,salad buah,2
+S012,roti bakar coklat,4
+S051,sayur lodeh,2
+S105,rica-rica,3
+S013,ceker mercon,5
+S135,kolak,4
+S128,es teler,5
+S139,rica-rica,4
+S142,es campur,4
+S107,lotek,5
+S096,sayur lodeh,2
+S089,bubur ayam,3
+S145,gado-gado,5
+S072,sambal goreng,5
+S082,lotek,3
+S041,tumis kangkung,3
+S008,ceker mercon,3
+S055,tumis kangkung,2
+S044,gado-gado,4
+S057,mie kuah,2
+S052,pecel,5
+S065,soto ayam,2
+S013,bakso,5
+S102,seblak,4
+S084,salad buah,5
+S115,serabi,3
+S046,pecel,2
+S044,mie kuah,3
+S106,klepon,4
+S112,sop buntut,3
+S116,nasi goreng pedas,5
+S138,soto ayam,3
+S019,nasi goreng pedas,3
+S047,ayam geprek,4
+S067,lotek,4
+S045,kolak,5
+S091,sayur asem,5
+S069,mie pedas,5
+S059,es teler,5
+S057,tumis kangkung,3
+S030,pecel,1
+S037,pisang goreng,5
+S062,sayur asem,3
+S053,sayur asem,4
+S033,tahu tempe,3
+S095,nasi goreng pedas,5
+S101,sop buntut,5
+S110,sayur lodeh,5
+S049,ayam geprek,4
+S005,salad buah,5
+S098,klepon,4
+S056,rawon,3
+S087,es campur,4
+S012,rawon pedas,3
+S031,martabak manis,3
+S020,mie pedas,4
+S123,sop ikan,4
+S050,gado-gado,4
+S113,bubur ayam,4
+S056,salad buah,3
+S023,tumis kangkung,2
+S048,kue lapis,4
+S049,kue lapis,4
+S113,nasi goreng pedas,4
+S077,roti bakar coklat,2
+S033,sop ikan,2
+S111,mie ayam,3
+S112,pecel,4
+S106,kolak,4
+S043,rica-rica,2
+S055,sambal goreng,2
+S123,soto ayam,3
+S082,pisang goreng,5
+S051,sayur asem,2
+S149,ayam geprek,2
+S108,roti bakar coklat,3
+S004,soto ayam,2
+S110,ayam penyet,3
+S118,sayur asem,3
+S052,tahu tempe,5
+S121,lotek,3
+S004,capcay,3
+S079,klepon,4
+S089,mie pedas,3
+S132,ayam penyet,4
+S026,sambal goreng,2
+S018,mie ayam,3
+S081,ayam geprek,4
+S138,urap,4
+S035,gado-gado,5
+S062,sayur lodeh,4
+S003,bubur ayam,5
+S120,sayur lodeh,5
+S062,bakso,4
+S088,tahu gejrot,4
+S055,es teler,3
+S083,puding,4
+S026,sayur lodeh,3
+S021,salad buah,4
+S138,sayur asem,3
+S053,mie pedas,5
+S106,sop ikan,2
+S114,sayur asem,5
+S115,sambal goreng,2
+S076,martabak manis,3
+S040,seblak,4
+S089,kue lapis,4
+S139,mie kuah,1
+S099,puding,1
+S072,martabak manis,4
+S060,soto betawi,4
+S089,klepon,4
+S030,rawon,2
+S058,pisang goreng,4
+S080,salad buah,3
+S016,pisang goreng,5
+S093,puding,2
+S042,tumis kangkung,2
+S119,es campur,4
+S109,ayam geprek,3
+S030,capcay,1
+S121,tahu gejrot,2
+S069,seblak,5
+S057,serabi,2
+S062,pecel,4
+S145,kolak,4
+S110,sop ikan,4
+S069,roti bakar coklat,4
+S027,sayur asem,2
+S055,karedok,1
+S040,ayam geprek,4
+S135,sayur lodeh,4
+S047,kue lapis,4
+S089,sayur lodeh,4
+S132,nasi goreng pedas,5
+S101,kue lapis,4
+S007,sop ikan,4
+S048,tumis kangkung,4
+S101,sop ikan,4
+S024,mie ayam,2
+S135,roti bakar coklat,5
+S075,mie pedas,2
+S125,es campur,4
+S044,mie pedas,3
+S091,sop buntut,4
+S024,gado-gado,3
+S094,es campur,4
+S080,es teler,3
+S125,klepon,5
+S040,es campur,3
+S103,seblak,4
+S039,tumis kangkung,3
+S118,gado-gado,4
+S128,klepon,4
+S070,tahu tempe,2
+S027,tahu tempe,3
+S121,bubur ayam,5
+S056,kolak,3
+S147,sayur asem,3
+S011,urap,4
+S066,urap,2
+S119,pecel,5
+S109,kolak,4
+S072,mie ayam,2
+S004,martabak manis,3
+S004,sop ikan,3
+S076,gado-gado,3
+S102,gado-gado,5
+S034,roti bakar coklat,2
+S132,kue lapis,4
+S140,sop ikan,3
+S130,roti bakar coklat,4
+S083,soto betawi,3
+S025,rawon pedas,4
+S148,gado-gado,5
+S029,soto ayam,3
+S048,rica-rica,2
+S005,capcay,4
+S037,seblak,5
+S085,ceker mercon,3
+S090,mie kuah,4
+S101,bakso,5
+S080,sop buntut,2
+S092,ayam penyet,4
+S010,nasi goreng pedas,3
+S052,nasi goreng pedas,5
+S088,puding,3
+S085,sayur asem,5
+S051,bakso,3
+S085,tahu gejrot,3
+S085,salad buah,2
+S032,bubur ayam,4
+S108,ceker mercon,4
+S091,es campur,4
+S004,gado-gado,4
+S039,sayur lodeh,3
+S106,nasi goreng pedas,5
+S007,pisang goreng,5
+S035,sayur asem,3
+S126,sop ikan,2
+S080,sop ikan,2
+S067,soto betawi,3
+S128,tahu gejrot,4
+S010,serabi,3
+S084,capcay,4
+S008,es teler,3
+S073,pecel,5
+S006,nasi goreng pedas,3
+S060,rawon,5
+S115,kolak,5
+S110,es teler,3
+S047,sayur lodeh,5
+S031,sayur asem,5
+S030,roti bakar coklat,3
+S033,capcay,2
+S142,kue lapis,4
+S137,tahu tempe,1
+S105,salad buah,4
+S068,klepon,5
+S098,pecel,4
+S012,sop buntut,3
+S107,bubur ayam,4
+S070,sayur lodeh,3
+S029,urap,4
+S114,mie ayam,4
+S127,nasi goreng pedas,3
+S046,puding,4
+S063,sop ikan,2
+S095,martabak manis,5
+S123,tahu tempe,3
+S009,bubur ayam,4
+S080,seblak,3
+S076,mie ayam,2
+S058,klepon,3
+S054,sayur lodeh,3
+S082,sayur lodeh,3
+S003,tahu gejrot,4
+S131,kue lapis,4
+S080,nasi goreng pedas,3
+S029,sayur lodeh,4
+S104,lotek,3
+S031,ayam penyet,3
+S023,bubur ayam,3
+S082,klepon,5
+S131,pisang goreng,5
+S106,sop buntut,2
+S150,karedok,4
+S050,rawon,2
+S001,mie kuah,2
+S106,rica-rica,4
+S017,roti bakar coklat,3
+S115,sayur lodeh,3
+S041,ayam geprek,4
+S064,ayam penyet,4
+S054,mie pedas,4
+S018,gado-gado,3
+S052,mie kuah,3
+S001,tahu gejrot,3
+S084,puding,3
+S087,ayam penyet,2
+S101,es campur,4
+S134,kue lapis,3
+S067,sayur asem,2
+S044,lotek,3
+S145,tumis kangkung,5
+S030,urap,1
+S070,tahu gejrot,4
+S127,klepon,4
+S043,soto betawi,4
+S043,mie kuah,5
+S135,kue lapis,4
+S132,soto ayam,4
+S128,martabak manis,4
+S061,mie pedas,5
+S046,sop ikan,4
+S072,ayam penyet,5
+S043,mie pedas,4
+S009,martabak manis,4
+S058,puding,3
+S011,rawon,3
+S084,kue lapis,3
+S125,kue lapis,4
+S098,salad buah,5
+S018,sambal goreng,4
+S129,martabak manis,4
+S037,sop buntut,5
+S052,salad buah,5
+S102,bakso,5
+S105,ceker mercon,5
+S138,kolak,5
+S062,kolak,4
+S085,mie pedas,3
+S103,mie pedas,4
+S044,roti bakar coklat,3
+S075,mie ayam,4
+S024,sop ikan,2
+S135,soto betawi,3
+S076,sop buntut,3
+S149,tahu tempe,3
+S077,soto ayam,2
+S093,gado-gado,2
+S065,sayur asem,2
+S086,martabak manis,5
+S083,es campur,4
+S114,karedok,5
+S007,kolak,5
+S070,es campur,4
+S088,nasi goreng pedas,4
+S118,sayur lodeh,4
+S016,tumis kangkung,5
+S150,kolak,3
+S096,nasi goreng pedas,4
+S081,mie kuah,4
+S054,gado-gado,4
+S134,sop ikan,4
+S074,martabak manis,3
+S135,klepon,5
+S079,ayam penyet,2
+S112,salad buah,4
+S130,tahu tempe,3
+S019,sop buntut,5
+S067,pecel,3
+S025,karedok,5
+S075,sambal goreng,2
+S139,mie pedas,5
+S081,klepon,4
+S020,klepon,4
+S016,es campur,5
+S116,sop ikan,4
+S127,ayam geprek,2
+S082,sambal goreng,4
+S094,pisang goreng,5
+S018,soto betawi,4
+S096,ayam penyet,3
+S061,gado-gado,5
+S120,soto ayam,4
+S090,pecel,2
+S034,ayam geprek,3
+S142,pisang goreng,5
+S123,tumis kangkung,3
+S003,roti bakar coklat,4
+S115,puding,4
+S093,serabi,2
+S010,kolak,4
+S030,gado-gado,2
+S087,seblak,2
+S100,salad buah,3
+S092,nasi goreng pedas,4
+S025,kolak,5
+S100,gado-gado,3
+S005,sambal goreng,3
+S109,pisang goreng,4
+S119,tumis kangkung,4
+S072,karedok,4
+S082,kolak,5
+S099,soto ayam,4
+S001,soto ayam,1
+S099,karedok,2
+S106,es campur,3
+S010,ceker mercon,3
+S056,bakso,4
+S143,sop ikan,4
+S128,salad buah,4
+S021,urap,4
+S135,salad buah,4
+S129,urap,2
+S050,sop buntut,2
+S015,mie ayam,3
+S006,soto ayam,4
+S108,bakso,5
+S096,bakso,3
+S030,tahu gejrot,2
+S132,karedok,3
+S034,ceker mercon,2
+S007,seblak,5
+S018,salad buah,4
+S109,soto ayam,3
+S149,mie ayam,2
+S093,es campur,4
+S109,klepon,4
+S114,tahu tempe,5
+S077,ayam geprek,3
+S125,martabak manis,5
+S082,es campur,5
+S110,pecel,5
+S108,nasi goreng pedas,5
+S040,serabi,3
+S125,gado-gado,3
+S051,gado-gado,2
+S045,karedok,3
+S134,klepon,3
+S045,serabi,4
+S096,seblak,4
+S097,bubur ayam,5
+S001,salad buah,3
+S122,ayam geprek,5
+S070,sop ikan,4
+S016,bakso,4
+S011,gado-gado,5
+S125,kolak,5
+S081,karedok,3
+S109,sambal goreng,3
+S097,mie pedas,3
+S032,puding,2
+S111,martabak manis,5
+S058,sop buntut,2
+S081,martabak manis,4
+S080,lotek,2
+S150,gado-gado,5
+S102,mie pedas,4
+S107,sayur asem,4
+S037,pecel,3
+S109,sop buntut,4
+S074,ceker mercon,2
+S122,rawon,5
+S124,es teler,5
+S038,mie pedas,3
+S073,mie kuah,5
+S038,ayam penyet,2
+S146,tahu gejrot,3
+S031,es teler,3
+S048,bakso,3
+S064,capcay,4
+S102,tumis kangkung,3
+S058,urap,4
+S021,gado-gado,4
+S012,urap,3
+S050,soto betawi,3
+S069,sop buntut,5
+S078,sop ikan,4
+S114,puding,4
+S062,soto betawi,4
+S070,rawon pedas,3
+S034,rica-rica,2
+S073,gado-gado,4
+S150,tahu gejrot,3
+S084,tahu tempe,5
+S098,sop buntut,2
+S070,mie ayam,4
+S089,bakso,3
+S143,puding,4
+S104,bakso,2
+S080,puding,3
+S114,salad buah,5
+S131,mie ayam,3
+S053,lotek,4
+S098,karedok,5
+S029,gado-gado,5
+S081,roti bakar coklat,4
+S125,sop buntut,1
+S070,sayur asem,5
+S072,tahu tempe,4
+S026,mie pedas,4
+S001,ayam penyet,2
+S090,capcay,2
+S042,lotek,2
+S102,mie kuah,5
+S014,pisang goreng,3
+S048,mie pedas,4
+S087,roti bakar coklat,3
+S102,es campur,2
+S026,seblak,3
+S097,seblak,3
+S028,seblak,3
+S105,sayur lodeh,3
+S120,capcay,5
+S098,bubur ayam,2
+S052,lotek,5
+S068,es campur,5
+S006,kolak,3
+S011,salad buah,3
+S037,gado-gado,4
+S084,klepon,4
+S076,soto ayam,3
+S109,pecel,2
+S138,es teler,5
+S120,mie ayam,4
+S117,klepon,4
+S148,pecel,5
+S025,pisang goreng,5
+S044,capcay,5
+S083,pisang goreng,4
+S053,rica-rica,5
+S062,sop ikan,3
+S112,mie pedas,3
+S092,tahu gejrot,4
+S017,nasi goreng pedas,3
+S125,bakso,2
+S066,rawon pedas,4
+S138,salad buah,4
+S121,rica-rica,2
+S147,ayam geprek,4
+S117,tahu tempe,3
+S108,es teler,3
+S123,mie kuah,3
+S035,rawon,3
+S046,sop buntut,3
+S075,kue lapis,3
+S118,salad buah,4
+S100,soto betawi,1
+S015,sayur lodeh,3
+S007,pecel,3
+S109,tumis kangkung,3
+S031,bakso,5
+S045,rawon,3
+S111,kue lapis,5
+S073,es teler,2
+S054,sop ikan,3
+S025,sayur lodeh,5
+S091,bubur ayam,5
+S134,sop buntut,4
+S048,pisang goreng,5
+S051,karedok,3
+S030,bakso,2
+S084,pecel,4
+S147,martabak manis,3
+S094,martabak manis,3
+S072,mie pedas,5
+S037,tumis kangkung,3
+S106,soto betawi,2
+S068,bubur ayam,4
+S093,urap,2
+S109,seblak,2
+S015,lotek,3
+S065,gado-gado,4
+S010,mie pedas,4
+S035,lotek,3
+S052,sayur lodeh,5
+S019,tahu gejrot,5
+S033,tumis kangkung,3
+S099,ayam penyet,2
+S068,nasi goreng pedas,5
+S111,sambal goreng,4
+S012,tahu gejrot,1
+S111,kolak,5
+S149,martabak manis,2
+S029,karedok,4
+S055,sop ikan,3
+S002,sayur lodeh,4
+S001,urap,3
+S017,sop ikan,3
+S025,es teler,4
+S028,tumis kangkung,3
+S077,rawon,2
+S118,nasi goreng pedas,4
+S123,es campur,5
+S062,seblak,2
+S132,mie pedas,4
+S111,salad buah,4
+S145,soto betawi,3
+S141,mie kuah,5
+S019,kue lapis,2
+S107,nasi goreng pedas,3
+S024,ceker mercon,4
+S086,es campur,5
+S052,rawon,2
+S111,seblak,4
+S051,mie ayam,2
+S075,seblak,2
+S099,ceker mercon,2
+S017,bubur ayam,2
+S141,gado-gado,4
+S058,salad buah,4
+S085,martabak manis,1
+S049,mie ayam,3
+S134,ayam penyet,4
+S001,es campur,2
+S068,salad buah,5
+S044,tahu gejrot,4
+S023,mie kuah,4
+S098,roti bakar coklat,5
+S050,pisang goreng,3
+S145,mie kuah,3
+S049,klepon,5
+S002,ayam geprek,4
+S027,mie ayam,2
+S023,sayur lodeh,2
+S101,soto ayam,4
+S006,salad buah,4
+S041,sop buntut,4
+S050,martabak manis,3
+S049,seblak,3
+S149,soto betawi,2
+S137,soto betawi,2
+S115,mie ayam,2
+S091,bakso,5
+S014,es campur,2
+S123,soto betawi,4
+S108,kolak,4
+S066,rica-rica,4
+S115,pisang goreng,4
+S064,sop buntut,3
+S013,mie pedas,5
+S029,salad buah,5
+S115,capcay,3
+S033,kolak,3
+S034,tumis kangkung,2
+S054,ayam penyet,3
+S004,karedok,3
+S010,bubur ayam,4
+S114,mie kuah,4
+S049,mie pedas,4
+S042,mie kuah,4
+S038,roti bakar coklat,5
+S119,gado-gado,4
+S042,sop ikan,3
+S052,rica-rica,5
+S096,lotek,1
+S069,mie kuah,4
+S062,mie ayam,3
+S064,mie kuah,3
+S018,rawon,4
+S106,es teler,3
+S133,mie ayam,2
+S055,puding,3
+S072,sayur lodeh,3
+S114,tumis kangkung,4
+S134,mie ayam,4
+S041,bubur ayam,3
+S064,ceker mercon,4
+S054,ayam geprek,3
+S088,capcay,4
+S105,mie kuah,5
+S119,capcay,3
+S023,kolak,3
+S008,karedok,2
+S029,serabi,3
+S001,pisang goreng,4
+S052,urap,4
+S140,karedok,1
+S030,martabak manis,3
+S123,bakso,3
+S132,serabi,4
+S115,roti bakar coklat,5
+S133,karedok,4
+S108,karedok,4
+S022,sop buntut,5
+S134,seblak,3
+S117,salad buah,4
+S078,kue lapis,5
+S091,serabi,4
+S063,rica-rica,3
+S061,karedok,5
+S033,roti bakar coklat,3
+S120,martabak manis,3
+S083,karedok,4
+S113,mie pedas,3
+S070,rica-rica,4
+S036,tahu gejrot,4
+S057,es teler,4
+S032,ayam penyet,4
+S088,tumis kangkung,4
+S045,klepon,5
+S073,seblak,2
+S084,seblak,4
+S100,mie pedas,2
+S115,martabak manis,4
+S063,mie pedas,3
+S102,karedok,4
+S130,sayur lodeh,4
+S020,ayam penyet,3
+S023,soto betawi,2
+S049,pisang goreng,5
+S033,rica-rica,2
+S100,mie ayam,2
+S085,es teler,1
+S137,kolak,5
+S096,soto ayam,3
+S012,es teler,5
+S001,bakso,2
+S142,mie ayam,5
+S033,gado-gado,5
+S017,sop buntut,2
+S135,ayam geprek,5
+S107,karedok,5
+S043,tumis kangkung,2
+S018,kue lapis,2
+S145,sambal goreng,4
+S001,sayur asem,2
+S057,urap,2
+S104,kolak,5
+S026,roti bakar coklat,2
+S071,mie pedas,4
+S097,sop ikan,5
+S053,nasi goreng pedas,5
+S072,roti bakar coklat,5
+S073,ayam geprek,2
+S111,urap,3
+S125,sambal goreng,2
+S064,kolak,3
+S133,mie pedas,4
+S081,bubur ayam,5
+S010,soto betawi,4
+S014,salad buah,1
+S103,nasi goreng pedas,4
+S017,ayam geprek,2
+S109,rica-rica,3
+S109,bakso,4
+S133,roti bakar coklat,4
+S085,bakso,5
+S146,puding,3
+S055,salad buah,2
+S055,mie pedas,4
+S051,pecel,2
+S062,mie kuah,3
+S138,tahu tempe,3
+S010,tumis kangkung,3
+S086,bubur ayam,4
+S139,tumis kangkung,4
+S074,capcay,3
+S147,mie ayam,3
+S111,roti bakar coklat,4
+S108,mie kuah,5
+S065,seblak,4
+S003,seblak,5
+S119,soto betawi,4
+S041,mie pedas,5
+S083,ceker mercon,2
+S149,soto ayam,3
+S031,sop buntut,5
+S130,seblak,4
+S053,kolak,4
+S022,es teler,4
+S120,rawon pedas,3
+S139,gado-gado,4
+S126,sop buntut,3
+S033,sambal goreng,3
+S027,bakso,3
+S130,bakso,4
+S025,soto betawi,5
+S088,gado-gado,5
+S142,sayur lodeh,4
+S068,roti bakar coklat,5
+S046,bubur ayam,4
+S030,kue lapis,2
+S031,rawon pedas,3
+S085,soto betawi,5
+S056,soto betawi,3
+S131,roti bakar coklat,4
+S149,salad buah,2
+S106,ayam geprek,5
+S112,kolak,2
+S005,tumis kangkung,5
+S143,urap,5
+S065,ayam geprek,3
+S063,pecel,3
+S048,sayur asem,4
+S096,kue lapis,2
+S112,klepon,3
+S096,ceker mercon,5
+S149,bubur ayam,2
+S100,mie kuah,2
+S040,sop ikan,4
+S111,serabi,4
+S053,kue lapis,3
+S120,sayur asem,5
+S126,sayur lodeh,2
+S010,martabak manis,4
+S029,sayur asem,4
+S147,lotek,5
+S101,mie ayam,4
+S132,tumis kangkung,3
+S074,bakso,3
+S091,kolak,4
+S061,bubur ayam,5
+S144,ayam geprek,3
+S070,bakso,5
+S135,martabak manis,4
+S058,soto ayam,2
+S096,rawon pedas,2
+S085,tahu tempe,3
+S037,kue lapis,5
+S140,puding,3
+S109,salad buah,4
+S080,kolak,3
+S028,gado-gado,4
+S031,puding,3
+S055,es campur,2
+S024,es campur,3
+S106,ceker mercon,4
+S076,lotek,3
+S033,rawon,2
+S076,rica-rica,1
+S035,capcay,3
+S147,tahu tempe,4
+S116,klepon,5
+S150,tumis kangkung,4
+S130,tumis kangkung,4
+S101,kolak,5
+S086,tahu tempe,2
+S112,mie kuah,3
+S068,kolak,5
+S083,soto ayam,3
+S027,kolak,3
+S089,tumis kangkung,2
+S084,es teler,4
+S033,nasi goreng pedas,3
+S146,sayur lodeh,3
+S052,serabi,1
+S056,martabak manis,3
+S145,es teler,4
+S034,mie kuah,1
+S108,martabak manis,2
+S141,sayur asem,5
+S053,rawon pedas,5
+S105,sop ikan,4
+S120,tahu gejrot,4
+S130,mie pedas,5
+S093,kue lapis,2
+S109,es teler,4
+S049,roti bakar coklat,5
+S113,es campur,4
+S061,capcay,3
+S088,pecel,4
+S129,es teler,5
+S136,mie ayam,4
+S070,roti bakar coklat,3
+S077,ceker mercon,5
+S090,pisang goreng,4
+S079,salad buah,4
+S143,tahu tempe,4
+S079,sop ikan,4
+S113,sop ikan,4
+S007,mie ayam,3
+S088,kue lapis,3
+S068,bakso,5
+S038,tahu gejrot,3
+S069,bakso,4
+S148,ayam penyet,2
+S006,soto betawi,4
+S030,ayam geprek,2
+S124,klepon,4
+S025,soto ayam,5
+S098,martabak manis,4
+S125,capcay,3
+S142,puding,4
+S090,kue lapis,3
+S035,urap,4
+S019,ayam penyet,3
+S091,soto betawi,4
+S114,roti bakar coklat,5
+S060,pecel,4
+S145,sayur lodeh,5
+S102,mie ayam,4
+S150,klepon,2
+S144,bubur ayam,3
+S035,sop buntut,3
+S121,salad buah,4
+S022,lotek,2
+S081,kolak,3
+S139,seblak,5
+S071,salad buah,4
+S125,es teler,5
+S132,bubur ayam,4
+S077,gado-gado,4
+S031,mie kuah,5
+S040,rica-rica,5
+S148,tahu tempe,5
+S088,es campur,2
+S072,bakso,3
+S078,soto betawi,4
+S129,bakso,2
+S063,kue lapis,3
+S001,sayur lodeh,3
+S088,lotek,3
+S048,puding,4
+S083,sop buntut,3
+S026,capcay,2
+S018,lotek,4
+S044,rawon pedas,2
+S127,roti bakar coklat,3
+S012,ceker mercon,2
+S051,sambal goreng,2
+S022,tahu gejrot,4
+S138,tahu gejrot,3
+S052,rawon pedas,5
+S149,sop ikan,3
+S135,capcay,3
+S061,es campur,3
+S035,tumis kangkung,5
+S049,es campur,4
+S071,seblak,4
+S031,salad buah,3
+S136,kue lapis,2
+S125,soto betawi,1
+S033,sop buntut,3
+S051,rica-rica,2
+S121,es teler,4
+S097,es campur,4
+S071,soto ayam,5
+S040,rawon,3
+S046,tahu tempe,1
+S121,es campur,3
+S081,kue lapis,3
+S009,soto betawi,3
+S114,tahu gejrot,4
+S009,soto ayam,4
+S067,martabak manis,3
+S006,tahu tempe,4
+S097,sop buntut,5
+S024,bubur ayam,1
+S141,sop ikan,5
+S060,ceker mercon,3
+S049,salad buah,3
+S072,nasi goreng pedas,5
+S010,rawon,3
+S122,bubur ayam,5
+S085,rawon,5
+S150,nasi goreng pedas,4
+S077,seblak,3
+S001,roti bakar coklat,4
+S070,klepon,4
+S032,soto ayam,3
+S037,klepon,5
+S020,puding,4
+S024,mie pedas,4
+S062,nasi goreng pedas,2
+S086,kolak,5
+S143,es campur,4
+S071,pisang goreng,3
+S122,sayur asem,5
+S043,tahu gejrot,3
+S141,sambal goreng,4
+S077,es teler,1
+S020,capcay,3
+S026,tumis kangkung,3
+S143,bubur ayam,4
+S015,kue lapis,2
+S097,pisang goreng,3
+S030,bubur ayam,1
+S023,capcay,1
+S030,kolak,4
+S148,sayur lodeh,5
+S113,mie kuah,4
+S052,seblak,5
+S140,urap,1
+S046,salad buah,2
+S042,mie pedas,2
+S114,pecel,4
+S028,ayam geprek,5
+S027,salad buah,3
+S090,sambal goreng,3
+S021,lotek,4
+S120,kolak,4
+S018,sayur lodeh,4
+S067,kue lapis,2
+S073,pisang goreng,2
+S104,pisang goreng,5
+S028,ceker mercon,4
+S118,pisang goreng,4
+S006,capcay,3
+S058,kolak,3
+S089,gado-gado,4
+S107,sayur lodeh,5
+S118,klepon,5
+S055,nasi goreng pedas,4
+S049,gado-gado,4
+S063,kolak,3
+S036,salad buah,4
+S127,es teler,5
+S098,capcay,3
+S139,karedok,3
+S064,mie pedas,5
+S007,roti bakar coklat,4
+S114,rawon,4
+S063,soto betawi,2
+S068,sop ikan,5
+S145,tahu gejrot,5
+S031,sambal goreng,1
+S029,es campur,3
+S103,roti bakar coklat,3
+S100,capcay,3
+S043,nasi goreng pedas,3
+S020,karedok,3
+S049,kolak,5
+S147,sayur lodeh,5
+S084,nasi goreng pedas,4
+S027,es teler,3
+S040,pisang goreng,3
+S009,pecel,3
+S029,tahu tempe,5
+S143,lotek,5
+S006,pisang goreng,3
+S123,ayam geprek,4
+S106,karedok,2
+S129,rawon,3
+S040,klepon,4
+S023,roti bakar coklat,3
+S114,soto betawi,5
+S064,sayur asem,3
+S034,bakso,1
+S114,nasi goreng pedas,4
+S073,bakso,5
+S026,tahu gejrot,3
+S128,pisang goreng,4
+S052,karedok,5
+S104,mie pedas,5
+S059,pisang goreng,5
+S041,sayur lodeh,4
+S074,klepon,3
+S060,gado-gado,3
+S104,serabi,4
+S065,bakso,4
+S108,bubur ayam,4
+S132,es campur,5
+S034,rawon,1
+S138,bubur ayam,3
+S064,lotek,3
+S105,mie ayam,4
+S001,rica-rica,4
+S043,sop ikan,5
+S030,rica-rica,2
+S118,serabi,4
+S070,pecel,2
+S106,pecel,2
+S105,roti bakar coklat,3
+S060,es campur,2
+S031,sop ikan,5
+S034,tahu gejrot,2
+S052,sambal goreng,5
+S150,tahu tempe,4
+S108,seblak,5
+S020,sayur lodeh,3
+S126,pisang goreng,1
+S125,tumis kangkung,3
+S121,ayam geprek,4
+S101,gado-gado,5
+S008,seblak,3
+S069,tahu gejrot,5
+S104,sayur asem,2
+S056,nasi goreng pedas,4
+S049,sayur lodeh,3
+S101,ayam geprek,3
+S079,tumis kangkung,4
+S090,sayur asem,4
+S048,kolak,4
+S133,urap,4
+S136,soto ayam,3
+S005,es teler,5
+S052,pisang goreng,4
+S079,puding,4
+S111,sayur lodeh,4
+S025,mie ayam,5
+S053,tahu gejrot,5
+S104,soto betawi,2
+S050,sayur lodeh,4
+S027,gado-gado,3
+S013,sayur asem,5
+S060,ayam geprek,3
+S073,ceker mercon,2
+S056,puding,4
+S084,sayur lodeh,5
+S130,ceker mercon,2
+S048,sayur lodeh,4
+S031,gado-gado,5
+S139,bakso,2
+S077,karedok,4
+S083,mie ayam,2
+S068,sambal goreng,4
+S106,bubur ayam,2
+S105,kue lapis,2
+S119,sayur asem,5
+S101,urap,5
+S100,tahu gejrot,2
+S130,pisang goreng,3
+S095,lotek,4
+S131,mie kuah,4
+S029,bubur ayam,3
+S103,mie kuah,4
+S139,ceker mercon,5
+S025,sop buntut,4
+S136,sayur asem,3
+S079,pisang goreng,4
+S102,sop ikan,5
+S029,sop buntut,3
+S027,sayur lodeh,4
+S005,seblak,3
+S084,ayam penyet,2
+S043,rawon,4
+S005,tahu tempe,4
+S042,karedok,3
+S046,tahu gejrot,3
+S025,tahu tempe,5
+S024,nasi goreng pedas,4
+S070,puding,3
+S088,salad buah,4
+S115,klepon,4
+S026,es teler,2
+S038,soto betawi,5
+S065,sayur lodeh,4
+S008,soto betawi,2
+S118,mie kuah,3
+S026,gado-gado,4
+S098,soto ayam,2
+S150,urap,3
+S071,karedok,4
+S117,martabak manis,3
+S130,mie ayam,3
+S061,mie kuah,4
+S010,sambal goreng,3
+S027,nasi goreng pedas,3
+S085,rawon pedas,3
+S041,puding,4
+S076,es campur,3
+S047,sop ikan,5
+S138,es campur,5
+S045,es teler,5
+S095,mie kuah,4
+S092,es teler,3
+S104,seblak,4
+S028,nasi goreng pedas,5
+S028,pecel,2
+S132,bakso,5
+S145,sayur asem,3
+S119,kue lapis,3
+S053,tahu tempe,4
+S009,kue lapis,3
+S052,mie pedas,5
+S039,mie pedas,4
+S026,urap,2
+S095,sambal goreng,3
+S083,tahu tempe,3
+S047,lotek,5
+S072,lotek,3
+S056,tumis kangkung,3
+S148,sop ikan,5
+S076,salad buah,3
+S004,klepon,3
+S054,klepon,2
+S080,karedok,3
+S131,rawon,4
+S050,tahu gejrot,1
+S014,martabak manis,4
+S102,bubur ayam,5
+S100,tahu tempe,3
+S083,sambal goreng,2
+S100,lotek,3
+S087,karedok,4
+S051,mie kuah,2
+S016,capcay,4
+S060,es teler,3
+S071,tahu gejrot,4
+S028,bakso,3
+S018,seblak,4
+S039,roti bakar coklat,5
+S088,kolak,3
+S032,ayam geprek,5
+S027,mie pedas,2
+S076,mie kuah,3
+S087,mie pedas,2
+S037,rawon pedas,3
+S075,soto betawi,4
+S108,ayam geprek,4
+S002,salad buah,4
+S014,capcay,2
+S045,martabak manis,5
+S070,karedok,3
+S042,tahu tempe,3
+S136,pisang goreng,3
+S063,puding,3
+S134,tumis kangkung,3
+S038,mie kuah,5
+S021,sayur lodeh,3
+S137,rawon pedas,2
+S016,mie ayam,3
+S129,pisang goreng,4
+S135,tumis kangkung,4
+S011,sayur asem,4
+S065,sambal goreng,3
+S077,klepon,1
+S150,sayur asem,4
+S019,rica-rica,3
+S032,klepon,3
+S021,sayur asem,2
+S055,seblak,4
+S043,gado-gado,3
+S123,sambal goreng,4
+S148,bubur ayam,4
+S013,salad buah,4
+S034,gado-gado,3
+S148,tumis kangkung,5
+S009,tumis kangkung,4
+S067,gado-gado,5
+S092,es campur,3
+S144,mie ayam,3
+S101,bubur ayam,4
+S086,tahu gejrot,4
+S004,sayur lodeh,3
+S122,bakso,5
+S071,bubur ayam,4
+S104,gado-gado,4
+S143,soto betawi,2
+S092,mie kuah,3
+S146,rica-rica,3
+S023,puding,2
+S081,tahu tempe,2
+S103,gado-gado,4
+S080,es campur,3
+S104,salad buah,3
+S025,bakso,5
+S034,martabak manis,2
+S093,rawon,3
+S005,pisang goreng,5
+S083,klepon,3
+S028,mie pedas,5
+S056,serabi,3
+S138,sayur lodeh,4
+S071,capcay,4
+S029,tumis kangkung,4
+S064,klepon,1
+S013,kolak,4
+S051,mie pedas,3
+S086,sambal goreng,3
+S065,puding,3
+S052,ayam penyet,5
+S049,tahu tempe,1
+S081,tumis kangkung,2
+S117,es teler,3
+S077,sop buntut,2
+S121,sop buntut,5
+S091,gado-gado,4
+S060,rica-rica,3
+S059,martabak manis,5
+S139,tahu gejrot,5
+S095,es campur,4
+S137,serabi,5
+S042,gado-gado,4
+S094,bubur ayam,3
+S022,karedok,3
+S028,rawon pedas,4
+S150,rawon,4
+S047,gado-gado,5
+S026,karedok,3
+S080,rica-rica,2
+S129,karedok,3
+S053,serabi,3
+S034,sop ikan,2
+S040,ceker mercon,3
+S141,es teler,4
+S131,sayur asem,5
+S080,sayur asem,2
+S098,serabi,3
+S050,tahu tempe,4
+S023,serabi,2
+S106,roti bakar coklat,3
+S067,sop ikan,2
+S061,bakso,5
+S147,sop ikan,4
+S064,seblak,4
+S022,soto ayam,5
+S022,ayam penyet,4
+S033,klepon,3
+S077,mie pedas,4
+S016,klepon,5
+S101,martabak manis,3
+S090,seblak,5
+S011,rawon pedas,3
+S032,mie ayam,4
+S113,ayam geprek,2
+S052,sop ikan,2
+S149,klepon,2
+S071,tahu tempe,4
+S080,martabak manis,3
+S059,mie ayam,4
+S029,martabak manis,2
+S100,es campur,1
+S005,es campur,4
+S032,mie kuah,5
+S018,tahu tempe,3
+S102,sayur asem,5
+S150,rica-rica,2
+S066,tahu gejrot,5
+S134,bubur ayam,5
+S033,salad buah,4
+S067,nasi goreng pedas,4
+S128,rica-rica,4
+S023,nasi goreng pedas,2
+S077,urap,3
+S023,ceker mercon,2
+S105,pecel,4
+S124,soto betawi,2
+S071,puding,4
+S036,sayur asem,3
+S079,sayur lodeh,4
+S138,lotek,3
+S059,rica-rica,3
+S032,tahu gejrot,4
+S148,es teler,2
+S131,es campur,5
+S139,ayam geprek,5
+S143,ayam geprek,3
+S129,roti bakar coklat,5
+S082,karedok,3
+S078,roti bakar coklat,5
+S093,sop buntut,2
+S072,ayam geprek,5
+S109,roti bakar coklat,4
+S140,sop buntut,4
+S024,roti bakar coklat,3
+S118,roti bakar coklat,5
+S136,klepon,3
+S128,bubur ayam,4
+S032,seblak,5
+S025,pecel,5
+S011,roti bakar coklat,4
+S061,tumis kangkung,4
+S016,sop ikan,3
+S035,ayam geprek,5
+S067,klepon,2
+S121,sayur asem,5
+S138,rica-rica,3
+S130,rawon pedas,2
+S049,martabak manis,3
+S044,tumis kangkung,4
+S032,nasi goreng pedas,5
+S132,kolak,5
+S005,pecel,4
+S092,ayam geprek,4
+S042,nasi goreng pedas,2
+S086,rawon,2
+S025,urap,5
+S090,rawon,4
+S106,sayur lodeh,3
+S103,ceker mercon,4
+S051,kue lapis,3
+S068,pisang goreng,5
+S073,bubur ayam,5
+S014,mie pedas,3
+S107,es teler,5
+S076,ceker mercon,1
+S025,roti bakar coklat,5
+S148,lotek,4
+S008,lotek,2
+S010,tahu tempe,3
+S050,karedok,4
+S129,puding,4
+S061,sayur lodeh,4
+S123,pisang goreng,5
+S041,pisang goreng,5
+S132,es teler,5
+S066,capcay,3
+S077,salad buah,3
+S082,roti bakar coklat,5
+S004,mie pedas,1
+S063,nasi goreng pedas,3
+S146,sambal goreng,2
+S080,sambal goreng,3
+S138,rawon pedas,5
+S029,lotek,4
+S072,tahu gejrot,5
+S142,serabi,4
+S020,sambal goreng,3
+S028,es teler,4
+S144,nasi goreng pedas,2
+S011,tahu tempe,4
+S019,rawon,4
+S044,ayam penyet,3
+S107,capcay,5
+S001,klepon,4
+S146,bakso,3
+S112,gado-gado,5
+S096,tahu gejrot,3
+S053,bakso,4
+S084,tumis kangkung,5
+S147,karedok,5
+S053,martabak manis,3
+S063,urap,4
+S143,kolak,5
+S081,sop buntut,4
+S006,bubur ayam,3
+S108,soto ayam,5
+S116,martabak manis,5
+S012,martabak manis,3
+S133,tumis kangkung,4
+S058,tahu gejrot,3
+S085,sop ikan,5
+S043,kolak,3
+S093,es teler,3
+S053,gado-gado,5
+S077,tahu gejrot,4
+S121,sayur lodeh,5
+S126,bubur ayam,3
+S071,sambal goreng,4
+S087,bakso,5
+S091,martabak manis,3
+S060,karedok,4
+S052,roti bakar coklat,2
+S068,rawon pedas,4
+S087,gado-gado,4
+S058,sayur asem,2
+S035,karedok,4
+S063,roti bakar coklat,3
+S009,gado-gado,5
+S077,martabak manis,1
+S008,sop buntut,2
+S127,ayam penyet,2
+S139,nasi goreng pedas,5
+S047,kolak,3
+S119,nasi goreng pedas,4
+S093,sayur asem,2
+S082,soto betawi,3
+S080,gado-gado,3
+S100,sop ikan,1
+S080,sayur lodeh,3
+S143,capcay,4
+S071,mie kuah,4
+S069,serabi,3
+S009,salad buah,5
+S066,nasi goreng pedas,5
+S028,bubur ayam,4
+S090,es teler,4
+S128,sop buntut,4
+S007,sop buntut,3
+S063,tahu tempe,3
+S071,sop buntut,5
+S070,bubur ayam,5
+S127,es campur,3
+S053,karedok,3
+S082,ayam geprek,5
+S002,rawon pedas,3
+S108,rawon pedas,4
+S007,bubur ayam,4
+S024,klepon,4
+S135,seblak,5
+S097,pecel,5
+S115,salad buah,3
+S055,roti bakar coklat,3
+S012,sayur asem,3
+S086,rica-rica,4
+S007,salad buah,3
+S024,salad buah,2
+S068,martabak manis,5
+S057,es campur,3
+S083,mie kuah,3
+S076,roti bakar coklat,3
+S118,es teler,5
+S144,puding,4
+S087,sop ikan,4
+S028,mie kuah,3
+S035,rawon pedas,5
+S014,rawon pedas,1
+S133,es teler,3
+S007,klepon,5
+S141,ayam penyet,3
+S070,ayam geprek,3
+S148,salad buah,5
+S081,sop ikan,4
+S053,rawon,4
+S062,gado-gado,3
+S053,es teler,4
+S031,serabi,3
+S109,tahu gejrot,3
+S006,sayur lodeh,4
+S045,lotek,2
+S036,mie kuah,3
+S017,tumis kangkung,3
+S105,tahu gejrot,4
+S092,serabi,2
+S073,nasi goreng pedas,3
+S150,sambal goreng,3
+S012,sop ikan,3
+S122,rica-rica,5
+S112,es teler,4
+S112,bubur ayam,2
+S002,mie kuah,5
+S018,rica-rica,3
+S131,sayur lodeh,4
+S050,ayam geprek,2
+S094,rawon pedas,2
+S121,serabi,2
+S089,capcay,2
+S008,serabi,2
+S060,sayur asem,4
+S086,klepon,5
+S131,klepon,5
+S150,bakso,4
+S122,sop ikan,5
+S031,roti bakar coklat,3
+S008,ayam geprek,4
+S043,ceker mercon,3
+S020,bakso,5
+S023,klepon,3
+S109,mie pedas,3
+S058,gado-gado,5
+S099,kolak,1
+S113,gado-gado,4
+S098,kolak,4
+S138,gado-gado,4
+S117,soto ayam,5
+S082,sop ikan,4
+S124,karedok,5
+S043,bakso,5
+S047,bakso,5
+S062,tahu gejrot,2
+S049,puding,5
+S077,soto betawi,3
+S065,capcay,3
+S005,karedok,4
+S008,klepon,2
+S143,gado-gado,5
+S136,es campur,3
+S030,puding,3
+S030,rawon pedas,2
+S111,es campur,4
+S145,karedok,5
+S055,ayam geprek,4
+S128,seblak,4
+S032,rawon,4
+S005,rica-rica,3
+S026,bakso,1
+S123,nasi goreng pedas,4
+S085,sop buntut,3
+S011,ayam geprek,5
+S090,mie ayam,3
+S134,ayam geprek,5
+S076,urap,3
+S126,gado-gado,2
+S036,rica-rica,5
+S064,rica-rica,5
+S024,lotek,3
+S012,kolak,4
+S005,roti bakar coklat,5
+S089,es campur,3
+S051,martabak manis,3
+S126,nasi goreng pedas,1
+S147,puding,3
+S051,es teler,5
+S035,soto ayam,3
+S004,tumis kangkung,2
+S033,bakso,2
+S116,mie kuah,3
+S130,sop buntut,3
+S145,es campur,4
+S097,capcay,5
+S035,nasi goreng pedas,5
+S147,roti bakar coklat,3
+S059,salad buah,3
+S121,mie kuah,5
+S020,sop ikan,5
+S023,es campur,2
+S131,mie pedas,5
+S015,gado-gado,4
+S018,bakso,4
+S037,serabi,5
+S145,lotek,4
+S083,tumis kangkung,3
+S099,bubur ayam,3
+S102,pecel,4
+S034,urap,3
+S129,soto ayam,3
+S115,urap,3
+S021,karedok,3
+S106,soto ayam,3
+S105,karedok,4
+S053,ayam geprek,5
+S002,es teler,4
+S149,gado-gado,3
+S003,puding,5
+S076,sop ikan,3
+S056,es campur,3
+S137,ceker mercon,3
+S003,sambal goreng,5
+S037,roti bakar coklat,5
+S089,karedok,3
+S128,soto betawi,3
+S070,mie kuah,4
+S093,salad buah,1
+S106,mie kuah,3
+S117,nasi goreng pedas,1
+S092,rawon pedas,4
+S061,mie ayam,5
+S042,pisang goreng,4
+S130,martabak manis,3
+S038,es campur,5
+S144,rawon,3
+S134,nasi goreng pedas,4
+S033,tahu gejrot,3
+S073,soto ayam,4
+S124,sambal goreng,2
+S079,capcay,4
+S092,bakso,4
+S005,puding,5
+S037,es campur,5
+S119,sop buntut,5
+S008,mie kuah,2
+S137,puding,5
+S008,tahu tempe,1
+S101,tumis kangkung,5
+S128,nasi goreng pedas,4
+S079,tahu gejrot,3
+S005,gado-gado,5
+S032,sayur asem,5
+S040,bakso,3
+S088,sayur lodeh,4
+S034,kue lapis,1
+S003,capcay,4
+S037,mie pedas,5
+S007,ayam penyet,4
+S051,nasi goreng pedas,3
+S030,es teler,4
+S041,tahu gejrot,4
+S056,soto ayam,3
+S107,kolak,3
+S064,ayam geprek,5
+S045,bubur ayam,4
+S034,lotek,2
+S012,mie kuah,3
+S042,ayam penyet,1
+S101,karedok,5
+S012,sayur lodeh,3
+S080,pisang goreng,4
+S074,es campur,3
+S147,bubur ayam,3
+S142,ceker mercon,3
+S150,es teler,3
+S128,ayam geprek,4
+S035,klepon,4
+S038,tumis kangkung,3
+S038,bubur ayam,5
+S110,klepon,2
+S047,mie kuah,5
+S113,klepon,4
+S050,klepon,4
+S014,tahu gejrot,3
+S148,es campur,1
+S104,tahu tempe,3
+S034,seblak,3
+S026,es campur,2
+S033,pisang goreng,3
+S121,karedok,4
+S058,tahu tempe,3
+S142,sayur asem,4
+S067,pisang goreng,3
+S012,klepon,4
+S092,sop ikan,3
+S139,salad buah,3
+S080,soto betawi,2
+S016,sayur asem,3
+S028,urap,3
+S016,serabi,5
+S047,sop buntut,5
+S075,bakso,5
+S138,bakso,2
+S127,mie ayam,3
+S013,ayam geprek,5
+S065,nasi goreng pedas,3
+S134,sayur lodeh,3
+S002,gado-gado,5
+S118,kolak,4
+S123,klepon,5
+S005,rawon pedas,3
+S094,sayur asem,3
+S136,ceker mercon,1
+S061,nasi goreng pedas,5
+S107,tahu tempe,5
+S075,tahu tempe,3
+S024,rawon,2
+S062,pisang goreng,4
+S062,capcay,3
+S115,karedok,3
+S140,es campur,4
+S109,mie ayam,3
+S077,capcay,2
+S135,karedok,4
+S022,mie pedas,4
+S122,tumis kangkung,3
+S044,pisang goreng,3
+S122,klepon,4
+S099,martabak manis,1
+S094,es teler,5
+S071,gado-gado,5
+S116,seblak,5
+S066,gado-gado,3
+S134,martabak manis,3
+S148,soto betawi,4
+S032,lotek,4
+S017,capcay,1
+S114,sayur lodeh,4
+S089,sop ikan,3
+S006,es teler,3
+S073,tahu tempe,3
+S080,tumis kangkung,2
+S038,rawon,5
+S005,martabak manis,5
+S077,kue lapis,1
+S131,bubur ayam,4
+S069,es teler,4
+S064,tahu gejrot,5
+S141,klepon,3
+S044,nasi goreng pedas,4
+S100,klepon,1
+S097,kue lapis,3
+S009,sayur lodeh,4
+S021,soto betawi,2
+S056,es teler,4
+S026,lotek,2
+S035,mie pedas,5
+S009,rica-rica,2
+S092,lotek,3
+S107,pecel,5
+S042,klepon,4
+S135,mie pedas,4
+S124,sayur lodeh,5
+S061,tahu tempe,4
+S020,pecel,3
+S083,sayur lodeh,4
+S032,capcay,4
+S059,pecel,3
+S031,soto betawi,5
+S126,mie ayam,2
+S002,karedok,5
+S065,ayam penyet,3
+S069,rawon pedas,5
+S085,lotek,3
+S004,puding,4
+S065,karedok,4
+S062,salad buah,4
+S086,es teler,5
+S072,kolak,5
+S099,sop ikan,4
+S029,capcay,5
+S115,ceker mercon,3
+S144,sayur asem,3
+S072,sop buntut,2
+S065,rica-rica,4
+S025,salad buah,5
+S023,bakso,4
+S040,urap,2
+S150,sop ikan,4
+S027,ayam geprek,2
+S133,pisang goreng,5
+S114,es teler,5
+S146,ceker mercon,4
+S093,soto ayam,2
+S048,nasi goreng pedas,4
+S082,gado-gado,4
+S083,gado-gado,4
+S011,seblak,5
+S125,bubur ayam,2
+S100,es teler,2
+S095,pisang goreng,5
+S082,puding,5
