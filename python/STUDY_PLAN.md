@@ -4,12 +4,12 @@ EN: A thirty-one-week, self-paced plan in Indonesian. Every module has a lesson,
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 36 modul (6 di antaranya proyek), 31 tantangan mingguan, dan 5 ujian campuran, dalam dua bagian.
+- **Isi:** 36 modul (6 di antaranya proyek), 31 tantangan mingguan, dan 6 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
 - **Bagian 2, minggu 10-31 (Topik 23-35 dan 38-46):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, dan peluang dan pengujian, kira-kira 190 jam.
 - **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 35 minggu; dengan 15 jam per minggu, dalam 17 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
-- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai. Topik 29 juga hanya butuh Python biasa, tapi lebih seru setelah Topik 21. Topik 31 bagian aljabar linier (soal 1-6 dan 9) bisa dikerjakan segera setelah Topik 14, bersamaan dengan kuliah Aljabar Linier. Topik 34 (desain database) hanya butuh Topik 13, jadi cocok dikerjakan bersamaan dengan kuliah basis data. Topik 38 (struktur data) hanya butuh Topik 10 dan 24, dan Topik 39 (regex & otomasi) sudah bisa dikerjakan setelah Topik 12. Topik 41 (data waktu) bisa dikerjakan setelah Topik 20. Topik 42 (sistem rekomendasi) bisa dikerjakan setelah Topik 19. Topik 43 (Python tingkat lanjut) hanya butuh Topik 10 dan 12, jadi cocok dikerjakan bersamaan dengan kuliah OOP. Topik 44 (autograd) adalah langkah terakhir sebelum PyTorch, dan butuh Topik 27, 31, dan 43. Topik 45 (pola algoritma) hanya butuh Topik 24, dan paling berguna sebulan sebelum kamu melamar magang. Topik 46 (peluang dan pengujian) hanya butuh Topik 14 dan 17, jadi cocok dikerjakan bersama kuliah statistika.
+- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
 - **Aturan utama:** jangan mengejar jadwal. Kalau satu minggu butuh dua minggu, geser saja semuanya.
 
@@ -54,6 +54,29 @@ python $HOME\GitHub\dev-playground\python\progress.py
 ```
 
 Program ini menjalankan semua file `*_solved.py` milikmu dari Topik 06 ke atas, lalu menampilkan skornya, soal berikutnya, dan jawaban yang belum di-push. Jawabanmu tidak diubah. Topik JavaScript ikut ditampilkan kalau sudah kamu mulai. Untuk [jalur singkat](#jalur-singkat), tambahkan `--short`.
+
+## Topik mana untuk apa?
+
+Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu, ambil topiknya langsung. Yang penting hanya kolom terakhir.
+
+| Kamu butuh... | Kerjakan | Selesaikan dulu |
+|---|---|---|
+| Lebih jarang tersangkut error | 36 (debugging), 37 (git & terminal) | 11 (soal 9-10 di Topik 36: juga 12) |
+| Kuliah struktur data & algoritma | 24, 38 | 10 dan 12 |
+| Kuliah basis data | 13, 34 | 12 |
+| Kuliah OOP | 10, 43 | 12 |
+| Kuliah Aljabar Linier | 31 (soal 1-6 dan 9) | 14 |
+| Kuliah statistika atau peluang | 17, 46 | 14 dan 15 |
+| Mengotomatiskan pekerjaan di komputer | 39 | 12 |
+| Membuat aplikasi web kecil | 29, 40 | 12 (untuk 40: juga 13) |
+| Tes coding untuk magang | 24, 45, 23 | 12 |
+| Mengolah data nyata | 15, 16, 18, 41 | 14 |
+| Machine learning yang langsung bisa dipakai | 20, 21, 22, 25, 26 | 15 dan 19 |
+| Memahami isi model dari dalam | 27, 30, 32, 35, 42 | 19 (untuk 35: juga 21 dan 24) |
+| Bersiap untuk PyTorch | 27, 31, 43, 44 | 19 |
+| Proyek untuk portofolio | 18, 22, 28, 33, 40 | topik-topik sebelum nomor itu di jadwal |
+
+Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
 ## Supaya tidak cepat lupa
 
