@@ -730,3 +730,34 @@ print(sum(value * weight for value, weight in advice) / sum(weight for value, we
 # 42 | Key berupa tuple: nilai tertinggi dulu, yang sama menurut abjad.
 stars = {"soto": 4, "bakso": 5, "pecel": 5}
 print(sorted(stars, key=lambda dish: (-stars[dish], dish)))
+
+# 43 | Generator hanya bisa dipakai sekali. Loop kedua tidak mendapat apa-apa.
+def two():
+    yield 1
+    yield 2
+
+numbers = two()
+print(sum(numbers), sum(numbers))
+
+# 43 | Tanpa `__eq__`, dua objek hanya sama kalau keduanya objek yang sama.
+class Box:
+    def __init__(self, size):
+        self.size = size
+
+print(Box(1) == Box(1))
+
+# 43 | `@dataclass` menuliskan `__eq__` untukmu, dari semua field.
+from dataclasses import dataclass
+
+@dataclass
+class Box:
+    size: int
+
+print(Box(1) == Box(1))
+
+# 43 | `a + b` memanggil `a.__add__(b)`, dan isinya kamu yang menentukan.
+class Odd:
+    def __add__(self, other):
+        return "surprise"
+
+print(Odd() + 5)
