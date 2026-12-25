@@ -1,14 +1,14 @@
-# Study Plan: Python 11-28 / Jadwal Belajar: Python 11-28
+# Study Plan: Python 11-30 / Jadwal Belajar: Python 11-30
 
-EN: A fifteen-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A seventeen-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 18 modul (4 di antaranya proyek) dan 15 tantangan mingguan, dalam dua bagian.
+- **Isi:** 20 modul (4 di antaranya proyek), 17 tantangan mingguan, dan 3 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-15 (Topik 23-28):** testing, algoritma, clustering, teks, neural network, dan gambar, kira-kira 47 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam 15 minggu; dengan 15 jam per minggu, dalam 8 minggu.
-- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai.
+- **Bagian 2, minggu 10-17 (Topik 23-30):** testing, algoritma, clustering, teks, neural network, gambar, web app, dan CNN, kira-kira 65 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam 17 minggu; dengan 15 jam per minggu, dalam 9 minggu.
+- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai. Topik 29 juga hanya butuh Python biasa, tapi lebih seru setelah Topik 21.
 - **Aturan utama:** jangan mengejar jadwal. Kalau satu minggu butuh dua minggu, geser saja semuanya.
 
 ## Persiapan (sekali di setiap komputer)
@@ -44,6 +44,11 @@ Python 3.12 atau lebih baru disarankan. Selalu pakai perintah `python`, bukan `p
 3. **Jalankan checker** setelah setiap soal, jangan menunggu semuanya selesai.
 4. **Boleh lanjut** ke modul berikutnya kalau skormu minimal 8/10. Soal 9 dan 10 adalah tantangan: coba dulu, dan kalau belum bisa, kembali lagi minggu depan. Untuk proyek (11, 18, 22, 28), selesaikan semua check.
 5. **Push** ke GitHub (lihat bagian Git di bawah).
+
+## Supaya tidak cepat lupa
+
+- **Mulai setiap sesi dengan 5 menit mengingat.** Tanpa membuka file apa pun, tulis tiga hal dari sesi sebelumnya, lalu periksa di `*_basics.py`.
+- **Checkpoint** di folder [`checkpoints`](checkpoints) adalah ujian campuran 90 menit untuk materi beberapa minggu terakhir. Skornya menunjukkan topik mana yang perlu diulang.
 
 ## Kalau buntu
 
@@ -96,8 +101,9 @@ Satu sesi kira-kira 1-2 jam. Centang dengan mengganti `[ ]` menjadi `[x]`.
 - [ ] Sesi 5: matplotlib soal 5-10
 - [ ] Tantangan 4
 
-### Minggu 5: Topik 17 dan awal Topik 18 (±8 jam)
+### Minggu 5: Topik 17 dan awal Topik 18 (±9 jam)
 
+- [ ] Checkpoint 1 (Topik 11-15, 90 menit), sebelum sesi 1
 - [ ] Sesi 1: `statistics_basics.py` bagian 1-5, soal 1-3
 - [ ] Sesi 2: soal 4-6
 - [ ] Sesi 3: `statistics_basics.py` bagian 6-10, soal 7-10
@@ -139,8 +145,9 @@ Satu sesi kira-kira 1-2 jam. Centang dengan mengganti `[ ]` menjadi `[x]`.
 
 Bagian 1 selesai. Ambil istirahat beberapa hari sebelum mulai Bagian 2.
 
-### Minggu 10: Topik 23 dan awal Topik 24 (±8 jam)
+### Minggu 10: Topik 23 dan awal Topik 24 (±9 jam)
 
+- [ ] Checkpoint 2 (Topik 16-22, 90 menit), sebelum sesi 1
 - [ ] Sesi 1: `testing_basics.py` bagian 1-6, soal 1-4
 - [ ] Sesi 2: `testing_basics.py` bagian 7-11, soal 5-8
 - [ ] Sesi 3: soal 9-10
@@ -187,6 +194,26 @@ Bagian 1 selesai. Ambil istirahat beberapa hari sebelum mulai Bagian 2.
 - [ ] Sesi 5: daftar cek sendiri, lalu ulangi soal yang dulu kamu tandai
 - [ ] Tantangan 15
 
+Beberapa hari kemudian:
+
+- [ ] Checkpoint 3 (Topik 23-28, 90 menit)
+
+### Minggu 16: Topik 29, web app (±7 jam)
+
+- [ ] Sesi 1: `web_basics.py` bagian 1-6, soal 1-4
+- [ ] Sesi 2: `web_basics.py` bagian 7-8 dan 11, soal 5-8
+- [ ] Sesi 3: soal 9, lalu `--serve` dan coba di browser
+- [ ] Sesi 4: `web_basics.py` bagian 9-10, soal 10
+- [ ] Tantangan 16
+
+### Minggu 17: Topik 30, cara CNN melihat (±8 jam)
+
+- [ ] Sesi 1: `convolution_basics.py` bagian 1-5, soal 1-4
+- [ ] Sesi 2: `convolution_basics.py` bagian 6-8, soal 5-8, lalu `--digits`
+- [ ] Sesi 3: `convolution_basics.py` bagian 9, soal 9
+- [ ] Sesi 4: `convolution_basics.py` bagian 10-11, soal 10
+- [ ] Tantangan 17
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -210,6 +237,8 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 13 | `find_topic.py`: mesin pencari untuk repo ini. Baca semua file dengan `Path("..").glob("*/README.md")` dan `read_text(encoding="utf-8")`, lalu tampilkan 3 topik teratas untuk sebuah pertanyaan | `confusion matrix` memberi Topik 21 di urutan pertama, `learning rate` memberi Topik 19 |
 | 14 | `moons.py`: `from sklearn.datasets import make_moons`, lalu `X, y = make_moons(n_samples=400, noise=0.2, random_state=0)`. Latih `LogisticRegression` dan network buatanmu dari Topik 27 (16 neuron, rate 0.5, 3000 epoch) | pada data test, network-mu minimal sebagus model logistik, dan biasanya lebih baik (sekitar 0.97 dibanding 0.93) |
 | 15 | Presentasi 3 menit tentang pengenal angkamu, direkam dengan HP. Tunjukkan program yang membaca gambarmu sendiri, dan satu gambar yang salah dibaca | kamu bisa menjelaskan kenapa ia salah, tanpa membaca catatan |
+| 16 | `task_server.py`: daftar tugas dari Tantangan 2 sebagai website. `GET /` menampilkan tabel tugas dan form, `POST /add` menambah tugas ke file JSON. Untuk form tanpa JavaScript, tulis `<form method="post" action="/add">`; isinya datang sebagai `name=value&...`, jadi baca dengan `parse_qs` | tugas bernama `<b>tes</b>` tampil apa adanya, tidak menjadi tebal; tugas kosong ditolak dengan status 400; setelah server dinyalakan ulang, tugasnya masih ada |
+| 17 | `read_cnn.py`: ambil susunan layer CNN dari proyek yang pernah kamu buat, atau dari sebuah tutorial. Tulis layer-nya sebagai list, lalu cetak bentuk dan jumlah bobot setiap layer dengan `summary` buatanmu. `Dropout` tidak mengubah apa pun; untuk `padding="same"`, ukurannya tetap | hasilnya sama dengan `model.summary()`; kamu bisa menjelaskan fungsi setiap layer dalam satu kalimat, dan layer mana yang paling banyak bobotnya |
 
 ## Git
 
@@ -239,7 +268,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F39` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F41` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
@@ -270,12 +299,13 @@ Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris
 | `ValueError: matmul: ... mismatch in its core dimension` | bentuk di kiri dan kanan `@` tidak cocok: cetak `.shape` keduanya |
 | `RuntimeWarning: divide by zero encountered in log` | ada peluang tepat 0 atau 1: pakai `np.clip` |
 | `ConvergenceWarning` | bukan error: model berhenti sebelum selesai. Skalakan fiturnya, atau naikkan `max_iter` |
+| `OSError: ... address already in use` atau `WinError 10048` | server lama masih jalan: tekan `Ctrl + C` di terminal itu |
 | program tidak berhenti | loop `while` tidak pernah selesai: tekan `Ctrl + C`, lalu cetak variabel yang harusnya berubah |
 
-## Setelah Topik 28
+## Setelah Topik 30
 
-Kamu sudah bisa menyiapkan data, melatih dan menilai model untuk tabel, teks, dan gambar kecil, menguji kodemu, dan kamu tahu apa yang terjadi di dalam neural network. Langkah yang masuk akal setelah ini, pilih satu:
+Kamu sudah bisa menyiapkan data, melatih dan menilai model untuk tabel, teks, dan gambar kecil, menguji kodemu, kamu tahu apa yang terjadi di dalam neural network dan CNN, dan kamu bisa menampilkan model di halaman web. Langkah yang masuk akal setelah ini, pilih satu:
 
 1. **Proyek sendiri** dengan data yang kamu minati, dari pertanyaan sampai laporan. Ini yang paling berharga untuk portofolio.
-2. **Deep learning** dengan PyTorch. Topik 19 dan 27 adalah fondasinya: PyTorch menghitung backward pass untukmu.
-3. **Aplikasi web** untuk menampilkan modelmu.
+2. **Deep learning** dengan Keras atau PyTorch. Topik 19, 27, dan 30 adalah fondasinya: library itu menghitung backward pass untukmu.
+3. **JavaScript**, lalu TypeScript, untuk membuat halaman yang lebih interaktif. Bagian `<script>` di Topik 29 adalah contoh pertamamu.

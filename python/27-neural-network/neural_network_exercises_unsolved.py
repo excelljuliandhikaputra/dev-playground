@@ -283,7 +283,10 @@ def _difference(expected, got, tol=1e-6):
         if math.isnan(expected) and math.isnan(got):
             return None
         if math.isclose(expected, got, rel_tol=1e-9, abs_tol=tol):
-            return None
+            digits = 1 if tol > 0.05 else 2 if tol > 0.005 else 3 if tol > 0.001 else None
+            if digits is None or math.isclose(got, round(got, digits), rel_tol=1e-12, abs_tol=1e-12):
+                return None
+            return f"expected {round(expected, digits)!r}, got {got!r} (rounded to {digits} decimals?)"
         return f"expected {expected!r}, got {got!r}"
     if type(expected) is not type(got) or expected != got:
         return f"expected {expected!r}, got {got!r}"
@@ -466,6 +469,8 @@ def _test_accuracy(t):
         net = _network(2, 4, seed)
         right = [(chance >= 0.5) == (real == 1) for real, chance in zip(y, _slow_forward(X, net)[1])]
         t.case(f"accuracy({n} rows, y, network)", accuracy, (X, y, net), sum(right) / n, 0.0051)
+    empty = {name: weights * 0 for name, weights in net.items()}
+    t.case("accuracy(25 rows, y, a network with only zeros)", accuracy, (X, y, empty), sum(y.tolist()) / n, 0.0051)
 
 
 def _test_measured(t):
@@ -477,7 +482,7 @@ def _test_measured(t):
 
 def _test_best(t):
     check = _points(200, 21)
-    for sizes, epochs in (([8, 1], 600), ([6, 3, 2], 50), ([2, 1], 0)):
+    for sizes, epochs in (([8, 1], 600), ([6, 3, 2], 50), ([2, 1], 0), ([8, 6, 4, 2], 0)):
         scores = {}
         for size in sorted(sizes):
             net = train(*_points(120, 20), start_network(2, size, 0), 0.5, epochs)[0]

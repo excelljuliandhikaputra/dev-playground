@@ -345,7 +345,10 @@ def _difference(expected, got, tol=1e-6):
         if math.isnan(expected) and math.isnan(got):
             return None
         if math.isclose(expected, got, rel_tol=1e-9, abs_tol=tol):
-            return None
+            digits = 1 if tol > 0.05 else 2 if tol > 0.005 else 3 if tol > 0.001 else None
+            if digits is None or math.isclose(got, round(got, digits), rel_tol=1e-12, abs_tol=1e-12):
+                return None
+            return f"expected {round(expected, digits)!r}, got {got!r} (rounded to {digits} decimals?)"
         return f"expected {expected!r}, got {got!r}"
     if type(expected) is not type(got) or expected != got:
         return f"expected {expected!r}, got {got!r}"
@@ -624,6 +627,25 @@ def _test_habits_dashboard(t):
         _same(t, label, "figure title", title, fig.get_suptitle())
 
 
+def _saved(func, *args):
+    """Calls func and remembers what every figure shows at the moment it is saved."""
+    charts, original = {}, matplotlib.figure.Figure.savefig
+
+    def savefig(fig, path, *more, **options):
+        original(fig, path, *more, **options)
+        ax = fig.axes[0]
+        charts[Path(path).name] = {
+            "title": ax.get_title(), "x label": ax.get_xlabel(), "y label": ax.get_ylabel(),
+            "bars": [round(float(bar.get_height()), 4) for bar in ax.patches], "names": [text.get_text() for text in ax.get_xticklabels()],
+            "points": [[float(value) for value in point] for group in ax.collections for point in group.get_offsets()]}
+
+    matplotlib.figure.Figure.savefig = savefig
+    try:
+        return func(*args), charts
+    finally:
+        matplotlib.figure.Figure.savefig = original
+
+
 def _test_save_program_charts(t):
     import tempfile
     cases = [("small_table", _small(), ["output_art_design.png", "output_biology.png", "output_physics.png"]),
@@ -634,8 +656,15 @@ def _test_save_program_charts(t):
             plt.close("all")
             label = f"save_program_charts({name}, folder)"
             t.case(label, save_program_charts, (df, Path(folder)), files)
+            plt.close("all")
+            charts = _saved(save_program_charts, df, Path(folder))[1]
             saved = sorted(path.name for path in Path(folder).iterdir())
             _same(t, label, "files in the folder", files, saved)
+            for file, program in zip(files, sorted(df["program"].unique())):
+                chart = charts.get(file, {"title": "", "bars": []})
+                _same(t, label, f"title of {file}", program, chart["title"])
+                _same(t, label, f"number of bins in {file}", 10, len(chart["bars"]))
+                _same(t, label, f"students in {file}", int((df["program"] == program).sum()), int(sum(chart["bars"])))
             _same(t, label, "figures still open (use plt.close)", 0, len(plt.get_fignums()))
 
 

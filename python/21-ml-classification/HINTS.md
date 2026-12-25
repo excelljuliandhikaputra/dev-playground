@@ -43,6 +43,7 @@ Akurasi = mean dari `(prediction == y_test)`. Untuk baseline, cari kelas terseri
 accuracy = round(float((prediction == ___).mean()), 2)
 common = y_train.mode()[0]
 baseline = round(float((___ == common).mean()), 2)
+return accuracy, baseline
 ```
 
 </details>
@@ -58,8 +59,12 @@ Huruf kedua adalah tebakan model (p = 1, n = 0), huruf pertama menyatakan tebaka
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
-"tp": int(((real == 1) & (prediction == 1)).sum()),
-"fp": int(((real == ___) & (prediction == ___)).sum()),
+return {
+    "tp": int(((real == 1) & (prediction == 1)).sum()),
+    "fp": int(((real == ___) & (prediction == ___)).sum()),
+    "fn": int(((real == ___) & (prediction == ___)).sum()),
+    "tn": int(((real == ___) & (prediction == ___)).sum()),
+}
 ```
 
 </details>
@@ -75,9 +80,11 @@ Rumusnya di basics bagian 7. Lindungi setiap pembagian dengan `x if c else y`. B
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+tp, fp, fn = outcomes["tp"], outcomes["fp"], outcomes["fn"]
 precision = tp / (tp + fp) if tp + fp > 0 else 0.0
 recall = ___
 f1 = ___ if precision + recall > 0 else 0.0
+return round(precision, 2), round(recall, 2), round(f1, 2)
 ```
 
 </details>
@@ -96,6 +103,8 @@ Ambil kolom peluang kelas 1 dengan `[:, 1]`. Urutannya: tambah kolom, urutkan, a
 result = students[["student_id"]].copy()
 result["risk"] = model.predict_proba(students[___])[:, ___]
 result = result.sort_values(___, ascending=___).head(___)
+result["risk"] = result["risk"].round(2)
+return result
 ```
 
 </details>
@@ -119,11 +128,13 @@ Simpan rata-rata setiap k. Pakai "terbaik sejauh ini" dengan `>` supaya k yang l
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+best, best_mean = None, None
 for k in ks:
     model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))
     mean = cross_val_score(model, ___, ___, cv=___).mean()
     if best is None or mean > best_mean:
-        ___
+        best, best_mean = ___
+return best, round(float(___), 2)
 ```
 
 </details>
@@ -139,11 +150,13 @@ Untuk setiap threshold: buat tebakan, hitung hasilnya, ambil recall. Kumpulkan y
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+good = []
 for threshold in thresholds:
     guess = apply_threshold(risk, threshold)
     precision, recall, f1 = quality(count_outcomes(real, ___))
     if ___:
         good.append(threshold)
+return ___ if good else None
 ```
 
 </details>

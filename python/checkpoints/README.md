@@ -1,0 +1,79 @@
+# Checkpoints / Ujian Campuran
+
+EN: Three exams for yourself. Each one mixes several topics, and the tasks don't say which topic they need, just like in real work.
+ID: Tiga ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan soalnya tidak menyebutkan topik mana yang dibutuhkan, sama seperti pekerjaan sungguhan.
+
+## Files / File
+
+| File | Description (EN) | Deskripsi (ID) |
+|------|-------------------|----------------|
+| `checkpoint_1_unsolved.py` | 6 tasks, after topics 11-15 | 6 soal, setelah Topik 11-15 |
+| `checkpoint_2_unsolved.py` | 6 tasks, after topics 16-22 | 6 soal, setelah Topik 16-22 |
+| `checkpoint_3_unsolved.py` | 6 tasks, after topics 23-28 | 6 soal, setelah Topik 23-28 |
+| `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
+| `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
+
+## Rules / Aturan
+
+- 90 minutes per checkpoint. Stop when the time is up, then look at your score.
+  90 menit per checkpoint. Berhenti saat waktunya habis, lalu lihat skormu.
+- You may open the `*_basics.py` lessons. Not your old answers, not `HINTS.md`.
+  Boleh membuka materi `*_basics.py`. Jangan membuka jawaban lama atau `HINTS.md`.
+- Wait a few days after the last module. Remembering after a pause is what makes it stick.
+  Beri jeda beberapa hari setelah modul terakhir. Mengingat lagi setelah jeda membuat materinya menempel.
+
+```bash
+python checkpoint_1_unsolved.py
+```
+
+## My Score / Arti Skor
+
+| Score / Skor | Meaning (EN) | Artinya (ID) |
+|:---:|---|---|
+| 5-6 | Go on | Lanjut |
+| 3-4 | Go on, and repeat the missed topics this week | Lanjut, dan ulangi topik yang gagal minggu ini |
+| 0-2 | Take one week to repeat first. That is normal, not a failure | Pakai satu minggu untuk mengulang dulu. Ini wajar, bukan kegagalan |
+
+## What to Repeat / Yang Perlu Diulang
+
+EN: Open this table only after the 90 minutes: it gives away which topic each task needs.
+ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuhkan setiap soal.
+
+<details><summary>Checkpoint 1</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 07 (`split`, `strip`), 08 (`try`), 12 (`datetime`) |
+| 2 | Topic 03 (dict as a counter), 12 (`sorted` with a `key`) |
+| 3 | Topic 13 (`JOIN`, `GROUP BY`, `HAVING`) |
+| 4 | Topic 14 (`axis`, broadcasting, `np.where`) |
+| 5 | Topic 15 (`fillna`, `groupby`, `sort_values`) |
+| 6 | Topic 09 and 12 (`json`), 08 (`except`) |
+
+</details>
+
+<details><summary>Checkpoint 2</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 18 (cleaning) |
+| 2 | Topic 16 (line chart, labels) |
+| 3 | Topic 17 (z-score) |
+| 4 | Topic 19 (gradients, training loop) |
+| 5 | Topic 20 (train/test split, MAE, baseline) |
+| 6 | Topic 21 (precision, recall, threshold), 22 (pipeline) |
+
+</details>
+
+<details><summary>Checkpoint 3</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 23 (edge cases) |
+| 2 | Topic 24 (binary search) |
+| 3 | Topic 24 (BFS, `deque`) |
+| 4 | Topic 25 (scaling, k-means, silhouette) |
+| 5 | Topic 26 (TF-IDF, cosine similarity) |
+| 6 | Topic 27 (forward pass), 28 (many classes) |
+
+</details>

@@ -313,7 +313,10 @@ def _difference(expected, got, tol=1e-6):
         if math.isnan(expected) and math.isnan(got):
             return None
         if math.isclose(expected, got, rel_tol=1e-9, abs_tol=tol):
-            return None
+            digits = 1 if tol > 0.05 else 2 if tol > 0.005 else 3 if tol > 0.001 else None
+            if digits is None or math.isclose(got, round(got, digits), rel_tol=1e-12, abs_tol=1e-12):
+                return None
+            return f"expected {round(expected, digits)!r}, got {got!r} (rounded to {digits} decimals?)"
         return f"expected {expected!r}, got {got!r}"
     if type(expected) is not type(got) or expected != got:
         return f"expected {expected!r}, got {got!r}"
@@ -479,6 +482,7 @@ if __name__ == "__main__":
         (quality, _cases(quality, "quality", [
             (({"tp": 2, "fp": 1, "fn": 1, "tn": 1},), (0.67, 0.67, 0.67)),
             (({"tp": 0, "fp": 0, "fn": 3, "tn": 9},), (0.0, 0.0, 0.0)),
+            (({"tp": 1, "fp": 0, "fn": 0, "tn": 4},), (1.0, 1.0, 1.0)),
             (({"tp": 0, "fp": 4, "fn": 0, "tn": 9},), (0.0, 0.0, 0.0)),
             (({"tp": 8, "fp": 2, "fn": 5, "tn": 40},), (0.8, 0.62, 0.7))]), (), ()),
         (risk_list, _test_risk_list, ("predict_proba",), ()),

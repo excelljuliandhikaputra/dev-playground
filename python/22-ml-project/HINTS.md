@@ -51,7 +51,13 @@ Seperti `compare_models` di Topik 20, tapi setiap model dibungkus `build_pipelin
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
-recall = cross_val_score(pipeline, X_train, y_train, cv=folds, scoring="recall").mean()
+rows = []
+for name, model in models.items():
+    pipeline = build_pipeline(___)
+    recall = cross_val_score(pipeline, X_train, y_train, cv=folds, scoring="recall").mean()
+    accuracy = cross_val_score(pipeline, X_train, y_train, cv=___, scoring=___).mean()
+    rows.append({"model": name, "recall": round(recall, 3), "accuracy": ___})
+return pd.DataFrame(rows).sort_values(___, ascending=False)
 ```
 
 </details>
@@ -61,6 +67,18 @@ recall = cross_val_score(pipeline, X_train, y_train, cv=folds, scoring="recall")
 <details><summary>Petunjuk 1: cara berpikir</summary>
 
 Baris pertama tabel adalah pemenangnya: `["model"].iloc[0]`. Pakai nama itu untuk mengambil model dari dict.
+
+</details>
+
+<details><summary>Petunjuk 2: kerangka kode</summary>
+
+```python
+table = compare_models(models, X_train, y_train)
+name = table["model"].iloc[___]
+pipeline = build_pipeline(___)
+pipeline.fit(___)
+return name, pipeline
+```
 
 </details>
 
@@ -97,7 +115,7 @@ except ValueError:
     raise ValueError(f"{name} must be a number.")
 lowest, highest = LIMITS[___]
 if not ___:
-    raise ValueError(___)
+    raise ValueError(f"{name} must be between {___} and {___}.")
 return value
 ```
 
@@ -119,6 +137,16 @@ Dua `if` dari yang tertinggi, lalu sisanya.
 
 </details>
 
+<details><summary>Petunjuk 2: kerangka kode</summary>
+
+```python
+table = pd.DataFrame([___])
+risk = round(float(model.predict_proba(table)[___]), 2)
+return risk, ___
+```
+
+</details>
+
 ## 11. predict_file
 
 <details><summary>Petunjuk 1: cara berpikir</summary>
@@ -130,10 +158,13 @@ Gabungan `risk_list` (Topik 21) dan `save_full_report` (Topik 15). Bulatkan dulu
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+students = pd.read_csv(source_path)
 result = students[["student_id"]].copy()
 result["risk"] = model.predict_proba(students[___])[:, 1].round(2)
 result["level"] = result["risk"].map(___)
 result = result.sort_values(["risk", "student_id"], ascending=[___, ___])
+result.to_csv(output_path, index=False)
+return result
 ```
 
 </details>

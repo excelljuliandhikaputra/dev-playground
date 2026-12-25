@@ -358,7 +358,10 @@ def _difference(expected, got, tol=1e-6):
         if math.isnan(expected) and math.isnan(got):
             return None
         if math.isclose(expected, got, rel_tol=1e-9, abs_tol=tol):
-            return None
+            digits = 1 if tol > 0.05 else 2 if tol > 0.005 else 3 if tol > 0.001 else None
+            if digits is None or math.isclose(got, round(got, digits), rel_tol=1e-12, abs_tol=1e-12):
+                return None
+            return f"expected {round(expected, digits)!r}, got {got!r} (rounded to {digits} decimals?)"
         return f"expected {expected!r}, got {got!r}"
     if type(expected) is not type(got) or expected != got:
         return f"expected {expected!r}, got {got!r}"
@@ -546,7 +549,7 @@ def _test_compare(t):
     for name, recall, accuracy in result.itertuples(index=False):
         for measure, got in (("recall", recall), ("accuracy", accuracy)):
             want = cross_val_score(build_pipeline(models[name]), X_train, y_train, cv=4, scoring=measure).mean()
-            t.ok(label, abs(want - got) < 0.0011, f"{measure} of {name!r}: expected about {want:.3f}, got {got}")
+            t.ok(label, abs(want - got) < 0.0011 and abs(got - round(got, 3)) < 1e-9, f"{measure} of {name!r}: expected {want:.3f}, got {got}")
     label = "compare_models(1 other model, X_train, y_train)"
     result = t.call(label, compare_models, {"small": DecisionTreeClassifier(max_depth=2, random_state=0)}, X_train, y_train)
     t.ok(label, result["model"].tolist() == ["small"], f"expected one row for 'small', got {result['model'].tolist()}")

@@ -119,10 +119,10 @@ def cosine(a, b):
 def train_filter(texts, labels):
     """
     Exercise 6 / Soal 6: The spam filter.
-    EN: labels is a Series with "spam" and "normal". Turn it into 1 and 0, and return a FITTED
-        pipeline of TfidfVectorizer() and MultinomialNB().
-    ID: labels adalah Series berisi "spam" dan "normal". Ubah menjadi 1 dan 0, lalu kembalikan
-        pipeline TfidfVectorizer() dan MultinomialNB() yang SUDAH DILATIH.
+    EN: labels is a Series with "spam" and "normal". Turn it into 1 (spam) and 0 (normal), and
+        return a FITTED pipeline of TfidfVectorizer() and MultinomialNB().
+    ID: labels adalah Series berisi "spam" dan "normal". Ubah menjadi 1 (spam) dan 0 (normal), lalu
+        kembalikan pipeline TfidfVectorizer() dan MultinomialNB() yang SUDAH DILATIH.
     """
     pass
 
@@ -293,7 +293,10 @@ def _difference(expected, got, tol=1e-6):
         if math.isnan(expected) and math.isnan(got):
             return None
         if math.isclose(expected, got, rel_tol=1e-9, abs_tol=tol):
-            return None
+            digits = 1 if tol > 0.05 else 2 if tol > 0.005 else 3 if tol > 0.001 else None
+            if digits is None or math.isclose(got, round(got, digits), rel_tol=1e-12, abs_tol=1e-12):
+                return None
+            return f"expected {round(expected, digits)!r}, got {got!r} (rounded to {digits} decimals?)"
         return f"expected {expected!r}, got {got!r}"
     if type(expected) is not type(got) or expected != got:
         return f"expected {expected!r}, got {got!r}"
@@ -436,7 +439,8 @@ def _test_words(t):
 def _test_compare(t):
     texts, y, labels = _data()
     for vectorizers, folds in (({"tfidf": TfidfVectorizer(), "count": CountVectorizer(), "pairs": TfidfVectorizer(ngram_range=(1, 2))}, 4),
-                               ({"only pairs": CountVectorizer(ngram_range=(2, 2)), "words": CountVectorizer()}, 3)):
+                               ({"only pairs": CountVectorizer(ngram_range=(2, 2)), "words": CountVectorizer()}, 3),
+                               ({"in 3 texts": CountVectorizer(min_df=3), "in 2 texts": CountVectorizer(min_df=2)}, 4)):
         label = f"compare_vectorizers({list(vectorizers)}, texts, y, {folds})"
         rows = []
         for name, vectorizer in vectorizers.items():
@@ -463,7 +467,7 @@ if __name__ == "__main__":
             ((["Klik klik!", "tugas baru"], ["klik", "tugas"]), np.array([[2, 0], [0, 1]])),
             ((["a b c", "c c", ""], ["c", "a", "x"]), np.array([[1, 1, 0], [2, 0, 0], [0, 0, 0]]))]), (), ("CountVectorizer",)),
         (cosine, _cases(cosine, "cosine", [
-            ((np.array([1, 2]), np.array([2, 4])), 1.0), ((np.array([1, 0]), np.array([0, 3])), 0.0), ((np.array([0, 0]), np.array([1, 3])), 0.0),
+            ((np.array([1, 2]), np.array([2, 4])), 1.0), ((np.array([1, 2, 3]), np.array([1, 0, 1])), 0.76), ((np.array([1, 0]), np.array([0, 3])), 0.0), ((np.array([0, 0]), np.array([1, 3])), 0.0),
             ((np.array([1, 1, 0]), np.array([1, 0, 1])), 0.5), ((np.array([3.0, 4]), np.array([4.0, 3])), 0.96)]), (), ("cosine_similarity",)),
         (train_filter, _test_train, (), ()),
         (mistakes, _test_mistakes, (), ()),

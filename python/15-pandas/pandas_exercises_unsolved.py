@@ -882,6 +882,11 @@ def _test_add_average_and_status(t):
            _with_columns(_table_b(), {
                "average": [81.0, 67.0, 81.0, 79.0, 53.5],
                "status": ["PASS", "PASS", "PASS", "PASS", "FAIL"]}))
+    t.case("add_average_and_status(table_a, COURSES, 73.75)", add_average_and_status,
+           (_table_a(), COURSES, 73.75),
+           _with_columns(_table_a(), {
+               "average": [76.25, 70.67, 94.5, 58.5, 84.33, 73.75],
+               "status": ["PASS", "FAIL", "PASS", "FAIL", "PASS", "PASS"]}))
 
 
 def _test_grade_points(t):
@@ -921,6 +926,12 @@ def _test_program_report(t):
            (_table_b(), _students_b(), _COURSES_B),
            pd.DataFrame({"program": ["Actuarial", "Statistics"], "students": [2, 3],
                          "average": [81.0, 66.5], "passed": [2, 2]}))
+    exact = _table_b()
+    exact[_COURSES_B] = 65
+    t.case("program_report(table_b with only 65, students_b, ['calculus', 'statistics'])", program_report,
+           (exact, _students_b(), _COURSES_B),
+           pd.DataFrame({"program": ["Actuarial", "Statistics"], "students": [2, 3],
+                         "average": [65.0, 65.0], "passed": [2, 3]}))
 
 
 def _test_save_full_report(t):

@@ -25,7 +25,7 @@ Hafalkan urutannya: X_train, X_test, y_train, y_test. Setelah itu susun dict-nya
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=___, random_state=___)
-return {"X_train": X_train, ___}
+return {"X_train": X_train, "X_test": ___, "y_train": ___, "y_test": ___}
 ```
 
 </details>
@@ -51,6 +51,7 @@ Basics bagian 5. `zip(features, model.coef_)` di dalam dict comprehension, lalu 
 ```python
 result = {name: round(float(weight), 2) for name, weight in zip(___, ___)}
 result["intercept"] = ___
+return result
 ```
 
 </details>
@@ -68,6 +69,11 @@ Prediksi sekali, lalu tiga metric. Urutan argumennya: kenyataan dulu, prediksi k
 ```python
 prediction = model.predict(___)
 rmse = np.sqrt(mean_squared_error(___, ___))
+return {
+    "mae": round(float(mean_absolute_error(y_test, prediction)), 2),
+    "rmse": round(float(rmse), 2),
+    "r2": round(float(___), 2),
+}
 ```
 
 </details>
@@ -84,6 +90,9 @@ Tebakan baseline: `np.full(berapa banyak, angka)`. Angkanya dari y_train, banyak
 
 ```python
 guess = np.full(len(___), ___.mean())
+baseline_mae = round(float(mean_absolute_error(y_test, ___)), 2)
+model_mae = round(float(mean_absolute_error(y_test, ___)), 2)
+return baseline_mae, model_mae, ___
 ```
 
 </details>
@@ -103,7 +112,11 @@ rows = []
 for depth in depths:
     tree = DecisionTreeRegressor(max_depth=___, random_state=0)
     tree.fit(___, ___)
-    rows.append({"depth": depth, "train_r2": round(tree.score(___, ___), 2), "test_r2": ___})
+    rows.append({
+        "depth": depth,
+        "train_r2": round(tree.score(parts["X_train"], parts["y_train"]), 2),
+        "test_r2": round(tree.score(___, ___), 2),
+    })
 return pd.DataFrame(rows)
 ```
 
@@ -120,6 +133,8 @@ Latih pipeline, ambil bobot dari langkah terakhirnya, pasangkan dengan nama kolo
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+pipeline = make_pipeline(___, ___)
+pipeline.fit(X, y)
 pairs = [(name, round(float(weight), 2)) for name, weight in zip(X.columns, pipeline[-1].coef_)]
 return sorted(pairs, key=lambda pair: ___, reverse=___)
 ```
@@ -137,9 +152,11 @@ Mirip Soal 7: satu dict per model, lalu DataFrame dan `sort_values`.
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+rows = []
 for name, model in models.items():
     scores = cross_val_score(model, X, y, cv=___)
     rows.append({"model": ___, "mean_r2": ___, "std_r2": ___})
+return pd.DataFrame(rows).sort_values(___, ascending=___)
 ```
 
 </details>
@@ -155,11 +172,13 @@ Salin dict-nya di setiap putaran dengan `.copy()`. `pd.DataFrame([dict])` membua
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+result = {}
 for value in values:
     changed = student.copy()
     changed[___] = ___
     prediction = float(model.predict(pd.DataFrame([changed]))[0])
     result[value] = ___
+return result
 ```
 
 </details>

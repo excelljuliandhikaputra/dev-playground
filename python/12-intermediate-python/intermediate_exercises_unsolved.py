@@ -603,6 +603,8 @@ def _test_semester_status(t):
     t.call("1 failed", semester_status, [64])
     t.call("3 failed", semester_status, [10, 20, 30])
     t.call("1 failed", semester_status, [100, 0])
+    t.call("1 failed", semester_status, [65, 64])
+    t.call("invalid", semester_status, [101, 90])
 
 
 def _test_student_record(t):

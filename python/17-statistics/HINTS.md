@@ -42,6 +42,7 @@ Ubah ke `np.array`. `std()` milik NumPy memakai ddof=0; untuk sampel tulis `std(
 
 ```python
 q1, median, q3 = np.percentile(values, [___, ___, ___])
+return round(float(q1), 2), round(float(median), 2), round(float(q3), 2), round(float(___), 2)
 ```
 
 </details>
@@ -57,6 +58,9 @@ Hitung dua batas, buat mask dengan `|` (atau), lalu ambil dan urutkan. Setiap ko
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+data = np.array(values)
+q1, q3 = np.percentile(data, [25, 75])
+iqr = ___
 mask = (data < ___) | (data > ___)
 return np.sort(data[mask]).tolist()
 ```
@@ -74,6 +78,7 @@ Tangani std 0 paling awal dengan `if` dan `np.zeros(...)`. Sisanya satu rumus.
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+data = np.array(values)
 if data.std() == 0:
     return np.zeros(___)
 return np.round((___ - ___) / ___, 2)
@@ -111,6 +116,15 @@ Hitung dan bulatkan r dulu. Lalu if/elif: dua yang positif, dua yang negatif, da
 
 ```python
 r = round(float(np.corrcoef(x, y)[0, 1]), 2)
+if r >= 0.7:
+    return r, "strong positive"
+if r >= ___:
+    return r, ___
+if r <= ___:
+    return r, ___
+if r <= ___:
+    return r, ___
+return r, "no clear relation"
 ```
 
 </details>
@@ -126,6 +140,7 @@ Satu baris = satu lemparan dua dadu. Jumlahkan ke samping (`axis=1`), bandingkan
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+rng = np.random.default_rng(seed)
 dice = rng.integers(1, ___, size=(___, 2))
 return round(float((dice.sum(axis=___) >= ___).mean()), 3)
 ```
@@ -165,6 +180,9 @@ result = df.groupby(group_column).agg(
     count=(value_column, "count"), mean=(___), std=(___)).reset_index()
 margin = 1.96 * result["std"] / np.sqrt(___)
 result["low"] = (___).round(2)
+result["high"] = (___).round(2)
+result["mean"] = result["mean"].round(2)
+return result[[group_column, "count", "mean", ___]]
 ```
 
 </details>

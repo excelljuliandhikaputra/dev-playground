@@ -287,7 +287,10 @@ def _difference(expected, got, tol=1e-6):
         if math.isnan(expected) and math.isnan(got):
             return None
         if math.isclose(expected, got, rel_tol=1e-9, abs_tol=tol):
-            return None
+            digits = 1 if tol > 0.05 else 2 if tol > 0.005 else 3 if tol > 0.001 else None
+            if digits is None or math.isclose(got, round(got, digits), rel_tol=1e-12, abs_tol=1e-12):
+                return None
+            return f"expected {round(expected, digits)!r}, got {got!r} (rounded to {digits} decimals?)"
         return f"expected {expected!r}, got {got!r}"
     if type(expected) is not type(got) or expected != got:
         return f"expected {expected!r}, got {got!r}"
@@ -461,8 +464,9 @@ def _test_k_table(t):
         rows = []
         for k in ks:
             model = _kmeans(X, k)
-            rows.append({"k": k, "inertia": float(model.inertia_), "silhouette": float(silhouette_score(X, model.labels_))})
-        t.case(f"k_table(X, {ks})", k_table, (X, ks), pd.DataFrame(rows), 0.0501)
+            rows.append({"k": k, "inertia": round(float(model.inertia_), 1),
+                         "silhouette": round(float(silhouette_score(X, model.labels_)), 2)})
+        t.case(f"k_table(X, {ks})", k_table, (X, ks), pd.DataFrame(rows))
 
 
 def _test_describe(t):
@@ -470,7 +474,7 @@ def _test_describe(t):
     t.case("describe_clusters(6 rows, ['a', 'b'])", describe_clusters, (df, ["a", "b"]),
            pd.DataFrame({"cluster": [2, 0, 1], "customers": [3, 2, 1], "a": [2.3, 15.0, 7.0], "b": [0.5, 0.5, 3.0]}))
     t.case("describe_clusters(4 rows, ['b'])", describe_clusters, (df.iloc[:4], ["b"]),
-           pd.DataFrame({"cluster": [2, 0, 1], "customers": [2, 1, 1], "b": [0.8, 0.0, 3.0]}), 0.051)
+           pd.DataFrame({"cluster": [2, 0, 1], "customers": [2, 1, 1], "b": [0.8, 0.0, 3.0]}))
 
 
 def _test_flatten(t):

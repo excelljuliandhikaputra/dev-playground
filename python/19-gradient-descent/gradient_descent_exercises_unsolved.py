@@ -313,7 +313,10 @@ def _difference(expected, got, tol=1e-6):
         if math.isnan(expected) and math.isnan(got):
             return None
         if math.isclose(expected, got, rel_tol=1e-9, abs_tol=tol):
-            return None
+            digits = 1 if tol > 0.05 else 2 if tol > 0.005 else 3 if tol > 0.001 else None
+            if digits is None or math.isclose(got, round(got, digits), rel_tol=1e-12, abs_tol=1e-12):
+                return None
+            return f"expected {round(expected, digits)!r}, got {got!r} (rounded to {digits} decimals?)"
         return f"expected {expected!r}, got {got!r}"
     if type(expected) is not type(got) or expected != got:
         return f"expected {expected!r}, got {got!r}"
@@ -420,8 +423,7 @@ def _test_train(t):
     result = t.call(label, train, HOURS, SCORES, 0.05, 3000)
     t.ok(label, isinstance(result, tuple) and len(result) == 3, "return three values: w, b, losses")
     if t.problem is None:
-        problem = _difference((2.0, 50.0), (float(result[0]), float(result[1])), 0.01)
-        t.ok(label, problem is None, f"(w, b) {problem}")
+        t.ok(label, np.allclose(result[:2], (2.0, 50.0), atol=0.01), f"w and b should be close to 2 and 50, got {result[0]} and {result[1]}")
         t.ok(label, len(result[2]) == 3000, f"losses: expected 3000 values, got {len(result[2])}")
 
 
@@ -462,7 +464,8 @@ if __name__ == "__main__":
         (train, _test_train, (), ()),
         (best_rate, _cases(best_rate, "best_rate", [
             ((HOURS, SCORES, [0.001, 0.05, 0.5], 50), 0.05), ((_x, _real, [0.2, 0.01, 0.0001], 30), 0.01),
-            ((_x, _real, [0.0001, 0.00001], 10), 0.0001)]), (), ()),
+            ((_x, _real, [0.0001, 0.00001], 10), 0.0001),
+            ((_x, _real, [0.0001, 0.01], 1), 0.01)]), (), ()),
         (train_many, _cases(train_many, "train_many", [
             ((_X, _y, 0.3, 500), (np.array([3.0, -2.0]), 5.0)),
             ((_X, _y, 0.1, 2), (np.array([1.1975, 0.71]), 1.8650000000000002)),

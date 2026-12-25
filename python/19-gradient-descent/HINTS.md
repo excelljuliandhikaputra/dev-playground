@@ -130,7 +130,7 @@ best, best_loss = None, None
 for rate in rates:
     w, b, losses = train(x, real, rate, epochs)
     if best is None or ___ < best_loss:
-        best, best_loss = ___, ___
+        best, best_loss = ___
 return best
 ```
 
@@ -150,11 +150,10 @@ Basics bagian 8. Sama seperti Soal 7, tapi `w * x` menjadi `X @ weights` dan `er
 weights = np.zeros(X.shape[1])
 b = 0.0
 for epoch in range(epochs):
-    error = (X @ weights + b) - real
-    weight_slopes = 2 * (___ @ ___) / len(X)
-    b_slope = ___
-    weights = ___
-    b = ___
+    error = (X @ ___ + b) - ___
+    weights = weights - rate * 2 * (X.T @ ___) / len(X)
+    b = b - rate * 2 * ___
+return weights, float(b)
 ```
 
 </details>
@@ -170,10 +169,10 @@ Basics bagian 9. Simpan mean dan std milik X di variabel, lalu pakai keduanya un
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
-mean, std = X.mean(axis=0), X.std(axis=0)
-weights, b = train_many((X - mean) / std, ___, ___, ___)
-scaled_new = (X_new - ___) / ___
-return np.round(scaled_new @ weights + b, 1)
+mean = X.mean(axis=0)
+std = X.std(axis=0)
+weights, b = train_many(___, real, rate, epochs)
+return np.round((___ - mean) / ___ @ weights + b, 1)
 ```
 
 </details>

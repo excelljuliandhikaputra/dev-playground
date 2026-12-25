@@ -413,7 +413,10 @@ def _difference(expected, got, tol=1e-6):
         if math.isnan(expected) and math.isnan(got):
             return None
         if math.isclose(expected, got, rel_tol=1e-9, abs_tol=tol):
-            return None
+            digits = 1 if tol > 0.05 else 2 if tol > 0.005 else 3 if tol > 0.001 else None
+            if digits is None or math.isclose(got, round(got, digits), rel_tol=1e-12, abs_tol=1e-12):
+                return None
+            return f"expected {round(expected, digits)!r}, got {got!r} (rounded to {digits} decimals?)"
         return f"expected {expected!r}, got {got!r}"
     if type(expected) is not type(got) or expected != got:
         return f"expected {expected!r}, got {got!r}"
@@ -565,6 +568,25 @@ def _test_clean_data(t):
     t.ok("overview of clean_data(raw data)", problem is None, problem)
 
 
+def _saved(func, *args):
+    """Calls func and remembers what every figure shows at the moment it is saved."""
+    charts, original = {}, matplotlib.figure.Figure.savefig
+
+    def savefig(fig, path, *more, **options):
+        original(fig, path, *more, **options)
+        ax = fig.axes[0]
+        charts[Path(path).name] = {
+            "title": ax.get_title(), "x label": ax.get_xlabel(), "y label": ax.get_ylabel(),
+            "bars": [round(float(bar.get_height()), 4) for bar in ax.patches], "names": [text.get_text() for text in ax.get_xticklabels()],
+            "points": [[float(value) for value in point] for group in ax.collections for point in group.get_offsets()]}
+
+    matplotlib.figure.Figure.savefig = savefig
+    try:
+        return func(*args), charts
+    finally:
+        matplotlib.figure.Figure.savefig = original
+
+
 def _test_save_charts(t):
     import tempfile
     names = ["output_scores.png", "output_groups.png", "output_habits.png"]
@@ -573,9 +595,22 @@ def _test_save_charts(t):
         with tempfile.TemporaryDirectory() as folder:
             plt.close("all")
             t.case(label, save_charts, (table, Path(folder)), names)
+            plt.close("all")
+            charts = _saved(save_charts, table, Path(folder))[1]
             saved = sorted(path.name for path in Path(folder).iterdir())
             t.ok(label, saved == sorted(names), f"files in the folder: {saved}")
             t.ok(label, not plt.get_fignums(), "a figure is still open: use plt.close(fig)")
+            for name in names:
+                for part in ("title", "x label", "y label"):
+                    t.ok(label, bool(charts.get(name, {}).get(part)), f"{name} has no {part}")
+        if t.problem is None:
+            groups = [group for group in ("low", "medium", "high") if group in table["study_group"].tolist()]
+            means = [float(table["final_score"][table["study_group"] == group].mean()) for group in groups]
+            t.ok(label, sum(charts[names[0]]["bars"]) == len(table), "output_scores.png doesn't show every student")
+            t.ok(label, charts[names[1]]["names"] == groups and np.allclose(charts[names[1]]["bars"], means, atol=0.051),
+                 f"output_groups.png: expected the bars {dict(zip(groups, means))}")
+            t.ok(label, sorted(charts[names[2]]["points"]) == sorted(table[["study_hours", "final_score"]].values.tolist()),
+                 "output_habits.png: other points than study_hours (x) and final_score (y)")
 
 
 def _test_write_report(t):
@@ -650,7 +685,9 @@ if __name__ == "__main__":
             ((_ready(), "program"), pd.DataFrame({'program': ['Informatics', 'Data Science'], 'students': [3, 2],
                      'average': [78.8, 70.5], 'pass_rate': [100.0, 50.0]})),
             ((_ready(), "study_group"), pd.DataFrame({'study_group': ['low', 'medium', 'high'], 'students': [2, 1, 2],
-                     'average': [86.8, 74.0, 65.0], 'pass_rate': [100.0, 100.0, 50.0]}))]), ("groupby",), ()),
+                     'average': [86.8, 74.0, 65.0], 'pass_rate': [100.0, 100.0, 50.0]})),
+            ((_ready().iloc[[0, 1, 3]].assign(program="Math"), "program"), pd.DataFrame({'program': ['Math'], 'students': [3], 'average': [70.3],
+                     'pass_rate': [66.7]}))]), ("groupby",), ()),
         (rank_habits, _cases(rank_habits, "rank_habits", [
             ((_ready(), HABITS, "final_score"), [('assignments_done', 0.95), ('sleep_hours', 0.94), ('study_hours', -0.89),
                      ('attendance', -0.18)]),

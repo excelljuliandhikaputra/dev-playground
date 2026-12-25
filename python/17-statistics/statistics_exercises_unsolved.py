@@ -348,7 +348,10 @@ def _difference(expected, got, tol=1e-6):
         if math.isnan(expected) and math.isnan(got):
             return None
         if math.isclose(expected, got, rel_tol=1e-9, abs_tol=tol):
-            return None
+            digits = 1 if tol > 0.05 else 2 if tol > 0.005 else 3 if tol > 0.001 else None
+            if digits is None or math.isclose(got, round(got, digits), rel_tol=1e-12, abs_tol=1e-12):
+                return None
+            return f"expected {round(expected, digits)!r}, got {got!r} (rounded to {digits} decimals?)"
         return f"expected {expected!r}, got {got!r}"
     if type(expected) is not type(got) or expected != got:
         return f"expected {expected!r}, got {got!r}"
@@ -464,10 +467,13 @@ if __name__ == "__main__":
             (([1, 2, 4, 9, 30],), (29, 10.76, 12.03))]), (), _loops),
         (quartiles, _cases(quartiles, "quartiles", [
             (([10, 15, 20, 25, 30, 35, 120],), (17.5, 25.0, 32.5, 15.0)),
-            (([4, 1, 3, 2],), (1.75, 2.5, 3.25, 1.5))]), ("percentile",), _loops),
+            (([4, 1, 3, 2],), (1.75, 2.5, 3.25, 1.5)),
+            (([12.31, 15.72, 11.48, 19.97, 14.06, 13.13],), (12.52, 13.6, 15.3, 2.79))]), ("percentile",), _loops),
         (find_outliers, _cases(find_outliers, "find_outliers", [
             (([10, 15, 20, 25, 30, 35, 120],), [120]),
             (([60, 65, 70, 75],), []),
+            (([14, 4, 6, 8, -2],), []),
+            (([15, 4, 6, 8, -3],), [-3, 15]),
             (([90, 50, 52, 51, 49, 48, 53, 1, 95],), [1, 90, 95])]), (), _loops),
         (z_scores, _cases(z_scores, "z_scores", [
             (([60, 70, 80],), np.array([-1.22, 0.0, 1.22])),
@@ -475,13 +481,18 @@ if __name__ == "__main__":
             (([1, 2, 3, 10],), np.array([-0.85, -0.57, -0.28, 1.7]))]), (), _loops),
         (min_max_columns, _cases(min_max_columns, "min_max_columns", [
             ((np.array([[2, 100], [4, 300], [6, 200]]),), np.array([[0.0, 0.0], [0.5, 1.0], [1.0, 0.5]])),
-            ((_table,), np.array([[0.0, 0.0, 0.0], [0.5, 0.4, 0.2], [0.25, 1.0, 0.1], [1.0, 0.2, 1.0]]))]), (), _loops),
+            ((_table,), np.array([[0.0, 0.0, 0.0], [0.5, 0.4, 0.2], [0.25, 1.0, 0.1], [1.0, 0.2, 1.0]])),
+            ((np.array([[0, 1], [1, 5], [7, 8]]),), np.array([[0.0, 0.0], [0.14, 0.57], [1.0, 1.0]]))]), (), _loops),
         (correlation_text, _cases(correlation_text, "correlation_text", [
             (([1, 2, 3, 4], [10, 20, 30, 40]), (1.0, 'strong positive')),
             (([1, 2, 3, 4], [5, 1, 1, 5]), (0.0, 'no clear relation')),
             (([1, 2, 3, 4], [9, 7, 8, 1]), (-0.83, 'strong negative')),
             (([1, 2, 3, 4, 5], [2, 9, 3, 4, 9]), (0.42, 'weak positive')),
-            (([1, 2, 3, 4, 5], [9, 2, 8, 7, 2]), (-0.42, 'weak negative'))]), (), _loops),
+            (([1, 2, 3, 4, 5], [9, 2, 8, 7, 2]), (-0.42, 'weak negative')),
+            (([1, 2, 3, 4, 5], [2, 3, 1, 4, 5]), (0.7, 'strong positive')),
+            (([1, 2, 3, 4, 5], [3, 1, 5, 2, 4]), (0.3, 'weak positive')),
+            (([1, 2, 3, 4, 5], [4, 3, 5, 2, 1]), (-0.7, 'strong negative')),
+            (([1, 2, 3, 4, 5], [3, 5, 1, 4, 2]), (-0.3, 'weak negative'))]), (), _loops),
         (chance_of_total, _cases(chance_of_total, "chance_of_total", [
             ((10, 100_000, 1), 0.165),
             ((2, 500, 3), 1.0),

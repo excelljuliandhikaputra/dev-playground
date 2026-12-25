@@ -365,7 +365,10 @@ def _difference(expected, got, tol=1e-6):
         if math.isnan(expected) and math.isnan(got):
             return None
         if math.isclose(expected, got, rel_tol=1e-9, abs_tol=tol):
-            return None
+            digits = 1 if tol > 0.05 else 2 if tol > 0.005 else 3 if tol > 0.001 else None
+            if digits is None or math.isclose(got, round(got, digits), rel_tol=1e-12, abs_tol=1e-12):
+                return None
+            return f"expected {round(expected, digits)!r}, got {got!r} (rounded to {digits} decimals?)"
         return f"expected {expected!r}, got {got!r}"
     if type(expected) is not type(got) or expected != got:
         return f"expected {expected!r}, got {got!r}"
@@ -551,7 +554,8 @@ def _test_compare(t):
     X, y = _digits()
     check = (X[600:900], y[600:900])
     for models, n in (({"one": KNeighborsClassifier(n_neighbors=1), "far": KNeighborsClassifier(n_neighbors=60), "forest": RandomForestClassifier(20, random_state=0)}, 600),
-                      ({"three": KNeighborsClassifier(n_neighbors=3)}, 200)):
+                      ({"three": KNeighborsClassifier(n_neighbors=3)}, 200),
+                      ({"four": KNeighborsClassifier(n_neighbors=4), "three": KNeighborsClassifier(n_neighbors=3)}, 200)):
         rows = []
         for name, model in models.items():
             fitted = sklearn.base.clone(model).fit(X[:n], y[:n])

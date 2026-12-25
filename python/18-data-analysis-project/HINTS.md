@@ -18,6 +18,7 @@ Loop nama kolom dengan list comprehension dan sambung tiga method string.
 ```python
 result = df.copy()
 result.columns = [name.___().___().replace(" ", "_") for name in df.columns]
+return result
 ```
 
 </details>
@@ -49,7 +50,9 @@ Di dalam lambda: rapikan teksnya, lalu pakai sebagai key untuk PROGRAM_NAMES.
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+result = df.copy()
 result["program"] = df["program"].map(lambda text: PROGRAM_NAMES[___])
+return result
 ```
 
 </details>
@@ -65,9 +68,11 @@ result["program"] = df["program"].map(lambda text: PROGRAM_NAMES[___])
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+result = df.copy()
 for column, (lowest, highest) in limits.items():
     wrong = (df[column] < lowest) | (___)
     result[column] = np.where(wrong, ___, df[column])
+return result
 ```
 
 </details>
@@ -111,7 +116,12 @@ Dua kolom pertama sama seperti Topik 15. Untuk tiga kelompok, taruh `np.where` k
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
-np.where(hours >= 14, "high", np.where(hours >= 8, ___, ___))
+result = df.copy()
+result["grade"] = df["final_score"].map(___)
+result["status"] = np.where(___, "PASS", "FAIL")
+hours = df["study_hours"]
+result["study_group"] = np.where(hours >= 14, "high", np.where(hours >= 8, ___, ___))
+return result
 ```
 
 </details>
@@ -127,8 +137,13 @@ Kolom True/False: mean-nya adalah proporsi lulus. Kalikan 100 dan bulatkan setel
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+data = df.copy()
 data["passed"] = data["status"] == "PASS"
-result = data.groupby(column).agg(students=(___), average=(___), pass_rate=("passed", "mean")).reset_index()
+result = data.groupby(column).agg(
+    students=(___), average=(___), pass_rate=("passed", "mean")).reset_index()
+result["average"] = result["average"].round(___)
+result["pass_rate"] = (___).round(1)
+return result.sort_values(___, ascending=___)
 ```
 
 </details>
@@ -138,6 +153,18 @@ result = data.groupby(column).agg(students=(___), average=(___), pass_rate=("pas
 <details><summary>Petunjuk 1: cara berpikir</summary>
 
 Buat list tuple dengan `np.corrcoef(...)[0, 1]`, lalu urutkan dengan `key=lambda pair: abs(pair[1])` dan `reverse=True`.
+
+</details>
+
+<details><summary>Petunjuk 2: kerangka kode</summary>
+
+```python
+pairs = []
+for habit in habits:
+    r = np.corrcoef(df[___], df[___])[0, 1]
+    pairs.append((habit, round(float(r), 2)))
+return sorted(pairs, key=lambda pair: ___, reverse=___)
+```
 
 </details>
 
@@ -152,9 +179,33 @@ Tiga blok yang mirip: subplots, gambar, judul dan label, savefig, close. Untuk g
 <details><summary>Petunjuk 2: kerangka kode</summary>
 
 ```python
+fig, ax = plt.subplots()
+ax.hist(___, bins=10)
+ax.set_title("Final scores")
+ax.set_xlabel("Final score")
+ax.set_ylabel("Students")
+fig.savefig(folder / "output_scores.png")
+plt.close(fig)
+
 averages = df.groupby("study_group")["final_score"].mean()
 groups = [group for group in ["low", "medium", "high"] if group in ___]
+fig, ax = plt.subplots()
 ax.bar(groups, [averages[___] for group in groups])
+ax.set_title("Average score per study group")
+ax.set_xlabel("Study group")
+ax.set_ylabel("Average final score")
+ax.set_ylim(0, 100)
+fig.savefig(folder / ___)
+plt.close(fig)
+
+fig, ax = plt.subplots()
+ax.scatter(___, ___)
+ax.set_title("Study hours and final score")
+ax.set_xlabel("Study hours per week")
+ax.set_ylabel("Final score")
+fig.savefig(folder / ___)
+plt.close(fig)
+return ["output_scores.png", "output_groups.png", "output_habits.png"]
 ```
 
 </details>
@@ -172,6 +223,20 @@ Buat list berisi baris, sambung dengan `"\n".join(lines) + "\n"`, tulis ke file,
 ```python
 habit, r = rank_habits(df, habits, "final_score")[0]
 best = group_report(df, "study_group")["study_group"].iloc[0]
+pass_rate = (df["status"] == ___).mean() * 100
+lines = [
+    "# Study Habits Report",
+    "",
+    f"- Students: {___}",
+    f"- Average score: {___:.1f}",
+    f"- Pass rate: {___:.1f}%",
+    f"- Best study group: {___}",
+    f"- Strongest habit: {habit} (r = {___:.2f})",
+]
+text = "\n".join(___) + "\n"
+with open(path, "w", encoding="utf-8") as file:
+    file.write(___)
+return text
 ```
 
 </details>
