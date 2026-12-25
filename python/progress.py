@@ -1,8 +1,8 @@
 """
 Progress / Kemajuan Belajar
 ===========================
-EN: Runs all your *_solved.py files (Topics 06-40 and the checkpoints) and the JavaScript topics you have started, shows the scores, and tells you what to do next.
-ID: Menjalankan semua file *_solved.py milikmu (Topik 06-40 dan checkpoint) dan topik JavaScript yang sudah dimulai,
+EN: Runs all your *_solved.py files (from Topic 06 on, and the checkpoints) and the JavaScript topics you have started, shows the scores, and tells you what to do next.
+ID: Menjalankan semua file *_solved.py milikmu (mulai Topik 06, dan checkpoint) dan topik JavaScript yang sudah dimulai,
     menampilkan skornya, dan memberi tahu apa yang harus dikerjakan berikutnya.
 
     python progress.py            all topics / semua topik

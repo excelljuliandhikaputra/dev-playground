@@ -440,6 +440,7 @@ Beberapa hari kemudian:
 - [ ] Sesi 4: `autograd_basics.py` bagian 8-10, soal 8
 - [ ] Sesi 5: soal 9-10, lalu jalankan dengan `--learn`
 - [ ] Tantangan 29
+- [ ] Checkpoint 6 (Topik 41-44, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 
