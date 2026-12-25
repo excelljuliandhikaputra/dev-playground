@@ -437,7 +437,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F52` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F53` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavaScript 05 - Checker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>JavaScript 05: Checker</h1>
+      <p>File: <code id="file"></code>. Simpan file-nya di VS Code, lalu tekan <kbd>F5</kbd> di sini. Halaman aslinya: <a href="index.html">index.html</a>.</p>
+      <pre id="report" role="status"></pre>
+    </main>
+    <div id="stage"></div>
+    <script type="module">
+      import { run } from "./check.js";
+      const solved = await fetch("app_solved.js", { method: "HEAD" });
+      const file = solved.ok ? "app_solved.js" : "app_unsolved.js";
+      document.querySelector("#file").textContent = file;
+      try {
+        await run(await import(`./${file}`));
+      } catch (error) {
+        document.querySelector("#report").append(`${error.name}: ${error.message}\nTekan F12 dan buka Console untuk melihat nomor barisnya.\n`);
+        throw error;
+      }
+    </script>
+  </body>
+</html>

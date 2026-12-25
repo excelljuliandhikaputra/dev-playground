@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F52-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F53-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -110,6 +110,7 @@ Prepared for later: this track leads to web pages for my own models.
 | 02 | [Arrays & Objects](javascript/02-arrays-and-objects) | `map`, `filter`, `toSorted`, spread, `?.`, JSON | 📘 |
 | 03 | [Waiting for Data: async & fetch](javascript/03-async-and-fetch) | promises, `await`, `fetch`, timeouts, race conditions | 📘 |
 | 04 | [The Page: Elements, Events & Forms](javascript/04-the-page) | DOM, `addEventListener`, `FormData`, safe text, loading states | 📘 |
+| 05 | [Project: A Page for My Model](javascript/05-risk-page) | validation, `fetch`, history in `localStorage`, my Python API behind it | 📘 |
 
 ---
 

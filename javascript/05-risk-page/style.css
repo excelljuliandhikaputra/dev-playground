@@ -1,0 +1,172 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #14171c);
+  --ink: light-dark(#1b1f24, #e6e9ee);
+  --quiet: light-dark(#59626e, #a3adba);
+  --line: light-dark(#c5ccd6, #3b434e);
+  --accent: light-dark(#0b57d0, #8ab4f8);
+  --on-accent: light-dark(#ffffff, #0d1b33);
+  --bad: light-dark(#b3261e, #ffb4ab);
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.intro {
+  max-width: 40rem;
+  margin: 0.5rem 0 2rem;
+  color: var(--quiet);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 2.5rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input,
+button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+input {
+  background: transparent;
+  color: inherit;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+
+button {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.problem {
+  min-height: 1.5rem;
+  margin: 0.25rem 0 0;
+  color: var(--bad);
+  font-size: 0.9rem;
+}
+
+.number {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.level {
+  margin: 0.25rem 0 1rem;
+  font-size: 1.1rem;
+}
+
+.track {
+  height: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.high .number,
+.high .level {
+  color: var(--bad);
+}
+
+.high .fill {
+  background: var(--bad);
+}
+
+#status {
+  min-height: 1.5rem;
+}
+
+#history {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+#history li {
+  margin-bottom: 0.35rem;
+}
+
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  font: 0.9rem/1.5 ui-monospace, Consolas, monospace;
+}
+
+/* The checker works with a copy of the page that nobody sees. */
+#stage {
+  position: absolute;
+  left: -9999px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}

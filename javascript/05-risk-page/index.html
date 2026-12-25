@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Risk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Student Risk</h1>
+      <p class="intro">A logistic regression, trained on 400 made-up students, estimates the risk of failing a course.</p>
+
+      <div class="columns">
+        <form novalidate>
+          <div class="field">
+            <label for="study_hours">Study hours per week</label>
+            <input id="study_hours" name="study_hours" inputmode="decimal" value="10" aria-describedby="study_hours-error" />
+            <p id="study_hours-error" class="problem"></p>
+          </div>
+          <div class="field">
+            <label for="sleep_hours">Sleep hours per night</label>
+            <input id="sleep_hours" name="sleep_hours" inputmode="decimal" value="7" aria-describedby="sleep_hours-error" />
+            <p id="sleep_hours-error" class="problem"></p>
+          </div>
+          <div class="field">
+            <label for="attendance">Attendance in %</label>
+            <input id="attendance" name="attendance" inputmode="decimal" value="85" aria-describedby="attendance-error" />
+            <p id="attendance-error" class="problem"></p>
+          </div>
+          <div class="field">
+            <label for="assignments_done">Assignments done (0-10)</label>
+            <input id="assignments_done" name="assignments_done" inputmode="decimal" value="7" aria-describedby="assignments_done-error" />
+            <p id="assignments_done-error" class="problem"></p>
+          </div>
+          <button>Calculate the risk</button>
+        </form>
+
+        <div>
+          <section id="result" aria-label="Result" hidden>
+            <p class="number"></p>
+            <p class="level"></p>
+            <div class="track"><div class="fill"></div></div>
+          </section>
+          <p id="status" role="status"></p>
+          <h2>Last calculations</h2>
+          <ol id="history"></ol>
+        </div>
+      </div>
+    </main>
+
+    <script type="module">
+      const solved = await fetch("app_solved.js", { method: "HEAD" });
+      const { start, askRisk } = await import(solved.ok ? "./app_solved.js" : "./app_unsolved.js");
+      const find = (selector) => document.querySelector(selector);
+      start({ form: find("form"), button: find("form button"), status: find("#status"), result: find("#result"), list: find("#history") }, askRisk, localStorage);
+    </script>
+  </body>
+</html>
