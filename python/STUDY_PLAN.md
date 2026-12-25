@@ -1,13 +1,14 @@
-# Study Plan: Python 11-35 / Jadwal Belajar: Python 11-35
+# Study Plan: Python 11-37 / Jadwal Belajar: Python 11-37
 
 EN: A twenty-two-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 25 modul (5 di antaranya proyek), 22 tantangan mingguan, dan 4 ujian campuran, dalam dua bagian.
+- **Isi:** 27 modul (5 di antaranya proyek), 22 tantangan mingguan, dan 4 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
 - **Bagian 2, minggu 10-22 (Topik 23-35):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, dan pohon keputusan, kira-kira 109 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 23 minggu; dengan 15 jam per minggu, dalam 12 minggu.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 24 minggu; dengan 15 jam per minggu, dalam 12-13 minggu.
+- **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai. Topik 29 juga hanya butuh Python biasa, tapi lebih seru setelah Topik 21. Topik 31 bagian aljabar linier (soal 1-6 dan 9) bisa dikerjakan segera setelah Topik 14, bersamaan dengan kuliah Aljabar Linier. Topik 34 (desain database) hanya butuh Topik 13, jadi cocok dikerjakan bersamaan dengan kuliah basis data.
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
 - **Aturan utama:** jangan mengejar jadwal. Kalau satu minggu butuh dua minggu, geser saja semuanya.
@@ -104,6 +105,13 @@ Satu baris di bawah ini adalah satu sesi 30-45 menit. "Materi" berarti bagian di
 - [ ] Menu 3, 4, dan 5
 - [ ] Menu 6 dan 7, lalu daftar cek sendiri di README
 
+**Kalau kamu sering tersangkut** (tidak wajib, 4 sesi)
+
+- [ ] Topik 37: misi 1-4
+- [ ] Topik 37: misi 6-9
+- [ ] Topik 36: materi 1-3, soal 1-3
+- [ ] Topik 36: materi 4-7, soal 4-8
+
 **Topik 12, Python menengah**
 
 - [ ] Materi 1-2, soal 1
@@ -182,6 +190,13 @@ Satu sesi kira-kira 1-2 jam. Centang dengan mengganti `[ ]` menjadi `[x]`.
 - [ ] Sesi 4: fungsi kelas, menu 3, 4, dan 5. Target: check 15-19
 - [ ] Sesi 5: file, menu 6 dan 7, lalu daftar cek sendiri. Target: 21/21
 - [ ] Tantangan 1
+
+### Setelah minggu 1: Topik 37 dan 36, dua topik penolong (±7 jam)
+
+- [ ] Sesi 1: `git_basics.md` bagian 1-5, misi 1-5
+- [ ] Sesi 2: `git_basics.md` bagian 6-10, misi 6-10
+- [ ] Sesi 3: `debugging_basics.py` bagian 1-5, soal 1-5
+- [ ] Sesi 4: `debugging_basics.py` bagian 6-10, soal 6-8 (soal 9 dan 10 setelah Topik 12)
 
 ### Minggu 2: Topik 12 dan awal Topik 13 (±7 jam)
 
@@ -422,7 +437,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F46` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F48` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
@@ -432,6 +447,8 @@ Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris
 | `CONFLICT` | jangan panik: buka file-nya, pilih versi yang benar, hapus baris `<<<<`, `====`, `>>>>`, `git add` file itu, lalu `git rebase --continue` |
 
 ## Error yang sering muncul
+
+Cara mencari penyebabnya ada di [Topik 36](36-debugging), dan pesan git dijelaskan di [Topik 37](37-git-and-terminal/git_basics.md).
 
 | Error | Biasanya artinya |
 |---|---|
@@ -456,7 +473,7 @@ Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris
 | `OSError: ... address already in use` atau `WinError 10048` | server lama masih jalan: tekan `Ctrl + C` di terminal itu |
 | program tidak berhenti | loop `while` tidak pernah selesai: tekan `Ctrl + C`, lalu cetak variabel yang harusnya berubah |
 
-## Setelah Topik 35
+## Setelah semua topik
 
 Kamu sudah bisa menyiapkan data, melatih dan menilai model untuk tabel, teks, dan gambar kecil, menguji kodemu, kamu tahu apa yang terjadi di dalam neural network, CNN, dan attention, dan kamu bisa menampilkan model di halaman web. Langkah yang masuk akal setelah ini, pilih satu:
 
