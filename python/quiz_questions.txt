@@ -811,3 +811,16 @@ print(len(set(days)) < len(days))
 
 # 46 | Error mengecil dengan akar n: data 4 kali lebih banyak, error separuh.
 print((1 / 100) ** 0.5 / (1 / 400) ** 0.5)
+
+# 47 | Tempatnya bernilai 8, 4, 2, 1: 8 + 2 = 10.
+print(0b1010)
+
+# 47 | ^ adalah XOR, bukan pangkat. 10 dan 11 hanya berbeda di bit terakhir.
+print(2 ^ 3)
+
+# 47 | Satu karakter, tapi dua byte di UTF-8.
+print(len("é"), len("é".encode("utf-8")))
+
+# 47 | Index memberi angka, slice memberi bytes.
+data = b"AB"
+print(data[0], data[0:1])

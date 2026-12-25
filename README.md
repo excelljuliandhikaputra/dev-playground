@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F63-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F64-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-46 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-47 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and six mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -92,6 +92,7 @@ and six mixed [checkpoint exams](python/checkpoints).
 | 44 | [Autograd from Scratch](python/44-autograd) | numbers with a memory, chain rule from back to front, topological order, a network that trains itself | 📘 |
 | 45 | [Algorithm Patterns](python/45-algorithm-patterns) | sliding window, running totals, greedy, backtracking (sudoku), dynamic programming (spell checker, git diff) | 📘 |
 | 46 | [Chance and Tests](python/46-chance-and-tests) | Bayes, simulation, bootstrap, p-value, A/B tests, peeking, Thompson sampling | 📘 |
+| 47 | [Bits and Bytes](python/47-bits-and-bytes) | binary, hex, bit operators, two's complement, floats, UTF-8, file formats, compression | 📘 |
 
 ### ☕ Java
 
