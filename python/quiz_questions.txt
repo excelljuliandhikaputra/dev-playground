@@ -778,3 +778,25 @@ print(grad)
 # 44 | `reversed` membaca list dari belakang, tanpa mengubah list aslinya.
 order = ["x", "guess", "loss"]
 print(list(reversed(order)), order[0])
+
+# 45 | `[[0] * 2] * 2` membuat baris yang SAMA dua kali: ubah satu, dua-duanya berubah.
+table = [[0] * 2] * 2
+table[0][0] = 7
+print(table)
+
+# 45 | Saldo berjalan: total dari posisi 1 sampai 2 adalah saldo akhir dikurangi saldo sebelum posisi 1.
+balance = [0, 5, 6, 10]
+print(balance[3] - balance[1])
+
+# 45 | Setiap jawaban disimpan, jadi setiap angka hanya dihitung sekali.
+known = {0: 0, 1: 1}
+for n in range(2, 8):
+    known[n] = known[n - 1] + known[n - 2]
+print(known[7])
+
+# 45 | Greedy: koin terbesar dulu tidak selalu paling sedikit. 7 + 7 hanya butuh 2 koin.
+amount, count = 14, 0
+for coin in (10, 7, 1):
+    count += amount // coin
+    amount %= coin
+print(count)

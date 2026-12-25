@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F61-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F62-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-44 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-45 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and six mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -90,6 +90,7 @@ and six mixed [checkpoint exams](python/checkpoints).
 | 42 | [Recommender Systems](python/42-recommender) | rating tables, similar people, cold start, matrix factorization, NumPy and pandas only | 📘 |
 | 43 | [Advanced Python](python/43-advanced-python) | special methods, `@dataclass`, `@property`, `yield`, abstract classes, decorators, `with` | 📘 |
 | 44 | [Autograd from Scratch](python/44-autograd) | numbers with a memory, chain rule from back to front, topological order, a network that trains itself | 📘 |
+| 45 | [Algorithm Patterns](python/45-algorithm-patterns) | sliding window, running totals, greedy, backtracking (sudoku), dynamic programming (spell checker, git diff) | 📘 |
 
 ### ☕ Java
 
