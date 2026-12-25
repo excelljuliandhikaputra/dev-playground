@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F45-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F46-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-34 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-35 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and four mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -80,6 +80,7 @@ and four mixed [checkpoint exams](python/checkpoints).
 | 32 | [From Words to Attention](python/32-attention) | embeddings, RNN, language model, attention, sentiment | 📘 |
 | 33 | [Final Project: Sentiment Reader](python/33-sentiment-project) | slang, negation, macro F1, error analysis, reviews in Indonesian | 📘 |
 | 34 | [Database Design & Advanced SQL](python/34-database-design) | normalization, constraints, `WITH`, window functions, transactions | 📘 |
+| 35 | [Trees and Forests from Scratch](python/35-trees-and-forests) | Gini, best split, recursion, overfitting, bootstrap, voting | 📘 |
 
 ### ☕ Java
 
@@ -186,6 +187,7 @@ Java topic 07 onward, each exercise file has a built-in checker that prints `[TO
 - [ ] The math behind it, and the attention inside a chatbot (topics 31-32)
 - [ ] A sentiment reader for everyday Indonesian (topic 33)
 - [ ] Databases that protect their own data (topic 34)
+- [ ] My own decision tree and random forest (topic 35)
 - [x] Java fundamentals: output → strings (topics 01-08)
 - [ ] Java: OOP and the Student Grade Manager project (topics 09-11)
 - [ ] Next language: JavaScript → TypeScript, to build web interfaces for my AI projects
