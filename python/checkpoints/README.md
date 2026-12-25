@@ -1,7 +1,7 @@
 # Checkpoints / Ujian Campuran
 
-EN: Three exams for yourself. Each one mixes several topics, and the tasks don't say which topic they need, just like in real work.
-ID: Tiga ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan soalnya tidak menyebutkan topik mana yang dibutuhkan, sama seperti pekerjaan sungguhan.
+EN: Four exams for yourself. Each one mixes several topics, and the tasks don't say which topic they need, just like in real work.
+ID: Empat ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan soalnya tidak menyebutkan topik mana yang dibutuhkan, sama seperti pekerjaan sungguhan.
 
 ## Files / File
 
@@ -10,6 +10,7 @@ ID: Tiga ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan 
 | `checkpoint_1_unsolved.py` | 6 tasks, after topics 11-15 | 6 soal, setelah Topik 11-15 |
 | `checkpoint_2_unsolved.py` | 6 tasks, after topics 16-22 | 6 soal, setelah Topik 16-22 |
 | `checkpoint_3_unsolved.py` | 6 tasks, after topics 23-28 | 6 soal, setelah Topik 23-28 |
+| `checkpoint_4_unsolved.py` | 6 tasks, after topics 29-32 | 6 soal, setelah Topik 29-32 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -75,5 +76,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 25 (scaling, k-means, silhouette) |
 | 5 | Topic 26 (TF-IDF, cosine similarity) |
 | 6 | Topic 27 (forward pass), 28 (many classes) |
+
+</details>
+
+<details><summary>Checkpoint 4</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 31 (determinant, systems of equations) |
+| 2 | Topic 29 (URL parts, status codes, JSON) |
+| 3 | Topic 30 (sliding a window over an image) |
+| 4 | Topic 31 (chain rule), 19 (gradient descent) |
+| 5 | Topic 32 (language model) |
+| 6 | Topic 32 (attention, softmax) |
 
 </details>

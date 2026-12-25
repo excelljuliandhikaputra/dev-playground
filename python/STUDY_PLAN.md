@@ -1,14 +1,15 @@
-# Study Plan: Python 11-32 / Jadwal Belajar: Python 11-32
+# Study Plan: Python 11-34 / Jadwal Belajar: Python 11-34
 
-EN: A nineteen-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A twenty-one-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 22 modul (4 di antaranya proyek), 19 tantangan mingguan, dan 3 ujian campuran, dalam dua bagian.
+- **Isi:** 24 modul (5 di antaranya proyek), 21 tantangan mingguan, dan 4 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-19 (Topik 23-32):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, dan attention, kira-kira 81 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam 19 minggu; dengan 15 jam per minggu, dalam 10 minggu.
-- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai. Topik 29 juga hanya butuh Python biasa, tapi lebih seru setelah Topik 21. Topik 31 bagian aljabar linier (soal 1-6 dan 9) bisa dikerjakan segera setelah Topik 14, bersamaan dengan kuliah Aljabar Linier.
+- **Bagian 2, minggu 10-21 (Topik 23-34):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, dan desain database, kira-kira 101 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 22 minggu; dengan 15 jam per minggu, dalam 11-12 minggu.
+- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai. Topik 29 juga hanya butuh Python biasa, tapi lebih seru setelah Topik 21. Topik 31 bagian aljabar linier (soal 1-6 dan 9) bisa dikerjakan segera setelah Topik 14, bersamaan dengan kuliah Aljabar Linier. Topik 34 (desain database) hanya butuh Topik 13, jadi cocok dikerjakan bersamaan dengan kuliah basis data.
+- **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
 - **Aturan utama:** jangan mengejar jadwal. Kalau satu minggu butuh dua minggu, geser saja semuanya.
 
 ## Persiapan (sekali di setiap komputer)
@@ -42,7 +43,7 @@ Python 3.12 atau lebih baru disarankan. Selalu pakai perintah `python`, bukan `p
 
    Lakukan ini sekali saja. Kalau diulang, jawabanmu tertimpa file kosong.
 3. **Jalankan checker** setelah setiap soal, jangan menunggu semuanya selesai.
-4. **Boleh lanjut** ke modul berikutnya kalau skormu minimal 8/10. Soal 9 dan 10 adalah tantangan: coba dulu, dan kalau belum bisa, kembali lagi minggu depan. Untuk proyek (11, 18, 22, 28), selesaikan semua check.
+4. **Boleh lanjut** ke modul berikutnya kalau skormu minimal 8/10. Soal 9 dan 10 adalah tantangan: coba dulu, dan kalau belum bisa, kembali lagi minggu depan. Untuk proyek (11, 18, 22, 28, 33), selesaikan semua check.
 5. **Push** ke GitHub (lihat bagian Git di bawah).
 
 ## Supaya tidak cepat lupa
@@ -62,6 +63,41 @@ Ikuti urutannya. Jangan langsung lompat ke petunjuk.
 6. Masih buntu setelah 45 menit: tandai soalnya, lanjut ke soal lain, dan kembali di sesi berikutnya.
 
 Kalau Petunjuk 2 kamu buka, kerjakan ulang soal itu dari kosong beberapa hari kemudian tanpa melihat jawabanmu.
+
+## Jalur singkat
+
+Untuk minggu-minggu yang sibuk. Jalur ini tetap berakhir di program machine learning yang utuh (Topik 22), tapi hanya berisi soal yang paling sering dipakai di topik berikutnya. Perkiraannya 35 jam: dengan tiga sesi 45 menit per minggu, kira-kira 16 minggu.
+
+| Urutan | Topik | Materi | Soal yang wajib |
+|:-:|---|---|---|
+| 1 | 11 Student Grade Manager | README | semua check, dibagi seperti di bawah |
+| 2 | 12 Python menengah | semua bagian | 1, 3, 5, 8 |
+| 3 | 13 SQL | semua bagian | 1, 5, 6, 7 |
+| 4 | 14 NumPy | semua bagian | 4, 6, 7, 8 |
+| 5 | 15 Pandas | semua bagian | 3, 5, 6, 8 |
+| 6 | 20 Regresi | semua bagian | 1, 2, 3, 5, 6 |
+| 7 | 21 Klasifikasi | semua bagian | 2, 3, 4, 6, 7 |
+| 8 | 22 Proyek akhir | README dan materi | semua check |
+
+Topik 11 dalam sesi 30-45 menit. Satu baris adalah satu sesi:
+
+- [ ] Check 1 dan 8: `Student.__init__` dan `score_to_grade`
+- [ ] Check 9-11: `grade_points`, `is_passing`, `average`
+- [ ] Check 2-5: method yang memakai fungsi-fungsi tadi
+- [ ] Check 6-7: `__str__` dan `to_row`
+- [ ] Check 12-14: `weighted_gpa`, `validate_score`, `validate_name`
+- [ ] Check 15-17: mencari mahasiswa, yang terbaik, dan yang terendah
+- [ ] Check 18-19: rata-rata kelas dan jumlah yang lulus
+- [ ] Check 20-21: menyimpan dan memuat file
+- [ ] Menu 0, 1, dan 2
+- [ ] Menu 3, 4, dan 5
+- [ ] Menu 6 dan 7, lalu daftar cek sendiri di README
+
+Tiga aturan untuk sesi pendek:
+
+1. **Berhenti di tengah soal itu boleh.** Tulis satu komentar `# berikutnya: ...` di kodemu, supaya sesi berikutnya langsung mulai.
+2. **Soal yang dilewati tidak hilang.** Kerjakan nanti, saat topik berikutnya ternyata membutuhkannya.
+3. **Tantangan mingguan dan checkpoint boleh dilewati**, kecuali Checkpoint 1 setelah Topik 15: itu cara tercepat untuk tahu apa yang belum menempel.
 
 ## Jadwal
 
@@ -230,6 +266,24 @@ Beberapa hari kemudian:
 - [ ] Sesi 4: `attention_basics.py` bagian 4 dan 10-11, soal 9-10, lalu `--reviews`
 - [ ] Tantangan 19
 
+### Minggu 20: Topik 33, proyek akhir pembaca sentimen (±10 jam)
+
+- [ ] Checkpoint 4 (Topik 29-32, 90 menit), sebelum sesi 1
+- [ ] Sesi 1: `sentiment_basics.py` bagian 1-5, baca 30 ulasan di `app_reviews.csv`, Part 1 (fungsi 1-5)
+- [ ] Sesi 2: `sentiment_basics.py` bagian 6-7, Part 2 (fungsi 6-7), menu 1
+- [ ] Sesi 3: `sentiment_basics.py` bagian 8-9, Part 3 (fungsi 8-11), menu 2
+- [ ] Sesi 4: `sentiment_basics.py` bagian 10-12, Part 4 (fungsi 12-13), menu 3-4
+- [ ] Sesi 5: cek sendiri di README, minimal satu tantangan tambahan
+- [ ] Tantangan 20
+
+### Minggu 21: Topik 34, desain database (±8 jam)
+
+- [ ] Sesi 1: `database_basics.py` bagian 1-4, soal 1-2
+- [ ] Sesi 2: `database_basics.py` bagian 5-6, soal 3-5
+- [ ] Sesi 3: `database_basics.py` bagian 7-9, soal 6-7 dan 9
+- [ ] Sesi 4: `database_basics.py` bagian 10-12, soal 8 dan 10
+- [ ] Tantangan 21
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -257,6 +311,8 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 17 | `read_cnn.py`: ambil susunan layer CNN dari proyek yang pernah kamu buat, atau dari sebuah tutorial. Tulis layer-nya sebagai list, lalu cetak bentuk dan jumlah bobot setiap layer dengan `summary` buatanmu. `Dropout` tidak mengubah apa pun; untuk `padding="same"`, ukurannya tetap | hasilnya sama dengan `model.summary()`; kamu bisa menjelaskan fungsi setiap layer dalam satu kalimat, dan layer mana yang paling banyak bobotnya |
 | 18 | `course_checker.py`: ambil 5 soal Aljabar Linier dari kuliah atau buku. Kerjakan dengan tangan, tulis soal dan jawabanmu di sebuah dict, lalu periksa semuanya dengan fungsi buatanmu (determinan, perkalian matriks, sistem persamaan) | program mencetak benar atau salah untuk setiap soal; satu jawaban yang sengaja kamu salahkan ketahuan; sistem tanpa solusi tunggal tidak membuat crash |
 | 19 | `review_reader.py`: tulis 20 ulasan sendiri dalam bahasa sehari-hari, setengahnya memakai "tidak" atau "tapi", lalu uji model `train_sentiment` yang dilatih dengan `reviews.csv`. Setelah itu, gabungkan "tidak" dengan kata berikutnya (`tidak_enak`) sebelum training dan ujian, lalu bandingkan | ada tabel berisi akurasi sebelum dan sesudah, per jenis ulasan; kamu bisa menjelaskan kenapa "tapi" masih sulit |
+| 20 | `project_check.md`: bedah satu proyek machine learning lamamu, tanpa menjalankannya. Tulis dalam kata-katamu sendiri: apa datanya, dari mana labelnya, bagaimana datanya dibagi, apa arti setiap langkah, dan apa skornya. Lalu jawab lima pertanyaan di `sentiment_basics.py` bagian 11 (untuk proyek gambar, lewati yang tentang stop word) | seorang teman paham proyekmu tanpa membuka kodenya; ada minimal satu kelemahan yang kamu temukan, dan cara memperbaikinya |
+| 21 | `club.py`: rancang database untuk sebuah UKM atau himpunan: anggota, kegiatan, dan siapa hadir di kegiatan mana. Gambar tabelnya di kertas dulu, lalu buat dengan aturan yang menolak data ngawur, isi dengan 10 anggota dan 5 kegiatan rekaan, dan jawab 3 pertanyaan dengan SQL (salah satunya dengan window function) | mencatat kehadiran yang sama dua kali ditolak database, bukan oleh `if` di Python; anggota yang tidak pernah hadir muncul di laporan dengan angka 0 |
 
 ## Git
 
@@ -286,7 +342,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F43` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F45` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
@@ -320,7 +376,7 @@ Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris
 | `OSError: ... address already in use` atau `WinError 10048` | server lama masih jalan: tekan `Ctrl + C` di terminal itu |
 | program tidak berhenti | loop `while` tidak pernah selesai: tekan `Ctrl + C`, lalu cetak variabel yang harusnya berubah |
 
-## Setelah Topik 32
+## Setelah Topik 34
 
 Kamu sudah bisa menyiapkan data, melatih dan menilai model untuk tabel, teks, dan gambar kecil, menguji kodemu, kamu tahu apa yang terjadi di dalam neural network, CNN, dan attention, dan kamu bisa menampilkan model di halaman web. Langkah yang masuk akal setelah ini, pilih satu:
 
