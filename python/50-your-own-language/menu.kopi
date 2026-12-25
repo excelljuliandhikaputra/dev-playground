@@ -1,0 +1,37 @@
+# EN: Your first Kopi program. Run it:  python kopi_solved.py menu.kopi
+# ID: Program Kopi pertamamu. Jalankan:  python kopi_solved.py menu.kopi
+
+fungsi harga(menu) {
+    jika menu == "nasi goreng" { kembali 15000 }
+    jika menu == "es teh" { kembali 4000 }
+    kembali 0
+}
+
+fungsi garis(n) {
+    teks = ""
+    selama n > 0 {
+        teks = teks + "-"
+        n = n - 1
+    }
+    kembali teks
+}
+
+total = 2 * harga("nasi goreng") + 3 * harga("es teh")
+cetak "Total: Rp" + total
+cetak garis(16)
+
+jika total > 40000 {
+    cetak "Diskon 10%: Rp" + total * 90 / 100
+} lainnya {
+    cetak "Tanpa diskon"
+}
+
+n = 1
+selama n <= 15 {
+    jika n % 15 == 0 { cetak "fizzbuzz" } lainnya {
+        jika n % 5 == 0 { cetak "buzz" } lainnya {
+            jika n % 3 == 0 { cetak "fizz" }
+        }
+    }
+    n = n + 1
+}

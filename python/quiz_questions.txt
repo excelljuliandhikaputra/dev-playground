@@ -1058,3 +1058,34 @@ thread = threading.Thread(target=done.append, args=("beres",))
 thread.start()
 thread.join()
 print(done)
+
+# 50 | Di pola dengan `|`, yang pertama cocok menang. `=` ditulis lebih dulu, jadi `==` terpotong.
+import re
+print(re.findall(r"=|==", "a == b"))
+
+# 50 | Pohon untuk 2 * (3 + 4). Bagian dalam dihitung lebih dulu.
+def value_of(tree):
+    if isinstance(tree, int):
+        return tree
+    sign, left, right = tree
+    a, b = value_of(left), value_of(right)
+    return a + b if sign == "+" else a * b
+
+print(value_of(("*", 2, ("+", 3, 4))))
+
+# 50 | `a | b` membuat dict baru. Kalau kuncinya sama, nilai dari b yang dipakai.
+outside = {"n": 1, "harga": 500}
+inside = outside | {"n": 8}
+print(outside["n"], inside["n"], inside["harga"])
+
+# 50 | Exception keluar dari semua loop sekaligus dan bisa membawa nilai.
+class Found(Exception):
+    pass
+
+try:
+    for a in range(1, 5):
+        for b in range(1, 5):
+            if a * b == 6:
+                raise Found(a)
+except Found as result:
+    print(result)
