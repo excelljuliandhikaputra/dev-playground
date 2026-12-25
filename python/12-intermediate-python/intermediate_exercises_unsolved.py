@@ -494,6 +494,8 @@ def _run(number, title, methods, test, rules=()):
         print(f"         check:    {label}")
         print(f"         expected: {expected}")
         print(f"         got:      {got}")
+        if str(got) == "None" and str(expected) != "None":
+            print("         Did you forget `return`? / Lupa `return`?")
         return 0
     if crash is not None:
         print(f"[FAIL] Exercise {number:>2}: {title}")

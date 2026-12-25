@@ -565,6 +565,8 @@ def _run(number, title, func, test, rules=()):
         print(f"         check:    {label}")
         print(f"         expected: {expected}")
         print(f"         got:      {got}")
+        if str(got) == "None" and str(expected) != "None":
+            print("         Did you forget `return`? / Lupa `return`?")
         if note != "":
             print(f"         note:     {note}")
         return 0
