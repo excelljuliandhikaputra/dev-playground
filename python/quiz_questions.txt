@@ -824,3 +824,183 @@ print(len("é"), len("é".encode("utf-8")))
 # 47 | Index memberi angka, slice memberi bytes.
 data = b"AB"
 print(data[0], data[0:1])
+
+# 05 | Nilai tertinggi ada di kuis pertama, jadi `if` tidak pernah benar dan isi awalnya yang tercetak. Isi awal yang benar: 1.
+marks = [95, 85, 64]
+highest, position = marks[0], 0
+for number, mark in enumerate(marks, start=1):
+    if mark > highest:
+        highest, position = mark, number
+print(position)
+
+# 05 | `while` ini berhenti saat isinya habis. `pop(0)` mengambil dari depan.
+queue = ["ani", "budi", "citra"]
+while len(queue) > 1:
+    queue.pop(0)
+print(queue)
+
+# 06 | 84.5 lebih besar dari 84 dan lebih kecil dari 85, jadi jatuh di celahnya. Cukup tulis `elif score >= 80`.
+def grade(score):
+    if score >= 85:
+        return "A"
+    elif 80 <= score <= 84:
+        return "AB"
+    return "E"
+
+print(grade(84.5))
+
+# 06 | Tanpa `()`, fungsinya tidak dijalankan. `if` hanya melihat fungsi itu sendiri, dan sebuah fungsi selalu dianggap True.
+def passed():
+    return False
+
+print("lulus" if passed else "gagal")
+
+# 08 | Error di dalam fungsi naik ke pemanggilnya, dan `except` di sana menangkapnya.
+def half(text):
+    return int(text) / 2
+
+try:
+    print(half("tujuh"))
+except ValueError:
+    print("bukan angka")
+
+# 08 | `except` pertama yang cocok yang dipakai. KeyError termasuk LookupError, jadi baris pertama sudah cocok.
+try:
+    {"ani": 90}["budi"]
+except LookupError:
+    print("tidak ada")
+except KeyError:
+    print("key salah")
+
+# 08 | `finally` jalan sebelum fungsinya benar-benar selesai, walaupun sudah ada `return`.
+steps = []
+
+def work():
+    try:
+        return "selesai"
+    finally:
+        steps.append("beres-beres")
+
+print(work(), steps)
+
+# 08 | Hanya "8" dan "9" yang berhasil. "x" dilewati, dan loop-nya tetap lanjut.
+total = 0
+for text in ["8", "x", "9"]:
+    try:
+        total += int(text)
+    except ValueError:
+        continue
+print(total)
+
+# 08 | `int` mengabaikan spasi di tepi teks. Spasi di tengah, seperti "4 2", menghasilkan ValueError.
+print(int(" 42 ") + 1)
+
+# 09 | Baris kosong menjadi list kosong, dan list kosong tidak punya index 1. Cek dulu dengan `if not row: continue`.
+rows = [["ani", "80"], [], ["budi", "70"]]
+total = 0
+for row in rows:
+    total += int(row[1])
+print(total)
+
+# 09 | Mode "w" mengosongkan file dulu, jadi hanya tulisan terakhir yang tersisa. Mode "a" menambahkan.
+from pathlib import Path
+from tempfile import TemporaryDirectory
+with TemporaryDirectory() as folder:
+    file = Path(folder) / "log.txt"
+    for word in ["satu", "dua"]:
+        with open(file, "w") as target:
+            target.write(word)
+    print(file.read_text())
+
+# 09 | `write` tidak menambahkan baris baru. Tulis `\n` sendiri.
+import io
+file = io.StringIO()
+file.write("ani")
+file.write("budi")
+print(file.getvalue())
+
+# 09 | Koma di dalam tanda kutip adalah bagian dari isinya. `split(",")` tidak tahu itu, `csv.reader` tahu.
+import csv
+line = 'ani,"Surabaya, Jawa Timur"'
+print(len(line.split(",")), len(next(csv.reader([line]))))
+
+# 09 | Membuka file yang tidak ada untuk dibaca menghasilkan FileNotFoundError.
+try:
+    open("file_yang_tidak_ada.txt")
+except FileNotFoundError:
+    print("tidak ketemu")
+
+# 10 | List yang dibuat di class dipakai bersama oleh SEMUA objek. Buat di `__init__` dengan `self.scores = []`.
+class Student:
+    scores = []
+
+ani, budi = Student(), Student()
+ani.scores.append(90)
+print(budi.scores)
+
+# 10 | `self` diisi otomatis oleh Python. Method ini lupa menuliskannya, jadi dipanggil dengan satu argumen terlalu banyak.
+class Dog:
+    def bark():
+        return "guk"
+
+print(Dog().bark())
+
+# 10 | Dua variabel, satu objek. Tidak ada yang disalin.
+class Box:
+    def __init__(self, size):
+        self.size = size
+
+a = Box(1)
+b = a
+b.size = 5
+print(a.size)
+
+# 10 | Tanpa `__eq__`, dua objek hanya sama kalau memang objek yang sama persis.
+class Point:
+    def __init__(self, x):
+        self.x = x
+
+print(Point(3) == Point(3), Point(3).x == Point(3).x)
+
+# 10 | Mahasiswa juga seorang Person, tapi Person belum tentu mahasiswa.
+class Person:
+    pass
+
+class Student(Person):
+    pass
+
+print(isinstance(Student(), Person), isinstance(Person(), Student))
+
+# 10 | Class anak menulis `__init__` sendiri dan lupa `super().__init__(name)`, jadi `name` tidak pernah dibuat.
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, major):
+        self.major = major
+
+print(Student("Ani", "TI").name)
+
+# 11 | `sorted` dengan `reverse=True` mulai dari yang terbesar. `[:2]` mengambil dua teratas.
+scores = {"ani": 80, "budi": 95, "citra": 88}
+print(sorted(scores, key=scores.get, reverse=True)[:2])
+
+# 11 | List berisi objek: ambil atributnya satu per satu, lalu hitung.
+class Student:
+    def __init__(self, name, scores):
+        self.name = name
+        self.scores = scores
+
+students = [Student("Ani", [80, 90]), Student("Budi", [70])]
+print([sum(student.scores) / len(student.scores) for student in students])
+
+# 11 | `setdefault` membuat list baru hanya kalau key-nya belum ada.
+groups = {}
+for name, grade in [("ani", "A"), ("budi", "B"), ("citra", "A")]:
+    groups.setdefault(grade, []).append(name)
+print(groups["A"])
+
+# 11 | `lower()` di kedua sisi membuat pencarian tidak peduli huruf besar.
+names = ["Ani", "BUDI"]
+print([name for name in names if name.lower() == "budi".lower()])
