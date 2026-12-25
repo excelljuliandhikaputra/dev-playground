@@ -77,6 +77,13 @@ function isTodo(func) {
   return /\{\s*\}\s*$/.test(source(func));
 }
 
+/** Where it crashed: the first step of the stack that has a line number and isn't part of a checker or of Node. */
+function place(error) {
+  const steps = String(error?.stack).split("\n").filter((step) => !/checker\.js|node:/.test(step));
+  const line = steps.map((step) => step.match(/^\s*at .*:(\d+):\d+\)?$/)?.[1]).find(Boolean);
+  return line ? ` (line ${line})` : "";
+}
+
 async function firstProblem(func, cases) {
   for (const [args, wanted] of cases) {
     const label = `${func.name}(${args.map(show).join(", ")})${wanted?.step ? `, ${wanted.description}` : ""}`;
@@ -89,7 +96,7 @@ async function firstProblem(func, cases) {
       const problem = difference(expected, got);
       if (problem) return [label, problem];
     } catch (error) {
-      if (expected?.throwsText === undefined) return [label, `crashed: ${show(error)}`];
+      if (expected?.throwsText === undefined) return [label, `crashed: ${show(error)}${place(error)}`];
       if (!(error instanceof Error)) return [label, "throw an Error object: throw new Error(...)"];
       if (!error.message.includes(expected.throwsText)) return [label, `the message should contain "${expected.throwsText}", got "${error.message}"`];
     }
