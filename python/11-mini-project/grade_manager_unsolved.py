@@ -55,6 +55,7 @@ Simpan jawabanmu sebagai grade_manager_solved.py.
 import ast
 import csv
 import sys
+import traceback
 from pathlib import Path
 
 
@@ -517,6 +518,8 @@ CHECK_STUDENTS = {
     "fajar": ("Fajar Nugroho", [78, 72, 80, 65]),
 }
 
+CHECKER_START = sys._getframe().f_lineno  # everything above this line is your code
+
 
 def _make(key):
     name, scores = CHECK_STUDENTS[key]
@@ -603,14 +606,26 @@ def _load_text(text):
     return _load_summary(CHECK_FILE)
 
 
+class _Crash(str):
+    """The text of a crash, with the line of your own code where it happened."""
+
+    line = ""
+
+
+def _line(error):
+    steps = traceback.extract_tb(error.__traceback__)
+    mine = [step for step in steps if step.filename == _line.__code__.co_filename and step.lineno < CHECKER_START]
+    return f"line {mine[-1].lineno}: {mine[-1].line}" if mine else ""
+
+
 def _try(func, args):
     """Call func(*args) without letting a crash stop the checker."""
     try:
         return func(*args)
-    except ValueError:
-        return RAISES
     except Exception as error:
-        return f"crashed: {type(error).__name__}: {error}"
+        got = _Crash(RAISES if isinstance(error, ValueError) else f"crashed: {type(error).__name__}: {error}")
+        got.line = _line(error)
+        return got
 
 
 def _case(func, args, expected, call_text=""):
@@ -645,6 +660,8 @@ def _report(number, title, cases):
             print(f"         {call_text}")
             print(f"         expected: {expected!r}")
             print(f"         got:      {got!r}")
+            if isinstance(got, _Crash) and got.line:
+                print(f"         {got.line}")
             if got is None:
                 print("         Did you forget `return`? / Lupa `return`?")
             return 0

@@ -260,6 +260,14 @@ import inspect
 import math
 import sys
 import textwrap
+import traceback
+
+
+def _line(error):
+    """The line of your own code that crashed, or nothing if it crashed somewhere else."""
+    steps = traceback.extract_tb(error.__traceback__)
+    mine = [step for step in steps if step.filename == _line.__code__.co_filename and step.lineno < _line.__code__.co_firstlineno]
+    return f"\n         line {mine[-1].lineno}: {mine[-1].line}" if mine else ""
 
 
 def _tree(func):
@@ -414,7 +422,7 @@ def _run(number, title, func, test, must_use, forbidden):
         test(tester)
     except Exception as error:
         lines = str(error).strip().splitlines()
-        tester.fail(tester.current, f"crashed: {type(error).__name__}: {lines[0] if lines else ''}")
+        tester.fail(tester.current, f"crashed: {type(error).__name__}: {lines[0] if lines else ''}{_line(error)}")
     if tester.problem is not None:
         print(f"[FAIL] {number:>2}. {title}")
         print(f"         check:   {tester.problem[0]}")

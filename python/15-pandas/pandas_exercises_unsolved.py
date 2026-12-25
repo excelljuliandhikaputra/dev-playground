@@ -430,10 +430,18 @@ import io
 import math
 import textwrap
 import tokenize
+import traceback
 
 _FORBIDDEN = ("for", "while", "iterrows")
 _SHOW_ROWS = 8
 _CHECK_FILE = HERE / "output_check_report.csv"
+
+
+def _line(error):
+    """The line of your own code that crashed, or nothing if it crashed somewhere else."""
+    steps = traceback.extract_tb(error.__traceback__)
+    mine = [step for step in steps if step.filename == _line.__code__.co_filename and step.lineno < _line.__code__.co_firstlineno]
+    return f"\n         line {mine[-1].lineno}: {mine[-1].line}" if mine else ""
 
 
 def _body(func):
@@ -672,7 +680,7 @@ def _run(number, title, func, test, must_use=()):
         test(tester)
     except Exception as error:
         message = str(error).strip().splitlines()
-        crash = f"{type(error).__name__}: {message[0] if message else ''}"
+        crash = f"{type(error).__name__}: {message[0] if message else ''}{_line(error)}"
     if tester.problem is not None:
         label, problem, expected, got = tester.problem
         print(f"[FAIL] Exercise {number:>2}: {title}")

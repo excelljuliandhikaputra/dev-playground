@@ -449,6 +449,14 @@ def course_overview(conn):
 # ---------------------------------------------------------------------------
 import inspect
 import re
+import traceback
+
+
+def _line(error):
+    """The line of your own code that crashed, or nothing if it crashed somewhere else."""
+    steps = traceback.extract_tb(error.__traceback__)
+    mine = [step for step in steps if step.filename == _line.__code__.co_filename and step.lineno < _line.__code__.co_firstlineno]
+    return f"\n         line {mine[-1].lineno}: {mine[-1].line}" if mine else ""
 
 
 def _body(func):
@@ -538,7 +546,7 @@ def _run(number, title, funcs, test, rules=()):
     try:
         test(tester)
     except Exception as error:
-        crash = f"{type(error).__name__}: {error}"
+        crash = f"{type(error).__name__}: {error}{_line(error)}"
     if tester.problem is not None:
         label, expected, got = tester.problem
         print(f"[FAIL] Exercise {number:>2}: {title}")
