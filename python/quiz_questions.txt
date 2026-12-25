@@ -707,3 +707,14 @@ print("/api/tasks/3".rpartition("/")[0])
 
 # 40 | Tanggal yang ditulis tahun-bulan-hari bisa dibandingkan sebagai teks.
 print("2026-12-31" < "2027-01-01", "31-12-2026" < "01-01-2027")
+
+# 41 | Teks diurutkan huruf demi huruf, jadi tanggal harus diubah dulu dengan to_datetime.
+print(sorted(["31/01/2026", "01/02/2026"])[0])
+
+# 41 | `rolling(2)` menyertakan hari itu sendiri. Hari pertama belum punya cukup data.
+import pandas as pd
+print(pd.Series([2, 4, 8]).rolling(2).mean().tolist())
+
+# 41 | `shift(1)` menggeser nilai ke bawah: setiap baris melihat nilai sebelumnya.
+import pandas as pd
+print(pd.Series([5, 6, 7]).shift(1).tolist())

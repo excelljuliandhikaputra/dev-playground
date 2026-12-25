@@ -1,15 +1,15 @@
-# Study Plan: Python 11-40 / Jadwal Belajar: Python 11-40
+# Study Plan: Python 11-41 / Jadwal Belajar: Python 11-41
 
-EN: A twenty-five-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A twenty-six-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 30 modul (6 di antaranya proyek), 25 tantangan mingguan, dan 5 ujian campuran, dalam dua bagian.
+- **Isi:** 31 modul (6 di antaranya proyek), 26 tantangan mingguan, dan 5 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-25 (Topik 23-35 dan 38-40):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, dan aplikasi web utuh, kira-kira 135 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 27 minggu; dengan 15 jam per minggu, dalam 14 minggu.
+- **Bagian 2, minggu 10-26 (Topik 23-35 dan 38-41):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, dan data waktu, kira-kira 143 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 28 minggu; dengan 15 jam per minggu, dalam 14 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
-- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai. Topik 29 juga hanya butuh Python biasa, tapi lebih seru setelah Topik 21. Topik 31 bagian aljabar linier (soal 1-6 dan 9) bisa dikerjakan segera setelah Topik 14, bersamaan dengan kuliah Aljabar Linier. Topik 34 (desain database) hanya butuh Topik 13, jadi cocok dikerjakan bersamaan dengan kuliah basis data. Topik 38 (struktur data) hanya butuh Topik 10 dan 24, dan Topik 39 (regex & otomasi) sudah bisa dikerjakan setelah Topik 12.
+- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai. Topik 29 juga hanya butuh Python biasa, tapi lebih seru setelah Topik 21. Topik 31 bagian aljabar linier (soal 1-6 dan 9) bisa dikerjakan segera setelah Topik 14, bersamaan dengan kuliah Aljabar Linier. Topik 34 (desain database) hanya butuh Topik 13, jadi cocok dikerjakan bersamaan dengan kuliah basis data. Topik 38 (struktur data) hanya butuh Topik 10 dan 24, dan Topik 39 (regex & otomasi) sudah bisa dikerjakan setelah Topik 12. Topik 41 (data waktu) bisa dikerjakan setelah Topik 20.
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
 - **Aturan utama:** jangan mengejar jadwal. Kalau satu minggu butuh dua minggu, geser saja semuanya.
 
@@ -408,6 +408,14 @@ Beberapa hari kemudian:
 
 - [ ] Checkpoint 5 (Topik 34-40, 90 menit)
 
+### Minggu 26: Topik 41, data waktu (±8 jam)
+
+- [ ] Sesi 1: `time_basics.py` bagian 1-4, soal 1-2
+- [ ] Sesi 2: `time_basics.py` bagian 5-7, soal 3-6
+- [ ] Sesi 3: `time_basics.py` bagian 8-9, soal 7-8
+- [ ] Sesi 4: `time_basics.py` bagian 10-12, soal 9-10, lalu jalankan dengan `--forecast`
+- [ ] Tantangan 26
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -441,6 +449,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 23 | `emergency_room.py`: antrean IGD. Menu: pasien baru (nama dan prioritas 1-5), panggil berikutnya, lihat jumlah yang menunggu. Pakai `heapq` | prioritas 1 selalu dipanggil dulu; dua pasien dengan prioritas sama dipanggil sesuai urutan datang (tips: simpan juga nomor urutnya di tuple); memanggil saat antrean kosong memberi pesan |
 | 24 | `find_text.py`: alat pencari. `python find_text.py FOLDER POLA` menampilkan nama file, nomor baris, dan barisnya untuk setiap file `.py` di folder itu, dengan `argparse`, `rglob`, dan `re.search` | `python find_text.py .. "def \w+_unsolved"` tidak crash; pola yang salah seperti `"("` memberi pesan yang jelas (`re.error`); file yang bukan UTF-8 dilewati |
 | 25 | Tambahkan satu kolom baru ke aplikasi tugasmu, misalnya prioritas atau catatan, di ketiga lapisan: database, API, dan halaman | tugas lama masih ada setelah perubahan; nilai yang salah ditolak API dengan status 400, juga kalau dikirim tanpa halaman |
+| 26 | `canteen_calendar.py`: kalahkan model di Topik 41 tanpa model. Libur semester di data kantin: 22 Desember 2025 sampai 8 Februari 2026, dan 29 Juni sampai 23 Agustus 2026. Ramal setiap hari dengan rata-rata 4 hari kuliah terakhir dengan nama hari yang sama; hari libur dan hari tutup tidak dihitung | rata-rata error di 112 hari terakhir lebih kecil dari `last_week` (12.4); hasil yang wajar sekitar 10. Kamu bisa menjelaskan kenapa rata-rata 4 minggu lebih baik dari 1 minggu |
 
 ## Git
 
@@ -470,7 +479,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F57` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F58` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
