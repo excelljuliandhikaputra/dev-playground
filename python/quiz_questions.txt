@@ -1004,3 +1004,18 @@ print(groups["A"])
 # 11 | `lower()` di kedua sisi membuat pencarian tidak peduli huruf besar.
 names = ["Ani", "BUDI"]
 print([name for name in names if name.lower() == "budi".lower()])
+
+# 48 | /29 menyisakan 32 - 29 = 3 bit untuk perangkat, jadi 8 alamat. Alamat pertama dan terakhir tidak bisa dipakai.
+print(2 ** (32 - 29) - 2)
+
+# 48 | Bagian terakhir setelah `split` adalah baris yang belum lengkap. Simpan untuk potongan berikutnya.
+*lines, rest = b"satu\ndu".split(b"\n")
+print(lines, rest)
+
+# 48 | Data yang sama selalu memberi hash yang sama. Satu huruf berbeda memberi hash yang berbeda.
+import hashlib
+a, b, c = (hashlib.sha256(text).hexdigest() for text in (b"kopi", b"kopi", b"kopj"))
+print(a == b, a == c)
+
+# 48 | `partition` memotong di tempat pertama. Kalau pemisahnya tidak ada, bagian keduanya kosong.
+print("Host: a:80".partition(": "), "Host".partition(": ")[1] == "")
