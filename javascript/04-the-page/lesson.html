@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavaScript 04 - The Page</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lesson.js"></script>
+  </head>
+  <body>
+    <h1>JavaScript 04: Halaman Web</h1>
+    <p>Buka <code>lesson.js</code> di VS Code di samping halaman ini. Setiap kotak di bawah dijalankan oleh bagian dengan nomor yang sama.</p>
+
+    <section id="s1">
+      <h2>1. Mencari elemen</h2>
+      <p class="note">Teks ini dari HTML.</p>
+    </section>
+
+    <section id="s2">
+      <h2>2. textContent, bukan innerHTML</h2>
+      <p class="safe"></p>
+    </section>
+
+    <section id="s3">
+      <h2>3. Membuat elemen</h2>
+      <ul class="names"></ul>
+    </section>
+
+    <section id="s4">
+      <h2>4. Class dan hidden</h2>
+      <p class="message">Nilainya terlalu besar.</p>
+      <p class="secret" hidden>Kamu tidak melihat ini.</p>
+    </section>
+
+    <section id="s5">
+      <h2>5. Event</h2>
+      <button type="button">Klik aku</button>
+      <output>0</output>
+    </section>
+
+    <section id="s6">
+      <h2>6. Form</h2>
+      <form>
+        <label>Nama <input name="name" required /></label>
+        <label>Nilai <input name="score" type="number" min="0" max="100" /></label>
+        <button>Simpan</button>
+      </form>
+      <p class="result"></p>
+    </section>
+
+    <section id="s7">
+      <h2>7. Satu listener untuk seluruh daftar</h2>
+      <ul class="tasks">
+        <li><button type="button">Selesai</button> Belajar DOM</li>
+        <li><button type="button">Selesai</button> Push ke GitHub</li>
+      </ul>
+      <button type="button" class="add">Tambah tugas</button>
+    </section>
+
+    <section id="s8">
+      <h2>8. Data dulu, halaman kemudian</h2>
+      <button type="button" class="less">-</button>
+      <button type="button" class="more">+</button>
+      <p class="stars"></p>
+    </section>
+
+    <section id="s9">
+      <h2>9. Menunggu server</h2>
+      <button type="button">Muat data</button>
+      <p class="status" role="status"></p>
+    </section>
+  </body>
+</html>

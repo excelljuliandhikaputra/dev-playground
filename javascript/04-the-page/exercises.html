@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavaScript 04 - Exercises</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>JavaScript 04: Latihan</h1>
+    <p>File: <code id="file"></code>. Simpan file-nya di VS Code, lalu muat ulang halaman ini dengan <kbd>F5</kbd>.</p>
+    <pre id="report" role="status"></pre>
+    <div id="stage" hidden></div>
+    <script type="module">
+      const solved = await fetch("page_exercises_solved.js");
+      const file = solved.ok ? "page_exercises_solved.js" : "page_exercises_unsolved.js";
+      document.querySelector("#file").textContent = file;
+      try {
+        await import(`./${file}`);
+      } catch (error) {
+        document.querySelector("#report").append(`${error.name}: ${error.message}\nTekan F12 dan buka Console untuk melihat nomor barisnya.\n`);
+        throw error;
+      }
+    </script>
+  </body>
+</html>

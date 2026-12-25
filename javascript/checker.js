@@ -26,7 +26,10 @@ async function settle(promise) {
   }
 }
 
+const isElement = (value) => typeof Element !== "undefined" && value instanceof Element;
+
 function show(value) {
+  if (isElement(value)) return `<${value.localName}>`;
   if (typeof value === "function") return "a function";
   if (typeof value === "number" || value === undefined) return String(value);
   if (value instanceof Error) return `${value.name}: ${value.message}`;
@@ -42,6 +45,7 @@ function kind(value) {
 /** Returns null if got is the same as expected, otherwise a short explanation. */
 function difference(expected, got) {
   if (got === undefined && expected !== undefined) return "your function returned undefined (did you forget `return`?)";
+  if (got instanceof Promise) return "this is still a Promise: an `await` is missing";
   if (kind(expected) !== kind(got)) return `expected ${show(expected)} (${kind(expected)}), got ${show(got)} (${kind(got)})`;
   if (kind(expected) === "array") {
     if (expected.length !== got.length) return `length: expected ${expected.length}, got ${got.length}`;
@@ -94,11 +98,18 @@ async function firstProblem(func, cases) {
   return null;
 }
 
+// In the terminal the report is printed, on a page it goes into the element with id="report".
+function printLine(line) {
+  const report = globalThis.document?.querySelector("#report");
+  if (report) report.append(`${line}\n`);
+  else console.log(line);
+}
+
 /**
  * exercises: a list of [function, cases, rules]. A case is [arguments, expected].
  * rules: { use: ["map"], avoid: ["for"] }
  */
-export async function check(title, exercises, print = console.log) {
+export async function check(title, exercises, print = printLine) {
   print("=".repeat(52) + `\n  ${title}\n` + "=".repeat(52));
   let score = 0;
   for (const [index, [func, cases, rules = {}]] of exercises.entries()) {
