@@ -294,3 +294,350 @@ print((real == guess).mean(), guess[real == 1].sum())
 # 21 | Precision: dari 4 yang ditandai, 3 benar. Recall: dari 6 yang harus ditemukan, 3 ditemukan.
 found, false_alarms, missed = 3, 1, 3
 print(found / (found + false_alarms), found / (found + missed))
+
+# 02 | `**` adalah pangkat, dan dihitung sebelum `*`.
+print(2 * 3 ** 2)
+
+# 02 | `b = a` membuat b bernilai 5. Setelah itu hanya `a` yang diisi ulang, jadi b tetap 5.
+a = 5
+b = a
+a = 10
+print(b)
+
+# 02 | Teks dan angka tidak bisa dijumlahkan. Pakai f-string atau `str()`.
+print("umur: " + 20)
+
+# 02 | Float disimpan dalam biner, jadi 0.1 + 0.2 tidak tepat 0.3. Bandingkan dengan `round` atau `math.isclose`.
+print(0.1 + 0.2 == 0.3)
+
+# 02 | `round` dengan angka kedua menentukan jumlah desimal.
+print(round(7.4567, 2))
+
+# 03 | `insert(1, ...)` menaruh elemen SEBELUM index 1.
+names = ["ani", "budi"]
+names.insert(1, "citra")
+print(names)
+
+# 03 | `pop()` membuang elemen terakhir dan mengembalikannya.
+marks = [70, 80, 90]
+last = marks.pop()
+print(last, len(marks))
+
+# 03 | `sorted` membuat list baru. List aslinya tetap.
+marks = [80, 60, 70]
+sorted(marks)
+print(marks)
+
+# 03 | `sort()` mengurutkan list itu sendiri dan mengembalikan None.
+marks = [80, 60, 70]
+marks = marks.sort()
+print(marks)
+
+# 03 | Tuple tidak bisa diubah.
+point = (3, 4)
+point[0] = 5
+print(point)
+
+# 03 | Key yang sama ditimpa, bukan ditambahkan.
+ages = {"ani": 19}
+ages["ani"] = 20
+print(ages)
+
+# 03 | `in` pada dict mencari di KEY, bukan di nilai.
+ages = {"ani": 19}
+print("ani" in ages, 19 in ages)
+
+# 03 | `[]` dengan key yang tidak ada membuat error. `get` tidak.
+ages = {"ani": 19}
+print(ages["budi"])
+
+# 03 | Slice boleh melewati batas list. Index tunggal tidak boleh.
+print([1, 2, 3][1:10])
+
+# 03 | `copy()` membuat list baru, jadi `a` tidak ikut berubah.
+a = [1, 2]
+b = a.copy()
+b.append(3)
+print(a, b)
+
+# 04 | `==` membandingkan. Teks "5" dan angka 5 tidak sama.
+print("5" == 5)
+
+# 04 | Dua `if` terpisah diperiksa keduanya. Dengan `elif`, hanya satu yang jalan.
+x = 10
+count = 0
+if x > 5:
+    count += 1
+if x > 8:
+    count += 1
+print(count)
+
+# 04 | Python membaca ini sebagai `(x == 1) or 2`. Angka 2 dianggap True, jadi hasilnya 2, bukan False.
+x = 5
+print(x == 1 or 2)
+
+# 04 | Perbandingan boleh dirangkai: artinya 60 <= 75 dan 75 < 80.
+print(60 <= 75 < 80)
+
+# 04 | `not` dihitung sebelum `and`.
+print(not True and False)
+
+# 05 | `range(3)` memberi 0, 1, 2. Jumlahnya 3, bukan 6.
+total = 0
+for i in range(3):
+    total += i
+print(total)
+
+# 05 | Loop dalam berputar penuh untuk setiap putaran loop luar: 2 x 3.
+count = 0
+for i in range(2):
+    for j in range(3):
+        count += 1
+print(count)
+
+# 05 | Kondisi `while` diperiksa sebelum setiap putaran. Saat n menjadi 1, loop-nya berhenti.
+n = 20
+steps = 0
+while n > 1:
+    n = n // 2
+    steps += 1
+print(steps)
+
+# 05 | Mengubah variabel loop tidak mengubah list-nya.
+marks = [70, 80]
+for mark in marks:
+    mark = mark + 5
+print(marks)
+
+# 05 | Loop pada dict memberi key-nya.
+for item in {"ani": 90}:
+    print(item)
+
+# 05 | `range(5, 0, -2)` turun: 5, 3, 1. Angka 0 tidak ikut.
+print(list(range(5, 0, -2)))
+
+# 06 | Beberapa nilai setelah `return` menjadi satu tuple.
+def limits(marks):
+    return min(marks), max(marks)
+
+print(limits([70, 90, 80]))
+
+# 06 | Fungsi ini lupa `return`, jadi hasilnya None. None * 2 adalah TypeError.
+def double(x):
+    str(x * 2)
+
+print(double(3) * 2)
+
+# 06 | Argumen dengan nama boleh ditulis dalam urutan apa pun.
+def divide(a, b):
+    return a / b
+
+print(divide(b=2, a=10))
+
+# 06 | List yang dikirim ke fungsi adalah list yang sama, bukan salinan.
+def add_bonus(marks):
+    marks.append(100)
+
+marks = [70]
+add_bonus(marks)
+print(marks)
+
+# 06 | Fungsi yang mengisi ulang variabel global butuh `global`. Tanpa itu, `total` di dalam dianggap variabel lokal yang belum ada isinya.
+total = 0
+
+def add():
+    total += 1
+
+add()
+print(total)
+
+# 07 | `find` memberi -1 kalau teksnya tidak ditemukan. Tidak error.
+print("python".find("z"))
+
+# 07 | `replace` mengganti SEMUA yang cocok.
+print("banana".replace("a", "o"))
+
+# 07 | `join` dipanggil pada pemisahnya, bukan pada list-nya.
+print("-".join(["2026", "12", "25"]))
+
+# 07 | `split(",")` tidak membuang isi yang kosong.
+print(len("a,,b".split(",")))
+
+# 07 | "Z" datang sebelum "a": huruf besar diurutkan lebih dulu.
+print(sorted(["ani", "Zaki", "budi"]))
+
+# 07 | `isdigit` hanya True kalau semua karakternya angka. Titik dan minus bukan angka.
+print("75".isdigit(), "7.5".isdigit(), "-5".isdigit())
+
+# 07 | Teks dibandingkan huruf demi huruf: "1" lebih kecil dari "9".
+print("100" < "90")
+
+# 08 | Setelah error, sisa blok `try` dilewati.
+result = "awal"
+try:
+    result = int("abc")
+    result = "tengah"
+except ValueError:
+    pass
+print(result)
+
+# 08 | `except ValueError` tidak menangkap TypeError. Error-nya tetap keluar.
+try:
+    len(5)
+except ValueError:
+    print("tertangkap")
+
+# 08 | `else` hanya jalan kalau `try` berhasil tanpa error.
+try:
+    number = int("5")
+except ValueError:
+    print("gagal")
+else:
+    print(number + 1)
+
+# 08 | `raise` membuat error sendiri, dan `except` yang cocok menangkapnya.
+def check(age):
+    if age < 0:
+        raise ValueError("umur negatif")
+    return age
+
+try:
+    check(-3)
+except ValueError as error:
+    print(error)
+
+# 09 | Loop pada file memberi baris demi baris, lengkap dengan `\n` di akhirnya. Buang dengan `strip()`. (`StringIO` di sini berperan sebagai file.)
+import io
+file = io.StringIO("satu\ndua\n")
+print([line for line in file])
+
+# 09 | Setelah `read()`, kamu sudah di akhir file. `read()` kedua memberi teks kosong.
+import io
+file = io.StringIO("halo")
+file.read()
+print(len(file.read()))
+
+# 10 | `ani.campus = ...` membuat atribut baru di objek ani saja. Budi tetap memakai atribut milik class.
+class Student:
+    campus = "UNAIR"
+
+    def __init__(self, name):
+        self.name = name
+
+ani, budi = Student("Ani"), Student("Budi")
+ani.campus = "ITS"
+print(ani.campus, budi.campus)
+
+# 10 | Lupa `self.` berarti hanya membuat variabel lokal, yang hilang setelah `__init__` selesai.
+class Student:
+    def __init__(self, name):
+        name = name
+
+print(Student("Ani").name)
+
+# 10 | Method butuh `()`. Dengan `()`, method-nya dijalankan.
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def up(self):
+        self.value += 1
+        return self.value
+
+counter = Counter()
+counter.up()
+print(counter.up())
+
+# 10 | `super().__init__` menjalankan `__init__` milik class induk.
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, major):
+        super().__init__(name)
+        self.major = major
+
+print(Student("Ani", "TI").name)
+
+# 11 | Bobot nilai dikalikan SKS, lalu dibagi total SKS: (4.0 * 3 + 3.0 * 1) / 4.
+points, credits = [4.0, 3.0], [3, 1]
+print(sum(p * c for p, c in zip(points, credits)) / sum(credits))
+
+# 11 | `strip()` membuang spasi. Nama yang hanya berisi spasi menjadi teks kosong, dan itu dianggap False.
+print(bool("   "), bool("   ".strip()))
+
+# 12 | Dict comprehension: key di kiri titik dua, nilai di kanan.
+print({name: len(name) for name in ["ani", "budi"]})
+
+# 12 | `zip` memasangkan elemen dengan posisi yang sama.
+print(dict(zip(["ani", "budi"], [90, 70])))
+
+# 12 | Selisih dua tanggal adalah timedelta. `.days` memberi angkanya.
+from datetime import date
+print((date(2027, 1, 1) - date(2026, 12, 25)).days)
+
+# 12 | JSON mengubah tuple menjadi list, dan key angka menjadi teks.
+import json
+print(json.loads(json.dumps({1: (2, 3)})))
+
+# 13 | NULL tidak sama dengan apa pun, juga tidak dengan NULL. Pakai IS NULL.
+import sqlite3
+conn = sqlite3.connect(":memory:")
+print(conn.execute("SELECT NULL = NULL, NULL IS NULL").fetchone())
+
+# 13 | Satu nilai pun harus berupa tuple: `("ani",)`. Tanpa koma, "ani" dianggap 3 nilai: a, n, i.
+import sqlite3
+conn = sqlite3.connect(":memory:")
+print(conn.execute("SELECT ?", ("ani")).fetchone())
+
+# 13 | Di SQLite, bilangan bulat dibagi bilangan bulat kehilangan desimalnya. Pakai 7 / 2.0.
+import sqlite3
+conn = sqlite3.connect(":memory:")
+print(conn.execute("SELECT 7 / 2, 7 / 2.0").fetchone())
+
+# 14 | Sebuah array hanya punya satu tipe. Satu float membuat seluruh array menjadi float.
+import numpy as np
+print(np.array([1, 2.5, 3]).dtype)
+
+# 14 | Slice dari array adalah pandangan ke array yang sama, bukan salinan seperti pada list.
+import numpy as np
+a = np.array([1, 2, 3])
+b = a[:2]
+b[0] = 9
+print(a)
+
+# 15 | `iloc` memakai posisi, `loc` memakai label.
+import pandas as pd
+s = pd.Series([10, 20, 30], index=[2, 1, 0])
+print(s.iloc[0], s.loc[0])
+
+# 36 | f"{x=}" mencetak nama dan nilainya. Tanda kutip menunjukkan bahwa ini teks.
+mark = "80"
+print(f"{mark=}")
+
+# 36 | Menghapus elemen selama loop membuat tetangganya terlompati.
+numbers = [2, 4, 6]
+for number in numbers:
+    numbers.remove(number)
+print(numbers)
+
+# 36 | List default hanya dibuat sekali, dan dipakai bersama oleh semua pemanggilan.
+def add(item, items=[]):
+    items.append(item)
+    return items
+
+add("a")
+print(add("b"))
+
+# 36 | `[[0] * 2] * 2` berisi dua kali baris yang SAMA.
+table = [[0] * 2] * 2
+table[0][0] = 1
+print(table)
+
+# 36 | `return` di dalam loop mengakhiri fungsi di putaran pertama.
+def all_positive(numbers):
+    for number in numbers:
+        return number > 0
+
+print(all_positive([5, -3]))
