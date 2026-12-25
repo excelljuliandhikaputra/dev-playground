@@ -800,3 +800,14 @@ for coin in (10, 7, 1):
     count += amount // coin
     amount %= coin
 print(count)
+
+# 46 | Dari 1000 file: 9 virus yang berbunyi, 99 file bersih yang juga berbunyi. Kebanyakan alarm palsu.
+real, wrong = 1000 * 0.01 * 0.9, 1000 * 0.99 * 0.1
+print(round(real / (real + wrong), 2))
+
+# 46 | Set membuang yang kembar, jadi lebih pendek kalau ada hari yang sama.
+days = [12, 300, 12, 45]
+print(len(set(days)) < len(days))
+
+# 46 | Error mengecil dengan akar n: data 4 kali lebih banyak, error separuh.
+print((1 / 100) ** 0.5 / (1 / 400) ** 0.5)

@@ -1,15 +1,15 @@
-# Study Plan: Python 11-45 / Jadwal Belajar: Python 11-45
+# Study Plan: Python 11-46 / Jadwal Belajar: Python 11-46
 
-EN: A thirty-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A thirty-one-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 35 modul (6 di antaranya proyek), 30 tantangan mingguan, dan 5 ujian campuran, dalam dua bagian.
+- **Isi:** 36 modul (6 di antaranya proyek), 31 tantangan mingguan, dan 5 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-30 (Topik 23-35 dan 38-45):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, dan pola algoritma, kira-kira 181 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 33 minggu; dengan 15 jam per minggu, dalam 17 minggu.
+- **Bagian 2, minggu 10-31 (Topik 23-35 dan 38-46):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, dan peluang dan pengujian, kira-kira 190 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 35 minggu; dengan 15 jam per minggu, dalam 17 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
-- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai. Topik 29 juga hanya butuh Python biasa, tapi lebih seru setelah Topik 21. Topik 31 bagian aljabar linier (soal 1-6 dan 9) bisa dikerjakan segera setelah Topik 14, bersamaan dengan kuliah Aljabar Linier. Topik 34 (desain database) hanya butuh Topik 13, jadi cocok dikerjakan bersamaan dengan kuliah basis data. Topik 38 (struktur data) hanya butuh Topik 10 dan 24, dan Topik 39 (regex & otomasi) sudah bisa dikerjakan setelah Topik 12. Topik 41 (data waktu) bisa dikerjakan setelah Topik 20. Topik 42 (sistem rekomendasi) bisa dikerjakan setelah Topik 19. Topik 43 (Python tingkat lanjut) hanya butuh Topik 10 dan 12, jadi cocok dikerjakan bersamaan dengan kuliah OOP. Topik 44 (autograd) adalah langkah terakhir sebelum PyTorch, dan butuh Topik 27, 31, dan 43. Topik 45 (pola algoritma) hanya butuh Topik 24, dan paling berguna sebulan sebelum kamu melamar magang.
+- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai. Topik 29 juga hanya butuh Python biasa, tapi lebih seru setelah Topik 21. Topik 31 bagian aljabar linier (soal 1-6 dan 9) bisa dikerjakan segera setelah Topik 14, bersamaan dengan kuliah Aljabar Linier. Topik 34 (desain database) hanya butuh Topik 13, jadi cocok dikerjakan bersamaan dengan kuliah basis data. Topik 38 (struktur data) hanya butuh Topik 10 dan 24, dan Topik 39 (regex & otomasi) sudah bisa dikerjakan setelah Topik 12. Topik 41 (data waktu) bisa dikerjakan setelah Topik 20. Topik 42 (sistem rekomendasi) bisa dikerjakan setelah Topik 19. Topik 43 (Python tingkat lanjut) hanya butuh Topik 10 dan 12, jadi cocok dikerjakan bersamaan dengan kuliah OOP. Topik 44 (autograd) adalah langkah terakhir sebelum PyTorch, dan butuh Topik 27, 31, dan 43. Topik 45 (pola algoritma) hanya butuh Topik 24, dan paling berguna sebulan sebelum kamu melamar magang. Topik 46 (peluang dan pengujian) hanya butuh Topik 14 dan 17, jadi cocok dikerjakan bersama kuliah statistika.
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
 - **Aturan utama:** jangan mengejar jadwal. Kalau satu minggu butuh dua minggu, geser saja semuanya.
 
@@ -452,6 +452,14 @@ Beberapa hari kemudian:
 - [ ] Sesi 6: soal 9-10
 - [ ] Tantangan 30
 
+### Minggu 31: Topik 46, peluang dan pengujian (±9 jam)
+
+- [ ] Sesi 1: `chance_basics.py` bagian 1-4, soal 1-3
+- [ ] Sesi 2: `chance_basics.py` bagian 5-6, soal 4-5
+- [ ] Sesi 3: `chance_basics.py` bagian 7-8, soal 6-8
+- [ ] Sesi 4: `chance_basics.py` bagian 9-11, soal 9-10, lalu jalankan dengan `--race`
+- [ ] Tantangan 31
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -490,6 +498,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 28 | `mini_learn.py`: library machine learning milikmu sendiri. Class abstrak `Model`, lalu `NearestModel` (jawaban dari baris training yang paling dekat) dan sebuah scaler dengan `fit` dan `transform`, digabung dengan `Pipeline` buatanmu | `NearestModel().fit(X, y).predict(X)` memberi tepat `y` kalau semua baris berbeda; class turunan `Model` tanpa `predict` tidak bisa dibuat objeknya; mengganti model di `Pipeline` hanya mengubah satu baris |
 | 29 | `more_steps.py`: tambahkan dua operasi baru ke autograd Topik 44, yaitu `tanh` dan `exp` (dengan `math`), lalu latih network dengan `tanh` sebagai ganti `relu` pada data cincin | slope kedua operasi sama dengan hasil `slope(...)` di 5 angka berbeda, sampai 4 desimal; kamu mencatat loss akhir `relu` dan `tanh` dengan seed yang sama |
 | 30 | `did_you_mean.py`: pemeriksa ejaan. Program membaca sebuah file teks, membandingkan setiap kata dengan daftar kata buatanmu (minimal 50 kata), dan untuk kata yang tidak dikenal menampilkan maksimal 3 kata terdekat menurut `edit_distance` | kata yang benar tidak pernah dilaporkan; `baksoo` memberi saran `bakso`; kata yang jauh dari semua kata (jarak lebih dari 2) tidak diberi saran |
+| 31 | `is_it_better.py`: bandingkan dua model dari Topik 21 pada data test yang sama. Hitung bootstrap interval 95% untuk SELISIH akurasinya (setiap kali ambil baris test yang sama untuk kedua model), lalu tulis satu kalimat kesimpulan | kalau kedua modelnya sama persis, intervalnya tepat 0 sampai 0; kesimpulanmu menyebut apakah 0 ada di dalam interval |
 
 ## Git
 
@@ -519,7 +528,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F62` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F63` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
