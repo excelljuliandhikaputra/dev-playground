@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F50-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F51-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -108,6 +108,7 @@ Prepared for later: this track leads to web pages for my own models.
 |:-:|-------|--------------|:------:|
 | 01 | [JavaScript for Python People](javascript/01-javascript-for-python-people) | `const`, `===`, template literals, `??`, `throw` | 📘 |
 | 02 | [Arrays & Objects](javascript/02-arrays-and-objects) | `map`, `filter`, `toSorted`, spread, `?.`, JSON | 📘 |
+| 03 | [Waiting for Data: async & fetch](javascript/03-async-and-fetch) | promises, `await`, `fetch`, timeouts, race conditions | 📘 |
 
 ---
 

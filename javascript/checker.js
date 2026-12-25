@@ -6,6 +6,26 @@ export function throws(text) {
   return { throwsText: text };
 }
 
+/** Checks something about the result: step(result) must give the expected value. */
+export function using(description, step, value) {
+  return { description, step, value };
+}
+
+const LIMIT = 5000;
+
+/** Waits for a promise, but not forever. */
+async function settle(promise) {
+  let timer;
+  const late = new Promise((resolve, reject) => {
+    timer = setTimeout(() => reject(new Error("still not finished after 5 seconds. Does every promise get its resolve?")), LIMIT);
+  });
+  try {
+    return await Promise.race([promise, late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function show(value) {
   if (typeof value === "function") return "a function";
   if (typeof value === "number" || value === undefined) return String(value);
@@ -54,11 +74,13 @@ function isTodo(func) {
 }
 
 async function firstProblem(func, cases) {
-  for (const [args, expected] of cases) {
-    const label = `${func.name}(${args.map(show).join(", ")})`;
+  for (const [args, wanted] of cases) {
+    const label = `${func.name}(${args.map(show).join(", ")})${wanted?.step ? `, ${wanted.description}` : ""}`;
+    const expected = wanted?.step ? wanted.value : wanted;
     const before = show(args.map((arg) => (typeof arg === "function" ? null : arg)));
     try {
-      const got = await func(...args);
+      let got = await settle(func(...args));
+      if (wanted?.step) got = await settle(wanted.step(got));
       if (expected?.throwsText !== undefined) return [label, `expected an Error with "${expected.throwsText}", but got ${show(got)}`];
       const problem = difference(expected, got);
       if (problem) return [label, problem];
