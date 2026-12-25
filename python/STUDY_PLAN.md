@@ -1,11 +1,14 @@
-# Study Plan: Python 11-22 / Jadwal Belajar: Python 11-22
+# Study Plan: Python 11-28 / Jadwal Belajar: Python 11-28
 
-EN: A nine-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A fifteen-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 12 modul (3 di antaranya proyek) dan 9 tantangan mingguan.
-- **Waktu:** kira-kira 70 jam. Itu perkiraan, bukan target. Dengan 7-8 jam per minggu selesai dalam 9 minggu; dengan 15 jam per minggu selesai dalam 5 minggu.
+- **Isi:** 18 modul (4 di antaranya proyek) dan 15 tantangan mingguan, dalam dua bagian.
+- **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
+- **Bagian 2, minggu 10-15 (Topik 23-28):** testing, algoritma, clustering, teks, neural network, dan gambar, kira-kira 47 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam 15 minggu; dengan 15 jam per minggu, dalam 8 minggu.
+- **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Topik 23 dan 24 hanya butuh Python biasa, jadi boleh dikerjakan kapan saja setelah Topik 12, misalnya saat kuliah struktur data dimulai.
 - **Aturan utama:** jangan mengejar jadwal. Kalau satu minggu butuh dua minggu, geser saja semuanya.
 
 ## Persiapan (sekali di setiap komputer)
@@ -39,7 +42,7 @@ Python 3.12 atau lebih baru disarankan. Selalu pakai perintah `python`, bukan `p
 
    Lakukan ini sekali saja. Kalau diulang, jawabanmu tertimpa file kosong.
 3. **Jalankan checker** setelah setiap soal, jangan menunggu semuanya selesai.
-4. **Boleh lanjut** ke modul berikutnya kalau skormu minimal 8/10. Soal 9 dan 10 adalah tantangan: coba dulu, dan kalau belum bisa, kembali lagi minggu depan. Untuk proyek (11, 18, 22), selesaikan semua check.
+4. **Boleh lanjut** ke modul berikutnya kalau skormu minimal 8/10. Soal 9 dan 10 adalah tantangan: coba dulu, dan kalau belum bisa, kembali lagi minggu depan. Untuk proyek (11, 18, 22, 28), selesaikan semua check.
 5. **Push** ke GitHub (lihat bagian Git di bawah).
 
 ## Kalau buntu
@@ -134,6 +137,56 @@ Satu sesi kira-kira 1-2 jam. Centang dengan mengganti `[ ]` menjadi `[x]`.
 - [ ] Sesi 4: kerjakan ulang semua soal yang dulu kamu tandai
 - [ ] Tantangan 9
 
+Bagian 1 selesai. Ambil istirahat beberapa hari sebelum mulai Bagian 2.
+
+### Minggu 10: Topik 23 dan awal Topik 24 (±8 jam)
+
+- [ ] Sesi 1: `testing_basics.py` bagian 1-6, soal 1-4
+- [ ] Sesi 2: `testing_basics.py` bagian 7-11, soal 5-8
+- [ ] Sesi 3: soal 9-10
+- [ ] Sesi 4: `algorithms_basics.py` bagian 1-5, soal 1-3
+- [ ] Tantangan 10
+
+### Minggu 11: Topik 24 (±7 jam)
+
+- [ ] Sesi 1: `algorithms_basics.py` bagian 6-8, soal 4-6
+- [ ] Sesi 2: soal 7-8
+- [ ] Sesi 3: `algorithms_basics.py` bagian 9-11, soal 9
+- [ ] Sesi 4: soal 10
+- [ ] Tantangan 11
+
+### Minggu 12: Topik 25 (±7 jam)
+
+- [ ] Sesi 1: `clustering_basics.py` bagian 1-3, soal 1-3
+- [ ] Sesi 2: `clustering_basics.py` bagian 4-7, soal 4-7
+- [ ] Sesi 3: `clustering_basics.py` bagian 8-10, soal 8-10
+- [ ] Tantangan 12
+
+### Minggu 13: Topik 26 (±7 jam)
+
+- [ ] Sesi 1: `text_basics.py` bagian 1-5, soal 1-5
+- [ ] Sesi 2: `text_basics.py` bagian 6-9, soal 6-8
+- [ ] Sesi 3: `text_basics.py` bagian 10-12, soal 9-10
+- [ ] Tantangan 13
+
+### Minggu 14: Topik 27 (±9 jam)
+
+- [ ] Sesi 1: ulangi soal 5-7 dari Topik 19 tanpa melihat jawaban lama
+- [ ] Sesi 2: `neural_network_basics.py` bagian 1-6, soal 1-5
+- [ ] Sesi 3: `neural_network_basics.py` bagian 7-8, soal 6. Ini soal tersulit, jadi pakai satu sesi penuh
+- [ ] Sesi 4: `neural_network_basics.py` bagian 9-11, soal 7-8
+- [ ] Sesi 5: soal 9-10
+- [ ] Tantangan 14
+
+### Minggu 15: Topik 28, proyek pengenal angka (±9 jam)
+
+- [ ] Sesi 1: `images_basics.py`, check 1-3
+- [ ] Sesi 2: check 4-7
+- [ ] Sesi 3: check 8-10, menu 1, 2, dan 3
+- [ ] Sesi 4: check 11, menu 4, lalu gambar minimal lima angka sendiri
+- [ ] Sesi 5: daftar cek sendiri, lalu ulangi soal yang dulu kamu tandai
+- [ ] Tantangan 15
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -151,6 +204,12 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 7 | `line_fit.py`: buat 50 titik di sekitar garis `y = 3x + 5` dengan sedikit noise. Cari `w` dan `b` dengan gradient descent buatanmu, lalu dengan `LinearRegression` | kedua cara memberi hasil hampir sama, dekat 3 dan 5 |
 | 8 | `cancer.py`: data medis sungguhan. `from sklearn.datasets import load_breast_cancer`, lalu `data = load_breast_cancer(as_frame=True)`; tabelnya di `data.data`, labelnya di `data.target` | recall untuk tumor ganas di atas 0.9 pada data test. Hati-hati: di data ini `0` = ganas, jadi balik dulu labelnya |
 | 9 | `REPORT.md` untuk proyek akhir: masalah, data, cara, hasil, batasan, dan satu grafik | orang yang tidak bisa Python paham isinya dalam 2 menit |
+| 10 | `test_canteen.py`: test dengan `unittest` untuk kasir dari Tantangan 1. Pindahkan dulu perhitungan diskonnya ke satu fungsi | ada test untuk total 49999, 50000, dan 0; kalau `>=` kamu ubah menjadi `>`, minimal satu test gagal |
+| 11 | `friends.py`: jaringan pertemanan di dict (nama -> list teman). Cari berapa langkah dari satu orang ke orang lain dengan BFS | diri sendiri = 0, teman langsung = 1, orang yang tidak terhubung memberi pesan, bukan crash |
+| 12 | `wine.py`: `from sklearn.datasets import load_wine`, lalu `data = load_wine(as_frame=True)`. Kelompokkan `data.data` menjadi 3 cluster, dengan dan tanpa skala. Bandingkan dengan jenis aslinya memakai `pd.crosstab(labels, data.target)` | jumlahkan angka terbesar di setiap baris tabelnya: sekitar 125 dari 178 tanpa skala, dan lebih dari 165 dengan skala |
+| 13 | `find_topic.py`: mesin pencari untuk repo ini. Baca semua file dengan `Path("..").glob("*/README.md")` dan `read_text(encoding="utf-8")`, lalu tampilkan 3 topik teratas untuk sebuah pertanyaan | `confusion matrix` memberi Topik 21 di urutan pertama, `learning rate` memberi Topik 19 |
+| 14 | `moons.py`: `from sklearn.datasets import make_moons`, lalu `X, y = make_moons(n_samples=400, noise=0.2, random_state=0)`. Latih `LogisticRegression` dan network buatanmu dari Topik 27 (16 neuron, rate 0.5, 3000 epoch) | pada data test, network-mu minimal sebagus model logistik, dan biasanya lebih baik (sekitar 0.97 dibanding 0.93) |
+| 15 | Presentasi 3 menit tentang pengenal angkamu, direkam dengan HP. Tunjukkan program yang membaca gambarmu sendiri, dan satu gambar yang salah dibaca | kamu bisa menjelaskan kenapa ia salah, tanpa membaca catatan |
 
 ## Git
 
@@ -180,7 +239,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F33` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F39` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
@@ -207,11 +266,16 @@ Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris
 | `ValueError: Input X contains NaN` | ada data kosong: isi dulu, atau pakai `SimpleImputer` |
 | `ValueError: Expected 2D array, got 1D array` | pakai `df[["kolom"]]`, bukan `df["kolom"]` |
 | `NotFittedError` | kamu memanggil `predict` sebelum `fit` |
+| `RecursionError: maximum recursion depth exceeded` | base case tidak ada, atau masalahnya tidak mengecil |
+| `ValueError: matmul: ... mismatch in its core dimension` | bentuk di kiri dan kanan `@` tidak cocok: cetak `.shape` keduanya |
+| `RuntimeWarning: divide by zero encountered in log` | ada peluang tepat 0 atau 1: pakai `np.clip` |
+| `ConvergenceWarning` | bukan error: model berhenti sebelum selesai. Skalakan fiturnya, atau naikkan `max_iter` |
+| program tidak berhenti | loop `while` tidak pernah selesai: tekan `Ctrl + C`, lalu cetak variabel yang harusnya berubah |
 
-## Setelah Topik 22
+## Setelah Topik 28
 
-Kamu sudah bisa menyiapkan data, melatih dan menilai model klasik, serta membuat program di sekitarnya. Langkah yang masuk akal setelah ini, pilih satu:
+Kamu sudah bisa menyiapkan data, melatih dan menilai model untuk tabel, teks, dan gambar kecil, menguji kodemu, dan kamu tahu apa yang terjadi di dalam neural network. Langkah yang masuk akal setelah ini, pilih satu:
 
 1. **Proyek sendiri** dengan data yang kamu minati, dari pertanyaan sampai laporan. Ini yang paling berharga untuk portofolio.
-2. **Deep learning** dengan PyTorch. Topik 19 adalah fondasinya.
+2. **Deep learning** dengan PyTorch. Topik 19 dan 27 adalah fondasinya: PyTorch menghitung backward pass untukmu.
 3. **Aplikasi web** untuk menampilkan modelmu.

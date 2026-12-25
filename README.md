@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F33-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F39-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -22,7 +22,7 @@ Hi! I'm **Excell**, a first-year **D4 Informatics Engineering** student at **Uni
 My course uses both **Python** and **Java**, so I practice the fundamentals of both here,
 one topic at a time, until they stick.
 
-Each topic has three parts (topics 14-22 also need `python -m pip install numpy pandas matplotlib scikit-learn`):
+Each topic has three parts (topics 14-28 also need `python -m pip install numpy pandas matplotlib scikit-learn`):
 
 | Part | What it is |
 |------|------------|
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22 also need `python -m pip install numpy 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-22 also have a `HINTS.md` with graded hints, and a week-by-week [study plan](python/STUDY_PLAN.md).
+Python topics 11-28 also have a `HINTS.md` with graded hints, and a week-by-week [study plan](python/STUDY_PLAN.md).
 
 > [!NOTE]
 > All explanations and comments are written in **English 🇬🇧 and Indonesian 🇮🇩**. The code itself is always in English.
@@ -67,6 +67,12 @@ Python topics 11-22 also have a `HINTS.md` with graded hints, and a week-by-week
 | 20 | [Machine Learning: Regression](python/20-ml-regression) | train/test split, MAE, R², overfitting, pipelines | 📘 |
 | 21 | [Machine Learning: Classification](python/21-ml-classification) | logistic regression, precision, recall, threshold | 📘 |
 | 22 | [Final Project: Student Risk Predictor](python/22-ml-project) | a complete ML program, from CSV to saved model | 📘 |
+| 23 | [Testing & Clean Code](python/23-testing-and-clean-code) | edge cases, `unittest`, constants, refactoring | 📘 |
+| 24 | [Algorithms & Data Structures](python/24-algorithms) | binary search, stack, queue, recursion, merge sort, BFS | 📘 |
+| 25 | [Clustering & PCA](python/25-clustering-and-pca) | k-means from scratch, silhouette, customer groups | 📘 |
+| 26 | [Text Classification](python/26-text-classification) | bag of words, TF-IDF, a spam filter, a search engine | 📘 |
+| 27 | [Neural Network from Scratch](python/27-neural-network) | forward pass, backpropagation, training with NumPy | 📘 |
+| 28 | [Final Project: Digit Recognizer](python/28-digit-recognizer) | real handwritten digits, data augmentation | 📘 |
 
 ### ☕ Java
 
@@ -167,6 +173,8 @@ Java topic 07 onward, each exercise file has a built-in checker that prints `[TO
 - [ ] Python for data & AI: intermediate Python, SQL, NumPy, pandas (topics 12-15)
 - [ ] Data analysis: Matplotlib, statistics, and a full analysis project (topics 16-18)
 - [ ] Machine learning: gradient descent, regression, classification, final project (topics 19-22)
+- [ ] Better code: testing, algorithms, and data structures (topics 23-24)
+- [ ] More AI: clustering, text, a neural network from scratch, and a digit recognizer (topics 25-28)
 - [x] Java fundamentals: output → strings (topics 01-08)
 - [ ] Java: OOP and the Student Grade Manager project (topics 09-11)
 - [ ] Next language: JavaScript → TypeScript, to build web interfaces for my AI projects
