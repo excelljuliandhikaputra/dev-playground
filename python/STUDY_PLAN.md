@@ -1,13 +1,13 @@
-# Study Plan: Python 11-48 / Jadwal Belajar: Python 11-48
+# Study Plan: Python 11-49 / Jadwal Belajar: Python 11-49
 
-EN: A thirty-three-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A thirty-four-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 38 modul (6 di antaranya proyek), 33 tantangan mingguan, dan 7 ujian campuran, dalam dua bagian.
+- **Isi:** 39 modul (6 di antaranya proyek), 34 tantangan mingguan, dan 7 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-33 (Topik 23-35 dan 38-48):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, dan jaringan dan keamanan, kira-kira 207 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 37 minggu; dengan 15 jam per minggu, dalam 18 minggu.
+- **Bagian 2, minggu 10-34 (Topik 23-35 dan 38-49):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, dan banyak hal sekaligus, kira-kira 217 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 38 minggu; dengan 15 jam per minggu, dalam 19 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
@@ -77,6 +77,7 @@ Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu
 | Proyek untuk portofolio | 18, 22, 28, 33, 40 | topik-topik sebelum nomor itu di jadwal |
 | Kuliah arsitektur komputer atau sistem operasi | 47 | 12 (soal 10: juga 38) |
 | Kuliah jaringan komputer atau keamanan | 48 | 29 dan 47 (soal 1-4: hanya 47) |
+| Kuliah sistem operasi | 49 (soal 1, 2, 4, 8), 47 | 24, 38, dan 43 |
 
 Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
@@ -502,6 +503,15 @@ Beberapa hari kemudian:
 - [ ] Sesi 4: `network_basics.py` bagian 10-12, soal 9-10, lalu jalankan dengan `--live`
 - [ ] Tantangan 33
 
+### Minggu 34: Topik 49, banyak hal sekaligus (±10 jam)
+
+- [ ] Sesi 1: `concurrency_basics.py` bagian 1-3, soal 1-3
+- [ ] Sesi 2: `concurrency_basics.py` bagian 4-7, soal 4-5
+- [ ] Sesi 3: `concurrency_basics.py` bagian 8-9, soal 6-7
+- [ ] Sesi 4: `concurrency_basics.py` bagian 6 dan 10-11, soal 8 dan 10
+- [ ] Sesi 5: soal 9, lalu jalankan dengan `--race`
+- [ ] Tantangan 34
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -543,6 +553,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 31 | `is_it_better.py`: bandingkan dua model dari Topik 21 pada data test yang sama. Hitung bootstrap interval 95% untuk SELISIH akurasinya (setiap kali ambil baris test yang sama untuk kedua model), lalu tulis satu kalimat kesimpulan | kalau kedua modelnya sama persis, intervalnya tepat 0 sampai 0; kesimpulanmu menyebut apakah 0 ada di dalam interval |
 | 32 | `what_is_it.py`: baca 8 byte pertama setiap file di folder Downloads (hanya membaca!), lalu tebak jenisnya dari byte itu, bukan dari namanya: PNG, JPG, PDF, ZIP, atau tidak dikenal | file .docx dikenali sebagai ZIP, dan PNG yang salinannya kamu ganti nama menjadi .txt tetap dikenali sebagai PNG |
 | 33 | `chat.py`: server dan client chat di PC-mu sendiri (`127.0.0.1`). Kedua sisi memakai `LineReader`, dan nama yang sudah dipakai ditolak | pesan berisi "é" yang dikirim byte demi byte tetap tiba utuh, dan server tidak berhenti saat sebuah client tiba-tiba ditutup |
+| 34 | `chat_many.py`: ubah server chat dari Tantangan 33 supaya melayani 5 client sekaligus, satu thread per client, dengan lock untuk daftar bersama | 5 client yang mengirim 100 pesan bersamaan: semua 500 pesan tercatat, tidak ada yang hilang atau dobel |
 
 ## Git
 
@@ -572,7 +583,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F65` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F66` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|

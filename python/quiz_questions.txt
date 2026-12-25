@@ -1019,3 +1019,42 @@ print(a == b, a == c)
 
 # 48 | `partition` memotong di tempat pertama. Kalau pemisahnya tidak ada, bagian keduanya kosong.
 print("Host: a:80".partition(": "), "Host".partition(": ")[1] == "")
+
+# 49 | Round robin: a berjalan 2, b berjalan 1 (selesai pada waktu 3), lalu a lagi.
+from collections import deque
+line, clock = deque([("a", 3), ("b", 1)]), 0
+while line:
+    name, needs = line.popleft()
+    clock += min(needs, 2)
+    if needs > 2:
+        line.append((name, needs - 2))
+    elif name == "b":
+        print(clock)
+
+# 49 | Fungsi async yang dipanggil tanpa `await` belum berjalan. Kamu hanya mendapat sebuah coroutine.
+async def tea():
+    return "teh"
+
+cup = tea()
+print(type(cup).__name__)
+cup.close()
+
+# 49 | `gather` memberi hasil sesuai urutan panggilannya, bukan urutan selesainya.
+import asyncio
+
+async def wait(name, seconds):
+    await asyncio.sleep(seconds)
+    return name
+
+async def main():
+    return await asyncio.gather(wait("lambat", 0.05), wait("cepat", 0))
+
+print(asyncio.run(main()))
+
+# 49 | `join()` menunggu sampai thread-nya selesai, jadi list-nya pasti sudah terisi.
+import threading
+done = []
+thread = threading.Thread(target=done.append, args=("beres",))
+thread.start()
+thread.join()
+print(done)

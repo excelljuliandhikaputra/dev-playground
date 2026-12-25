@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F65-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F66-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-48 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-49 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and seven mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -94,6 +94,7 @@ and seven mixed [checkpoint exams](python/checkpoints).
 | 46 | [Chance and Tests](python/46-chance-and-tests) | Bayes, simulation, bootstrap, p-value, A/B tests, peeking, Thompson sampling | 📘 |
 | 47 | [Bits and Bytes](python/47-bits-and-bytes) | binary, hex, bit operators, two's complement, floats, UTF-8, file formats, compression | 📘 |
 | 48 | [Networks and Security](python/48-networks-and-security) | IP addresses, subnets, routes, sockets, HTTP by hand, password hashing, signed tickets, rate limits | 📘 |
+| 49 | [Many Things at Once](python/49-many-things-at-once) | scheduling, threads, race conditions, locks, queues, deadlock, asyncio | 📘 |
 
 ### ☕ Java
 
