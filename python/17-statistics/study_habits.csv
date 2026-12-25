@@ -1,0 +1,121 @@
+student_id,program,study_hours,sleep_hours,attendance,assignments_done,commute_minutes,final_score
+1001,Data Science,13.8,7.0,85,9,35,78.3
+1002,Informatics,6.5,7.7,62,9,27,60.9
+1003,Informatics,11.5,6.0,74,7,36,72.5
+1004,Informatics,14.9,5.7,100,8,15,90.5
+1005,Data Science,6.4,9.1,100,8,60,72.5
+1006,Informatics,14.5,5.6,85,6,40,67.3
+1007,Information Systems,12.4,8.2,85,8,38,84.9
+1008,Information Systems,5.5,6.0,71,10,49,52.1
+1009,Informatics,3.3,7.0,64,6,83,39.7
+1010,Information Systems,3.6,6.2,86,7,56,60.7
+1011,Informatics,6.3,6.9,93,5,17,58.3
+1012,Data Science,12.4,6.9,88,8,33,77.0
+1013,Informatics,12.1,5.5,89,8,12,61.6
+1014,Data Science,16.5,6.6,76,8,47,74.7
+1015,Information Systems,21.2,7.8,100,9,23,86.7
+1016,Information Systems,8.8,5.9,84,7,63,60.2
+1017,Data Science,1.8,4.3,69,6,22,51.6
+1018,Informatics,4.3,7.0,91,9,23,67.2
+1019,Informatics,1.9,5.8,66,8,23,55.1
+1020,Informatics,7.9,7.1,68,8,27,68.7
+1021,Information Systems,8.6,6.3,82,10,17,69.9
+1022,Informatics,16.7,5.9,73,8,39,69.6
+1023,Data Science,4.2,6.4,65,7,22,47.4
+1024,Informatics,9.9,7.1,89,9,81,74.6
+1025,Informatics,9.9,7.1,83,10,34,62.9
+1026,Informatics,10.4,5.3,76,7,16,71.2
+1027,Information Systems,8.4,5.2,88,7,42,71.2
+1028,Informatics,20.5,5.3,89,8,39,90.9
+1029,Data Science,10.2,8.0,91,6,21,76.1
+1030,Data Science,11.2,6.9,92,5,22,83.7
+1031,Informatics,14.2,5.7,94,9,14,75.7
+1032,Information Systems,12.0,6.4,70,9,64,72.5
+1033,Data Science,19.0,8.1,97,9,18,94.0
+1034,Information Systems,5.6,5.4,79,8,28,53.8
+1035,Informatics,10.1,6.2,87,7,54,62.1
+1036,Information Systems,8.7,7.5,81,8,16,65.2
+1037,Information Systems,10.6,7.5,91,8,14,67.5
+1038,Information Systems,15.0,7.4,83,7,46,70.1
+1039,Information Systems,8.3,5.7,74,8,37,50.0
+1040,Data Science,2.1,6.7,83,5,70,53.4
+1041,Informatics,11.3,4.0,78,7,46,67.4
+1042,Informatics,6.3,6.3,65,6,36,56.0
+1043,Data Science,13.8,6.0,81,9,34,74.9
+1044,Data Science,12.0,6.0,79,6,52,72.3
+1045,Data Science,20.4,8.0,83,9,35,87.3
+1046,Informatics,13.4,6.4,81,5,32,76.0
+1047,Information Systems,7.3,6.4,71,7,31,56.8
+1048,Informatics,12.6,7.4,74,9,61,67.2
+1049,Informatics,15.8,8.6,100,8,16,85.7
+1050,Information Systems,11.4,5.7,71,6,15,50.0
+1051,Information Systems,10.8,7.5,85,6,22,67.3
+1052,Data Science,9.8,6.3,83,8,80,70.1
+1053,Information Systems,9.1,5.0,72,7,57,66.2
+1054,Information Systems,6.9,6.0,72,6,43,53.1
+1055,Data Science,16.4,7.0,72,5,80,65.6
+1056,Informatics,12.8,6.4,67,5,21,72.8
+1057,Informatics,4.6,6.2,97,6,26,65.3
+1058,Data Science,15.8,6.7,71,6,46,82.2
+1059,Informatics,11.1,6.4,70,8,21,73.5
+1060,Informatics,12.0,6.4,93,9,42,80.2
+1061,Informatics,11.7,5.5,65,7,33,65.0
+1062,Data Science,16.4,7.3,100,7,38,78.1
+1063,Data Science,1.0,4.2,74,6,89,37.5
+1064,Data Science,10.9,6.9,97,8,21,72.6
+1065,Information Systems,13.5,5.8,72,5,46,65.6
+1066,Information Systems,10.4,7.5,73,9,9,66.9
+1067,Informatics,3.6,5.4,86,8,27,48.4
+1068,Informatics,5.3,4.1,73,6,36,61.2
+1069,Information Systems,12.0,7.2,73,7,27,60.0
+1070,Informatics,17.4,7.8,96,8,16,86.6
+1071,Data Science,2.3,4.7,75,9,14,46.1
+1072,Informatics,8.4,7.1,69,8,17,62.5
+1073,Informatics,12.5,7.0,81,6,27,82.9
+1074,Information Systems,12.1,5.6,87,2,54,67.2
+1075,Informatics,13.5,7.4,79,10,17,75.2
+1076,Informatics,16.3,5.7,100,9,28,91.3
+1077,Information Systems,14.6,7.8,89,7,42,75.1
+1078,Informatics,4.5,8.0,76,4,72,63.9
+1079,Informatics,9.8,6.2,82,6,5,66.9
+1080,Data Science,6.2,6.3,89,5,9,58.7
+1081,Data Science,11.1,6.8,74,10,23,72.3
+1082,Informatics,17.9,4.6,81,9,49,72.5
+1083,Data Science,15.8,6.0,83,5,26,65.9
+1084,Informatics,21.6,6.7,83,9,40,86.4
+1085,Information Systems,17.4,9.1,80,7,117,78.7
+1086,Informatics,16.1,8.0,49,8,29,71.4
+1087,Information Systems,15.8,7.0,75,6,20,76.7
+1088,Data Science,8.2,5.7,77,4,21,59.8
+1089,Data Science,10.6,7.1,92,4,46,69.4
+1090,Informatics,13.9,6.8,71,8,32,70.9
+1091,Information Systems,14.7,5.2,83,9,35,70.8
+1092,Informatics,14.0,6.4,78,10,39,79.2
+1093,Data Science,7.0,5.2,79,9,19,58.7
+1094,Information Systems,6.5,6.1,99,7,34,66.3
+1095,Data Science,6.2,3.5,95,7,41,54.0
+1096,Informatics,19.6,8.2,100,9,23,92.7
+1097,Information Systems,10.8,6.1,68,7,32,60.4
+1098,Information Systems,15.0,5.5,73,10,39,74.5
+1099,Data Science,11.0,6.0,88,6,37,75.0
+1100,Information Systems,10.5,4.8,67,8,32,60.1
+1101,Informatics,10.2,6.5,91,7,53,67.4
+1102,Informatics,9.5,8.1,100,8,22,71.6
+1103,Informatics,11.6,7.0,67,10,15,68.9
+1104,Informatics,14.9,6.3,95,8,66,77.9
+1105,Informatics,5.5,6.5,79,8,19,55.3
+1106,Data Science,11.4,6.8,87,8,16,74.0
+1107,Data Science,9.9,6.2,78,8,50,62.7
+1108,Informatics,9.3,6.0,59,10,23,61.0
+1109,Data Science,14.2,6.7,77,7,36,78.0
+1110,Informatics,18.4,6.9,75,8,32,77.2
+1111,Data Science,5.2,6.1,61,8,12,54.2
+1112,Data Science,11.9,7.0,80,8,46,71.9
+1113,Data Science,16.1,5.3,87,8,60,80.3
+1114,Information Systems,15.0,4.7,72,7,9,62.8
+1115,Informatics,3.9,4.6,84,4,43,42.6
+1116,Data Science,13.4,7.0,84,8,20,80.0
+1117,Information Systems,9.4,5.8,86,6,17,70.3
+1118,Informatics,9.2,6.6,85,9,9,77.1
+1119,Informatics,14.6,5.8,77,9,57,80.1
+1120,Data Science,6.6,6.2,100,3,32,58.7

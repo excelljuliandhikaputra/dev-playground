@@ -1,0 +1,16 @@
+student_id,program,works_part_time,study_hours,sleep_hours,attendance,assignments_done,commute_minutes
+5001,Information Systems,no,9.7,7.2,81.0,7,33
+5002,Data Science,no,11.0,7.4,71.0,8,26
+5003,Informatics,yes,6.0,4.8,68.0,5,21
+5004,Informatics,no,18.6,4.5,85.0,10,15
+5005,Mathematics,yes,9.2,8.4,76.0,10,39
+5006,Information Systems,no,14.3,7.4,83.0,8,39
+5007,Informatics,no,5.7,4.8,91.0,7,22
+5008,Data Science,no,9.7,7.0,65.0,4,69
+5009,Information Systems,yes,13.6,6.7,76.0,9,16
+5010,Information Systems,no,13.0,,86.0,8,46
+5011,Informatics,no,9.6,6.1,64.0,8,9
+5012,Informatics,no,15.0,8.5,92.0,5,28
+5013,Information Systems,no,11.5,5.8,99.0,9,67
+5014,Informatics,no,15.7,7.1,87.0,10,16
+5015,Informatics,no,9.9,5.7,92.0,5,23

@@ -1,0 +1,101 @@
+Student ID, Program,Study Hours,Sleep Hours ,Attendance,Assignments Done,Final Score
+2067,Information Systems,13.3,6.1,70.0,10,71.2
+2033,INFORMATICS,8.6,6.8,72.0,7,60.9
+2047,INFORMATICS,10.8,7.3,82.0,8,68.7
+2029,DS,9.8,6.4,100.0,10,71.8
+2075,Data Science,16.3,5.8,74.0,8,68.5
+2024,Informatics,13.9,5.7,84.0,10,76.2
+2011,Informatics,17.7,5.1,98.0,9,76.7
+2021,informatics,-3.0,6.3,84.0,9,77.8
+2018,data science,7.9,7.5,58.0,6,58.4
+2036,Data Science,15.9,5.8,100.0,7,72.8
+2019,Data Science,19.2,6.8,91.0,9,83.8
+2038,Informatics,,6.9,100.0,8,69.5
+2071,information systems ,8.6,6.5,69.0,8,63.6
+2041,Informatics,5.5,,78.0,8,63.8
+2061,data science,10.3,6.5,82.0,7,67.5
+2035,Informatics,9.6,6.8,81.0,9,64.7
+2043,Informatics,16.5,7.7,73.0,10,77.4
+2058,Information Systems,8.1,5.8,64.0,10,62.2
+2013,information systems ,10.1,5.7,80.0,7,58.2
+2070,information systems ,10.8,6.3,74.0,6,61.1
+2095,Data Science,9.0,6.8,100.0,5,66.4
+2057,Information Systems,,6.7,81.0,8,76.4
+2023,information systems ,9.3,6.0,95.0,8,66.2
+2040,information systems ,8.9,8.5,80.0,10,61.1
+2025,information systems ,8.1,8.5,82.0,10,74.8
+2014,Information Systems,11.8,,100.0,5,69.6
+2064,Data Science,2.0,5.9,75.0,10,55.6
+2072,information systems ,23.1,0.0,88.0,8,92.1
+2056,INFORMATICS,2.4,7.5,-5.0,6,52.6
+2088,Informatics,5.3,6.6,74.0,7,62.1
+2007,Data Science,7.2,,53.0,6,58.4
+2089,information systems ,13.7,5.9,87.0,7,72.9
+2065,DS,14.8,6.4,76.0,8,68.0
+2027, Informatics ,13.8,7.0,100.0,7,76.9
+2049,INFORMATICS,16.9,7.6,100.0,8,88.7
+2051,Informatics,6.7,7.9,92.0,9,72.7
+2073,Informatics,17.7,6.2,93.0,9,96.0
+2055,Informatics,12.9,,100.0,5,78.6
+2022,data science,1.0,7.2,80.0,3,49.7
+2026,Informatics,14.0,8.6,88.0,7,80.5
+2034,information systems ,17.6,65.0,90.0,10,89.6
+2030,Data Science,6.5,6.1,73.0,7,68.4
+2053,INFORMATICS,2.0,7.2,52.0,4,45.6
+2015,information systems ,9.1,8.0,76.0,10,73.8
+2086,informatics,8.9,4.8,71.0,7,53.0
+2080,Informatics,13.7,8.3,81.0,5,68.7
+2096,IS,1.0,6.3,71.0,6,43.6
+2004,informatics,6.4,5.2,69.0,8,54.3
+2044,Informatics,16.4,5.6,80.0,5,74.3
+2012,Information Systems,11.3,6.6,72.0,6,59.1
+2041,Informatics,5.5,,78.0,8,63.8
+2046,Information Systems,7.8,8.3,95.0,8,66.1
+2084,Data Science,9.7,6.7,73.0,7,66.5
+2068,Data Science,12.0,6.7,98.0,6,77.6
+2090,Informatics,5.1,5.8,79.0,10,60.4
+2087,informatics,18.1,8.7,73.0,7,83.2
+2050,Informatics,8.4,4.5,100.0,8,73.7
+2083,Informatics,6.3,8.6,91.0,9,60.6
+2060,Information Systems,9.7,4.6,86.0,5,67.9
+2020,data science,20.5,7.9,73.0,10,86.1
+2082,Informatics,,6.2,,7,68.2
+2039,Informatics,10.6,5.3,92.0,6,63.6
+2069,Data Science,16.4,4.6,,9,68.8
+2003,Informatics,13.5,5.2,76.0,10,76.2
+2032,IS,6.0,8.4,88.0,6,70.4
+2085,Informatics,2.1,8.0,77.0,7,66.8
+2052,Information Systems,10.7,7.0,54.0,7,59.3
+2037,information systems ,12.4,4.7,100.0,6,79.6
+2005,Information Systems,11.0,5.7,61.0,10,61.1
+2001,Informatics,6.9,6.5,93.0,9,75.0
+2059,Information Systems,,9.5,75.0,7,55.2
+2006,DS,,7.2,82.0,9,79.7
+2004,informatics,6.4,5.2,69.0,8,54.3
+2002,Information Systems,18.2,7.4,91.0,8,79.1
+2094,DS,10.4,8.4,86.0,7,69.7
+2042, Informatics ,8.9,7.4,100.0,7,77.1
+2010,Informatics,11.0,4.7,82.0,6,64.5
+2019,Data Science,19.2,6.8,91.0,9,83.8
+2092,Informatics,21.4,5.3,75.0,10,91.6
+2048,INFORMATICS,12.5,6.9,95.0,6,74.5
+2066,information systems ,10.4,5.1,49.0,10,65.5
+2076,data science,17.2,5.6,92.0,6,77.1
+2078,Data Science,8.5,6.5,84.0,9,76.8
+2045,Information Systems,9.1,5.5,71.0,8,55.1
+2093,information systems ,7.0,5.9,79.0,6,57.2
+2091,DS,6.1,4.0,78.0,7,56.5
+2054,Informatics,10.4,7.5,80.0,8,72.3
+2016,informatics,7.2,6.0,92.0,5,61.1
+2077,DS,1.4,7.2,57.0,5,43.4
+2008,Data Science,10.9,7.6,180.0,6,68.2
+2081,data science,8.0,7.9,90.0,5,59.0
+2031,INFORMATICS,9.0,7.4,70.0,7,66.7
+2028,Data Science,8.1,8.0,85.0,4,62.3
+2063, Informatics ,8.2,5.7,92.0,6,64.1
+2009,data science,12.4,7.4,63.0,8,59.4
+2074,Informatics,14.9,6.2,,7,64.0
+2017,information systems ,9.8,7.8,92.0,7,69.2
+2062,data science,10.8,6.4,85.0,9,71.1
+2079,Information Systems,11.6,6.6,73.0,7,67.3
+2078,Data Science,8.5,6.5,84.0,9,76.8
