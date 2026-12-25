@@ -1005,6 +1005,129 @@ print(groups["A"])
 names = ["Ani", "BUDI"]
 print([name for name in names if name.lower() == "budi".lower()])
 
+# 13 | `ORDER BY ... DESC` mengurutkan dari yang terbesar, `LIMIT 1` mengambil baris pertama saja.
+import sqlite3
+conn = sqlite3.connect(":memory:")
+conn.execute("CREATE TABLE nilai (nama TEXT, skor INTEGER)")
+conn.executemany("INSERT INTO nilai VALUES (?, ?)", [("Ani", 80), ("Budi", 95), ("Citra", 70)])
+print(conn.execute("SELECT nama FROM nilai ORDER BY skor DESC LIMIT 1").fetchone()[0])
+
+# 13 | JOIN hanya memberi baris yang punya pasangan. Citra tidak punya nilai, jadi hilang.
+import sqlite3
+conn = sqlite3.connect(":memory:")
+conn.executescript("""
+    CREATE TABLE siswa (id INTEGER, nama TEXT);
+    CREATE TABLE nilai (siswa_id INTEGER, skor INTEGER);
+    INSERT INTO siswa VALUES (1, 'Ani'), (2, 'Budi'), (3, 'Citra');
+    INSERT INTO nilai VALUES (1, 80), (1, 90), (2, 70);
+""")
+print(conn.execute("SELECT COUNT(*) FROM siswa JOIN nilai ON siswa.id = nilai.siswa_id").fetchone()[0])
+
+# 13 | AVG melewati NULL: (80 + 90) / 2, bukan dibagi 3.
+import sqlite3
+conn = sqlite3.connect(":memory:")
+conn.execute("CREATE TABLE nilai (skor INTEGER)")
+conn.executemany("INSERT INTO nilai VALUES (?)", [(80,), (90,), (None,)])
+print(conn.execute("SELECT AVG(skor) FROM nilai").fetchone()[0])
+
+# 14 | `arange` berhenti sebelum angka terakhir, sama seperti `range`.
+import numpy as np
+print(np.arange(0, 10, 3).tolist())
+
+# 14 | `argmax` memberi posisinya, bukan nilainya.
+import numpy as np
+print(np.array([70, 95, 80]).argmax())
+
+# 14 | `reshape(2, -1)`: 2 baris, dan NumPy menghitung sendiri jumlah kolomnya.
+import numpy as np
+print(np.arange(6).reshape(2, -1).shape)
+
+# 14 | `axis=1` menghitung ke samping: satu hasil per baris.
+import numpy as np
+print(np.array([[1, 2, 3], [4, 5, 6]]).sum(axis=1).tolist())
+
+# 14 | Broadcasting: setiap baris dikurangi rata-rata kolomnya.
+import numpy as np
+a = np.array([[1, 10], [3, 30]])
+print((a - a.mean(axis=0))[1].tolist())
+
+# 15 | Dua syarat butuh kurung dan `&`. Hanya Citra memenuhi keduanya.
+import pandas as pd
+df = pd.DataFrame({"nama": ["Ani", "Budi", "Citra"], "skor": [80, 60, 90], "hadir": [5, 14, 14]})
+print(df[(df["skor"] >= 75) & (df["hadir"] >= 10)]["nama"].tolist())
+
+# 15 | `value_counts` mengurutkan dari yang paling sering.
+import pandas as pd
+print(pd.Series(["B", "A", "B", "C", "B", "A"]).value_counts().index[0])
+
+# 15 | `isna().sum()` menghitung nilai kosong: True dihitung sebagai 1.
+import pandas as pd
+print(pd.Series([80, None, 90, None]).isna().sum())
+
+# 15 | `sort_values` memberi tabel baru. Tanpa `df = ...`, tabel aslinya tetap.
+import pandas as pd
+df = pd.DataFrame({"skor": [70, 90, 80]})
+df.sort_values("skor")
+print(df["skor"].tolist())
+
+# 15 | Setelah filter, label index-nya tetap yang lama.
+import pandas as pd
+df = pd.DataFrame({"skor": [50, 90, 80]})
+print(df[df["skor"] > 60].index.tolist())
+
+# 17 | Satu nilai ekstrem menarik rata-rata, tapi median tidak bergerak.
+from statistics import mean, median
+gaji = [4, 5, 5, 6, 80]
+print(mean(gaji), median(gaji))
+
+# 17 | Korelasi mengukur pola garis lurus. Di sini y selalu turun persis sejalan dengan x.
+import numpy as np
+print(round(np.corrcoef([1, 2, 3], [6, 4, 2])[0, 1], 1))
+
+# 19 | Satu langkah gradient descent: w - learning_rate * kemiringan = 5 - 0.1 * 10.
+w = 5
+kemiringan = 2 * w
+print(w - 0.1 * kemiringan)
+
+# 19 | Learning rate terlalu besar: setiap langkah melompati titik terendah, dan w menjauh.
+w = 1
+for _ in range(3):
+    w = w - 1.5 * (2 * w)
+print(w)
+
+# 20 | Kesalahan besar dihukum lebih berat oleh MSE, karena dikuadratkan: (0 + 0 + 36) / 3.
+benar, tebakan = [70, 80, 90], [70, 80, 84]
+print(sum((a - b) ** 2 for a, b in zip(benar, tebakan)) / 3)
+
+# 20 | Garis yang dipelajari: y = 2x + 1. Jadi untuk x = 10 hasilnya 21.
+from sklearn.linear_model import LinearRegression
+model = LinearRegression().fit([[1], [2], [3]], [3, 5, 7])
+print(round(model.predict([[10]])[0]))
+
+# 20 | R2 adalah 0 kalau model selalu menebak rata-ratanya.
+from sklearn.metrics import r2_score
+print(r2_score([60, 70, 80], [70, 70, 70]))
+
+# 20 | sklearn minta X dua dimensi: baris dan kolom. Kurung siku ganda memberi tabel dengan satu kolom.
+import pandas as pd
+df = pd.DataFrame({"jam": [1, 2, 3], "skor": [60, 70, 80]})
+print(df["jam"].shape, df[["jam"]].shape)
+
+# 21 | Baris adalah kenyataan, kolom adalah tebakan. Di baris 1, kolom 0: gagal tapi ditebak lulus.
+from sklearn.metrics import confusion_matrix
+gagal, tebakan = [0, 0, 1, 1, 1], [0, 1, 1, 0, 0]
+print(confusion_matrix(gagal, tebakan)[1, 0])
+
+# 21 | Ambang yang lebih rendah menandai lebih banyak siswa: 0.4, 0.6, dan 0.35 lolos.
+peluang = [0.1, 0.4, 0.6, 0.35]
+print(sum(p >= 0.5 for p in peluang), sum(p >= 0.3 for p in peluang))
+
+# 21 | `stratify` menjaga perbandingannya: 20% gagal di semua data, jadi juga 20% dari 10 baris ujian.
+from sklearn.model_selection import train_test_split
+y = [1] * 10 + [0] * 40
+train, test = train_test_split(y, test_size=0.2, stratify=y, random_state=1)
+print(len(test), sum(test))
+
 # 48 | /29 menyisakan 32 - 29 = 3 bit untuk perangkat, jadi 8 alamat. Alamat pertama dan terakhir tidak bisa dipakai.
 print(2 ** (32 - 29) - 2)
 
