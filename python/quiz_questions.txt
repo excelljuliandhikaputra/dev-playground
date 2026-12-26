@@ -1430,3 +1430,13 @@ class Basket:
 mine, yours = Basket(), Basket()
 mine.things.append("apple")
 print(yours.things)
+
+# 67 | $ juga cocok sebelum baris baru di akhir. fullmatch memeriksa seluruh teks.
+import re
+print(bool(re.match(r"[a-z]+$", "ani\n")), bool(re.fullmatch(r"[a-z]+", "ani\n")))
+
+# 67 | True juga sebuah int, jadi untuk data dari luar bandingkan type(...) is int.
+print(isinstance(True, int), type(True) is int)
+
+# 67 | Menghapus tanda berbahaya bisa membuat tanda berbahaya yang baru. Lebih baik ditolak.
+print("....//secret".replace("../", ""))
