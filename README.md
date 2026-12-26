@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F109-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F110-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-92 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-93 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and nineteen mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -138,6 +138,7 @@ and nineteen mixed [checkpoint exams](python/checkpoints).
 | 90 | [Programs That Read Programs](python/90-programs-that-read-programs) | Your own code checker: syntax trees, unused imports, cyclomatic complexity, classic traps, call graph, dead code, safe renaming with tokens, finding copies | 📘 |
 | 91 | [Your Own Spreadsheet](python/91-your-own-spreadsheet) | How Excel works inside: column letters, ranges, cutting formulas, `$` references, rounding, operator strength, errors that travel, calculation order, cycles | 📘 |
 | 92 | [Keep It Running](python/92-keep-it-running) | Operating a program: availability, access logs, percentiles, silent minutes, grouping errors, alarms, spare parts, finding the suspect, traces, circuit breaker | 📘 |
+| 93 | [Your Own QR Code](python/93-your-own-qr-code) | A QR code from scratch: bits, arithmetic in GF(256), Reed-Solomon check numbers, targets, zigzag placement, masks, format label; the result can be scanned with a phone | 📘 |
 
 ### ☕ Java
 

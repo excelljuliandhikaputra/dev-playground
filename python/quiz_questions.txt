@@ -1788,3 +1788,16 @@ print(round(1 - 0.1 * 0.1, 2))
 # 92 | Setiap kata yang mengandung digit menjadi #.
 import re
 print(re.sub(r"\w*\d\w*", "#", "user a7 took 10.5"))
+
+# 93 | Berapa byte, bukan berapa huruf.
+print(len("kopi ☕"), len("kopi ☕".encode("utf-8")))
+
+# 93 | Kolom menjadi baris.
+grid = [[1, 2], [3, 4]]
+print(list(zip(*grid)))
+
+# 93 | Jarak dalam cincin persegi.
+print(max(abs(2 - 5), abs(4 - 3)))
+
+# 93 | Digit pemeriksa: jumlahnya harus habis dibagi 10.
+print(-sum([4, 7, 1]) % 10)

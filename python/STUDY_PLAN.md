@@ -1,13 +1,13 @@
-# Study Plan: Python 11-92 / Jadwal Belajar: Python 11-92
+# Study Plan: Python 11-93 / Jadwal Belajar: Python 11-93
 
-EN: A seventy-seven-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A seventy-eight-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 82 modul (7 di antaranya proyek), 77 tantangan mingguan, dan 19 ujian campuran, dalam dua bagian.
+- **Isi:** 83 modul (7 di antaranya proyek), 78 tantangan mingguan, dan 19 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-77 (Topik 23-35 dan 38-92):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, pemodelan dan simulasi, sistem pendukung keputusan, perbandingan teks dan DNA, keputusan bersama yang adil, tanggal dan waktu, menguji sampai rusak, bahasa Indonesia untuk komputer, program yang membuat karya, komputer di dalam komputer, pesan rahasia, git dari dalam, cara browser berpikir, program yang membaca program, spreadsheet buatan sendiri, dan menjaga program tetap berjalan, kira-kira 597 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 89 minggu; dengan 15 jam per minggu, dalam 44 minggu.
+- **Bagian 2, minggu 10-78 (Topik 23-35 dan 38-93):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, pemodelan dan simulasi, sistem pendukung keputusan, perbandingan teks dan DNA, keputusan bersama yang adil, tanggal dan waktu, menguji sampai rusak, bahasa Indonesia untuk komputer, program yang membuat karya, komputer di dalam komputer, pesan rahasia, git dari dalam, cara browser berpikir, program yang membaca program, spreadsheet buatan sendiri, menjaga program tetap berjalan, dan membuat QR code dari nol, kira-kira 606 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 90 minggu; dengan 15 jam per minggu, dalam 45 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
@@ -123,6 +123,7 @@ Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu
 | Membaca dan merapikan kode, atau tugas "compiler" | 36, 50, 90 | 90 |
 | Excel, akuntansi, atau tugas dengan rumus | 53, 91 | 91 |
 | Program yang sudah dipakai orang, atau "kenapa server-ku lambat?" | 54, 92 | 92 |
+| "Bagaimana cara kerja QR code?", atau kuliah teori pengodean | 47, 87, 93 | 93 |
 
 Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
@@ -1043,6 +1044,16 @@ Beberapa hari kemudian:
 - [ ] Tantangan 77
 - [ ] Checkpoint 19 (Topik 89-92, 90 menit)
 
+### Minggu 78: Topik 93, QR code buatan sendiri (±9 jam)
+
+- [ ] Sesi 1: `qr_basics.py`, bagian 1-3, lalu Soal 1 dan 2 (ukuran, bit)
+- [ ] Sesi 2: `qr_basics.py`, bagian 4-6, lalu Soal 3 (perkalian aneh)
+- [ ] Sesi 3: Soal 4 dan 5 (pembagi dan angka pemeriksa)
+- [ ] Sesi 4: `qr_basics.py`, bagian 7-9, lalu Soal 6, 7, dan 8 (mata, zigzag, mask)
+- [ ] Sesi 5: `qr_basics.py`, bagian 10, lalu Soal 9 (poin minus, tantangan)
+- [ ] Sesi 6: `qr_basics.py`, bagian 11-12, lalu Soal 10 (label, tantangan) dan `--make`
+- [ ] Tantangan 78
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -1128,6 +1139,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 75 | Tulis `my_rules.py`, pemeriksa dengan tiga aturan pilihanmu sendiri, misalnya: function tanpa docstring, nama variabel satu huruf di luar loop, atau `print` yang tertinggal di dalam function yang juga punya `return`. Jalankan untuk semua file di folder `python` | Kamu menemukan minimal satu hal di kodemu sendiri yang layak diperbaiki, dan untuk setiap aturan kamu punya satu contoh yang harus ditemukan dan satu yang tidak boleh ditemukan |
 | 76 | Tambahkan tiga function baru ke spreadsheet-mu, misalnya `COUNTIF`, `VLOOKUP`, dan `LEN`, di sebuah salinan bernama `my_sheet.py`. Cari dulu di dokumentasi Excel apa yang terjadi kalau tidak ada yang cocok | Untuk setiap function kamu punya tiga contoh, dan hasilnya sama dengan Excel atau Google Sheets, termasuk satu contoh yang menghasilkan error |
 | 77 | Buat web app-mu dari Topik 29 atau 40 menulis satu baris log per permintaan dengan format Soal 2, sengaja buat satu halaman error, lalu kirim 200 permintaan ke komputermu sendiri dengan sebuah script dan baca log-nya dengan `--watch` | Alarm berbunyi, halaman yang rusak muncul sebagai tersangka pertama, dan kamu menulis setengah halaman: apa yang terjadi, bagaimana kamu mengetahuinya, dan apa yang akan mencegahnya |
+| 78 | Buat QR code berisi alamat profil GitHub-mu dengan `--make`, pindai dengan ponsel, lalu tutup semakin banyak sel data dengan kotak putih di file SVG-nya (jangan matanya) dan catat kapan ponselmu mulai gagal membacanya | Ponsel membuka profilmu, dan kamu bisa menjelaskan dengan kata-katamu sendiri kenapa kode yang sedikit rusak tetap terbaca |
 
 ## Git
 
@@ -1157,7 +1169,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F109` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F110` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
