@@ -28,21 +28,24 @@ python --version
 python -m pip install numpy pandas matplotlib scikit-learn
 ```
 
+Lalu periksa apakah semuanya siap. Program ini hanya memeriksa, tidak menginstal apa pun:
+
+```powershell
+python $HOME\GitHub\dev-playground\python\start.py
+```
+
 Python 3.12 atau lebih baru disarankan. Selalu pakai perintah `python`, bukan `py`: `py` bisa membuka versi Python lain yang tidak punya library ini. Di VS Code, versi yang dipakai terlihat di kanan bawah.
 
 ## Cara mengerjakan satu modul
 
 1. **Baca dan jalankan** file `*_basics.py`. Di setiap bagian, ubah satu angka, tebak hasilnya, lalu jalankan lagi.
-2. **Salin** file soalnya, lalu kerjakan di salinannya. Contoh untuk Topik 12:
+2. **Siapkan** file jawabanmu, lalu kerjakan di file itu. Contoh untuk Topik 12:
 
    ```powershell
-   cd $HOME\GitHub\dev-playground\python\12-intermediate-python
-   ```
-   ```powershell
-   Copy-Item intermediate_exercises_unsolved.py intermediate_exercises_solved.py
+   python $HOME\GitHub\dev-playground\python\start.py 12
    ```
 
-   Lakukan ini sekali saja. Kalau diulang, jawabanmu tertimpa file kosong.
+   Program ini menyalin file soal menjadi `*_solved.py` dan menampilkan perintah untuk mengeceknya. Boleh dijalankan berulang kali: file yang sudah berisi pekerjaanmu tidak pernah diubah. Untuk checkpoint tulis `c3`, untuk JavaScript `js1`.
 3. **Jalankan checker** setelah setiap soal, jangan menunggu semuanya selesai.
 4. **Boleh lanjut** ke modul berikutnya kalau skormu minimal 8/10. Soal 9 dan 10 adalah tantangan: coba dulu, dan kalau belum bisa, kembali lagi minggu depan. Untuk proyek (11, 18, 22, 28, 33, 40, 50), selesaikan semua check.
 5. **Push** ke GitHub (lihat bagian Git di bawah).
