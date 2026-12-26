@@ -1476,3 +1476,12 @@ print(-7 // 5, int(-7 / 5))
 # 70 | Setiap sudut dipasangkan dengan sudut berikutnya, yang terakhir dengan yang pertama.
 corners = ["a", "b", "c"]
 print(list(zip(corners, corners[1:] + corners[:1])))
+
+# 71 | Tuple dibandingkan dari kiri: angka pertama dulu, yang kedua hanya kalau seri.
+print((3, 2) > (2, 9), (3, 2) > (3, 4))
+
+# 71 | % selalu memberi hasil 0 atau lebih di Python, juga untuk angka negatif.
+print((10 - 90) % 100, (95 - 90) % 100)
+
+# 71 | a | b menggabungkan dua dict. Kalau key-nya sama, nilai dari kanan menang.
+print({"tea": 1, "egg": 2} | {"tea": 5})
