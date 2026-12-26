@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F106-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F107-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-89 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-90 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and eighteen mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -135,6 +135,7 @@ and eighteen mixed [checkpoint exams](python/checkpoints).
 | 87 | [Secret Messages](python/87-secret-messages) | Classical ciphers and how to break them, letter frequencies, commitments, one-time pad and key reuse, Diffie-Hellman, authenticator codes (TOTP), predictable random numbers, secret sharing | 📘 |
 | 88 | [Git from the Inside](python/88-git-from-the-inside) | How git works inside: content hashes, trees, commit graph, status from three lists, ahead and behind, fast-forward, merge base, three-way merge, conflict markers, .gitignore rules | 📘 |
 | 89 | [How a Browser Thinks](python/89-how-a-browser-thinks) | From HTML text to a laid-out page: tokenizer, DOM tree, specificity, cascade, relative links, line breaks, margin collapsing, box model, flex, matching selectors | 📘 |
+| 90 | [Programs That Read Programs](python/90-programs-that-read-programs) | Your own code checker: syntax trees, unused imports, cyclomatic complexity, classic traps, call graph, dead code, safe renaming with tokens, finding copies | 📘 |
 
 ### ☕ Java
 

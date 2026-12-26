@@ -1743,3 +1743,22 @@ print([100 + left * grow // 4 for grow in (1, 3)])
 # 89 | rfind mencari dari belakang.
 path = "/a/b/c.html"
 print(path[:path.rfind("/") + 1])
+
+# 90 | Semua pemanggilan berbagi list yang sama.
+def add(item, bag=[]):
+    bag.append(item)
+    return bag
+add(1)
+print(add(2))
+
+# 90 | elif adalah If di dalam If.
+import ast
+tree = ast.parse("if a:\n    pass\nelif b:\n    pass")
+print(sum(isinstance(node, ast.If) for node in ast.walk(tree)))
+
+# 90 | Spasi dan komentar tidak ada di dalam tree.
+import ast
+print(ast.dump(ast.parse("a=1")) == ast.dump(ast.parse("a = 1  # one")))
+
+# 90 | Nama yang lebih panjang ikut terganti.
+print("total = total_price".replace("total", "x"))
