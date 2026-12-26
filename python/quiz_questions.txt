@@ -1728,3 +1728,18 @@ print(right if left == old else left)
 
 # 88 | Huruf dan byte tidak selalu sama banyak.
 print(len("é"), len("é".encode()))
+
+# 89 | Satu id lawan seratus class.
+print((1, 0, 0) > (0, 100, 3))
+
+# 89 | Margin 20 di bawah, 30 di atas.
+below, above = 20, 30
+print(max(0, below, above) + min(0, below, above))
+
+# 89 | flex membagi yang tersisa.
+left = 600 - 100 - 100
+print([100 + left * grow // 4 for grow in (1, 3)])
+
+# 89 | rfind mencari dari belakang.
+path = "/a/b/c.html"
+print(path[:path.rfind("/") + 1])
