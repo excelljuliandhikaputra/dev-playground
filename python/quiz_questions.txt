@@ -1676,3 +1676,26 @@ groups = {}
 for word in ["ab", "cd", "ae"]:
     groups.setdefault(word[0], []).append(word)
 print(groups)
+
+# 86 | Yang terakhir diletakkan diambil lebih dulu.
+stack = [10, 4]
+above = stack.pop()
+below = stack.pop()
+print(below - above)
+
+# 86 | *rest menampung sisanya, mungkin kosong.
+name, *rest = ("print",)
+print(name, rest)
+
+# 86 | Pertama kiri, lalu kanan, lalu tandanya.
+def order(tree):
+    if isinstance(tree, tuple):
+        return order(tree[1]) + order(tree[2]) + [tree[0]]
+    return [tree]
+print(order(("-", 9, ("*", 2, 3))))
+
+# 86 | Dua list yang saling berisi.
+a, b = [], []
+a.append(b)
+b.append(a)
+print(a[0][0] is a)
