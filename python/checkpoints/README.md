@@ -23,6 +23,7 @@ ID: Sepuluh ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, d
 | `checkpoint_14_unsolved.py` | 6 tasks, after topics 69-72 | 6 soal, setelah Topik 69-72 |
 | `checkpoint_15_unsolved.py` | 6 tasks, after topics 73-76 | 6 soal, setelah Topik 73-76 |
 | `checkpoint_16_unsolved.py` | 6 tasks, after topics 77-80 | 6 soal, setelah Topik 77-80 |
+| `checkpoint_17_unsolved.py` | 6 tasks, after topics 81-84 | 6 soal, setelah Topik 81-84 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -257,5 +258,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 79 (SAW, normalizing "more" and "less") |
 | 5 | Topic 80 (edit distance, tidying up words) |
 | 6 | Topic 79 (value of a decision tree), Topic 45 (dynamic programming) |
+
+</details>
+
+<details><summary>Checkpoint 17</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 82 (when do we all have time?, working days) |
+| 2 | Topic 84 (syllables), Topic 39 (regular expressions) |
+| 3 | Topic 83 (combinations), Topic 03 (sets) |
+| 4 | Topic 84 (prices, numbers as words), Topic 82 (time) |
+| 5 | Topic 81 (one against one), Topic 58 (graphs) |
+| 6 | Topic 81 (what if the other one does that?), Topic 45 (dynamic programming) |
 
 </details>

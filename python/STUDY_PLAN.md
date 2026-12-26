@@ -4,7 +4,7 @@ EN: A sixty-nine-week, self-paced plan in Indonesian. Every module has a lesson,
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 74 modul (7 di antaranya proyek), 69 tantangan mingguan, dan 16 ujian campuran, dalam dua bagian.
+- **Isi:** 74 modul (7 di antaranya proyek), 69 tantangan mingguan, dan 17 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
 - **Bagian 2, minggu 10-69 (Topik 23-35 dan 38-84):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, pemodelan dan simulasi, sistem pendukung keputusan, perbandingan teks dan DNA, keputusan bersama yang adil, tanggal dan waktu, menguji sampai rusak, dan bahasa Indonesia untuk komputer, kira-kira 526 jam.
 - **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 79 minggu; dengan 15 jam per minggu, dalam 40 minggu.
@@ -944,6 +944,7 @@ Beberapa hari kemudian:
 - [ ] Sesi 6: `indonesian_basics.py`, bagian 10, lalu Soal 9 (kata dasar, tantangan)
 - [ ] Sesi 7: `indonesian_basics.py`, bagian 11 dan 12, lalu Soal 10 (menebak bahasa, tantangan) dan `--read`
 - [ ] Tantangan 69
+- [ ] Checkpoint 17 (Topik 81-84, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 
