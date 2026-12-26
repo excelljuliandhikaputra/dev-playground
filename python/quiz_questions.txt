@@ -1582,3 +1582,17 @@ print(all(a <= b for a, b in pairs), any(a > b for a, b in pairs))
 
 # 79 | Rata-rata menurut peluang.
 print(0.5 * 100 + 0.5 * 20)
+
+# 80 | Ada len(text) - size + 1 jendela.
+text = "makan"
+print([text[i:i + 3] for i in range(len(text) - 3 + 1)])
+
+# 80 | True dihitung sebagai 1.
+print(sum(x != y for x, y in zip("malam", "makan")))
+
+# 80 | [::-1] membaca dari belakang.
+print("AACG"[::-1])
+
+# 80 | & = di keduanya, | = di minimal satu.
+a, b = {1, 2, 3}, {2, 3, 4}
+print(len(a & b), "/", len(a | b))
