@@ -746,6 +746,7 @@ Beberapa hari kemudian:
 - [ ] Sesi 6: `search_basics.py`, bagian 9-11, lalu Soal 9 (salah ketik, tantangan)
 - [ ] Sesi 7: Soal 10 (snippet, tantangan), lalu `--search`
 - [ ] Tantangan 53
+- [ ] Checkpoint 13 (Topik 65-68, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 

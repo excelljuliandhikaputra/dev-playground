@@ -19,6 +19,7 @@ ID: Sepuluh ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, d
 | `checkpoint_10_unsolved.py` | 6 tasks, after topics 54-56 | 6 soal, setelah Topik 54-56 |
 | `checkpoint_11_unsolved.py` | 6 tasks, after topics 57-60 | 6 soal, setelah Topik 57-60 |
 | `checkpoint_12_unsolved.py` | 6 tasks, after topics 61-64 | 6 soal, setelah Topik 61-64 |
+| `checkpoint_13_unsolved.py` | 6 tasks, after topics 65-68 | 6 soal, setelah Topik 65-68 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -201,5 +202,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 62 (boxes instead of comparing), Topic 58 (groups) |
 | 5 | Topic 63 (bits that check other bits) |
 | 6 | Topic 64 (remember only what matters), Topic 47 (bit operators) |
+
+</details>
+
+<details><summary>Checkpoint 13</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 65 (inside or outside, what is in front) |
+| 2 | Topic 65 (many movements, one matrix), Topic 24 (stack) |
+| 3 | Topic 66 (observer, undo) |
+| 4 | Topic 67 (who may do this, only the fields that you expect, escaping) |
+| 5 | Topic 68 (gaps and 7 bits, sets) |
+| 6 | Topic 68 (AND, NOT, phrases), Topic 07 (cutting text) |
 
 </details>
