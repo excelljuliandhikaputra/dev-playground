@@ -1296,3 +1296,21 @@ print(states)
 # 56 | frozenset bisa menjadi key dict, dan urutan isinya tidak penting.
 table = {frozenset([1, 2]): "ok"}
 print(table.get(frozenset([2, 1, 2])), table.get(frozenset([1])))
+
+# 57 | Float tidak bisa menyimpan 0.1 dengan tepat.
+import math
+print(0.1 + 0.2 == 0.3, math.isclose(0.1 + 0.2, 0.3))
+
+# 57 | Bisection: tandanya menentukan paruh mana yang disimpan.
+low, high = 0, 8
+while high - low > 1:
+    middle = (low + high) / 2
+    if middle ** 2 < 30:
+        low = middle
+    else:
+        high = middle
+print(low, high)
+
+# 57 | Setiap perbandingan dengan nan bernilai False.
+import math
+print(math.nan > 1, math.nan < 1, not math.nan <= 1)

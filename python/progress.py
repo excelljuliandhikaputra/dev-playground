@@ -57,7 +57,7 @@ def find_topics(short):
         if topic >= 6 and (not short or topic in SHORT_PATH):
             topics.append((topic, file.parent.name, file))
     if not short:
-        topics += [(None, file.stem.replace("_unsolved", ""), file) for file in sorted(HERE.glob("checkpoints/*_unsolved.py"))]
+        topics += [(None, file.stem.replace("_unsolved", ""), file) for file in sorted(HERE.glob("checkpoints/*_unsolved.py"), key=lambda file: (len(file.name), file.name))]
     return topics
 
 
