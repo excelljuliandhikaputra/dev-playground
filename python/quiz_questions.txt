@@ -1314,3 +1314,16 @@ print(low, high)
 # 57 | Setiap perbandingan dengan nan bernilai False.
 import math
 print(math.nan > 1, math.nan < 1, not math.nan <= 1)
+
+# 58 | Key yang dikeluarkan lalu dimasukkan lagi pindah ke akhir dict.
+used = {"a": 1, "b": 2, "c": 3}
+used["a"] = used.pop("a")
+print(next(iter(used)), list(used)[-1])
+
+# 58 | place & -place adalah bit 1 terendah.
+print(12 & -12, 8 & -8, 13 & -13)
+
+# 58 | Di list yang terurut, bisect_left membelah dua sampai menemukan tempatnya.
+import bisect
+row = ["kopi", "main", "makan", "tugas"]
+print(bisect.bisect_left(row, "ma"), bisect.bisect_left(row, "z"))

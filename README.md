@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F74-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F75-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-57 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-58 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and nine mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -103,6 +103,7 @@ and nine mixed [checkpoint exams](python/checkpoints).
 | 55 | [Discrete Math in Code](python/55-discrete-math) | truth tables, relations, inclusion-exclusion, Euclid, fast powers, RSA, permutations, graph coloring, SAT | 📘 |
 | 56 | [Machines and Languages (Automata)](python/56-automata) | finite automata, nondeterminism, subset construction, grammars, Turing machine, minimization, regular expressions | 📘 |
 | 57 | [Numerical Methods](python/57-numerical-methods) | rounding, bisection, Newton, interpolation, Simpson, Gauss-Seidel, Runge-Kutta, adaptive integration | 📘 |
+| 58 | [Graphs and Fast Search](python/58-graphs-and-fast-search) | topological sort, union-find, spanning tree, `bisect`, KMP, Fenwick tree, LRU, critical path, matching, maximum flow | 📘 |
 
 ### ☕ Java
 
