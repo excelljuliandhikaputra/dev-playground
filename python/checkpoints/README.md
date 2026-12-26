@@ -25,6 +25,7 @@ ID: Sepuluh ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, d
 | `checkpoint_16_unsolved.py` | 6 tasks, after topics 77-80 | 6 soal, setelah Topik 77-80 |
 | `checkpoint_17_unsolved.py` | 6 tasks, after topics 81-84 | 6 soal, setelah Topik 81-84 |
 | `checkpoint_18_unsolved.py` | 6 tasks, after topics 85-88 | 6 soal, setelah Topik 85-88 |
+| `checkpoint_19_unsolved.py` | 6 tasks, after topics 89-92 | 6 soal, setelah Topik 89-92 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -285,5 +286,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 86 (the stack, from "2 * x + 1" to instructions) |
 | 5 | Topic 88 (who changed what?), Topic 80 (comparing versions) |
 | 6 | Topic 86 (is there enough space?), Topic 24 (recursion) |
+
+</details>
+
+<details><summary>Checkpoint 19</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 90 (visiting everything, comparing trees: Store and Load) |
+| 2 | Topic 91 (the $ sign), Topic 39 (regular expressions) |
+| 3 | Topic 92 (after the launch), Topic 45 (sliding window) |
+| 4 | Topic 89 (tags), Topic 39 (regular expressions) |
+| 5 | Topic 91 (what does a formula need?), Topic 90 (who needs whom?) |
+| 6 | Topic 92 (following one request), Topic 24 (sorting first) |
 
 </details>
