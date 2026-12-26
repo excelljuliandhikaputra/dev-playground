@@ -1,13 +1,13 @@
-# Study Plan: Python 11-55 / Jadwal Belajar: Python 11-55
+# Study Plan: Python 11-56 / Jadwal Belajar: Python 11-56
 
-EN: A forty-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A forty-one-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 45 modul (7 di antaranya proyek), 40 tantangan mingguan, dan 9 ujian campuran, dalam dua bagian.
+- **Isi:** 46 modul (7 di antaranya proyek), 41 tantangan mingguan, dan 9 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-40 (Topik 23-35 dan 38-55):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, dan matematika diskrit, kira-kira 280 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 47 minggu; dengan 15 jam per minggu, dalam 23 minggu.
+- **Bagian 2, minggu 10-41 (Topik 23-35 dan 38-56):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, dan automata, kira-kira 290 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 48 minggu; dengan 15 jam per minggu, dalam 24 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
@@ -87,6 +87,7 @@ Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu
 | Membersihkan data asli dari Excel | 53 | 15 dan 39 |
 | Proyek kelompok, program untuk orang lain | 54 | 39 dan 43 |
 | Kuliah Matematika Diskrit | 55 | 12 |
+| Kuliah Teori Bahasa dan Automata | 56 | 12 |
 
 Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
@@ -588,6 +589,17 @@ Beberapa hari kemudian:
 - [ ] Sesi 7: Soal 10 (klausa, tantangan), lalu `--puzzle`
 - [ ] Tantangan 40
 
+### Minggu 41: Topik 56, automata (±10 jam)
+
+- [ ] Sesi 1: `automata_basics.py`
+- [ ] Sesi 2: Soal 1-3 (mesin tanpa pilihan)
+- [ ] Sesi 3: Soal 4-6 (mesin dengan pilihan)
+- [ ] Sesi 4: Soal 7 (tata bahasa)
+- [ ] Sesi 5: Soal 8 (mesin Turing), lalu `--tape`
+- [ ] Sesi 6: Soal 9 (state sesedikit mungkin, tantangan)
+- [ ] Sesi 7: Soal 10 (regular expression sendiri, tantangan)
+- [ ] Tantangan 41
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -636,6 +648,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 38 | `bersihkan.py`: ambil satu spreadsheet asli milikmu (pengeluaran, absensi, nilai), ekspor ke CSV, bersihkan dengan fungsimu, dan simpan hasilnya sebagai file baru | file aslinya tidak berubah, dan programnya mencetak daftar sel yang harus ditanyakan ke seseorang |
 | 39 | Pilih satu program lamamu (misalnya `tasks.py` dari Tantangan 2) dan jadikan proyek dengan `make_project`: pengaturan di TOML, file log, dan perintah `add`, `list`, `done` | berjalan dengan `python -m`, perintah yang salah menghasilkan exit code selain 0, dan minimal 3 tes lolos |
 | 40 | `jadwal_ujian.py`: baca mata kuliah dan mahasiswanya dari sebuah dict, lalu bagi ujiannya ke sesi sesedikit mungkin dengan `color_map` | tidak ada mahasiswa yang punya dua ujian di sesi yang sama, dan mata kuliah tanpa peserta tidak membuat program crash |
+| 41 | `mesin_minuman.py`: mesin penjual minuman sebagai automata. State-nya jumlah uang yang sudah masuk, hurufnya koin 500 dan 1000, harganya 2000 | `accepts` menerima `["1000", "500", "500"]`, menolak uang yang kurang, dan uang lebih membawa ke state kembalian |
 
 ## Git
 
@@ -665,7 +678,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F72` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F73` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|

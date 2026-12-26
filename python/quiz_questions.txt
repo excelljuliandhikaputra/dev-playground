@@ -1279,3 +1279,20 @@ print(implies(False, False), implies(True, False), implies(False, True))
 
 # 55 | all dari list kosong adalah True: tidak ada yang melanggar aturannya.
 print(all([]), any([]), all([True, False]))
+
+# 56 | Bilangan biner n yang mendapat satu digit d lagi menjadi 2 * n + d.
+number = 0
+for digit in "110":
+    number = 2 * number + int(digit)
+print(number)
+
+# 56 | Himpunan state yang mungkin bertambah atau berkurang di setiap huruf.
+moves = {(0, "a"): {0, 1}, (1, "b"): {2}}
+states = {0}
+for letter in "ab":
+    states = {after for state in states for after in moves.get((state, letter), ())}
+print(states)
+
+# 56 | frozenset bisa menjadi key dict, dan urutan isinya tidak penting.
+table = {frozenset([1, 2]): "ok"}
+print(table.get(frozenset([2, 1, 2])), table.get(frozenset([1])))
