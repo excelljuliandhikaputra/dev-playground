@@ -1624,3 +1624,22 @@ print(-1 % 5, 7 % 5)
 # 82 | date dikurangi date memberi timedelta.
 from datetime import date
 print((date(2024, 3, 1) - date(2024, 2, 28)).days)
+
+# 83 | Set membuang yang ganda, sorted mengurutkan.
+low, high = 5, 5
+print(sorted({low - 1, low, low + 1, high - 1, high, high + 1}))
+
+# 83 | product: yang terakhir berubah paling cepat.
+from itertools import product
+print(list(product("ab", [1, 2])))
+
+# 83 | Nama error sebagai teks.
+try:
+    int("x")
+except Exception as error:
+    print(type(error).__name__)
+
+# 83 | exec menaruh fungsinya di dictionary.
+space = {}
+exec("def small(n):\n    return n <= 5", space)
+print(space["small"](5))
