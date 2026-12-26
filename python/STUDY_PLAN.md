@@ -4,7 +4,7 @@ EN: A forty-one-week, self-paced plan in Indonesian. Every module has a lesson, 
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 46 modul (7 di antaranya proyek), 41 tantangan mingguan, dan 9 ujian campuran, dalam dua bagian.
+- **Isi:** 46 modul (7 di antaranya proyek), 41 tantangan mingguan, dan 10 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
 - **Bagian 2, minggu 10-41 (Topik 23-35 dan 38-56):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, dan automata, kira-kira 290 jam.
 - **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 48 minggu; dengan 15 jam per minggu, dalam 24 minggu.
@@ -599,6 +599,7 @@ Beberapa hari kemudian:
 - [ ] Sesi 6: Soal 9 (state sesedikit mungkin, tantangan)
 - [ ] Sesi 7: Soal 10 (regular expression sendiri, tantangan)
 - [ ] Tantangan 41
+- [ ] Checkpoint 10 (Topik 54-56, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 
@@ -695,6 +696,7 @@ Cara mencari penyebabnya ada di [Topik 36](36-debugging), dan pesan git dijelask
 |---|---|
 | `ModuleNotFoundError: No module named 'numpy'` | library belum terinstal, atau kamu memakai `py` / Python yang salah di VS Code |
 | `FileNotFoundError` | file data tidak ada di folder yang sama, atau kamu lupa `HERE /` |
+| `Timeout (0:00:06)!`, lalu programnya berhenti | satu baris kodemu menghitung terlalu banyak, misalnya `list(permutations(...))` atau `a ** b` dengan angka yang sangat besar. Cari baris `in nama_fungsi_soal` di pesan itu |
 | `IndentationError` | spasi di awal baris tidak rata |
 | `TypeError: 'NoneType' ...` | sebuah fungsi lupa `return` |
 | `KeyError: 'nama'` | kolom atau key itu tidak ada: cetak `df.columns` atau `dict.keys()` |

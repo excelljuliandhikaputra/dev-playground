@@ -1,7 +1,7 @@
 # Checkpoints / Ujian Campuran
 
-EN: Nine exams for yourself. Each one mixes several topics, and the tasks don't say which topic they need, just like in real work.
-ID: Sembilan ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan soalnya tidak menyebutkan topik mana yang dibutuhkan, sama seperti pekerjaan sungguhan.
+EN: Ten exams for yourself. Each one mixes several topics, and the tasks don't say which topic they need, just like in real work.
+ID: Sepuluh ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan soalnya tidak menyebutkan topik mana yang dibutuhkan, sama seperti pekerjaan sungguhan.
 
 ## Files / File
 
@@ -16,6 +16,7 @@ ID: Sembilan ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, 
 | `checkpoint_7_unsolved.py` | 6 tasks, after topics 45-47 | 6 soal, setelah Topik 45-47 |
 | `checkpoint_8_unsolved.py` | 6 tasks, after topics 48-50 | 6 soal, setelah Topik 48-50 |
 | `checkpoint_9_unsolved.py` | 6 tasks, after topics 51-53 | 6 soal, setelah Topik 51-53 |
+| `checkpoint_10_unsolved.py` | 6 tasks, after topics 54-56 | 6 soal, setelah Topik 54-56 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -159,5 +160,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 52 (two players), Topic 24 (recursion) |
 | 5 | Topic 51 (errors of a chance), Topic 46 (drawing again) |
 | 6 | Topic 53 (typos, dates, numbers in texts) |
+
+</details>
+
+<details><summary>Checkpoint 10</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 54 (version numbers), Topic 39 (regular expressions) |
+| 2 | Topic 55 (numbers on a clock, `lcm`) |
+| 3 | Topic 56 (two machines side by side), Topic 24 (the shortest way) |
+| 4 | Topic 55 (orders, factorials) |
+| 5 | Topic 56 (Turing machine) |
+| 6 | Topic 54 (the date comes from outside), Topic 53 (dates in texts) |
 
 </details>

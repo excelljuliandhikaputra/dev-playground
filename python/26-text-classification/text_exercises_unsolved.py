@@ -189,6 +189,7 @@ def search(query, documents, n):
 import ast
 import copy
 import ctypes
+import faulthandler
 import inspect
 import math
 import os
@@ -213,20 +214,33 @@ _SECONDS = [15]
 _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is there a shorter way? / terlalu lama, jadi dihentikan. Apakah loop-nya tidak pernah selesai, atau ada cara yang lebih singkat?"
 
 
+def _last_help(seconds):
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    try:
+        faulthandler.dump_traceback_later(seconds, exit=True)
+    except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr
+        pass
+
+
 def _watch(title):
     """Stop the answer if it runs for too long. The returned event must be set as soon as the answer is finished."""
     thread, finished, seconds = threading.get_ident(), threading.Event(), _SECONDS[0]
 
     def wait():
-        if finished.wait(seconds) or {"pdb", "debugpy"} & set(sys.modules):      # in a debugger you may take your time
+        if finished.wait(seconds):
             return
-        _SECONDS[0] = max(1.5, seconds / 5)      # the next exercises may use the same endless function
+        if {"pdb", "debugpy"} & set(sys.modules):      # in a debugger you may take your time
+            faulthandler.cancel_dump_traceback_later()
+            return
+        _last_help(4)
+        _SECONDS[0] = max(2.5, seconds / 5)      # the next exercises may use the same endless function
         ctypes.pythonapi.PyThreadState_SetAsyncExc(ctypes.c_ulong(thread), ctypes.py_object(_Endless))
         if not finished.wait(3):
             print(f"[FAIL] {title}")
             print("         it can't be stopped. Is there an input() in it, or a loop with a bare `except:`? / tidak bisa dihentikan. Apakah ada input(), atau loop dengan `except:` kosong?", flush=True)
             os._exit(1)
 
+    _last_help(seconds + 1)
     threading.Thread(target=wait, daemon=True).start()
     return finished
 
@@ -402,6 +416,7 @@ def _run(number, title, func, test, must_use, forbidden):
         tester.fail(tester.current, f"crashed: {type(error).__name__}: {lines[0] if lines else ''}{_line(error)}")
     finally:
         finished.set()
+        faulthandler.cancel_dump_traceback_later()
     if tester.problem is not None:
         print(f"[FAIL] {number:>2}. {title}")
         print(f"         check:   {tester.problem[0]}")
