@@ -1414,3 +1414,19 @@ print(round(math.cos(math.radians(60)), 3), round(math.degrees(math.pi)))
 # 65 | Bagian t dari perjalanan antara a dan b.
 a, b, t = 10, 30, 0.25
 print((1 - t) * a + t * b)
+
+# 66 | Loop melewati list yang sedang diubah, jadi setiap elemen kedua terlewat.
+names = ["Ani", "Budi", "Citra", "Dewi"]
+for name in names:
+    names.remove(name)
+print(names)
+
+# 66 | Semua lambda melihat nilai terakhir n. Dengan n=n, setiap lambda menyimpan nilainya sendiri.
+print([f() for f in [lambda: n for n in range(3)]], [f() for f in [lambda n=n: n for n in range(3)]])
+
+# 66 | List di level class dipakai bersama oleh semua objek.
+class Basket:
+    things = []
+mine, yours = Basket(), Basket()
+mine.things.append("apple")
+print(yours.things)

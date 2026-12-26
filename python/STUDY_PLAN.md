@@ -1,13 +1,13 @@
-# Study Plan: Python 11-65 / Jadwal Belajar: Python 11-65
+# Study Plan: Python 11-66 / Jadwal Belajar: Python 11-66
 
-EN: A fifty-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A fifty-one-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 55 modul (7 di antaranya proyek), 50 tantangan mingguan, dan 10 ujian campuran, dalam dua bagian.
+- **Isi:** 56 modul (7 di antaranya proyek), 51 tantangan mingguan, dan 10 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-50 (Topik 23-35 dan 38-65):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, dan grafika komputer, kira-kira 370 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 59 minggu; dengan 15 jam per minggu, dalam 29 minggu.
+- **Bagian 2, minggu 10-51 (Topik 23-35 dan 38-66):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, dan program design, kira-kira 378 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 60 minggu; dengan 15 jam per minggu, dalam 30 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
@@ -96,6 +96,7 @@ Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu
 | Kuliah Data Mining atau Big Data | 62 | 12, 25, 26 |
 | Kuliah Riset Operasi | 64 | 12, 45 |
 | Kuliah Grafika Komputer | 65 | 12, 31 (soal 1-3) |
+| Kuliah Rekayasa Perangkat Lunak atau desain program (design pattern) | 66 | 43 |
 
 Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
@@ -711,6 +712,17 @@ Beberapa hari kemudian:
 - [ ] Sesi 7: Soal 10 (ray tracing, tantangan), lalu `--scene`
 - [ ] Tantangan 50
 
+### Minggu 51: Topik 66, desain program (±8 jam)
+
+- [ ] Sesi 1: `design_basics.py`, bagian 1-4
+- [ ] Sesi 2: Soal 1, 2, dan 3 (strategy, state, composite)
+- [ ] Sesi 3: `design_basics.py`, bagian 5-7, lalu Soal 4 (observer)
+- [ ] Sesi 4: Soal 5 dan 6 (registry, undo), lalu `--bot`
+- [ ] Sesi 5: `design_basics.py`, bagian 8 dan 9, lalu Soal 7 dan 8 (dependency injection, proxy)
+- [ ] Sesi 6: `design_basics.py`, bagian 10 dan 11, lalu Soal 9 (middleware, tantangan)
+- [ ] Sesi 7: Soal 10 (container, tantangan)
+- [ ] Tantangan 51
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -769,6 +781,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 48 | `pilih_page.py`: tulis satu aturan penggantian page buatanmu sendiri (misalnya buang yang paling jarang dipakai), lalu bandingkan dengan FIFO, LRU, dan aturan terbaik pada tiga program rekaan | tabelnya menunjukkan kapan aturanmu menang dan kapan kalah |
 | 49 | `jadwal_belajar.py`: bagi 10 tugas dengan lama dan deadline yang berbeda ke 5 malam, dengan aturan sederhana buatanmu, lalu perbaiki dengan `cool_down` | programnya mencetak kedua jadwal, dan total keterlambatannya tidak bertambah |
 | 50 | `gambarku.py`: impor fungsi dari jawabanmu dan buat adegan ray tracing sendiri dengan minimal 5 bola, satu cermin, dan dua gambar dari posisi kamera yang berbeda | kedua gambar menunjukkan adegan yang sama dari sisi yang berbeda |
+| 51 | `desain_baru.py`: tulis ulang Python 11 (aplikasi nilai) supaya setiap menu adalah fungsi di dalam registry, dengan undo untuk menambah dan menghapus mahasiswa | menambah menu baru hanya butuh satu fungsi baru, dan undo mengembalikan data persis seperti semula |
 
 ## Git
 
@@ -798,7 +811,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F82` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F83` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|

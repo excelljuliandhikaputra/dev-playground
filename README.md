@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F82-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F83-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-65 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-66 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and twelve mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -111,6 +111,7 @@ and twelve mixed [checkpoint exams](python/checkpoints).
 | 63 | [Inside the Computer](python/63-inside-the-computer) | operating systems: paging, page replacement, first fit, file blocks, disk scheduling, RAID, Hamming code, banker's algorithm, crash recovery | 📘 |
 | 64 | [Optimization](python/64-optimization) | operations research: waiting lines, newsvendor, bin packing, linear programming, simplex, transport, 2-opt, simulated annealing, assignment, branch and bound | 📘 |
 | 65 | [Computer Graphics](python/65-computer-graphics) | lines, Bezier curves, point in polygon, barycentric coordinates, matrices, clipping, perspective, z-buffer, ray tracing | 📘 |
+| 66 | [Program Design](python/66-program-design) | design patterns: strategy, state, composite, observer, registry, command, dependency injection, proxy, middleware, container | 📘 |
 
 ### ☕ Java
 
