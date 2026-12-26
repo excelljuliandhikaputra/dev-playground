@@ -1485,3 +1485,12 @@ print((10 - 90) % 100, (95 - 90) % 100)
 
 # 71 | a | b menggabungkan dua dict. Kalau key-nya sama, nilai dari kanan menang.
 print({"tea": 1, "egg": 2} | {"tea": 5})
+
+# 72 | [::2] mengambil posisi 0, 2, 4, ...; [1::2] mengambil posisi 1, 3, 5, ...
+print([5, 1, 4, 2][::2], [5, 1, 4, 2][1::2])
+
+# 72 | int(teks, 16) membaca angka heksadesimal: 80 berarti 8 * 16 + 0.
+print(int("80", 16), int("ff", 16))
+
+# 72 | strip menghapus tanda-tanda itu dari kedua ujung, bukan dari tengah.
+print("(a.b),".strip("(),."))
