@@ -1658,3 +1658,21 @@ print(word[:-len("nya")])
 # 84 | Yang panjang ditulis dulu di polanya.
 import re
 print(re.findall(r"ng|\w", "bunga"))
+
+# 85 | Sisa bagi membawamu kembali ke awal lingkaran.
+print([k * 2 % 5 for k in range(5)])
+
+# 85 | Semua tanda diganti sekaligus.
+rules = {"A": "AB", "B": "A"}
+print("".join(rules.get(sign, sign) for sign in "ABA"))
+
+# 85 | Yang terakhir diingat kembali lebih dulu.
+memory = [1, 2]
+memory.append(3)
+print(memory.pop(), memory)
+
+# 85 | setdefault membuat list kalau belum ada.
+groups = {}
+for word in ["ab", "cd", "ae"]:
+    groups.setdefault(word[0], []).append(word)
+print(groups)

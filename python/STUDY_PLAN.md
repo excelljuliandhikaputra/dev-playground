@@ -1,13 +1,13 @@
-# Study Plan: Python 11-84 / Jadwal Belajar: Python 11-84
+# Study Plan: Python 11-85 / Jadwal Belajar: Python 11-85
 
-EN: A sixty-nine-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A seventy-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 74 modul (7 di antaranya proyek), 69 tantangan mingguan, dan 17 ujian campuran, dalam dua bagian.
+- **Isi:** 75 modul (7 di antaranya proyek), 70 tantangan mingguan, dan 17 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-69 (Topik 23-35 dan 38-84):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, pemodelan dan simulasi, sistem pendukung keputusan, perbandingan teks dan DNA, keputusan bersama yang adil, tanggal dan waktu, menguji sampai rusak, dan bahasa Indonesia untuk komputer, kira-kira 526 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 79 minggu; dengan 15 jam per minggu, dalam 40 minggu.
+- **Bagian 2, minggu 10-70 (Topik 23-35 dan 38-85):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, pemodelan dan simulasi, sistem pendukung keputusan, perbandingan teks dan DNA, keputusan bersama yang adil, tanggal dan waktu, menguji sampai rusak, bahasa Indonesia untuk komputer, dan program yang membuat karya, kira-kira 534 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 81 minggu; dengan 15 jam per minggu, dalam 40 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
@@ -115,6 +115,7 @@ Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu
 | Tanggal, zona waktu, tenggat, atau jadwal di sebuah program | 82 | 12 |
 | Software Testing atau Quality Assurance | 83 | 23 |
 | Skripsi atau proyek dengan teks bahasa Indonesia | 84 | 39 |
+| Seni generatif, game, atau kartu ucapan buatan sendiri | 85 | 10 |
 
 Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
@@ -946,6 +947,17 @@ Beberapa hari kemudian:
 - [ ] Tantangan 69
 - [ ] Checkpoint 17 (Topik 81-84, 90 menit)
 
+### Minggu 70: Topik 85, program yang membuat karya (±8 jam)
+
+- [ ] Sesi 1: `art_basics.py`, bagian 1-4
+- [ ] Sesi 2: Soal 1, 2, dan 3 (bintang, ritme, cermin)
+- [ ] Sesi 3: `art_basics.py`, bagian 5 dan 6, lalu Soal 4 dan 5 (tanaman, kura-kura)
+- [ ] Sesi 4: `art_basics.py`, bagian 7, lalu Soal 6 (ke halaman)
+- [ ] Sesi 5: `art_basics.py`, bagian 8 dan 9, lalu Soal 7 dan 8 (cerita)
+- [ ] Sesi 6: `art_basics.py`, bagian 10, lalu Soal 9 (pegunungan, tantangan)
+- [ ] Sesi 7: `art_basics.py`, bagian 11 dan 12, lalu Soal 10 (labirin, tantangan) dan `--draw`
+- [ ] Tantangan 70
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -1023,6 +1035,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 67 | `pengingat.py`: program pengingat ulang tahun dan tenggat. Data dibaca dari file CSV (nama, tanggal, jenis), dan program menampilkan apa yang terjadi dalam 30 hari ke depan, yang terdekat dulu | ulang tahun 29 Februari ditangani dengan benar, pergantian tahun (Desember ke Januari) tidak hilang, dan baris dengan tanggal yang salah dilaporkan tanpa menghentikan program |
 | 68 | Ambil satu file solved lamamu dari Topik 04-10, tulis minimal tiga aturan untuk fungsi-fungsinya, dan cari contoh lawan dengan 1.000 input acak. Setelah itu buat mutant-nya dan hitung berapa yang tertangkap oleh tesmu | kamu punya satu file `cari_bug.py` dengan seed tetap, setiap contoh lawan sudah dikecilkan, dan untuk setiap mutant yang selamat kamu bisa menjelaskan kenapa |
 | 69 | Ambil 30 kalimat bahasa Indonesia yang kamu tulis sendiri, cari kata dasar setiap katanya dengan fungsimu, dan periksa hasilnya secara manual. Hitung berapa persen yang benar, lalu perbaiki kamus atau aturannya dua kali | kamu punya tabel berisi kata, tebakan, jawaban yang benar, dan persentase sebelum dan sesudah setiap perbaikan |
+| 70 | Buat poster atau kartu ucapan yang digambar oleh programmu sendiri: minimal dua teknik dari topik ini, satu seed di baris perintah, dan warna pilihanmu. Buat 20 versi, lalu pilih yang terbaik | kamu punya satu file SVG atau HTML yang bisa dibuat ulang persis sama dari seed-nya, dan kamu bisa menjelaskan aturan mana yang membuatnya terlihat bagus |
 
 ## Git
 
@@ -1052,7 +1065,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F101` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F102` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
