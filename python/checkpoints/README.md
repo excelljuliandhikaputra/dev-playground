@@ -21,6 +21,7 @@ ID: Sepuluh ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, d
 | `checkpoint_12_unsolved.py` | 6 tasks, after topics 61-64 | 6 soal, setelah Topik 61-64 |
 | `checkpoint_13_unsolved.py` | 6 tasks, after topics 65-68 | 6 soal, setelah Topik 65-68 |
 | `checkpoint_14_unsolved.py` | 6 tasks, after topics 69-72 | 6 soal, setelah Topik 69-72 |
+| `checkpoint_15_unsolved.py` | 6 tasks, after topics 73-76 | 6 soal, setelah Topik 73-76 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -229,5 +230,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 72 (reading HTML with Python, pages without a mouse) |
 | 5 | Topic 71 (more than half, the same list everywhere) |
 | 6 | Topic 72 (beautiful paragraphs), Topic 45 (dynamic programming) |
+
+</details>
+
+<details><summary>Checkpoint 15</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 74 (median filter, two limits instead of one) |
+| 2 | Topic 75 (version numbers from commits), Topic 37 (regular expressions) |
+| 3 | Topic 73 (moving first sideways, then up or down), Topic 24 (remembering what you have seen) |
+| 4 | Topic 76 (reversed questions, Cronbach's alpha) |
+| 5 | Topic 75 (tasks that wait for each other), Topic 58 (heap, order of tasks) |
+| 6 | Topic 74 (waking up rarely), Topic 45 (dynamic programming), Topic 58 (heap) |
 
 </details>

@@ -843,6 +843,7 @@ Beberapa hari kemudian:
 - [ ] Sesi 6: `research_basics.py`, bagian 9 dan 10, lalu Soal 9 (balanced Latin square, tantangan)
 - [ ] Sesi 7: Soal 10 (snowballing, tantangan), lalu `research_basics.py`, bagian 12
 - [ ] Tantangan 61
+- [ ] Checkpoint 15 (Topik 73-76, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 
