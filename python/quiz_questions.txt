@@ -1342,3 +1342,15 @@ import numpy as np
 y = np.array([10, 20, 30, 40])
 test = np.isin(np.arange(4), [0, 2])
 print(y[test].tolist(), y[~test].tolist())
+
+# 60 | Index -1 tidak crash: itu baris terakhir.
+world = ["S.#G", "...."]
+print(world[-1], world[0].index("G"))
+
+# 60 | max mengembalikan yang pertama kalau ada beberapa yang sama.
+known = {"D": 5, "R": 5}
+print(max("UDLR", key=lambda action: known.get(action, 0)))
+
+# 60 | Reward yang datang n langkah kemudian dikalikan discount ** n.
+rewards = [-1, -1, 10]
+print(sum(reward * 0.5 ** number for number, reward in enumerate(rewards)))
