@@ -20,6 +20,7 @@ ID: Sepuluh ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, d
 | `checkpoint_11_unsolved.py` | 6 tasks, after topics 57-60 | 6 soal, setelah Topik 57-60 |
 | `checkpoint_12_unsolved.py` | 6 tasks, after topics 61-64 | 6 soal, setelah Topik 61-64 |
 | `checkpoint_13_unsolved.py` | 6 tasks, after topics 65-68 | 6 soal, setelah Topik 65-68 |
+| `checkpoint_14_unsolved.py` | 6 tasks, after topics 69-72 | 6 soal, setelah Topik 69-72 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -215,5 +216,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 67 (who may do this, only the fields that you expect, escaping) |
 | 5 | Topic 68 (gaps and 7 bits, sets) |
 | 6 | Topic 68 (AND, NOT, phrases), Topic 07 (cutting text) |
+
+</details>
+
+<details><summary>Checkpoint 14</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 70 (distance on a round world) |
+| 2 | Topic 71 (merging without asking, a note for deleted things) |
+| 3 | Topic 69 (the tree behind every index, reading few pages) |
+| 4 | Topic 72 (reading HTML with Python, pages without a mouse) |
+| 5 | Topic 71 (more than half, the same list everywhere) |
+| 6 | Topic 72 (beautiful paragraphs), Topic 45 (dynamic programming) |
 
 </details>

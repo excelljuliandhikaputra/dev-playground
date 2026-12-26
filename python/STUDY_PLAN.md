@@ -795,6 +795,7 @@ Beberapa hari kemudian:
 - [ ] Sesi 6: `people_basics.py`, bagian 10, lalu Soal 9 (checker aksesibilitas, tantangan) dan `--check`
 - [ ] Sesi 7: `people_basics.py`, bagian 11 dan 12, lalu Soal 10 (pemotongan baris, tantangan)
 - [ ] Tantangan 57
+- [ ] Checkpoint 14 (Topik 69-72, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 
