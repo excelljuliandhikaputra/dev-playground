@@ -1380,3 +1380,14 @@ print(counts[frozenset(["rice", "tea"])], frozenset(["tea"]) <= frozenset(["tea"
 # 62 | Generator hanya bisa dilewati satu kali.
 stream = (n * n for n in range(4))
 print(sum(stream), list(stream))
+
+# 63 | ^ (XOR) dua kali dengan angka yang sama kembali ke angka semula.
+print(12 ^ 10, 12 ^ 10 ^ 10)
+
+# 63 | Angka 0 dianggap False, jadi tanyakan `in`, bukan nilainya.
+table = {0: 4, 2: 0}
+print(2 in table, bool(table.get(2)), table.get(1))
+
+# 63 | Index negatif tidak error: -2 berarti kedua dari belakang.
+blocks = ["a", "b", "c"]
+print(blocks[-2], divmod(2350, 1000))
