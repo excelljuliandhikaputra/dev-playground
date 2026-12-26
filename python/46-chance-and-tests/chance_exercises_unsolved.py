@@ -452,12 +452,23 @@ def _run(number, title, func, test, must_use, forbidden):
     return 1
 
 
+def _show(value):
+    """How an input looks in the line "check:"."""
+    if isinstance(value, pd.DataFrame):
+        return f"<table with {len(value)} rows: {', '.join(map(str, value.columns[:6]))}{', ...' * (value.shape[1] > 6)}>"
+    if isinstance(value, (pd.Series, np.ndarray)):
+        kind = "np.array" if isinstance(value, np.ndarray) else "pd.Series"
+        return f"{kind}({value.tolist()})" if value.size <= 12 else f"<{kind} with the shape {value.shape}>"
+    if callable(value) and hasattr(value, "__name__"):
+        return value.__name__
+    return textwrap.shorten(repr(value), 60)
+
+
 def _cases(func, name, inputs, tol=1e-6):
     """inputs: list of (args, expected)."""
     def test(t):
         for args, expected in inputs:
-            shown = ", ".join("table" if isinstance(a, (pd.DataFrame, pd.Series, np.ndarray))
-                              else textwrap.shorten(repr(a), 60) for a in args)
+            shown = ", ".join(_show(a) for a in args)
             t.case(f"{name}({shown})", func, args, expected, tol)
     return test
 

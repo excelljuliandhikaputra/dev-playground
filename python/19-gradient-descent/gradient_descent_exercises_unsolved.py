@@ -441,12 +441,23 @@ def _run(number, title, func, test, must_use, forbidden):
     return 1
 
 
+def _show(value):
+    """How an input looks in the line "check:"."""
+    if isinstance(value, pd.DataFrame):
+        return f"<table with {len(value)} rows: {', '.join(map(str, value.columns[:6]))}{', ...' * (value.shape[1] > 6)}>"
+    if isinstance(value, (pd.Series, np.ndarray)):
+        kind = "np.array" if isinstance(value, np.ndarray) else "pd.Series"
+        return f"{kind}({value.tolist()})" if value.size <= 12 else f"<{kind} with the shape {value.shape}>"
+    if callable(value) and hasattr(value, "__name__"):
+        return value.__name__
+    return textwrap.shorten(repr(value), 60)
+
+
 def _cases(func, name, inputs, tol=1e-6):
     """inputs: list of (args, expected)."""
     def test(t):
         for args, expected in inputs:
-            shown = ", ".join("table" if isinstance(a, (pd.DataFrame, pd.Series, np.ndarray))
-                              else textwrap.shorten(repr(a), 60) for a in args)
+            shown = ", ".join(_show(a) for a in args)
             t.case(f"{name}({shown})", func, args, expected, tol)
     return test
 
@@ -468,6 +479,15 @@ def _check_all(title, checks):
 
 def _bowl(x):
     return 2 * (x + 1) ** 2 + 4
+
+
+def _named(text, func):
+    """Gives a function a readable name for the line "check:"."""
+    func.__name__ = text
+    return func
+
+
+_named("lambda x: 2 * (x + 1) ** 2 + 4", _bowl)
 
 
 def _test_train(t):
@@ -505,9 +525,9 @@ if __name__ == "__main__":
             ((np.array([1.0, 2.0]), np.array([1.0, 5.0])), 4.5), ((_real, _x), 3.6666666666666665),
             ((SCORES, SCORES), 0.0)]), (), ("for", "while")),
         (slope_at, _cases(slope_at, "slope_at", [
-            ((lambda x: x ** 2, 3), 6.0), ((_bowl, -3), -8.0), ((lambda x: 5 * x, 100), 5.0)], 1e-4), (), ()),
+            ((_named("lambda x: x ** 2", lambda x: x ** 2), 3), 6.0), ((_bowl, -3), -8.0), ((_named("lambda x: 5 * x", lambda x: 5 * x), 100), 5.0)], 1e-4), (), ()),
         (walk_downhill, _cases(walk_downhill, "walk_downhill", [
-            ((lambda x: (x - 3) ** 2, 10, 0.5, 2), [10, 3.0, 3.0]),
+            ((_named("lambda x: (x - 3) ** 2", lambda x: (x - 3) ** 2), 10, 0.5, 2), [10, 3.0, 3.0]),
             ((_bowl, 4, 0.1, 4), [4, 2.000000000004661, 0.8000000000021288, 0.08000000000185281, -0.3519999999990233]),
             ((_bowl, 4, 0.1, 0), [4])], 1e-3), ("slope_at",), ()),
         (gradients, _cases(gradients, "gradients", [
