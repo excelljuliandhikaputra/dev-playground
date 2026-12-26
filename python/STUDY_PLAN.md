@@ -4,7 +4,7 @@ EN: A seventy-three-week, self-paced plan in Indonesian. Every module has a less
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 78 modul (7 di antaranya proyek), 73 tantangan mingguan, dan 17 ujian campuran, dalam dua bagian.
+- **Isi:** 78 modul (7 di antaranya proyek), 73 tantangan mingguan, dan 18 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
 - **Bagian 2, minggu 10-73 (Topik 23-35 dan 38-88):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, pemodelan dan simulasi, sistem pendukung keputusan, perbandingan teks dan DNA, keputusan bersama yang adil, tanggal dan waktu, menguji sampai rusak, bahasa Indonesia untuk komputer, program yang membuat karya, komputer di dalam komputer, pesan rahasia, dan git dari dalam, kira-kira 561 jam.
 - **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 84 minggu; dengan 15 jam per minggu, dalam 42 minggu.
@@ -993,6 +993,7 @@ Beberapa hari kemudian:
 - [ ] Sesi 6: `inside_basics.py`, bagian 3, lalu Soal 9 (nama folder, tantangan) dan `--look`
 - [ ] Sesi 7: `inside_basics.py`, bagian 10 dan 12, lalu Soal 10 (konflik, tantangan)
 - [ ] Tantangan 73
+- [ ] Checkpoint 18 (Topik 85-88, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 

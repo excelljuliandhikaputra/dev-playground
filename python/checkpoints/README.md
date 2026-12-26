@@ -24,6 +24,7 @@ ID: Sepuluh ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, d
 | `checkpoint_15_unsolved.py` | 6 tasks, after topics 73-76 | 6 soal, setelah Topik 73-76 |
 | `checkpoint_16_unsolved.py` | 6 tasks, after topics 77-80 | 6 soal, setelah Topik 77-80 |
 | `checkpoint_17_unsolved.py` | 6 tasks, after topics 81-84 | 6 soal, setelah Topik 81-84 |
+| `checkpoint_18_unsolved.py` | 6 tasks, after topics 85-88 | 6 soal, setelah Topik 85-88 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -271,5 +272,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 84 (prices, numbers as words), Topic 82 (time) |
 | 5 | Topic 81 (one against one), Topic 58 (graphs) |
 | 6 | Topic 81 (what if the other one does that?), Topic 45 (dynamic programming) |
+
+</details>
+
+<details><summary>Checkpoint 18</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 88 (names from content), Topic 87 (a promise in an envelope) |
+| 2 | Topic 85 (how a plant grows), Topic 03 (dictionaries) |
+| 3 | Topic 87 (the perfect secret and the mistake that breaks it), Topic 47 (bits and bytes) |
+| 4 | Topic 86 (the stack, from "2 * x + 1" to instructions) |
+| 5 | Topic 88 (who changed what?), Topic 80 (comparing versions) |
+| 6 | Topic 86 (is there enough space?), Topic 24 (recursion) |
 
 </details>
