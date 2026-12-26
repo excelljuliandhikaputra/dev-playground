@@ -1699,3 +1699,18 @@ a, b = [], []
 a.append(b)
 b.append(a)
 print(a[0][0] is a)
+
+# 87 | Setelah z lanjut dengan a.
+abc = "abcdefghijklmnopqrstuvwxyz"
+print(abc[(abc.index("y") + 5) % 26])
+
+# 87 | % 26 dengan angka negatif.
+print((1 - 3) % 26)
+
+# 87 | Setiap huruf ketiga, mulai dari tempat 1.
+print("abcabcab"[1::3])
+
+# 87 | XOR dua kali dengan angka yang sama.
+message, key = 72, 201
+secret = message ^ key
+print(secret ^ key)
