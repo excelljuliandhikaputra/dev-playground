@@ -3,6 +3,9 @@
 EN: The final project: one menu-driven app that uses everything from Topic 01-10.
 ID: Proyek akhir: satu aplikasi berbasis menu yang memakai semua materi Topik 01-10.
 
+EN: Don't know where to begin? [FIRST_SESSION.md](FIRST_SESSION.md) leads you through the first 30 minutes.
+ID: Bingung mulai dari mana? [FIRST_SESSION.md](FIRST_SESSION.md) memandu 30 menit pertamamu.
+
 ## Goal / Tujuan
 
 EN: Build a **Student Grade Manager** for one class. The user can add students with a score

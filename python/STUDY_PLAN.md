@@ -167,7 +167,7 @@ Satu baris di bawah ini adalah satu sesi 30-45 menit. "Materi" berarti bagian di
 
 Sesi pertama terasa berat? Mulai dengan latihan 5 menit: `python $HOME\GitHub\dev-playground\python\drill.py`. Soal 1 sampai 15 melatih hal-hal yang dipakai di tiga sesi pertama.
 
-- [ ] Check 1 dan 8: `Student.__init__` dan `score_to_grade`
+- [ ] Check 1 dan 8: `Student.__init__` dan `score_to_grade` (panduan langkah demi langkah: [FIRST_SESSION.md](11-mini-project/FIRST_SESSION.md))
 - [ ] Check 9-11: `grade_points`, `is_passing`, `average`
 - [ ] Check 2-5: method yang memakai fungsi-fungsi tadi
 - [ ] Check 6-7: `__str__` dan `to_row`
