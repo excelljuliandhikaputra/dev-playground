@@ -606,6 +606,9 @@ def _test_build(t):
     numbers = [column for column in table.T if len(set(column.tolist())) > 2]
     t.ok(label, len(numbers) == 5 and all(abs(column.mean()) < 1e-6 and abs(column.std() - 1) < 1e-6 for column in numbers),
          "the numbers are not standardized (mean 0, std 1)")
+    pair = pipeline[0].transform(pd.DataFrame([_student(sleep_hours=np.nan), _student(sleep_hours=X["sleep_hours"].median())]))
+    pair = pair.toarray() if hasattr(pair, "toarray") else np.asarray(pair)
+    t.ok(label, np.allclose(pair[0].astype(float), pair[1].astype(float)), "a missing number should become the median of its column in the training data")
     strange = pd.DataFrame([_student(program="Mathematics", sleep_hours=np.nan)])
     t.current = label + ": a program that was not in the training data"
     pipeline.predict(strange)
