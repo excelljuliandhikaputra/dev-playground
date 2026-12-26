@@ -1762,3 +1762,15 @@ print(ast.dump(ast.parse("a=1")) == ast.dump(ast.parse("a = 1  # one")))
 
 # 90 | Nama yang lebih panjang ikut terganti.
 print("total = total_price".replace("total", "x"))
+
+# 91 | Setelah Z datang AA, tidak ada nol.
+print(divmod(28 - 1, 26))
+
+# 91 | Minus dan pangkat di Python (di Excel hasilnya 4).
+print(-2 ** 2)
+
+# 91 | round memilih tetangga genap.
+print(round(2.5), round(3.5))
+
+# 91 | float menerima teks yang mengejutkan.
+print(float("1_000"))

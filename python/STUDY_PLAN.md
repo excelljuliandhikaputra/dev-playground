@@ -1,13 +1,13 @@
-# Study Plan: Python 11-90 / Jadwal Belajar: Python 11-90
+# Study Plan: Python 11-91 / Jadwal Belajar: Python 11-91
 
-EN: A seventy-five-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A seventy-six-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 80 modul (7 di antaranya proyek), 75 tantangan mingguan, dan 18 ujian campuran, dalam dua bagian.
+- **Isi:** 81 modul (7 di antaranya proyek), 76 tantangan mingguan, dan 18 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-75 (Topik 23-35 dan 38-90):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, pemodelan dan simulasi, sistem pendukung keputusan, perbandingan teks dan DNA, keputusan bersama yang adil, tanggal dan waktu, menguji sampai rusak, bahasa Indonesia untuk komputer, program yang membuat karya, komputer di dalam komputer, pesan rahasia, git dari dalam, cara browser berpikir, dan program yang membaca program, kira-kira 579 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 87 minggu; dengan 15 jam per minggu, dalam 43 minggu.
+- **Bagian 2, minggu 10-76 (Topik 23-35 dan 38-91):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, pemodelan dan simulasi, sistem pendukung keputusan, perbandingan teks dan DNA, keputusan bersama yang adil, tanggal dan waktu, menguji sampai rusak, bahasa Indonesia untuk komputer, program yang membuat karya, komputer di dalam komputer, pesan rahasia, git dari dalam, cara browser berpikir, program yang membaca program, dan spreadsheet buatan sendiri, kira-kira 589 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 88 minggu; dengan 15 jam per minggu, dalam 44 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
@@ -121,6 +121,7 @@ Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu
 | "Kenapa push-ku ditolak, dan apa itu merge?" | 37 | 37, 88 |
 | Pemrograman web, atau "kenapa CSS-ku tidak berfungsi?" | 29, 89 | 89 |
 | Membaca dan merapikan kode, atau tugas "compiler" | 36, 50, 90 | 90 |
+| Excel, akuntansi, atau tugas dengan rumus | 53, 91 | 91 |
 
 Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
@@ -1019,6 +1020,17 @@ Beberapa hari kemudian:
 - [ ] Sesi 7: `reader_basics.py`, bagian 11 dan 12, lalu Soal 10 (salinan, tantangan)
 - [ ] Tantangan 75
 
+### Minggu 76: Topik 91, spreadsheet buatan sendiri (±10 jam)
+
+- [ ] Sesi 1: `sheet_basics.py`, bagian 1-4
+- [ ] Sesi 2: Soal 1, 2, 3, dan 4 (nama sel, input, range)
+- [ ] Sesi 3: `sheet_basics.py`, bagian 5 dan 6, lalu Soal 5 dan 6 (memotong rumus, tanda `$`)
+- [ ] Sesi 4: `sheet_basics.py`, bagian 7 dan 8, lalu Soal 7 dan 8 (function, sel yang dibutuhkan)
+- [ ] Sesi 5: `sheet_basics.py`, bagian 9 dan 10, lalu Soal 9 (kalkulator, tantangan)
+- [ ] Sesi 6: `sheet_basics.py`, bagian 11 dan 12, lalu Soal 10 (urutan perhitungan, tantangan)
+- [ ] Sesi 7: `--open`: buat lembar anggaran bulananmu sendiri
+- [ ] Tantangan 76
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -1102,6 +1114,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 73 | Tulis `mini_git.py` untuk sebuah folder latihan baru, dengan tiga perintah: `save "pesan"` menyimpan isi semua file, `log` menampilkan riwayatnya, dan `restore NAMA` mengembalikan foldernya ke salah satu simpanan. Simpan setiap isi hanya sekali, dengan `blob_id` sebagai nama file-nya | Setelah tiga kali `save` dan satu `restore`, foldernya persis sama seperti pada simpanan itu, file yang tidak berubah hanya disimpan sekali, dan `restore` menolak berjalan kalau ada perubahan yang belum disimpan |
 | 74 | Tulis `css_check.py` yang membaca sebuah file HTML dengan tag `<style>` dan memberi tahu dua hal: selector mana yang tidak cocok dengan elemen apa pun di halaman itu, dan link relatif mana yang filenya tidak ada di komputermu | Kamu mengujinya dengan halaman buatanmu yang sengaja berisi dua selector yang tidak terpakai dan satu link rusak, dan ketiganya ditemukan tanpa alarm palsu |
 | 75 | Tulis `my_rules.py`, pemeriksa dengan tiga aturan pilihanmu sendiri, misalnya: function tanpa docstring, nama variabel satu huruf di luar loop, atau `print` yang tertinggal di dalam function yang juga punya `return`. Jalankan untuk semua file di folder `python` | Kamu menemukan minimal satu hal di kodemu sendiri yang layak diperbaiki, dan untuk setiap aturan kamu punya satu contoh yang harus ditemukan dan satu yang tidak boleh ditemukan |
+| 76 | Tambahkan tiga function baru ke spreadsheet-mu, misalnya `COUNTIF`, `VLOOKUP`, dan `LEN`, di sebuah salinan bernama `my_sheet.py`. Cari dulu di dokumentasi Excel apa yang terjadi kalau tidak ada yang cocok | Untuk setiap function kamu punya tiga contoh, dan hasilnya sama dengan Excel atau Google Sheets, termasuk satu contoh yang menghasilkan error |
 
 ## Git
 
@@ -1131,7 +1144,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F107` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F108` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
