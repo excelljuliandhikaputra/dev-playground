@@ -1354,3 +1354,17 @@ print(max("UDLR", key=lambda action: known.get(action, 0)))
 # 60 | Reward yang datang n langkah kemudian dikalikan discount ** n.
 rewards = [-1, -1, 10]
 print(sum(reward * 0.5 ** number for number, reward in enumerate(rewards)))
+
+# 61 | uint8 hanya sampai 255, lalu mulai lagi dari 0.
+import numpy as np
+small = np.array([100, 200], dtype=np.uint8)
+print((small + small).tolist())
+
+# 61 | reshape(-1, 2) membuat baris berisi 2 angka dan menghitung sendiri jumlah barisnya.
+import numpy as np
+print(np.array([3, -3, 1, 1]).reshape(-1, 2).mean(axis=1).tolist())
+
+# 61 | Indeks gambar adalah [baris, kolom].
+import numpy as np
+picture = np.array([[10, 20, 30], [40, 50, 60]])
+print(picture[0, 2], picture[:, 0].tolist(), picture.shape)
