@@ -425,10 +425,13 @@ def save_full_report(grades_df, students_df, courses, path):
 # ---------------------------------------------------------------------------
 # CHECKER - do not edit below this line / jangan ubah bagian di bawah ini
 # ---------------------------------------------------------------------------
+import ctypes
 import inspect
 import io
 import math
+import os
 import textwrap
+import threading
 import tokenize
 import traceback
 
@@ -442,6 +445,32 @@ def _line(error):
     steps = traceback.extract_tb(error.__traceback__)
     mine = [step for step in steps if step.filename == _line.__code__.co_filename and step.lineno < _line.__code__.co_firstlineno]
     return f"\n         line {mine[-1].lineno}: {mine[-1].line}" if mine else ""
+
+
+class _Endless(BaseException):
+    """Stops an answer that runs for too long."""
+
+
+_SECONDS = [15]
+_TOO_LONG = "it took too long and was stopped. Does a loop never end? / terlalu lama, jadi dihentikan. Apakah loop-nya tidak pernah selesai?"
+
+
+def _watch(title):
+    """Stop the answer if it runs for too long. The returned event must be set as soon as the answer is finished."""
+    thread, finished, seconds = threading.get_ident(), threading.Event(), _SECONDS[0]
+
+    def wait():
+        if finished.wait(seconds):
+            return
+        _SECONDS[0] = max(0.2, seconds / 10)      # the next exercises may use the same endless function
+        ctypes.pythonapi.PyThreadState_SetAsyncExc(ctypes.c_ulong(thread), ctypes.py_object(_Endless))
+        if not finished.wait(3):
+            print(f"[FAIL] {title}")
+            print("         it can't be stopped. Is there an input() in it, or a loop with a bare `except:`? / tidak bisa dihentikan. Apakah ada input(), atau loop dengan `except:` kosong?", flush=True)
+            os._exit(1)
+
+    threading.Thread(target=wait, daemon=True).start()
+    return finished
 
 
 def _body(func):
@@ -674,13 +703,17 @@ def _run(number, title, func, test, must_use=()):
     if _is_todo(func):
         print(f"[TODO] Exercise {number:>2}: {title}")
         return 0
-    tester = _Tester()
+    tester, finished = _Tester(), _watch(f"Exercise {number:>2}: {title}")
     crash = None
     try:
         test(tester)
+    except _Endless as error:
+        crash = _TOO_LONG + _line(error)
     except Exception as error:
         message = str(error).strip().splitlines()
         crash = f"{type(error).__name__}: {message[0] if message else ''}{_line(error)}"
+    finally:
+        finished.set()
     if tester.problem is not None:
         label, problem, expected, got = tester.problem
         print(f"[FAIL] Exercise {number:>2}: {title}")

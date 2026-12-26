@@ -505,6 +505,10 @@ def main_menu():
 # ===========================================================================
 # CHECKER - do not edit below this line / jangan ubah bagian di bawah ini
 # ===========================================================================
+import ctypes
+import os
+import threading
+
 RAISES = "raises ValueError"            # expected result for "must raise" cases
 CHECK_FILE = HERE / "output_check.csv"  # temporary file, safe to delete
 MISSING_FILE = HERE / "output_missing.csv"
@@ -618,14 +622,47 @@ def _line(error):
     return f"line {mine[-1].lineno}: {mine[-1].line}" if mine else ""
 
 
+class _Endless(BaseException):
+    """Stops an answer that runs for too long."""
+
+
+_SECONDS = [5]
+_TOO_LONG = "it took too long and was stopped. Does a loop never end? / terlalu lama, jadi dihentikan. Apakah loop-nya tidak pernah selesai?"
+
+
+def _watch(title):
+    """Stop the answer if it runs for too long. The returned event must be set as soon as the answer is finished."""
+    thread, finished, seconds = threading.get_ident(), threading.Event(), _SECONDS[0]
+
+    def wait():
+        if finished.wait(seconds):
+            return
+        _SECONDS[0] = max(0.2, seconds / 10)      # the next exercises may use the same endless function
+        ctypes.pythonapi.PyThreadState_SetAsyncExc(ctypes.c_ulong(thread), ctypes.py_object(_Endless))
+        if not finished.wait(3):
+            print(f"[FAIL] {title}")
+            print("         it can't be stopped. Is there an input() in it, or a loop with a bare `except:`? / tidak bisa dihentikan. Apakah ada input(), atau loop dengan `except:` kosong?", flush=True)
+            os._exit(1)
+
+    threading.Thread(target=wait, daemon=True).start()
+    return finished
+
+
 def _try(func, args):
     """Call func(*args) without letting a crash stop the checker."""
+    finished = _watch(getattr(args[0] if args and callable(args[0]) else func, "__qualname__", "?"))
     try:
         return func(*args)
+    except _Endless as error:
+        got = _Crash(_TOO_LONG)
+        got.line = _line(error)
+        return got
     except Exception as error:
         got = _Crash(RAISES if isinstance(error, ValueError) else f"crashed: {type(error).__name__}: {error}")
         got.line = _line(error)
         return got
+    finally:
+        finished.set()
 
 
 def _case(func, args, expected, call_text=""):

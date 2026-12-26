@@ -124,10 +124,13 @@ def meeting_times(calendars):
 # ---------------------------------------------------------------------------
 import ast
 import copy
+import ctypes
 import inspect
 import math
+import os
 import sys
 import textwrap
+import threading
 import traceback
 
 
@@ -136,6 +139,32 @@ def _line(error):
     steps = traceback.extract_tb(error.__traceback__)
     mine = [step for step in steps if step.filename == _line.__code__.co_filename and step.lineno < _line.__code__.co_firstlineno]
     return f"\n         line {mine[-1].lineno}: {mine[-1].line}" if mine else ""
+
+
+class _Endless(BaseException):
+    """Stops an answer that runs for too long."""
+
+
+_SECONDS = [15]
+_TOO_LONG = "it took too long and was stopped. Does a loop never end? / terlalu lama, jadi dihentikan. Apakah loop-nya tidak pernah selesai?"
+
+
+def _watch(title):
+    """Stop the answer if it runs for too long. The returned event must be set as soon as the answer is finished."""
+    thread, finished, seconds = threading.get_ident(), threading.Event(), _SECONDS[0]
+
+    def wait():
+        if finished.wait(seconds):
+            return
+        _SECONDS[0] = max(1.5, seconds / 5)      # the next exercises may use the same endless function
+        ctypes.pythonapi.PyThreadState_SetAsyncExc(ctypes.c_ulong(thread), ctypes.py_object(_Endless))
+        if not finished.wait(3):
+            print(f"[FAIL] {title}")
+            print("         it can't be stopped. Is there an input() in it, or a loop with a bare `except:`? / tidak bisa dihentikan. Apakah ada input(), atau loop dengan `except:` kosong?", flush=True)
+            os._exit(1)
+
+    threading.Thread(target=wait, daemon=True).start()
+    return finished
 
 
 def _tree(func):
@@ -285,12 +314,16 @@ def _run(number, title, func, test, must_use, forbidden):
     if _is_todo(func):
         print(f"[TODO] {number:>2}. {title}")
         return 0
-    tester = _Tester()
+    tester, finished = _Tester(), _watch(f"{number:>2}. {title}")
     try:
         test(tester)
+    except _Endless as error:
+        tester.fail(tester.current, _TOO_LONG + _line(error))
     except Exception as error:
         lines = str(error).strip().splitlines()
         tester.fail(tester.current, f"crashed: {type(error).__name__}: {lines[0] if lines else ''}{_line(error)}")
+    finally:
+        finished.set()
     if tester.problem is not None:
         print(f"[FAIL] {number:>2}. {title}")
         print(f"         check:   {tester.problem[0]}")
