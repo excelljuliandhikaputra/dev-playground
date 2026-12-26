@@ -1368,3 +1368,15 @@ print(np.array([3, -3, 1, 1]).reshape(-1, 2).mean(axis=1).tolist())
 import numpy as np
 picture = np.array([[10, 20, 30], [40, 50, 60]])
 print(picture[0, 2], picture[:, 0].tolist(), picture.shape)
+
+# 62 | & adalah irisan, | adalah gabungan. Kemiripan Jaccard: irisan dibagi gabungan.
+a, b = {1, 2, 3, 4}, {3, 4, 5}
+print(len(a & b) / len(a | b))
+
+# 62 | Dua frozenset dengan isi yang sama adalah key yang sama, urutannya tidak penting.
+counts = {frozenset(["tea", "rice"]): 5}
+print(counts[frozenset(["rice", "tea"])], frozenset(["tea"]) <= frozenset(["tea", "rice"]))
+
+# 62 | Generator hanya bisa dilewati satu kali.
+stream = (n * n for n in range(4))
+print(sum(stream), list(stream))
