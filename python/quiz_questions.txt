@@ -1714,3 +1714,17 @@ print("abcabcab"[1::3])
 message, key = 72, 201
 secret = message ^ key
 print(secret ^ key)
+
+# 88 | partition memotong di tempat pertama.
+print("app/data/x.csv".partition("/")[2])
+
+# 88 | Yang hanya ada di riwayatmu.
+laptop, github = {"first", "a", "b"}, {"first", "c"}
+print(len(laptop - github), len(github - laptop))
+
+# 88 | Hanya satu sisi yang berubah.
+old, left, right = 1, 1, 2
+print(right if left == old else left)
+
+# 88 | Huruf dan byte tidak selalu sama banyak.
+print(len("é"), len("é".encode()))
