@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F86-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F87-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-69 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-70 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and thirteen mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -115,6 +115,7 @@ and thirteen mixed [checkpoint exams](python/checkpoints).
 | 67 | [Safe Programs](python/67-safe-programs) | secure coding: allow lists, hiding secrets, access control, SQL injection, path traversal, XSS, upload and JSON checks, a safe calculator, an ast scanner | 📘 |
 | 68 | [Your Own Search Engine](python/68-search-engine) | inverted index, boolean and phrase search, Indonesian stemming, BM25, index compression, precision, recall, nDCG, spelling correction, snippets | 📘 |
 | 69 | [Inside a Database](python/69-inside-a-database) | pages, zone maps, hash join, column store, Bloom filter, external merge, LSM tree, serializability, B-tree, query planner | 📘 |
+| 70 | [Maps and Geometry](python/70-maps-and-geometry) | haversine, shoelace formula, map tiles, geohash, map matching, convex hull, grid, Douglas-Peucker, closest pair, smallest circle | 📘 |
 
 ### ☕ Java
 

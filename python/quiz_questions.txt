@@ -1465,3 +1465,14 @@ print(sqlite3.connect(":memory:").execute("SELECT NULL = NULL, 1 = 1").fetchone(
 # 69 | next(iterator, akhir) memberi akhir kalau nilainya sudah habis.
 values = iter([7])
 print(next(values, "end"), next(values, "end"))
+
+# 70 | math.sin butuh radian: 30 derajat harus diubah dulu.
+import math
+print(round(math.sin(math.radians(30)), 2), round(math.radians(180), 2))
+
+# 70 | // membulatkan ke bawah, int() membuang angka di belakang koma.
+print(-7 // 5, int(-7 / 5))
+
+# 70 | Setiap sudut dipasangkan dengan sudut berikutnya, yang terakhir dengan yang pertama.
+corners = ["a", "b", "c"]
+print(list(zip(corners, corners[1:] + corners[:1])))

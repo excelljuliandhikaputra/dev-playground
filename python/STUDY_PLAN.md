@@ -1,13 +1,13 @@
-# Study Plan: Python 11-69 / Jadwal Belajar: Python 11-69
+# Study Plan: Python 11-70 / Jadwal Belajar: Python 11-70
 
-EN: A fifty-four-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A fifty-five-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 59 modul (7 di antaranya proyek), 54 tantangan mingguan, dan 10 ujian campuran, dalam dua bagian.
+- **Isi:** 60 modul (7 di antaranya proyek), 55 tantangan mingguan, dan 10 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-54 (Topik 23-35 dan 38-69):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, dan database engine, kira-kira 403 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 63 minggu; dengan 15 jam per minggu, dalam 32 minggu.
+- **Bagian 2, minggu 10-55 (Topik 23-35 dan 38-70):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, dan geometry and maps, kira-kira 412 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 64 minggu; dengan 15 jam per minggu, dalam 32 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
@@ -100,6 +100,7 @@ Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu
 | Kuliah Keamanan Informasi, atau membuat web app yang aman | 67 | 13, 24 (29 membantu) |
 | Kuliah Sistem Temu Kembali Informasi | 68 | 24 (26 membantu) |
 | Kuliah Basis Data lanjutan (index, join, transaksi) | 69 | 24, 34 |
+| Kuliah Sistem Informasi Geografis (SIG), atau aplikasi dengan peta | 70 | 24 |
 
 Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
@@ -760,6 +761,17 @@ Beberapa hari kemudian:
 - [ ] Sesi 7: `engine_basics.py`, bagian 10, lalu Soal 10 (query planner, tantangan)
 - [ ] Tantangan 54
 
+### Minggu 55: Topik 70, peta dan geometri (±9 jam)
+
+- [ ] Sesi 1: `maps_basics.py`, bagian 1-3
+- [ ] Sesi 2: Soal 1, 2, dan 3 (jarak, luas, tile peta)
+- [ ] Sesi 3: `maps_basics.py`, bagian 5-7, lalu Soal 4 dan 5 (geohash, titik terdekat di jalan)
+- [ ] Sesi 4: Soal 6 (pagar, convex hull)
+- [ ] Sesi 5: `maps_basics.py`, bagian 8 dan 9, lalu Soal 7 dan 8 (grid, menyederhanakan jalur)
+- [ ] Sesi 6: `maps_basics.py`, bagian 10 dan 11, lalu Soal 9 (pasangan terdekat, tantangan)
+- [ ] Sesi 7: Soal 10 (tempat menara, tantangan), lalu `--map`
+- [ ] Tantangan 55
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -822,6 +834,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 52 | `cek_keamanan.md`: jalankan pemindaimu di semua programmu, periksa aplikasi web dari Topik 29 atau 40 dengan sembilan pola lain di topik ini, lalu tulis apa yang kamu temukan dan perbaiki | setiap temuan punya baris, alasan, dan keputusan: diperbaiki atau aman karena apa |
 | 53 | `cari_catatan.py`: mesin pencari untuk catatan kuliahmu sendiri (folder berisi file .txt atau .md), dengan BM25, kata dasar, dan snippet, lalu ukur dengan 10 pencarian yang jawabannya kamu tahu | precision@3 dan nDCG untuk 10 pencarian tercetak, dan kamu bisa menjelaskan satu pencarian yang gagal |
 | 54 | `ukur_query.py`: buat database SQLite dengan 3 tabel dan 100000 baris, tulis 5 query yang lambat, baca EXPLAIN QUERY PLAN-nya, lalu percepat dengan index atau query yang lebih baik | tabel berisi waktu sebelum dan sesudah untuk 5 query, dan satu contoh di mana index tidak membantu beserta alasannya |
+| 55 | `warung_terdekat.py`: catat sendiri 20 warung di sekitar kampus (nama, latitude, longitude) di file CSV, lalu tampilkan 5 yang terdekat dari sebuah titik beserta jaraknya | jaraknya cocok dengan aplikasi peta (selisih di bawah 1%), dan input latitude yang salah ditolak dengan pesan yang jelas |
 
 ## Git
 
@@ -851,7 +864,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F86` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F87` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
