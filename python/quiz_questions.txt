@@ -1402,3 +1402,15 @@ print(0.1 + 0.2 <= 0.3, 0.1 + 0.2 <= 0.3 + 1e-9)
 route = [0, 3, 2, 1, 4]
 route[1:4] = route[1:4][::-1]
 print(route)
+
+# 65 | zip dengan list yang digeser memberi setiap sudut bersama sudut berikutnya.
+corners = ["A", "B", "C"]
+print(list(zip(corners, corners[1:] + corners[:1])))
+
+# 65 | sin dan cos memakai radian, bukan derajat.
+import math
+print(round(math.cos(math.radians(60)), 3), round(math.degrees(math.pi)))
+
+# 65 | Bagian t dari perjalanan antara a dan b.
+a, b, t = 10, 30, 0.25
+print((1 - t) * a + t * b)
