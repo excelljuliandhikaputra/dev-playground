@@ -649,6 +649,7 @@ Beberapa hari kemudian:
 - [ ] Sesi 5: `trial_basics.py`, bagian 6-7, lalu Soal 7 dan 8 (value iteration)
 - [ ] Sesi 6: `trial_basics.py`, bagian 8-9, lalu Soal 9 dan 10 (tantangan), lalu `--nim`
 - [ ] Tantangan 45
+- [ ] Checkpoint 11 (Topik 57-60, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 
