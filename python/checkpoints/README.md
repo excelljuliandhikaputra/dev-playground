@@ -18,6 +18,7 @@ ID: Sepuluh ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, d
 | `checkpoint_9_unsolved.py` | 6 tasks, after topics 51-53 | 6 soal, setelah Topik 51-53 |
 | `checkpoint_10_unsolved.py` | 6 tasks, after topics 54-56 | 6 soal, setelah Topik 54-56 |
 | `checkpoint_11_unsolved.py` | 6 tasks, after topics 57-60 | 6 soal, setelah Topik 57-60 |
+| `checkpoint_12_unsolved.py` | 6 tasks, after topics 61-64 | 6 soal, setelah Topik 61-64 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -187,5 +188,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 59 (folds, choosing a model), Topic 17 (standard deviation) |
 | 5 | Topic 59 (boosting: learn what is missing) |
 | 6 | Topic 60 (thinking instead of trying), Topic 46 (averages with chances) |
+
+</details>
+
+<details><summary>Checkpoint 12</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 61 (blocks, loudness) |
+| 2 | Topic 61 (things in a picture) |
+| 3 | Topic 62 (confidence, lift) |
+| 4 | Topic 62 (boxes instead of comparing), Topic 58 (groups) |
+| 5 | Topic 63 (bits that check other bits) |
+| 6 | Topic 64 (remember only what matters), Topic 47 (bit operators) |
 
 </details>

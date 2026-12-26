@@ -697,6 +697,7 @@ Beberapa hari kemudian:
 - [ ] Sesi 6: `optimize_basics.py`, bagian 6, lalu Soal 9 (simpleks, tantangan)
 - [ ] Sesi 7: `optimize_basics.py`, bagian 10, lalu Soal 10 (branch and bound, tantangan)
 - [ ] Tantangan 49
+- [ ] Checkpoint 12 (Topik 61-64, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 
