@@ -1440,3 +1440,16 @@ print(isinstance(True, int), type(True) is int)
 
 # 67 | Menghapus tanda berbahaya bisa membuat tanda berbahaya yang baru. Lebih baik ditolak.
 print("....//secret".replace("../", ""))
+
+# 68 | text[:-0] sama dengan text[:0], jadi kosong. removesuffix aman untuk akhiran kosong.
+print(repr("bacaan"[:-0]), "bacaan".removesuffix(""), "bacaan".removesuffix("an"))
+
+# 68 | setdefault menaruh list kosong hanya kalau key-nya belum ada.
+pages = {}
+for word, page in (("loop", 12), ("list", 15), ("loop", 40)):
+    pages.setdefault(word, []).append(page)
+print(pages)
+
+# 68 | Selisih antara angka dan angka sebelumnya.
+numbers = [1000, 1003, 1010]
+print([number - before for before, number in zip([0] + numbers, numbers)])

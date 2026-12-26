@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F84-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F85-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-67 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-68 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and twelve mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -113,6 +113,7 @@ and twelve mixed [checkpoint exams](python/checkpoints).
 | 65 | [Computer Graphics](python/65-computer-graphics) | lines, Bezier curves, point in polygon, barycentric coordinates, matrices, clipping, perspective, z-buffer, ray tracing | 📘 |
 | 66 | [Program Design](python/66-program-design) | design patterns: strategy, state, composite, observer, registry, command, dependency injection, proxy, middleware, container | 📘 |
 | 67 | [Safe Programs](python/67-safe-programs) | secure coding: allow lists, hiding secrets, access control, SQL injection, path traversal, XSS, upload and JSON checks, a safe calculator, an ast scanner | 📘 |
+| 68 | [Your Own Search Engine](python/68-search-engine) | inverted index, boolean and phrase search, Indonesian stemming, BM25, index compression, precision, recall, nDCG, spelling correction, snippets | 📘 |
 
 ### ☕ Java
 
