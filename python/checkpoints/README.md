@@ -22,6 +22,7 @@ ID: Sepuluh ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, d
 | `checkpoint_13_unsolved.py` | 6 tasks, after topics 65-68 | 6 soal, setelah Topik 65-68 |
 | `checkpoint_14_unsolved.py` | 6 tasks, after topics 69-72 | 6 soal, setelah Topik 69-72 |
 | `checkpoint_15_unsolved.py` | 6 tasks, after topics 73-76 | 6 soal, setelah Topik 73-76 |
+| `checkpoint_16_unsolved.py` | 6 tasks, after topics 77-80 | 6 soal, setelah Topik 77-80 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -243,5 +244,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 76 (reversed questions, Cronbach's alpha) |
 | 5 | Topic 75 (tasks that wait for each other), Topic 58 (heap, order of tasks) |
 | 6 | Topic 74 (waking up rarely), Topic 45 (dynamic programming), Topic 58 (heap) |
+
+</details>
+
+<details><summary>Checkpoint 16</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 77 (bookkeeping, who has paid?), Topic 03 (strings) |
+| 2 | Topic 78 (one more cash desk, the emergency room), Topic 58 (heap) |
+| 3 | Topic 78 (the Game of Life, haven't we been here before?) |
+| 4 | Topic 79 (SAW, normalizing "more" and "less") |
+| 5 | Topic 80 (edit distance, tidying up words) |
+| 6 | Topic 79 (value of a decision tree), Topic 45 (dynamic programming) |
 
 </details>

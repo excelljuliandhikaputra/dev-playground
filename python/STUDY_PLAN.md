@@ -4,7 +4,7 @@ EN: A sixty-five-week, self-paced plan in Indonesian. Every module has a lesson,
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 70 modul (7 di antaranya proyek), 65 tantangan mingguan, dan 15 ujian campuran, dalam dua bagian.
+- **Isi:** 70 modul (7 di antaranya proyek), 65 tantangan mingguan, dan 16 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
 - **Bagian 2, minggu 10-65 (Topik 23-35 dan 38-80):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, pemodelan dan simulasi, sistem pendukung keputusan, dan perbandingan teks dan DNA, kira-kira 495 jam.
 - **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 75 minggu; dengan 15 jam per minggu, dalam 38 minggu.
@@ -895,6 +895,7 @@ Beberapa hari kemudian:
 - [ ] Sesi 6: `compare_basics.py`, bagian 9, lalu Soal 9 (diff, tantangan) dan `--diff`
 - [ ] Sesi 7: `compare_basics.py`, bagian 10 dan 11, lalu Soal 10 (surat yang sobek, tantangan)
 - [ ] Tantangan 65
+- [ ] Checkpoint 16 (Topik 77-80, 90 menit)
 
 ## Tantangan mingguan: dari file kosong
 
