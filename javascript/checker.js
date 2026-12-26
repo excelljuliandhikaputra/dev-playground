@@ -117,8 +117,8 @@ let silent = 0, now = null;
 parentPort.on("message", (message) => { silent = 0; now = message ?? now; });
 function stop(line) {
   const score = now.total ? "=".repeat(52) + "\\n  Score: " + now.score + " / " + now.total + "\\n" + "=".repeat(52) + "\\n" : "";
-  require("node:fs").writeSync(1, "[FAIL] " + now.name + "\\n         problem: it took too long and was stopped" + line + ". Does a loop never end?"
-    + "\\n                  terlalu lama, jadi dihentikan. Apakah loop-nya tidak pernah selesai?"
+  require("node:fs").writeSync(1, "[FAIL] " + now.name + "\\n         problem: it took too long and was stopped" + line + ". Does a loop never end, or is there a shorter way?"
+    + "\\n                  terlalu lama, jadi dihentikan. Apakah loop-nya tidak pernah selesai, atau ada cara yang lebih singkat?"
     + "\\n         The exercises after this one were not checked. / Soal setelah ini belum diperiksa.\\n" + score);
   process.kill(process.pid, "SIGKILL");
 }

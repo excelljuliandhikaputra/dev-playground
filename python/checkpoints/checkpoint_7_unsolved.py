@@ -146,7 +146,7 @@ class _Endless(BaseException):
 
 
 _SECONDS = [15]
-_TOO_LONG = "it took too long and was stopped. Does a loop never end? / terlalu lama, jadi dihentikan. Apakah loop-nya tidak pernah selesai?"
+_TOO_LONG = "it took too long and was stopped. Does a loop never end, or is there a shorter way? / terlalu lama, jadi dihentikan. Apakah loop-nya tidak pernah selesai, atau ada cara yang lebih singkat?"
 
 
 def _watch(title):

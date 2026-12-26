@@ -1269,3 +1269,13 @@ def save():
     finally:
         print("cleaned up", end=", ")
 print(save())
+
+# 55 | Hasil % di Python tidak pernah negatif kalau modulusnya positif.
+print(-1 % 12, 25 % 12, -13 % 12)
+
+# 55 | "Jika a, maka b" hanya salah kalau a benar dan b salah.
+implies = lambda a, b: not a or b
+print(implies(False, False), implies(True, False), implies(False, True))
+
+# 55 | all dari list kosong adalah True: tidak ada yang melanggar aturannya.
+print(all([]), any([]), all([True, False]))
