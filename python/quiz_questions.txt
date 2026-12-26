@@ -1507,3 +1507,12 @@ for number in waiting:
     if number < 4:
         waiting.append(number + 1)
 print(waiting)
+
+# 74 | 10 bit berarti 2 ** 10 angka, dan yang terbesar satu lebih kecil karena mulai dari 0.
+print(2 ** 10, 2 ** 10 - 1)
+
+# 74 | max(0, ...) mencegah awal negatif, yang akan menghitung dari belakang.
+print([10, 20, 30, 40][max(0, 0 - 2):2], [10, 20, 30, 40][0 - 2:2])
+
+# 74 | "home/" punya dua bagian: "home" dan teks kosong.
+print("home/".split("/"))
