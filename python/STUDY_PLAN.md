@@ -1,13 +1,13 @@
-# Study Plan: Python 11-50 / Jadwal Belajar: Python 11-50
+# Study Plan: Python 11-51 / Jadwal Belajar: Python 11-51
 
-EN: A thirty-five-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A thirty-six-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 40 modul (7 di antaranya proyek), 35 tantangan mingguan, dan 8 ujian campuran, dalam dua bagian.
+- **Isi:** 41 modul (7 di antaranya proyek), 36 tantangan mingguan, dan 8 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-35 (Topik 23-35 dan 38-50):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, dan bahasa pemrograman buatanmu, kira-kira 231 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 40 minggu; dengan 15 jam per minggu, dalam 20 minggu.
+- **Bagian 2, minggu 10-36 (Topik 23-35 dan 38-51):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, dan memeriksa model, kira-kira 239 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 41 minggu; dengan 15 jam per minggu, dalam 21 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
@@ -82,6 +82,7 @@ Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu
 | Kuliah jaringan komputer atau keamanan | 48 | 29 dan 47 (soal 1-4: hanya 47) |
 | Kuliah sistem operasi | 49 (soal 1, 2, 4, 8), 47 | 24, 38, dan 43 |
 | Kuliah teori bahasa atau teknik kompilasi | 50 | 12, 26, dan 35 |
+| Memeriksa apakah sebuah model bisa dipercaya | 51 | 21 (22 membantu) |
 
 Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
@@ -528,6 +529,16 @@ Beberapa hari kemudian:
 - [ ] Tantangan 35
 - [ ] Checkpoint 8 (Topik 48-50, 90 menit)
 
+### Minggu 36: Topik 51, bisakah model ini dipercaya (±8 jam)
+
+- [ ] Sesi 1: `trust_basics.py`
+- [ ] Sesi 2: Soal 1-3 (urutan, kesalahan, biaya)
+- [ ] Sesi 3: Soal 4 dan 5 (kalibrasi, yang dilihat model)
+- [ ] Sesi 4: Soal 6-8 (kelompok, dunia berubah, baris aneh)
+- [ ] Sesi 5: Soal 9 dan 10 (tantangan)
+- [ ] Sesi 6: `--audit`, lalu jawab pertanyaan tentang kolom yang tidak diberikan ke model di README
+- [ ] Tantangan 36
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -571,6 +582,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 33 | `chat.py`: server dan client chat di PC-mu sendiri (`127.0.0.1`). Kedua sisi memakai `LineReader`, dan nama yang sudah dipakai ditolak | pesan berisi "é" yang dikirim byte demi byte tetap tiba utuh, dan server tidak berhenti saat sebuah client tiba-tiba ditutup |
 | 34 | `chat_many.py`: ubah server chat dari Tantangan 33 supaya melayani 5 client sekaligus, satu thread per client, dengan lock untuk daftar bersama | 5 client yang mengirim 100 pesan bersamaan: semua 500 pesan tercatat, tidak ada yang hilang atau dobel |
 | 35 | `gambar.kopi`: tulis program Kopi yang mencetak segitiga dari `*` setinggi 5 baris, dengan fungsi `ulang(teks, n)` | baris ke-1 berisi 1 bintang, baris ke-5 berisi 9 bintang, dan segitiganya simetris |
+| 36 | `periksa_model.py`: ambil model dari Topik 22, hitung AUC dan recall untuk mahasiswa yang bekerja dan yang tidak, lalu tulis kesimpulannya dalam tiga kalimat | angkanya dihitung dari baris yang belum dilihat model, dan jumlah mahasiswa setiap kelompok ikut ditulis |
 
 ## Git
 
@@ -600,7 +612,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F67` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F68` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|

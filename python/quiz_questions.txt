@@ -1212,3 +1212,20 @@ try:
                 raise Found(a)
 except Found as result:
     print(result)
+
+# 51 | AUC hanya menilai urutan. Membagi semua peluang dengan 10 tidak mengubah urutannya.
+def auc(fail, ok):
+    pairs = [a > b for a in fail for b in ok]
+    return sum(pairs) / len(pairs)
+
+print(auc([0.9, 0.4], [0.5, 0.1]), auc([0.09, 0.04], [0.05, 0.01]))
+
+# 51 | Threshold yang lebih rendah menemukan lebih banyak, tapi alarm palsunya juga bertambah.
+chances = [0.9, 0.6, 0.4, 0.2]
+failed = [True, False, True, False]
+for limit in (0.3, 0.7):
+    print(sum(f for c, f in zip(chances, failed) if c >= limit), sum(not f for c, f in zip(chances, failed) if c >= limit), end=" | ")
+
+# 51 | Rata-rata keseluruhan terlihat bagus karena kelompok besarnya menutupi kelompok kecil.
+right = {"siang": (90, 100), "malam": (5, 10)}
+print(round(sum(r for r, n in right.values()) / sum(n for r, n in right.values()), 2), right["malam"][0] / right["malam"][1])
