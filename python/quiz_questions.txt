@@ -1327,3 +1327,18 @@ print(12 & -12, 8 & -8, 13 & -13)
 import bisect
 row = ["kopi", "main", "makan", "tugas"]
 print(bisect.bisect_left(row, "ma"), bisect.bisect_left(row, "z"))
+
+# 59 | itertools.product mengubah nilai terakhir paling cepat.
+import itertools
+print(list(itertools.product([1, 2], ["a", "b"]))[1])
+
+# 59 | Rata-rata dua tetangga memberi limit di tengahnya.
+import numpy as np
+values = np.unique(np.array([8, 1, 2, 2]))
+print(((values[:-1] + values[1:]) / 2).tolist())
+
+# 59 | ~ membalik True dan False, jadi mengambil baris yang tidak dites.
+import numpy as np
+y = np.array([10, 20, 30, 40])
+test = np.isin(np.arange(4), [0, 2])
+print(y[test].tolist(), y[~test].tolist())
