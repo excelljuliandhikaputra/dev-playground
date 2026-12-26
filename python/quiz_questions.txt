@@ -1537,3 +1537,16 @@ first = {"Ani": 50}
 first.setdefault("Ani", 9)
 first.setdefault("Budi", 7)
 print(first)
+
+# 77 | Tambahkan setengah pembagi sebelum // supaya ,5 naik.
+print([(n + 5) // 10 for n in (24, 25, 26)])
+
+# 77 | round() membulatkan ,5 ke angka genap.
+print(round(0.5), round(1.5), round(2.5))
+
+# 77 | Yang paling lama dulu: pop(0) mengambil isi pertama.
+stock = [100, 100, 120]
+print(stock.pop(0) + stock.pop(0), stock)
+
+# 77 | int() membuang nol di depan.
+print(int("0012") == int("12"), "0012" == "12")
