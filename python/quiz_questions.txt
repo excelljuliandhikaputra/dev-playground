@@ -1453,3 +1453,15 @@ print(pages)
 # 68 | Selisih antara angka dan angka sebelumnya.
 numbers = [1000, 1003, 1010]
 print([number - before for before, number in zip([0] + numbers, numbers)])
+
+# 69 | groupby hanya mengelompokkan tetangga yang sama, jadi "a" muncul dua kali.
+import itertools
+print([(letter, len(list(group))) for letter, group in itertools.groupby("aaabcca")])
+
+# 69 | NULL tidak sama dengan apa pun, bahkan dengan NULL. Hasilnya NULL, yaitu None.
+import sqlite3
+print(sqlite3.connect(":memory:").execute("SELECT NULL = NULL, 1 = 1").fetchone())
+
+# 69 | next(iterator, akhir) memberi akhir kalau nilainya sudah habis.
+values = iter([7])
+print(next(values, "end"), next(values, "end"))
