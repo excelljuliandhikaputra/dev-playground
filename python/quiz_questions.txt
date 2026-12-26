@@ -1243,3 +1243,15 @@ sure = 0
 for new in (0.5, 0.5, 0.5):
     sure = sure + new * (1 - sure)
 print(sure)
+
+# 53 | Di Indonesia titik memisahkan ribuan, tapi Python membacanya sebagai desimal.
+price = "1.500"
+print(float(price), float(price.replace(".", "")))
+
+# 53 | dict.fromkeys membuang yang dobel dan mempertahankan urutan kemunculan pertama.
+names = ["Budi", "Ani", "Budi", "Citra", "Ani"]
+print(list(dict.fromkeys(names)))
+
+# 53 | split() tanpa argumen juga membuang spasi di pinggir dan spasi ganda.
+name = "  budi   SANTOSO "
+print(" ".join(name.lower().split()))
