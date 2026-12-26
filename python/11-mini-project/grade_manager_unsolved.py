@@ -800,7 +800,8 @@ def run_checker():
         (8, "score_to_grade", [
             _case(score_to_grade, (100,), "A"), _case(score_to_grade, (85,), "A"),
             _case(score_to_grade, (84.75,), "AB"), _case(score_to_grade, (80,), "AB"),
-            _case(score_to_grade, (79,), "B"), _case(score_to_grade, (70,), "BC"),
+            _case(score_to_grade, (79,), "B"), _case(score_to_grade, (75,), "B"),
+            _case(score_to_grade, (74.5,), "BC"), _case(score_to_grade, (70,), "BC"),
             _case(score_to_grade, (65,), "C"), _case(score_to_grade, (64.5,), "D"),
             _case(score_to_grade, (50,), "D"), _case(score_to_grade, (49,), "E"),
             _case(score_to_grade, (0,), "E"),
@@ -812,6 +813,7 @@ def run_checker():
         ]),
         (10, "is_passing", [
             _case(is_passing, ("A",), True), _case(is_passing, ("C",), True),
+            _case(is_passing, ("AB",), True), _case(is_passing, ("B",), True),
             _case(is_passing, ("BC",), True), _case(is_passing, ("D",), False),
             _case(is_passing, ("E",), False),
         ]),
@@ -824,6 +826,7 @@ def run_checker():
         (12, "weighted_gpa", [
             _case(weighted_gpa, ([95, 58, 90, 88], [3, 3, 2, 2]), 3.1),
             _case(weighted_gpa, ([72, 65, 80, 78], [3, 3, 2, 2]), 2.65),
+            _case(weighted_gpa, ([80, 90, 72], [3, 2, 2]), 3.36),
             _case(weighted_gpa, ([90], [4]), 4.0),
             _case(weighted_gpa, ([], []), 0.0),
         ]),
@@ -839,6 +842,7 @@ def run_checker():
             _case(validate_name, ("ANI wijaya",), "Ani Wijaya"),
             _case(validate_name, ("",), RAISES), _case(validate_name, ("   ",), RAISES),
             _case(validate_name, ("Budi 2",), RAISES),
+            _case(validate_name, ("Abcdefghijklmnopqrstuvwxy",), "Abcdefghijklmnopqrstuvwxy"),
             _case(validate_name, ("Abcdefghijklmnopqrstuvwxyz",), RAISES),
         ]),
         (15, "find_student", [
