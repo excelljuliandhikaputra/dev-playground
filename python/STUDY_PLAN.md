@@ -1,13 +1,13 @@
-# Study Plan: Python 11-72 / Jadwal Belajar: Python 11-72
+# Study Plan: Python 11-73 / Jadwal Belajar: Python 11-73
 
-EN: A fifty-seven-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A fifty-eight-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 62 modul (7 di antaranya proyek), 57 tantangan mingguan, dan 10 ujian campuran, dalam dua bagian.
+- **Isi:** 63 modul (7 di antaranya proyek), 58 tantangan mingguan, dan 10 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-57 (Topik 23-35 dan 38-72):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, dan human-computer interaction, kira-kira 430 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 67 minggu; dengan 15 jam per minggu, dalam 33 minggu.
+- **Bagian 2, minggu 10-58 (Topik 23-35 dan 38-73):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, dan game programming, kira-kira 439 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 68 minggu; dengan 15 jam per minggu, dalam 34 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
@@ -103,6 +103,7 @@ Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu
 | Kuliah Sistem Informasi Geografis (SIG), atau aplikasi dengan peta | 70 | 24 |
 | Kuliah Sistem Terdistribusi, komputasi awan, atau big data | 71 | 38, 48 |
 | Kuliah Interaksi Manusia dan Komputer (IMK) atau UI/UX | 72 | 12 |
+| Kuliah pemrograman game, atau membuat game sendiri | 73 | 12, 24 |
 
 Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
@@ -797,6 +798,17 @@ Beberapa hari kemudian:
 - [ ] Tantangan 57
 - [ ] Checkpoint 14 (Topik 69-72, 90 menit)
 
+### Minggu 58: Topik 73, membuat game (±9 jam)
+
+- [ ] Sesi 1: `game_basics.py`, bagian 1-4
+- [ ] Sesi 2: Soal 1, 2, dan 3 (langkah waktu tetap, lompatan, tabrakan kotak)
+- [ ] Sesi 3: `game_basics.py`, bagian 5 dan 6, lalu Soal 4 dan 5 (dinding, kamera)
+- [ ] Sesi 4: `game_basics.py`, bagian 7-9, lalu Soal 6 dan 8 (tile map, state machine) dan `--play`
+- [ ] Sesi 5: Soal 7 (flow field)
+- [ ] Sesi 6: `game_basics.py`, bagian 10, lalu Soal 9 (match three, tantangan)
+- [ ] Sesi 7: `game_basics.py`, bagian 11 dan 12, lalu Soal 10 (balok jatuh, tantangan)
+- [ ] Tantangan 58
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -862,6 +874,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 55 | `warung_terdekat.py`: catat sendiri 20 warung di sekitar kampus (nama, latitude, longitude) di file CSV, lalu tampilkan 5 yang terdekat dari sebuah titik beserta jaraknya | jaraknya cocok dengan aplikasi peta (selisih di bawah 1%), dan input latitude yang salah ditolak dengan pesan yang jelas |
 | 56 | `sinkron.py`: program catatan yang menyimpan ke file JSON di dua folder (anggap laptop dan PC). Kedua folder bisa berubah tanpa saling tahu, lalu perintah `sinkron` menggabungkannya dan menunjukkan konflik | setelah sinkron kedua folder sama persis, urutan sinkron tidak mengubah hasil, dan catatan yang dihapus tidak muncul lagi |
 | 57 | `uji_pengguna.md` dan perbaikannya: pilih satu program buatanmu, beri tiga orang tugas yang sama, amati tanpa membantu, catat waktu dan tempat mereka berhenti, lalu perbaiki tiga masalah terbesar | ada catatan untuk tiga orang, skor System Usability Scale dihitung dengan Soal 2, dan satu orang baru menyelesaikan tugasnya lebih cepat setelah perbaikan |
+| 58 | game kecil buatanmu sendiri dengan tkinter, satu layar saja (misalnya menghindari batu yang jatuh, ular, atau level baru untuk game di topik ini) | ada awal, akhir, dan skor, kecepatannya tidak bergantung pada komputer, dan satu teman memainkannya tanpa penjelasan darimu |
 
 ## Git
 
@@ -891,7 +904,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F89` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F90` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|

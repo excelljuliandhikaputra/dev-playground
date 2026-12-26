@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F89-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F90-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-72 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-73 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and fourteen mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -118,6 +118,7 @@ and fourteen mixed [checkpoint exams](python/checkpoints).
 | 70 | [Maps and Geometry](python/70-maps-and-geometry) | haversine, shoelace formula, map tiles, geohash, map matching, convex hull, grid, Douglas-Peucker, closest pair, smallest circle | 📘 |
 | 71 | [Many Computers, One Answer](python/71-many-computers) | distributed systems: Lamport and vector clocks, MapReduce, consistent hashing, merging, quorum, idempotency, Raft, Merkle tree | 📘 |
 | 72 | [Programs for People](python/72-programs-for-people) | human-computer interaction: WCAG contrast, System Usability Scale, keystroke-level model, readable texts, Fitts's law, keyboard order, card sorting, accessibility checker, line breaking | 📘 |
+| 73 | [Make a Game](python/73-make-a-game) | game programming: fixed time step, jump design, collisions, camera, tile maps, flow fields, state machines, match three, a falling-blocks player, playable platform game | 📘 |
 
 ### ☕ Java
 

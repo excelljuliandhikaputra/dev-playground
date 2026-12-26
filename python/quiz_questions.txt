@@ -1494,3 +1494,16 @@ print(int("80", 16), int("ff", 16))
 
 # 72 | strip menghapus tanda-tanda itu dari kedua ujung, bukan dari tengah.
 print("(a.b),".strip("(),."))
+
+# 73 | divmod(a, b) memberi hasil bagi dan sisanya sekaligus.
+print(divmod(48, 20))
+
+# 73 | rjust mengisi dari kiri sampai panjangnya 4.
+print("a.b.".replace(".", "").rjust(4, "."))
+
+# 73 | Loop for juga mengunjungi angka yang ditambahkan ke list saat ia berjalan.
+waiting = [1]
+for number in waiting:
+    if number < 4:
+        waiting.append(number + 1)
+print(waiting)
