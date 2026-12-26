@@ -7,15 +7,18 @@ EN - How to use:
     2. Run:  python graphics_exercises_unsolved.py
        [TODO] = not started, [FAIL] = wrong, [PASS] = correct,
        [RULE] = right answer, but a rule was broken
-    3. Afterwards:  python graphics_exercises_solved.py --cube      a cube made of lines, in the terminal (Exercises 1, 5)
-                    python graphics_exercises_solved.py --scene     a picture with shadows and mirrors, a few seconds (Exercises 7, 10)
+    3. Afterwards:  python graphics_exercises_solved.py --cube      a cube made of lines, in the terminal
+       (Exercises 1, 5)
+                    python graphics_exercises_solved.py --scene     a picture with shadows and mirrors, a few
+                                                                    seconds (Exercises 7, 10)
 ID - Cara pakai:
     1. Ganti setiap `pass` dengan kodemu sendiri.
     2. Jalankan:  python graphics_exercises_unsolved.py
        [TODO] = belum dikerjakan, [FAIL] = salah, [PASS] = benar,
        [RULE] = jawaban benar, tapi ada aturan yang dilanggar
     3. Setelah itu:  python graphics_exercises_solved.py --cube      kubus dari garis, di terminal (Soal 1, 5)
-                     python graphics_exercises_solved.py --scene     gambar dengan bayangan dan cermin, beberapa detik (Soal 7, 10)
+                     python graphics_exercises_solved.py --scene     gambar dengan bayangan dan cermin,
+                                                                     beberapa detik (Soal 7, 10)
 
 Rules / Aturan:
     - Only use the standard library. / Hanya pakai library standar.
@@ -63,8 +66,14 @@ def unit(a):
 def draw_line(start, end):
     """
     Exercise 1 / Soal 1: A line made of squares.
-    EN: start and end are pixels, tuples (x, y) with whole numbers. Return a list with the pixels of the line between them, from start to end, both included. Go along the longer direction, exactly one pixel per step. The other coordinate is the whole number that is nearest to the real line (exactly in the middle: either one is fine).
-    ID: start dan end adalah piksel, tuple (x, y) berisi bilangan bulat. Kembalikan list berisi piksel dari garis di antara keduanya, dari start sampai end, termasuk keduanya. Bergeraklah sepanjang arah yang lebih panjang, tepat satu piksel per langkah. Koordinat yang lain adalah bilangan bulat yang terdekat ke garis aslinya (tepat di tengah: yang mana pun boleh).
+    EN: start and end are pixels, tuples (x, y) with whole numbers. Return a list with the pixels of the line
+        between them, from start to end, both included. Go along the longer direction, exactly one pixel per
+        step. The other coordinate is the whole number that is nearest to the real line (exactly in the
+        middle: either one is fine).
+    ID: start dan end adalah piksel, tuple (x, y) berisi bilangan bulat. Kembalikan list berisi piksel dari
+        garis di antara keduanya, dari start sampai end, termasuk keduanya. Bergeraklah sepanjang arah yang
+        lebih panjang, tepat satu piksel per langkah. Koordinat yang lain adalah bilangan bulat yang terdekat
+        ke garis aslinya (tepat di tengah: yang mana pun boleh).
     Example / Contoh: draw_line((0, 0), (3, 1))   -> [(0, 0), (1, 0), (2, 1), (3, 1)]
     """
     pass
@@ -73,9 +82,15 @@ def draw_line(start, end):
 def curve_point(points, t):
     """
     Exercise 2 / Soal 2: How a font draws an S (Bezier curves).
-    EN: points is a list of tuples (x, y), at least one. t goes from 0 (the first point) to 1 (the last one). To find the place on the curve: between every two neighbors, take the point that lies at the share t of the way. That gives one point less. Repeat until only one is left, and return it as a tuple.
-    ID: points adalah list berisi tuple (x, y), minimal satu. t berjalan dari 0 (titik pertama) sampai 1 (titik terakhir). Untuk menemukan tempat di kurvanya: di antara setiap dua tetangga, ambil titik yang berada di bagian t dari perjalanannya. Hasilnya berkurang satu titik. Ulangi sampai hanya tersisa satu, lalu kembalikan sebagai tuple.
-    Example / Contoh: curve_point([(0, 0), (4, 8), (8, 0)], 0.5)   -> (4.0, 4.0)   (first (2, 4) and (6, 4), then the middle)
+    EN: points is a list of tuples (x, y), at least one. t goes from 0 (the first point) to 1 (the last one).
+        To find the place on the curve: between every two neighbors, take the point that lies at the share t
+        of the way. That gives one point less. Repeat until only one is left, and return it as a tuple.
+    ID: points adalah list berisi tuple (x, y), minimal satu. t berjalan dari 0 (titik pertama) sampai 1
+        (titik terakhir). Untuk menemukan tempat di kurvanya: di antara setiap dua tetangga, ambil titik yang
+        berada di bagian t dari perjalanannya. Hasilnya berkurang satu titik. Ulangi sampai hanya tersisa
+        satu, lalu kembalikan sebagai tuple.
+    Example / Contoh: curve_point([(0, 0), (4, 8), (8, 0)], 0.5)
+        -> (4.0, 4.0)   (first (2, 4) and (6, 4), then the middle)
     """
     pass
 
@@ -83,10 +98,18 @@ def curve_point(points, t):
 def is_inside(point, corners):
     """
     Exercise 3 / Soal 3: Did the mouse click on the shape?
-    EN: corners is a list of tuples (x, y), the corners of a shape, one after the other (the last one is connected with the first). The shape can have dents. Return True if the point is inside, otherwise False. The trick: walk from the point to the right, forever, and count how many edges you cross. An odd number means inside. The point is never exactly on an edge.
-    ID: corners adalah list berisi tuple (x, y), yaitu sudut-sudut sebuah bentuk secara berurutan (yang terakhir terhubung dengan yang pertama). Bentuknya boleh punya lekukan. Kembalikan True kalau titiknya di dalam, kalau tidak, False. Triknya: berjalan dari titik itu ke kanan, terus-menerus, dan hitung berapa sisi yang kamu lewati. Jumlah ganjil berarti di dalam. Titiknya
-        tidak pernah tepat di sebuah sisi.
-    Example / Contoh: is_inside((1, 1), [(0, 0), (4, 0), (0, 4)])   -> True        is_inside((3, 3), [(0, 0), (4, 0), (0, 4)])   -> False
+    EN: corners is a list of tuples (x, y), the corners of a shape, one after the other (the last one is
+        connected with the first). The shape can have dents. Return True if the point is inside, otherwise
+        False. The trick: walk from the point to the right, forever, and count how many edges you cross. An
+        odd number means inside. The point is never exactly on an edge.
+    ID: corners adalah list berisi tuple (x, y), yaitu sudut-sudut sebuah bentuk secara berurutan (yang
+        terakhir terhubung dengan yang pertama). Bentuknya boleh punya lekukan. Kembalikan True kalau titiknya
+        di dalam, kalau tidak, False. Triknya: berjalan dari titik itu ke kanan, terus-menerus, dan hitung
+        berapa sisi yang kamu lewati. Jumlah ganjil berarti di dalam. Titiknya tidak pernah tepat di sebuah
+        sisi.
+    Example / Contoh: is_inside((1, 1), [(0, 0), (4, 0), (0, 4)])   -> True        is_inside((3, 3), [(0, 0),
+        (4, 0), (0, 4)])
+        -> False
     """
     pass
 
@@ -98,10 +121,17 @@ def is_inside(point, corners):
 def corner_weights(point, a, b, c):
     """
     Exercise 4 / Soal 4: A bit of every corner (barycentric coordinates).
-    EN: All four are tuples (x, y); a, b and c are the corners of a triangle. Return three numbers (wa, wb, wc) with the sum 1, so that wa * a + wb * b + wc * c is exactly the point. Graphics cards do this for every pixel to mix the colors of the corners. If one of the numbers is negative, the point is outside. The three corners are never on one line.
-    ID: Keempatnya adalah tuple (x, y); a, b, dan c adalah sudut segitiga. Kembalikan tiga angka (wa, wb, wc) yang jumlahnya 1, sehingga wa * a + wb * b + wc * c tepat sama dengan titiknya. Kartu grafis melakukan ini untuk setiap piksel untuk mencampur warna sudut-sudutnya. Kalau salah satu angkanya negatif, titiknya di luar. Ketiga sudutnya tidak pernah berada di satu garis.
+    EN: All four are tuples (x, y); a, b and c are the corners of a triangle. Return three numbers (wa, wb,
+        wc) with the sum 1, so that wa * a + wb * b + wc * c is exactly the point. Graphics cards do this for
+        every pixel to mix the colors of the corners. If one of the numbers is negative, the point is outside.
+        The three corners are never on one line.
+    ID: Keempatnya adalah tuple (x, y); a, b, dan c adalah sudut segitiga. Kembalikan tiga angka (wa, wb, wc)
+        yang jumlahnya 1, sehingga wa * a + wb * b + wc * c tepat sama dengan titiknya. Kartu grafis melakukan
+        ini untuk setiap piksel untuk mencampur warna sudut-sudutnya. Kalau salah satu angkanya negatif,
+        titiknya di luar. Ketiga sudutnya tidak pernah berada di satu garis.
     Example / Contoh: corner_weights((1, 1), (0, 0), (4, 0), (0, 4))   -> (0.5, 0.25, 0.25)
-    The area helps / Luas membantu:   area(p, q, r) = (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1])      wa = area(point, b, c) / area(a, b, c)
+    The area helps / Luas membantu:   area(p, q, r) = (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] -
+                                      p[1])      wa = area(point, b, c) / area(a, b, c)
     """
     pass
 
@@ -113,12 +143,16 @@ def combine(steps):
             ("move", dx, dy)      ->  [[1, 0, dx], [0, 1, dy], [0, 0, 1]]
             ("scale", sx, sy)     ->  [[sx, 0, 0], [0, sy, 0], [0, 0, 1]]
             ("turn", degrees)     ->  [[cos, -sin, 0], [sin, cos, 0], [0, 0, 1]]
-        Return ONE matrix (list of 3 lists) that does everything at once. A point (x, y) is used as the column (x, y, 1). So the matrix of the first movement is on the right in the product, the later ones come to the left of it. An empty list gives the matrix that changes nothing.
+        Return ONE matrix (list of 3 lists) that does everything at once. A point (x, y) is used as the column
+        (x, y, 1). So the matrix of the first movement is on the right in the product, the later ones come to
+        the left of it. An empty list gives the matrix that changes nothing.
     ID: steps adalah list berisi gerakan yang terjadi satu per satu:
             ("move", dx, dy)      ->  [[1, 0, dx], [0, 1, dy], [0, 0, 1]]
             ("scale", sx, sy)     ->  [[sx, 0, 0], [0, sy, 0], [0, 0, 1]]
             ("turn", degrees)     ->  [[cos, -sin, 0], [sin, cos, 0], [0, 0, 1]]
-        Kembalikan SATU matriks (list berisi 3 list) yang melakukan semuanya sekaligus. Titik (x, y) dipakai sebagai kolom (x, y, 1). Jadi matriks gerakan pertama ada di kanan dalam perkaliannya, yang berikutnya datang di sebelah kirinya. List kosong menghasilkan matriks yang tidak mengubah apa-apa.
+        Kembalikan SATU matriks (list berisi 3 list) yang melakukan semuanya sekaligus. Titik (x, y) dipakai
+        sebagai kolom (x, y, 1). Jadi matriks gerakan pertama ada di kanan dalam perkaliannya, yang berikutnya
+        datang di sebelah kirinya. List kosong menghasilkan matriks yang tidak mengubah apa-apa.
     Example / Contoh: combine([("move", 5, 0), ("scale", 2, 2)])   -> [[2, 0, 10], [0, 2, 0], [0, 0, 1]]
     """
     pass
@@ -127,10 +161,16 @@ def combine(steps):
 def cut_line(start, end, width, height):
     """
     Exercise 6 / Soal 6: Only what fits on the screen (clipping).
-    EN: The screen goes from (0, 0) to (width, height). start and end are tuples (x, y), they can be far outside. Return the part of the line that is on the screen as a tuple of two points, in the same direction, or None if nothing of it is visible. How: every point of the line is start + t * (end - start), with t from 0 to 1. Each of the four borders makes this range
-        shorter: x >= 0, x <= width, y >= 0, y <= height. (A line that only touches the screen in one single point doesn't occur.)
-    ID: Layarnya dari (0, 0) sampai (width, height). start dan end adalah tuple (x, y), dan bisa jauh di luar. Kembalikan bagian garis yang ada di layar sebagai tuple berisi dua titik, dengan arah yang sama, atau None kalau tidak ada yang terlihat. Caranya: setiap titik di garis adalah start + t * (end - start), dengan t dari 0 sampai 1. Masing-masing dari empat batas
-        memperpendek rentang ini: x >= 0, x <= width, y >= 0, y <= height. (Garis yang hanya menyentuh layar di satu titik tidak akan muncul.)
+    EN: The screen goes from (0, 0) to (width, height). start and end are tuples (x, y), they can be far
+        outside. Return the part of the line that is on the screen as a tuple of two points, in the same
+        direction, or None if nothing of it is visible. How: every point of the line is start + t * (end -
+        start), with t from 0 to 1. Each of the four borders makes this range shorter: x >= 0, x <= width, y
+        >= 0, y <= height. (A line that only touches the screen in one single point doesn't occur.)
+    ID: Layarnya dari (0, 0) sampai (width, height). start dan end adalah tuple (x, y), dan bisa jauh di luar.
+        Kembalikan bagian garis yang ada di layar sebagai tuple berisi dua titik, dengan arah yang sama, atau
+        None kalau tidak ada yang terlihat. Caranya: setiap titik di garis adalah start + t * (end - start),
+        dengan t dari 0 sampai 1. Masing-masing dari empat batas memperpendek rentang ini: x >= 0, x <= width,
+        y >= 0, y <= height. (Garis yang hanya menyentuh layar di satu titik tidak akan muncul.)
     Example / Contoh: cut_line((-5, 5), (5, 5), 10, 10)   -> ((0.0, 5.0), (5.0, 5.0))
     """
     pass
@@ -139,12 +179,18 @@ def cut_line(start, end, width, height):
 def hit_ball(origin, direction, center, radius):
     """
     Exercise 7 / Soal 7: Does the ray hit the ball?
-    EN: A ray starts at `origin` and flies in `direction` (length 1). Its places are origin + t * direction. Return the smallest t above 0.0001 where it hits the surface of the ball, or None if it doesn't. (The 0.0001 is there because a ray that starts on the ball shouldn't hit the same place again. If the ray starts inside the ball, it hits it from the inside.)
-        All points are tuples (x, y, z).
-    ID: Sebuah sinar mulai di `origin` dan terbang ke arah `direction` (panjangnya 1). Tempatnya adalah origin + t * direction. Kembalikan t terkecil di atas 0.0001 di mana sinar itu mengenai permukaan bola, atau None kalau tidak kena. (0.0001 ada karena sinar yang mulai di bola tidak boleh mengenai tempat yang sama lagi. Kalau sinarnya mulai di dalam bola, ia mengenai
-        dari dalam.) Semua titik adalah tuple (x, y, z).
+    EN: A ray starts at `origin` and flies in `direction` (length 1). Its places are origin + t * direction.
+        Return the smallest t above 0.0001 where it hits the surface of the ball, or None if it doesn't. (The
+        0.0001 is there because a ray that starts on the ball shouldn't hit the same place again. If the ray
+        starts inside the ball, it hits it from the inside.) All points are tuples (x, y, z).
+    ID: Sebuah sinar mulai di `origin` dan terbang ke arah `direction` (panjangnya 1). Tempatnya adalah origin
+        + t * direction. Kembalikan t terkecil di atas 0.0001 di mana sinar itu mengenai permukaan bola, atau
+        None kalau tidak kena. (0.0001 ada karena sinar yang mulai di bola tidak boleh mengenai tempat yang
+        sama lagi. Kalau sinarnya mulai di dalam bola, ia mengenai dari dalam.) Semua titik adalah tuple (x,
+        y, z).
     Example / Contoh: hit_ball((0, 0, 0), (0, 0, 1), (0, 0, 5), 2)   -> 3.0
-    The equation / Persamaannya:   t * t + 2 * b * t + c = 0   with / dengan   away = minus(origin, center),   b = dot(away, direction),   c = dot(away, away) - radius ** 2
+    The equation / Persamaannya:   t * t + 2 * b * t + c = 0   with / dengan   away = minus(origin, center),
+                                   b = dot(away, direction),   c = dot(away, away) - radius ** 2
     """
     pass
 
@@ -152,11 +198,18 @@ def hit_ball(origin, direction, center, radius):
 def to_screen(point, width, height, angle):
     """
     Exercise 8 / Soal 8: Far things are small (perspective).
-    EN: The camera is at (0, 0, 0) and looks along z; x goes to the right, y goes up. point is a tuple (x, y, z). The picture has width x height pixels, (0, 0) is at the TOP left, and the camera looks at the middle of the picture. angle says in degrees how much the camera sees from the left edge to the right edge. Return the place in the picture as a tuple of two
-        floats (it can be outside), or None if the point isn't in front of the camera (z <= 0).
-    ID: Kameranya di (0, 0, 0) dan melihat sepanjang z; x ke kanan, y ke atas. point adalah tuple (x, y, z). Gambarnya berukuran width x height piksel, (0, 0) ada di KIRI ATAS, dan kameranya melihat ke tengah gambar. angle mengatakan dalam derajat seberapa lebar pandangan kamera dari tepi kiri sampai tepi kanan. Kembalikan tempatnya di gambar sebagai tuple berisi dua
-        float (boleh di luar), atau None kalau titiknya tidak di depan kamera (z <= 0).
-    Example / Contoh: to_screen((1, 1, 2), 200, 100, 90)   -> (150.0, 0.0)   (at z = 2, a camera with 90 degrees sees x from -2 to 2)
+    EN: The camera is at (0, 0, 0) and looks along z; x goes to the right, y goes up. point is a tuple (x, y,
+        z). The picture has width x height pixels, (0, 0) is at the TOP left, and the camera looks at the
+        middle of the picture. angle says in degrees how much the camera sees from the left edge to the right
+        edge. Return the place in the picture as a tuple of two floats (it can be outside), or None if the
+        point isn't in front of the camera (z <= 0).
+    ID: Kameranya di (0, 0, 0) dan melihat sepanjang z; x ke kanan, y ke atas. point adalah tuple (x, y, z).
+        Gambarnya berukuran width x height piksel, (0, 0) ada di KIRI ATAS, dan kameranya melihat ke tengah
+        gambar. angle mengatakan dalam derajat seberapa lebar pandangan kamera dari tepi kiri sampai tepi
+        kanan. Kembalikan tempatnya di gambar sebagai tuple berisi dua float (boleh di luar), atau None kalau
+        titiknya tidak di depan kamera (z <= 0).
+    Example / Contoh: to_screen((1, 1, 2), 200, 100, 90)
+        -> (150.0, 0.0)   (at z = 2, a camera with 90 degrees sees x from -2 to 2)
     """
     pass
 
@@ -168,10 +221,20 @@ def to_screen(point, width, height, angle):
 def paint(triangles, width, height):
     """
     Exercise 9 / Soal 9 (Challenge): What is in front? (z-buffer)
-    EN: triangles is a list of tuples (a, b, c, sign). a, b and c are corners (x, y, z): x and y are places in the picture, z is how far away this corner is. Return the picture as a list of `height` strings with `width` characters. For the pixel in column x and row y, look at its middle (x + 0.5, y + 0.5): of all triangles that cover it, the nearest one (smallest z at
-        this place) gives its sign. No triangle: ".". Use Exercise 4 to find z in the middle of a triangle. The triangles can cut through each other, so sorting them is not enough. No middle is ever exactly on an edge, and never two triangles are equally near.
-    ID: triangles adalah list berisi tuple (a, b, c, sign). a, b, dan c adalah sudut (x, y, z): x dan y adalah tempat di gambar, z adalah seberapa jauh sudut ini. Kembalikan gambarnya sebagai list berisi `height` string dengan `width` karakter. Untuk piksel di kolom x dan baris y, lihat tengahnya (x + 0.5, y + 0.5): dari semua segitiga yang menutupinya, yang terdekat (z
-        terkecil di tempat ini) memberi tandanya. Tidak ada segitiga: ".". Pakai Soal 4 untuk menemukan z di tengah sebuah segitiga. Segitiganya bisa saling menembus, jadi mengurutkannya saja tidak cukup. Tidak ada titik tengah yang tepat di sebuah sisi, dan tidak pernah ada dua segitiga yang sama dekatnya.
+    EN: triangles is a list of tuples (a, b, c, sign). a, b and c are corners (x, y, z): x and y are places in
+        the picture, z is how far away this corner is. Return the picture as a list of `height` strings with
+        `width` characters. For the pixel in column x and row y, look at its middle (x + 0.5, y + 0.5): of all
+        triangles that cover it, the nearest one (smallest z at this place) gives its sign. No triangle: ".".
+        Use Exercise 4 to find z in the middle of a triangle. The triangles can cut through each other, so
+        sorting them is not enough. No middle is ever exactly on an edge, and never two triangles are equally
+        near.
+    ID: triangles adalah list berisi tuple (a, b, c, sign). a, b, dan c adalah sudut (x, y, z): x dan y adalah
+        tempat di gambar, z adalah seberapa jauh sudut ini. Kembalikan gambarnya sebagai list berisi `height`
+        string dengan `width` karakter. Untuk piksel di kolom x dan baris y, lihat tengahnya (x + 0.5, y +
+        0.5): dari semua segitiga yang menutupinya, yang terdekat (z terkecil di tempat ini) memberi tandanya.
+        Tidak ada segitiga: ".". Pakai Soal 4 untuk menemukan z di tengah sebuah segitiga. Segitiganya bisa
+        saling menembus, jadi mengurutkannya saja tidak cukup. Tidak ada titik tengah yang tepat di sebuah
+        sisi, dan tidak pernah ada dua segitiga yang sama dekatnya.
     """
     pass
 
@@ -185,18 +248,30 @@ def sky(direction):
 def trace(origin, direction, balls, light, bounces):
     """
     Exercise 10 / Soal 10 (Challenge): Follow the light (ray tracing).
-    EN: Return the color that you see from `origin` in `direction` (length 1), a tuple (red, green, blue) with numbers from 0 to 1. balls is a list of tuples (center, radius, color, mirror), light is the place of a lamp.
+    EN: Return the color that you see from `origin` in `direction` (length 1), a tuple (red, green, blue) with
+        numbers from 0 to 1. balls is a list of tuples (center, radius, color, mirror), light is the place of
+        a lamp.
             1. Find the ball that is hit first (Exercise 7). None? Return sky(direction).
             2. place = where the ray hits. normal = unit(place - center), the direction straight out of the ball.
-            3. to_light = unit(light - place). The brightness is 0.1 + 0.9 * dot(normal, to_light). It is only 0.1 if this dot product is negative, or if a ball is between the place and the lamp (a ray from the place in the direction to_light hits a ball before it reaches the lamp).
+            3. to_light = unit(light - place). The brightness is 0.1 + 0.9 * dot(normal, to_light). It is only
+               0.1 if this dot product is negative, or if a ball is between the place and the lamp (a ray from
+               the place in the direction to_light hits a ball before it reaches the lamp).
             4. own = brightness * color. If mirror is 0 or bounces is 0, return it.
-            5. Otherwise follow the mirrored ray: it begins at place, in the direction  direction - 2 * dot(direction, normal) * normal, with bounces - 1. Return (1 - mirror) * own + mirror * (the color it sees).
-    ID: Kembalikan warna yang kamu lihat dari `origin` ke arah `direction` (panjangnya 1), tuple (merah, hijau, biru) berisi angka 0 sampai 1. balls adalah list berisi tuple (center, radius, color, mirror), light adalah tempat sebuah lampu.
+            5. Otherwise follow the mirrored ray: it begins at place, in the direction  direction - 2 *
+               dot(direction, normal) * normal, with bounces - 1. Return (1 - mirror) * own + mirror * (the
+               color it sees).
+    ID: Kembalikan warna yang kamu lihat dari `origin` ke arah `direction` (panjangnya 1), tuple (merah,
+        hijau, biru) berisi angka 0 sampai 1. balls adalah list berisi tuple (center, radius, color, mirror),
+        light adalah tempat sebuah lampu.
             1. Cari bola yang pertama kena (Soal 7). Tidak ada? Kembalikan sky(direction).
             2. place = tempat sinarnya kena. normal = unit(place - center), arah lurus keluar dari bola.
-            3. to_light = unit(light - place). Terangnya 0.1 + 0.9 * dot(normal, to_light). Hanya 0.1 kalau hasil dot ini negatif, atau kalau ada bola di antara tempat itu dan lampunya (sinar dari place ke arah to_light mengenai sebuah bola sebelum sampai ke lampu).
+            3. to_light = unit(light - place). Terangnya 0.1 + 0.9 * dot(normal, to_light). Hanya 0.1 kalau
+               hasil dot ini negatif, atau kalau ada bola di antara tempat itu dan lampunya (sinar dari place
+               ke arah to_light mengenai sebuah bola sebelum sampai ke lampu).
             4. own = terang * color. Kalau mirror 0 atau bounces 0, kembalikan itu.
-            5. Kalau tidak, ikuti sinar pantulannya: mulai di place, ke arah  direction - 2 * dot(direction, normal) * normal, dengan bounces - 1. Kembalikan (1 - mirror) * own + mirror * (warna yang dilihatnya).
+            5. Kalau tidak, ikuti sinar pantulannya: mulai di place, ke arah  direction - 2 * dot(direction,
+               normal) * normal, dengan bounces - 1. Kembalikan (1 - mirror) * own + mirror * (warna yang
+               dilihatnya).
     """
     pass
 
@@ -275,7 +350,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

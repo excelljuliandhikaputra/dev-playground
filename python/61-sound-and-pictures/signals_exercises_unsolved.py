@@ -7,19 +7,25 @@ EN - How to use:
     2. Run:  python signals_exercises_unsolved.py
        [TODO] = not started, [FAIL] = wrong, [PASS] = correct,
        [RULE] = right answer, but a rule was broken
-    3. Afterwards:  python signals_exercises_solved.py --sound       writes sounds that you can play (Exercises 1, 4, 5)
-                    python signals_exercises_solved.py --picture     makes a photo smaller, in two ways (Exercises 6, 7, 10)
+    3. Afterwards:  python signals_exercises_solved.py --sound       writes sounds that you can play
+       (Exercises 1, 4, 5)
+                    python signals_exercises_solved.py --picture     makes a photo smaller, in two ways
+                    (Exercises 6, 7, 10)
 ID - Cara pakai:
     1. Ganti setiap `pass` dengan kodemu sendiri.
     2. Jalankan:  python signals_exercises_unsolved.py
        [TODO] = belum dikerjakan, [FAIL] = salah, [PASS] = benar,
        [RULE] = jawaban benar, tapi ada aturan yang dilanggar
-    3. Setelah itu:  python signals_exercises_solved.py --sound       menulis suara yang bisa kamu putar (Soal 1, 4, 5)
-                     python signals_exercises_solved.py --picture     memperkecil sebuah foto dengan dua cara (Soal 6, 7, 10)
+    3. Setelah itu:  python signals_exercises_solved.py --sound       menulis suara yang bisa kamu putar (Soal
+       1, 4, 5)
+                     python signals_exercises_solved.py --picture     memperkecil sebuah foto dengan dua cara
+                     (Soal 6, 7, 10)
 
 The data / Datanya:
-    EN: A signal is an array of numbers from about -1 to 1. rate is how many numbers belong to one second. A picture is a 2D array of gray values from 0 (black) to 255 (white).
-    ID: Sinyal adalah array berisi angka dari kira-kira -1 sampai 1. rate adalah berapa angka untuk satu detik. Gambar adalah array 2D berisi nilai abu-abu dari 0 (hitam) sampai 255 (putih).
+    EN: A signal is an array of numbers from about -1 to 1. rate is how many numbers belong to one second. A
+        picture is a 2D array of gray values from 0 (black) to 255 (white).
+    ID: Sinyal adalah array berisi angka dari kira-kira -1 sampai 1. rate adalah berapa angka untuk satu
+        detik. Gambar adalah array 2D berisi nilai abu-abu dari 0 (hitam) sampai 255 (putih).
 
 Rules / Aturan:
     - Only use NumPy and the standard library. scikit-learn and Matplotlib are only used by --picture.
@@ -56,8 +62,10 @@ KEYS = {"1": (697, 1209), "2": (697, 1336), "3": (697, 1477), "4": (770, 1209), 
 def tone(frequency, seconds, rate):
     """
     Exercise 1 / Soal 1: Make a sound.
-    EN: Return the signal of a pure tone: number n is sin(2 * pi * frequency * n / rate), beginning with n = 0. The signal has round(seconds * rate) numbers.
-    ID: Kembalikan sinyal sebuah nada murni: angka nomor n adalah sin(2 * pi * frequency * n / rate), mulai dari n = 0. Sinyalnya punya round(seconds * rate) angka.
+    EN: Return the signal of a pure tone: number n is sin(2 * pi * frequency * n / rate), beginning with n =
+        0. The signal has round(seconds * rate) numbers.
+    ID: Kembalikan sinyal sebuah nada murni: angka nomor n adalah sin(2 * pi * frequency * n / rate), mulai
+        dari n = 0. Sinyalnya punya round(seconds * rate) angka.
     Example / Contoh: tone(1, 1, 4)   -> array([0, 1, 0, -1])   (almost / hampir)
     """
     pass
@@ -66,8 +74,10 @@ def tone(frequency, seconds, rate):
 def loudness(signal, size):
     """
     Exercise 2 / Soal 2: How loud is it?
-    EN: Cut the signal into blocks of `size` numbers; what is left at the end is ignored. Return an array with the loudness of every block: the square root of the mean of the squared numbers.
-    ID: Potong sinyalnya menjadi blok berisi `size` angka; sisa di akhir diabaikan. Kembalikan array berisi kerasnya setiap blok: akar dari rata-rata angka yang dikuadratkan.
+    EN: Cut the signal into blocks of `size` numbers; what is left at the end is ignored. Return an array with
+        the loudness of every block: the square root of the mean of the squared numbers.
+    ID: Potong sinyalnya menjadi blok berisi `size` angka; sisa di akhir diabaikan. Kembalikan array berisi
+        kerasnya setiap blok: akar dari rata-rata angka yang dikuadratkan.
     Example / Contoh: loudness(np.array([3, -3, 0, 0, 9]), 2)   -> array([3., 0.])
     """
     pass
@@ -76,8 +86,14 @@ def loudness(signal, size):
 def strongest_tones(signal, rate, count):
     """
     Exercise 3 / Soal 3: Which tones are in it?
-    EN: np.fft.rfft(signal) says how much of every frequency is in the signal, and np.fft.rfftfreq(len(signal), 1 / rate) says which frequencies these are. The strength is np.abs of the result. Return the `count` strongest frequencies as a list, from low to high. Ignore the frequency 0: that is only the mean.
-    ID: np.fft.rfft(signal) mengatakan seberapa banyak setiap frekuensi ada di sinyal, dan np.fft.rfftfreq(len(signal), 1 / rate) mengatakan frekuensi mana saja itu. Kekuatannya adalah np.abs dari hasilnya. Kembalikan `count` frekuensi terkuat sebagai list, dari rendah ke tinggi. Abaikan frekuensi 0: itu hanya rata-ratanya.
+    EN: np.fft.rfft(signal) says how much of every frequency is in the signal, and
+        np.fft.rfftfreq(len(signal), 1 / rate) says which frequencies these are. The strength is np.abs of the
+        result. Return the `count` strongest frequencies as a list, from low to high. Ignore the frequency 0:
+        that is only the mean.
+    ID: np.fft.rfft(signal) mengatakan seberapa banyak setiap frekuensi ada di sinyal, dan
+        np.fft.rfftfreq(len(signal), 1 / rate) mengatakan frekuensi mana saja itu. Kekuatannya adalah np.abs
+        dari hasilnya. Kembalikan `count` frekuensi terkuat sebagai list, dari rendah ke tinggi. Abaikan
+        frekuensi 0: itu hanya rata-ratanya.
     """
     pass
 
@@ -89,8 +105,14 @@ def strongest_tones(signal, rate, count):
 def remove_tones(signal, rate, low, high):
     """
     Exercise 4 / Soal 4: Take the humming away.
-    EN: An old amplifier hums at 50 Hz. Return a new signal of the same length without all frequencies from low to high (both included): calculate the frequencies as in Exercise 3, set the unwanted ones to 0, and go back with np.fft.irfft. Give irfft the length of the signal, otherwise the last number is lost if the length is odd.
-    ID: Sebuah amplifier tua berdengung di 50 Hz. Kembalikan sinyal baru yang sama panjang tanpa semua frekuensi dari low sampai high (keduanya termasuk): hitung frekuensinya seperti di Soal 3, ubah yang tidak diinginkan menjadi 0, lalu kembali dengan np.fft.irfft. Beri irfft panjang sinyalnya, kalau tidak, angka terakhir hilang kalau panjangnya ganjil.
+    EN: An old amplifier hums at 50 Hz. Return a new signal of the same length without all frequencies from
+        low to high (both included): calculate the frequencies as in Exercise 3, set the unwanted ones to 0,
+        and go back with np.fft.irfft. Give irfft the length of the signal, otherwise the last number is lost
+        if the length is odd.
+    ID: Sebuah amplifier tua berdengung di 50 Hz. Kembalikan sinyal baru yang sama panjang tanpa semua
+        frekuensi dari low sampai high (keduanya termasuk): hitung frekuensinya seperti di Soal 3, ubah yang
+        tidak diinginkan menjadi 0, lalu kembali dengan np.fft.irfft. Beri irfft panjang sinyalnya, kalau
+        tidak, angka terakhir hilang kalau panjangnya ganjil.
     """
     pass
 
@@ -98,10 +120,16 @@ def remove_tones(signal, rate, low, high):
 def read_dial(signal, rate, size):
     """
     Exercise 5 / Soal 5: Listen to a phone.
-    EN: Every key of a phone plays two tones at once, see KEYS. In the signal, every key lasts exactly `size` numbers, then there are `size` numbers of silence, and so on. There is a little noise, and one of the two tones can be louder. Return the keys as a text. Tip: for every key block, measure how strong each of the 7 frequencies is, at the place in the
-        spectrum that is nearest to it. Take the strongest of the four low ones and the strongest of the three high ones.
-    ID: Setiap tombol telepon memainkan dua nada sekaligus, lihat KEYS. Di sinyalnya, setiap tombol berlangsung tepat `size` angka, lalu ada `size` angka hening, dan seterusnya. Ada sedikit noise, dan salah satu dari dua nadanya bisa lebih keras. Kembalikan tombolnya sebagai teks. Tips: untuk setiap blok tombol, ukur seberapa kuat masing-masing dari 7 frekuensi, di
-        tempat yang paling dekat dengannya di spektrum. Ambil yang terkuat dari empat nada rendah dan yang terkuat dari tiga nada tinggi.
+    EN: Every key of a phone plays two tones at once, see KEYS. In the signal, every key lasts exactly `size`
+        numbers, then there are `size` numbers of silence, and so on. There is a little noise, and one of the
+        two tones can be louder. Return the keys as a text. Tip: for every key block, measure how strong each
+        of the 7 frequencies is, at the place in the spectrum that is nearest to it. Take the strongest of the
+        four low ones and the strongest of the three high ones.
+    ID: Setiap tombol telepon memainkan dua nada sekaligus, lihat KEYS. Di sinyalnya, setiap tombol
+        berlangsung tepat `size` angka, lalu ada `size` angka hening, dan seterusnya. Ada sedikit noise, dan
+        salah satu dari dua nadanya bisa lebih keras. Kembalikan tombolnya sebagai teks. Tips: untuk setiap
+        blok tombol, ukur seberapa kuat masing-masing dari 7 frekuensi, di tempat yang paling dekat dengannya
+        di spektrum. Ambil yang terkuat dari empat nada rendah dan yang terkuat dari tiga nada tinggi.
     """
     pass
 
@@ -109,8 +137,14 @@ def read_dial(signal, rate, size):
 def more_contrast(picture):
     """
     Exercise 6 / Soal 6: A photo in the fog.
-    EN: Stretch the gray values, so that the darkest one becomes 0 and the brightest one 255, and all others lie between them in the same proportion. Round, and return an array of the type np.uint8. If all values are the same, return only zeros. Be careful: picture can also be np.uint8, and there 100 + 200 is 44.
-    ID: Rentangkan nilai abu-abunya, sehingga yang tergelap menjadi 0 dan yang tercerah 255, dan semua yang lain ada di antaranya dengan perbandingan yang sama. Bulatkan, lalu kembalikan array bertipe np.uint8. Kalau semua nilainya sama, kembalikan hanya nol. Hati-hati: picture juga bisa bertipe np.uint8, dan di sana 100 + 200 adalah 44.
+    EN: Stretch the gray values, so that the darkest one becomes 0 and the brightest one 255, and all others
+        lie between them in the same proportion. Round, and return an array of the type np.uint8. If all
+        values are the same, return only zeros. Be careful: picture can also be np.uint8, and there 100 + 200
+        is 44.
+    ID: Rentangkan nilai abu-abunya, sehingga yang tergelap menjadi 0 dan yang tercerah 255, dan semua yang
+        lain ada di antaranya dengan perbandingan yang sama. Bulatkan, lalu kembalikan array bertipe np.uint8.
+        Kalau semua nilainya sama, kembalikan hanya nol. Hati-hati: picture juga bisa bertipe np.uint8, dan di
+        sana 100 + 200 adalah 44.
     Example / Contoh: more_contrast(np.array([[100, 150], [125, 200]]))   -> array([[0, 128], [64, 255]])
     """
     pass
@@ -119,8 +153,10 @@ def more_contrast(picture):
 def shrink(picture, factor):
     """
     Exercise 7 / Soal 7: Make it smaller.
-    EN: Replace every block of factor * factor pixels by its mean. Rows and columns at the bottom and at the right that don't fill a block are cut off. Return the smaller picture as an array of floats.
-    ID: Ganti setiap blok berisi factor * factor piksel dengan rata-ratanya. Baris dan kolom di bawah dan di kanan yang tidak memenuhi satu blok dipotong. Kembalikan gambar yang lebih kecil sebagai array float.
+    EN: Replace every block of factor * factor pixels by its mean. Rows and columns at the bottom and at the
+        right that don't fill a block are cut off. Return the smaller picture as an array of floats.
+    ID: Ganti setiap blok berisi factor * factor piksel dengan rata-ratanya. Baris dan kolom di bawah dan di
+        kanan yang tidak memenuhi satu blok dipotong. Kembalikan gambar yang lebih kecil sebagai array float.
     Example / Contoh: shrink(np.array([[1, 3, 9], [5, 7, 9]]), 2)   -> array([[4.]])
     """
     pass
@@ -129,10 +165,16 @@ def shrink(picture, factor):
 def best_limit(picture):
     """
     Exercise 8 / Soal 8: Dark or bright? The computer finds the border (Otsu's method).
-    EN: picture contains whole numbers from 0 to 255, at least two different ones. A limit divides the pixels into dark ones (value <= limit) and bright ones. Return the whole number that separates them best: the one with the highest value of (share of dark pixels) * (share of bright pixels) * (mean of the bright ones - mean of the dark ones) ** 2. If several are
-        equally good, return the lowest one. Limits without any dark or any bright pixels don't count.
-    ID: picture berisi bilangan bulat dari 0 sampai 255, minimal dua yang berbeda. Sebuah limit membagi pikselnya menjadi gelap (nilai <= limit) dan terang. Kembalikan bilangan bulat yang memisahkannya paling baik: yang punya nilai tertinggi untuk (bagian piksel gelap) * (bagian piksel terang) * (rata-rata yang terang - rata-rata yang gelap) ** 2. Kalau ada
-        beberapa yang sama baiknya, kembalikan yang terendah. Limit tanpa satu pun piksel gelap atau terang tidak dihitung.
+    EN: picture contains whole numbers from 0 to 255, at least two different ones. A limit divides the pixels
+        into dark ones (value <= limit) and bright ones. Return the whole number that separates them best: the
+        one with the highest value of (share of dark pixels) * (share of bright pixels) * (mean of the bright
+        ones - mean of the dark ones) ** 2. If several are equally good, return the lowest one. Limits without
+        any dark or any bright pixels don't count.
+    ID: picture berisi bilangan bulat dari 0 sampai 255, minimal dua yang berbeda. Sebuah limit membagi
+        pikselnya menjadi gelap (nilai <= limit) dan terang. Kembalikan bilangan bulat yang memisahkannya
+        paling baik: yang punya nilai tertinggi untuk (bagian piksel gelap) * (bagian piksel terang) *
+        (rata-rata yang terang - rata-rata yang gelap) ** 2. Kalau ada beberapa yang sama baiknya, kembalikan
+        yang terendah. Limit tanpa satu pun piksel gelap atau terang tidak dihitung.
     """
     pass
 
@@ -144,8 +186,13 @@ def best_limit(picture):
 def find_things(mask):
     """
     Exercise 9 / Soal 9 (Challenge): How many coins are on the table?
-    EN: mask is a 2D array of True and False. True pixels that touch each other (up, down, left, right, not diagonally) are one thing. Return a list of the sizes of all things in pixels, biggest first. One thing can have 50000 pixels, so a function that calls itself for every pixel would crash.
-    ID: mask adalah array 2D berisi True dan False. Piksel True yang bersentuhan (atas, bawah, kiri, kanan, bukan diagonal) adalah satu benda. Kembalikan list berisi ukuran semua benda dalam piksel, yang terbesar dulu. Satu benda bisa punya 50000 piksel, jadi fungsi yang memanggil dirinya sendiri untuk setiap piksel akan crash.
+    EN: mask is a 2D array of True and False. True pixels that touch each other (up, down, left, right, not
+        diagonally) are one thing. Return a list of the sizes of all things in pixels, biggest first. One
+        thing can have 50000 pixels, so a function that calls itself for every pixel would crash.
+    ID: mask adalah array 2D berisi True dan False. Piksel True yang bersentuhan (atas, bawah, kiri, kanan,
+        bukan diagonal) adalah satu benda. Kembalikan list berisi ukuran semua benda dalam piksel, yang
+        terbesar dulu. Satu benda bisa punya 50000 piksel, jadi fungsi yang memanggil dirinya sendiri untuk
+        setiap piksel akan crash.
     """
     pass
 
@@ -158,13 +205,15 @@ def squeeze(picture, limit):
             2. parts = C @ block @ C.T. This describes the block by 64 patterns, from smooth to fine
             3. set all parts to 0 whose np.abs is lower than limit: nobody will miss them
             4. go back: C.T @ parts @ C, and add 128
-        C is a matrix with 8 rows and 8 columns: C[k, n] = cos(pi * (2 * n + 1) * k / 16) / 2, but the row k = 0 is divided by sqrt(2). Return a tuple (new picture as floats, share of the parts that are not 0).
+        C is a matrix with 8 rows and 8 columns: C[k, n] = cos(pi * (2 * n + 1) * k / 16) / 2, but the row k =
+        0 is divided by sqrt(2). Return a tuple (new picture as floats, share of the parts that are not 0).
     ID: Tinggi dan lebar gambarnya bisa dibagi 8. Untuk setiap blok berisi 8 * 8 piksel:
             1. kurangi 128, supaya nilainya ada di sekitar 0
             2. parts = C @ blok @ C.T. Ini menggambarkan bloknya dengan 64 pola, dari halus sampai rinci
             3. ubah menjadi 0 semua parts yang np.abs-nya lebih kecil dari limit: tidak ada yang akan merindukannya
             4. kembali: C.T @ parts @ C, lalu tambahkan 128
-        C adalah matriks dengan 8 baris dan 8 kolom: C[k, n] = cos(pi * (2 * n + 1) * k / 16) / 2, tapi baris k = 0 dibagi sqrt(2). Kembalikan tuple (gambar baru sebagai float, bagian dari parts yang bukan 0).
+        C adalah matriks dengan 8 baris dan 8 kolom: C[k, n] = cos(pi * (2 * n + 1) * k / 16) / 2, tapi baris
+        k = 0 dibagi sqrt(2). Kembalikan tuple (gambar baru sebagai float, bagian dari parts yang bukan 0).
     """
     pass
 
@@ -247,7 +296,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

@@ -33,12 +33,14 @@ def monthly_interest(price, payment, months):
     Task 1 / Soal 1
     EN: You buy a laptop and pay in installments. You owe `price`. Every month, the shop first adds interest (a fixed
         percentage of what you still owe), then you pay `payment`. After `months` payments you owe nothing. The shop
-        doesn't tell you the percentage. Return it, exact to 0.000001. It is between 0 and 100. If all payments together
+        doesn't tell you the percentage. Return it, exact to 0.000001. It is between 0 and 100. If all
+        payments together
         are exactly the price, return 0. If they are less, return None.
-    ID: Kamu membeli laptop dengan cicilan. Utangmu `price`. Setiap bulan, toko menambahkan bunga dulu (persentase tetap
-        dari sisa utangmu), lalu kamu membayar `payment`. Setelah `months` pembayaran utangmu habis. Toko tidak memberi
-        tahu persentasenya. Kembalikan persentase itu, dengan ketelitian 0.000001. Nilainya antara 0 dan 100. Kalau semua
-        pembayaran tepat sama dengan harganya, kembalikan 0. Kalau kurang, kembalikan None.
+    ID: Kamu membeli laptop dengan cicilan. Utangmu `price`. Setiap bulan, toko menambahkan bunga dulu
+        (persentase tetap dari sisa utangmu), lalu kamu membayar `payment`. Setelah `months` pembayaran
+        utangmu habis. Toko tidak memberi tahu persentasenya. Kembalikan persentase itu, dengan ketelitian
+        0.000001. Nilainya antara 0 dan 100. Kalau semua pembayaran tepat sama dengan harganya, kembalikan 0.
+        Kalau kurang, kembalikan None.
     Example / Contoh: monthly_interest(1000, 600, 2)   -> 13.066239   (1000 -> 1130.66 -> 530.66 -> 600 -> 0)
     """
     pass
@@ -47,12 +49,14 @@ def monthly_interest(price, payment, months):
 def connected_after(roads, start, goal):
     """
     Task 2 / Soal 2
-    EN: After a flood, the roads are repaired one after the other. roads is a list of tuples (village, village), in the
-        order in which they are repaired. Return how many roads must be repaired until you can drive from start to goal
-        (also through other villages). 0 if start and goal are the same, None if it never works. There can be 100000 roads.
-    ID: Setelah banjir, jalan-jalan diperbaiki satu per satu. roads adalah list berisi tuple (desa, desa), sesuai urutan
-        perbaikannya. Kembalikan berapa jalan yang harus diperbaiki sampai kamu bisa berkendara dari start ke goal (juga
-        lewat desa lain). 0 kalau start dan goal sama, None kalau tidak pernah bisa. Jalannya bisa 100000.
+    EN: After a flood, the roads are repaired one after the other. roads is a list of tuples (village,
+        village), in the order in which they are repaired. Return how many roads must be repaired until you
+        can drive from start to goal (also through other villages). 0 if start and goal are the same, None if
+        it never works. There can be 100000 roads.
+    ID: Setelah banjir, jalan-jalan diperbaiki satu per satu. roads adalah list berisi tuple (desa, desa),
+        sesuai urutan perbaikannya. Kembalikan berapa jalan yang harus diperbaiki sampai kamu bisa berkendara
+        dari start ke goal (juga lewat desa lain). 0 kalau start dan goal sama, None kalau tidak pernah bisa.
+        Jalannya bisa 100000.
     Example / Contoh: connected_after([("A", "B"), ("C", "D"), ("B", "C"), ("A", "C")], "A", "D")   -> 3
     """
     pass
@@ -61,12 +65,12 @@ def connected_after(roads, start, goal):
 def how_many_between(marks, questions):
     """
     Task 3 / Soal 3
-    EN: marks is a list of numbers in any order. Every question is a tuple (low, high), and low is never higher than high.
-        Return a list: for every question, how many marks are >= low and <= high. There can be 100000 marks and 100000
-        questions.
-    ID: marks adalah list angka dengan urutan bebas. Setiap pertanyaan adalah tuple (low, high), dan low tidak pernah lebih
-        tinggi dari high. Kembalikan sebuah list: untuk setiap pertanyaan, berapa nilai yang >= low dan <= high. Nilainya
-        bisa 100000 dan pertanyaannya juga 100000.
+    EN: marks is a list of numbers in any order. Every question is a tuple (low, high), and low is never
+        higher than high. Return a list: for every question, how many marks are >= low and <= high. There can
+        be 100000 marks and 100000 questions.
+    ID: marks adalah list angka dengan urutan bebas. Setiap pertanyaan adalah tuple (low, high), dan low tidak
+        pernah lebih tinggi dari high. Kembalikan sebuah list: untuk setiap pertanyaan, berapa nilai yang >=
+        low dan <= high. Nilainya bisa 100000 dan pertanyaannya juga 100000.
     Example / Contoh: how_many_between([70, 85, 85, 60], [(60, 70), (85, 85), (90, 99)])   -> [2, 2, 0]
     """
     pass
@@ -77,14 +81,17 @@ def simplest_good_model(results):
     Task 4 / Soal 4
     EN: Two models with nearly the same error: then the simpler one is the better choice. results is a list of tuples
         (name, errors), from the simplest model to the most complicated one. errors contains its error in every fold
-        (at least 2). Find the model with the lowest mean error (the first one, if equal). Its uncertainty is the standard
-        deviation of its errors (the one with n - 1) divided by the square root of the number of folds. Return the name of
+        (at least 2). Find the model with the lowest mean error (the first one, if equal). Its uncertainty is
+        the standard
+        deviation of its errors (the one with n - 1) divided by the square root of the number of folds. Return
+        the name of
         the simplest model whose mean error is not higher than the lowest mean + this uncertainty.
-    ID: Dua model dengan error yang hampir sama: maka yang lebih sederhana adalah pilihan yang lebih baik. results adalah
-        list berisi tuple (nama, errors), dari model paling sederhana sampai yang paling rumit. errors berisi error-nya di
-        setiap fold (minimal 2). Cari model dengan rata-rata error terendah (yang pertama, kalau sama). Ketidakpastiannya
-        adalah simpangan baku dari error-nya (yang memakai n - 1) dibagi akar dari jumlah fold. Kembalikan nama model
-        paling sederhana yang rata-rata error-nya tidak lebih tinggi dari rata-rata terendah + ketidakpastian ini.
+    ID: Dua model dengan error yang hampir sama: maka yang lebih sederhana adalah pilihan yang lebih baik.
+        results adalah list berisi tuple (nama, errors), dari model paling sederhana sampai yang paling rumit.
+        errors berisi error-nya di setiap fold (minimal 2). Cari model dengan rata-rata error terendah (yang
+        pertama, kalau sama). Ketidakpastiannya adalah simpangan baku dari error-nya (yang memakai n - 1)
+        dibagi akar dari jumlah fold. Kembalikan nama model paling sederhana yang rata-rata error-nya tidak
+        lebih tinggi dari rata-rata terendah + ketidakpastian ini.
     Example / Contoh: simplest_good_model([("mean", [9, 11]), ("linear", [5, 6]), ("forest", [4, 6])])   -> "linear"
     """
     pass
@@ -93,15 +100,18 @@ def simplest_good_model(results):
 def take_turns(rows, y, rounds, rate):
     """
     Task 5 / Soal 5
-    EN: Predict the price of a room from its categories. rows is a list of tuples like ("Surabaya", "AC"), y the list of
-        prices. Begin with the mean price as the prediction for every row. Round 1 looks only at column 0, round 2 only at
-        column 1, and so on, and after the last column begin again with column 0. In a round, calculate for every category
-        of this column the mean of what is still missing (price - prediction) in its rows, and add rate * this mean to the
-        predictions of these rows. Return the list of the predictions after all rounds.
+    EN: Predict the price of a room from its categories. rows is a list of tuples like ("Surabaya", "AC"), y
+        the list of prices. Begin with the mean price as the prediction for every row. Round 1 looks only at
+        column 0, round 2 only at column 1, and so on, and after the last column begin again with column 0. In
+        a round, calculate for every category of this column the mean of what is still missing (price -
+        prediction) in its rows, and add rate * this mean to the predictions of these rows. Return the list of
+        the predictions after all rounds.
     ID: Prediksi harga kamar kos dari kategorinya. rows adalah list berisi tuple seperti ("Surabaya", "AC"), y list
         harganya. Mulai dengan rata-rata harga sebagai prediksi untuk setiap baris. Putaran 1 hanya melihat kolom 0,
-        putaran 2 hanya kolom 1, dan seterusnya, dan setelah kolom terakhir mulai lagi dari kolom 0. Dalam satu putaran,
-        hitung untuk setiap kategori di kolom ini rata-rata dari yang masih kurang (harga - prediksi) di barisnya, lalu
+        putaran 2 hanya kolom 1, dan seterusnya, dan setelah kolom terakhir mulai lagi dari kolom 0. Dalam
+        satu putaran,
+        hitung untuk setiap kategori di kolom ini rata-rata dari yang masih kurang (harga - prediksi) di
+        barisnya, lalu
         tambahkan rate * rata-rata ini ke prediksi baris-baris itu. Kembalikan list prediksi setelah semua putaran.
     Example / Contoh: take_turns([("a", "x"), ("a", "y"), ("b", "x")], [6, 8, 10], 1, 0.5)   -> [7.5, 7.5, 9.0]
     """
@@ -111,16 +121,17 @@ def take_turns(rows, y, rounds, rate):
 def stop_or_roll(faces, limit):
     """
     Task 6 / Soal 6
-    EN: A dice game. You begin with 0 points. Every time you may stop and keep your points, or roll the die. faces lists its
-        sides, all equally likely. A 0 means: you lose all your points, and the game is over. Any other number is added to
-        your points. With `limit` or more points you must stop. Return a tuple (value, stop): how many points you get on
-        average if you play as well as possible, and the smallest number of points from 0 to limit at which stopping is at
-        least as good as rolling.
-    ID: Permainan dadu. Kamu mulai dengan 0 poin. Setiap kali kamu boleh berhenti dan menyimpan poinmu, atau melempar dadu.
-        faces berisi sisi-sisinya, semuanya sama mungkinnya. Angka 0 berarti: semua poinmu hilang, dan permainannya selesai.
-        Angka lain ditambahkan ke poinmu. Dengan `limit` poin atau lebih kamu harus berhenti. Kembalikan tuple (nilai,
-        berhenti): berapa poin yang kamu dapat rata-rata kalau bermain sebaik mungkin, dan jumlah poin terkecil dari 0
-        sampai limit di mana berhenti minimal sama baiknya dengan melempar.
+    EN: A dice game. You begin with 0 points. Every time you may stop and keep your points, or roll the die.
+        faces lists its sides, all equally likely. A 0 means: you lose all your points, and the game is over.
+        Any other number is added to your points. With `limit` or more points you must stop. Return a tuple
+        (value, stop): how many points you get on average if you play as well as possible, and the smallest
+        number of points from 0 to limit at which stopping is at least as good as rolling.
+    ID: Permainan dadu. Kamu mulai dengan 0 poin. Setiap kali kamu boleh berhenti dan menyimpan poinmu, atau
+        melempar dadu. faces berisi sisi-sisinya, semuanya sama mungkinnya. Angka 0 berarti: semua poinmu
+        hilang, dan permainannya selesai. Angka lain ditambahkan ke poinmu. Dengan `limit` poin atau lebih
+        kamu harus berhenti. Kembalikan tuple (nilai, berhenti): berapa poin yang kamu dapat rata-rata kalau
+        bermain sebaik mungkin, dan jumlah poin terkecil dari 0 sampai limit di mana berhenti minimal sama
+        baiknya dengan melempar.
     Example / Contoh: stop_or_roll([0, 0, 3], 10)   -> (1.0, 2)   (with 1 point: rolling gives 4/3 on average)
     """
     pass
@@ -158,7 +169,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

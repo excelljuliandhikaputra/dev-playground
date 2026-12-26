@@ -46,10 +46,10 @@ from collections import deque
 def ip_to_number(ip):
     """
     Exercise 1 / Soal 1: Four numbers are one.
-    EN: An IP address is one number with 32 bits, written as 4 bytes with dots. The first byte is the most important one.
-        Return the number.
-    ID: Alamat IP adalah satu angka 32 bit, ditulis sebagai 4 byte dengan titik. Byte pertama adalah yang paling bernilai.
-        Kembalikan angkanya.
+    EN: An IP address is one number with 32 bits, written as 4 bytes with dots. The first byte is the most
+        important one. Return the number.
+    ID: Alamat IP adalah satu angka 32 bit, ditulis sebagai 4 byte dengan titik. Byte pertama adalah yang
+        paling bernilai. Kembalikan angkanya.
     Example / Contoh: ip_to_number("0.0.1.2")   -> 258        ip_to_number("192.168.1.10")   -> 3232235786
     """
     pass
@@ -58,10 +58,10 @@ def ip_to_number(ip):
 def same_network(ip_a, ip_b, bits):
     """
     Exercise 2 / Soal 2: Neighbor, or far away?
-    EN: Two addresses are in the same network if their first `bits` bits (0 to 32) are equal. Return True or False. Your PC asks this
-        question for every packet: send it directly, or give it to the router?
-    ID: Dua alamat berada di jaringan yang sama kalau `bits` bit pertamanya (0 sampai 32) sama. Kembalikan True atau False. PC-mu
-        menanyakan ini untuk setiap paket: kirim langsung, atau serahkan ke router?
+    EN: Two addresses are in the same network if their first `bits` bits (0 to 32) are equal. Return True or
+        False. Your PC asks this question for every packet: send it directly, or give it to the router?
+    ID: Dua alamat berada di jaringan yang sama kalau `bits` bit pertamanya (0 sampai 32) sama. Kembalikan
+        True atau False. PC-mu menanyakan ini untuk setiap paket: kirim langsung, atau serahkan ke router?
     Example / Contoh: same_network("192.168.1.10", "192.168.1.200", 24)   -> True
                       same_network("192.168.1.10", "192.168.1.200", 25)   -> False
     """
@@ -71,13 +71,15 @@ def same_network(ip_a, ip_b, bits):
 def network_facts(text):
     """
     Exercise 3 / Soal 3: The question in every network exam.
-    EN: text is an address with its number of network bits (1 to 30), like "192.168.1.77/26". Return a dict with, in this order:
+    EN: text is an address with its number of network bits (1 to 30), like "192.168.1.77/26". Return a dict
+        with, in this order:
             "network"     the first address of the network, as text
             "broadcast"   the last address of the network, as text
             "hosts"       how many devices fit in (the first and the last address can't be used)
-    ID: text adalah alamat dengan jumlah bit jaringannya (1 sampai 30), seperti "192.168.1.77/26". Kembalikan dict berisi, dengan urutan
-        ini: "network" (alamat pertama jaringan, sebagai teks), "broadcast" (alamat terakhir jaringan, sebagai teks), dan "hosts" (berapa
-        perangkat yang muat; alamat pertama dan terakhir tidak bisa dipakai).
+    ID: text adalah alamat dengan jumlah bit jaringannya (1 sampai 30), seperti "192.168.1.77/26". Kembalikan
+        dict berisi, dengan urutan ini: "network" (alamat pertama jaringan, sebagai teks), "broadcast" (alamat
+        terakhir jaringan, sebagai teks), dan "hosts" (berapa perangkat yang muat; alamat pertama dan terakhir
+        tidak bisa dipakai).
     Example / Contoh: network_facts("192.168.1.77/26")
                       -> {"network": "192.168.1.64", "broadcast": "192.168.1.127", "hosts": 62}
     """
@@ -91,11 +93,12 @@ def network_facts(text):
 def best_route(routes, ip):
     """
     Exercise 4 / Soal 4: What a router does all day.
-    EN: routes is a list of tuples (network, where to send it), like ("10.0.0.0/8", "Surabaya"). Several networks can contain the address `ip`.
-        Then the most exact one wins: the one with the most network bits. Return where to send it, or None if nothing fits.
-    ID: routes adalah list berisi tuple (jaringan, tujuan kirim), seperti ("10.0.0.0/8", "Surabaya"). Beberapa jaringan bisa memuat alamat `ip`.
-        Yang menang adalah yang paling spesifik: yang bit jaringannya paling banyak. Kembalikan tujuan kirimnya, atau None kalau tidak
-        ada yang cocok.
+    EN: routes is a list of tuples (network, where to send it), like ("10.0.0.0/8", "Surabaya"). Several
+        networks can contain the address `ip`. Then the most exact one wins: the one with the most network
+        bits. Return where to send it, or None if nothing fits.
+    ID: routes adalah list berisi tuple (jaringan, tujuan kirim), seperti ("10.0.0.0/8", "Surabaya"). Beberapa
+        jaringan bisa memuat alamat `ip`. Yang menang adalah yang paling spesifik: yang bit jaringannya paling
+        banyak. Kembalikan tujuan kirimnya, atau None kalau tidak ada yang cocok.
     """
     pass
 
@@ -103,18 +106,22 @@ def best_route(routes, ip):
 class LineReader:
     """
     Exercise 5 / Soal 5: The network cuts wherever it wants.
-    EN: A connection delivers bytes, not messages. One message per line was sent, but it arrives in pieces: half a line, or three lines at once.
-        reader = LineReader()
-        reader.feed(data)   takes the next piece (bytes) and returns a list with all lines (str, UTF-8) that are complete now, without
-                            the end of the line. What is not complete is kept for the next call.
-        A line ends with b"\\n". If there is a b"\\r" right before it, that belongs to the end, too. Careful: a cut can go through the
+    EN: A connection delivers bytes, not messages. One message per line was sent, but it arrives in pieces:
+        half a line, or three lines at once. reader = LineReader()
+        reader.feed(data)   takes the next piece (bytes) and returns a list with all lines (str, UTF-8) that
+                            are complete now, without the end of the line. What is not complete is kept for
+                            the next call.
+        A line ends with b"\\n". If there is a b"\\r" right before it, that belongs to the end, too. Careful:
+        a cut can go through the
         middle of a letter like "é"!
-    ID: Sebuah koneksi mengantar byte, bukan pesan. Satu pesan per baris dikirim, tapi tibanya terpotong-potong: setengah baris, atau tiga baris
-        sekaligus.
+    ID: Sebuah koneksi mengantar byte, bukan pesan. Satu pesan per baris dikirim, tapi tibanya
+        terpotong-potong: setengah baris, atau tiga baris sekaligus.
         reader = LineReader()
-        reader.feed(data)   menerima potongan berikutnya (bytes) dan mengembalikan list berisi semua baris (str, UTF-8) yang sekarang sudah
-                            lengkap, tanpa akhir barisnya. Yang belum lengkap disimpan untuk panggilan berikutnya.
-        Sebuah baris diakhiri b"\\n". Kalau tepat sebelumnya ada b"\\r", itu juga bagian dari akhir baris. Hati-hati: potongannya bisa jatuh
+        reader.feed(data)   menerima potongan berikutnya (bytes) dan mengembalikan list berisi semua baris
+                            (str, UTF-8) yang sekarang sudah lengkap, tanpa akhir barisnya. Yang belum lengkap
+                            disimpan untuk panggilan berikutnya.
+        Sebuah baris diakhiri b"\\n". Kalau tepat sebelumnya ada b"\\r", itu juga bagian dari akhir baris.
+        Hati-hati: potongannya bisa jatuh
         di tengah huruf seperti "é"!
     """
     pass
@@ -129,12 +136,16 @@ def parse_request(data):
             Content-Length: 5\\r\\n
             \\r\\n                             an empty line
             hello                            the body, exactly Content-Length bytes
-        Return a dict with "method", "path", "headers" (a dict; names in lower case, because upper and lower case don't matter there) and "body"
-        (bytes). Without Content-Length, the body is empty. If the request is not complete yet, return None. A value may contain ": ".
-    ID: data adalah semua byte yang sudah tiba sejauh ini, dengan bentuk seperti di atas: method, path, dan versi; header dalam jumlah bebas; satu baris
-        kosong; lalu body sepanjang tepat Content-Length byte.
-        Kembalikan dict berisi "method", "path", "headers" (dict; namanya dalam huruf kecil, karena di sana besar kecilnya huruf tidak penting) dan
-        "body" (bytes). Tanpa Content-Length, body-nya kosong. Kalau request-nya belum lengkap, kembalikan None. Sebuah nilai boleh berisi ": ".
+        Return a dict with "method", "path", "headers" (a dict; names in lower case, because upper and lower
+        case don't matter there) and "body"
+        (bytes). Without Content-Length, the body is empty. If the request is not complete yet, return None. A
+        value may contain ": ".
+    ID: data adalah semua byte yang sudah tiba sejauh ini, dengan bentuk seperti di atas: method, path, dan
+        versi; header dalam jumlah bebas; satu baris kosong; lalu body sepanjang tepat Content-Length byte.
+        Kembalikan dict berisi "method", "path", "headers" (dict; namanya dalam huruf kecil, karena di sana
+        besar kecilnya huruf tidak penting) dan
+        "body" (bytes). Tanpa Content-Length, body-nya kosong. Kalau request-nya belum lengkap, kembalikan
+        None. Sebuah nilai boleh berisi ": ".
     """
     pass
 
@@ -142,9 +153,11 @@ def parse_request(data):
 def store_password(password, salt, rounds):
     """
     Exercise 7 / Soal 7: Never save a password.
-    EN: Save only what you need to CHECK a password. Calculate hashlib.pbkdf2_hmac with "sha256", the password (as UTF-8 bytes), the salt (bytes) and
+    EN: Save only what you need to CHECK a password. Calculate hashlib.pbkdf2_hmac with "sha256", the password
+        (as UTF-8 bytes), the salt (bytes) and
         rounds. Return one text with three parts:  rounds$salt$result   (salt and result as hex).
-    ID: Simpan hanya yang kamu perlukan untuk MEMERIKSA password. Hitung hashlib.pbkdf2_hmac dengan "sha256", password-nya (sebagai byte UTF-8), salt
+    ID: Simpan hanya yang kamu perlukan untuk MEMERIKSA password. Hitung hashlib.pbkdf2_hmac dengan "sha256",
+        password-nya (sebagai byte UTF-8), salt
         (bytes), dan rounds. Kembalikan satu teks dengan tiga bagian:  rounds$salt$hasil   (salt dan hasil dalam hex).
     Example / Contoh: store_password("rahasia", b"ab", 1000)   -> "1000$6162$..."
     """
@@ -154,10 +167,10 @@ def store_password(password, salt, rounds):
 def check_password(password, stored):
     """
     Exercise 8 / Soal 8: Is it the right one?
-    EN: stored is a text from Exercise 7. Return True if password is the right one, else False. Use the salt and the rounds from the text, and
-        compare with hmac.compare_digest instead of ==.
-    ID: stored adalah teks dari Soal 7. Kembalikan True kalau password-nya benar, selain itu False. Pakai salt dan rounds dari teks itu, dan
-        bandingkan dengan hmac.compare_digest, bukan ==.
+    EN: stored is a text from Exercise 7. Return True if password is the right one, else False. Use the salt
+        and the rounds from the text, and compare with hmac.compare_digest instead of ==.
+    ID: stored adalah teks dari Soal 7. Kembalikan True kalau password-nya benar, selain itu False. Pakai salt
+        dan rounds dari teks itu, dan bandingkan dengan hmac.compare_digest, bukan ==.
     """
     pass
 
@@ -169,19 +182,23 @@ def check_password(password, stored):
 class Tickets:
     """
     Exercise 9 / Soal 9 (Challenge): A ticket nobody can fake.
-    EN: After the login, the client gets a ticket and shows it with every request. The server doesn't need to remember anything.
+    EN: After the login, the client gets a ticket and shows it with every request. The server doesn't need to
+        remember anything.
         tickets = Tickets(secret)         secret: bytes that only the server knows
         tickets.make(name, until)         a text  name.until.signature   (until is a whole number: seconds)
                                           signature = HMAC with SHA-256 of the bytes of "name.until", as hex
-        tickets.read(ticket, now)         the name, if the signature is right and now is not later than until. Otherwise None, whatever
-                                          nonsense the ticket is. Compare with hmac.compare_digest.
+        tickets.read(ticket, now)         the name, if the signature is right and now is not later than until.
+                                          Otherwise None, whatever nonsense the ticket is. Compare with
+                                          hmac.compare_digest.
         A name may contain dots. The client can read the ticket, but not change it!
-    ID: Setelah login, client mendapat tiket dan menunjukkannya di setiap request. Server tidak perlu mengingat apa pun.
+    ID: Setelah login, client mendapat tiket dan menunjukkannya di setiap request. Server tidak perlu
+        mengingat apa pun.
         tickets = Tickets(secret)         secret: bytes yang hanya diketahui server
         tickets.make(name, until)         teks  name.until.signature   (until adalah bilangan bulat: detik)
                                           signature = HMAC dengan SHA-256 dari byte "name.until", dalam hex
-        tickets.read(ticket, now)         namanya, kalau signature-nya benar dan now tidak melewati until. Selain itu None, seaneh apa pun
-                                          isi tiketnya. Bandingkan dengan hmac.compare_digest.
+        tickets.read(ticket, now)         namanya, kalau signature-nya benar dan now tidak melewati until.
+                                          Selain itu None, seaneh apa pun isi tiketnya. Bandingkan dengan
+                                          hmac.compare_digest.
         Nama boleh berisi titik. Client bisa membaca tiketnya, tapi tidak bisa mengubahnya!
     """
     pass
@@ -192,13 +209,15 @@ class Guard:
     Exercise 10 / Soal 10 (Challenge): Not so fast.
     EN: Whoever may try passwords without a limit finds one some day.
         guard = Guard(limit, seconds)
-        guard.allow(who, now)      True, if `who` has had fewer than `limit` allowed tries in the last `seconds` seconds, else False. A try
-                                   exactly `seconds` ago no longer counts. Refused tries don't count. Everybody is counted alone.
+        guard.allow(who, now)      True, if `who` has had fewer than `limit` allowed tries in the last
+                                   `seconds` seconds, else False. A try exactly `seconds` ago no longer
+                                   counts. Refused tries don't count. Everybody is counted alone.
         now never goes backwards.
     ID: Siapa pun yang boleh mencoba password tanpa batas akan menemukannya suatu hari.
         guard = Guard(limit, seconds)
-        guard.allow(who, now)      True, kalau `who` mendapat kurang dari `limit` percobaan yang diizinkan dalam `seconds` detik terakhir, selain
-                                   itu False. Percobaan yang tepat `seconds` detik lalu tidak dihitung lagi. Percobaan yang ditolak tidak
+        guard.allow(who, now)      True, kalau `who` mendapat kurang dari `limit` percobaan yang diizinkan
+                                   dalam `seconds` detik terakhir, selain itu False. Percobaan yang tepat
+                                   `seconds` detik lalu tidak dihitung lagi. Percobaan yang ditolak tidak
                                    dihitung. Setiap orang dihitung sendiri.
         now tidak pernah mundur.
     """
@@ -297,7 +316,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

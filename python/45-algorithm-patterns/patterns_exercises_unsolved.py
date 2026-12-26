@@ -45,10 +45,12 @@ def best_days(sales, k):
 def range_totals(numbers, questions):
     """
     Exercise 2 / Soal 2: Many questions about one list.
-    EN: Every question is a tuple (first, last) of positions, both included. Return a list with the total of the numbers in
-        each range. There can be 30000 questions, so prepare something once, and answer every question from it.
-    ID: Setiap pertanyaan adalah tuple (first, last) berisi posisi, keduanya ikut dihitung. Kembalikan list berisi total angka
-        di setiap rentang. Pertanyaannya bisa 30000, jadi siapkan sesuatu satu kali, lalu jawab semuanya dari sana.
+    EN: Every question is a tuple (first, last) of positions, both included. Return a list with the total of
+        the numbers in each range. There can be 30000 questions, so prepare something once, and answer every
+        question from it.
+    ID: Setiap pertanyaan adalah tuple (first, last) berisi posisi, keduanya ikut dihitung. Kembalikan list
+        berisi total angka di setiap rentang. Pertanyaannya bisa 30000, jadi siapkan sesuatu satu kali, lalu
+        jawab semuanya dari sana.
     Example / Contoh: range_totals([5, 1, 4, 2], [(0, 1), (1, 3), (2, 2)])   -> [6, 7, 4]
     """
     pass
@@ -61,10 +63,10 @@ def range_totals(numbers, questions):
 def longest_without_repeat(text):
     """
     Exercise 3 / Soal 3: No letter twice.
-    EN: Return the longest part of the text (neighbouring letters) in which no character appears twice. If several are equally
-        long, return the first one. An empty text gives an empty text.
-    ID: Kembalikan bagian terpanjang dari teks (huruf yang berurutan) yang tidak punya karakter kembar. Kalau ada beberapa yang
-        sama panjang, kembalikan yang pertama. Teks kosong memberi teks kosong.
+    EN: Return the longest part of the text (neighbouring letters) in which no character appears twice. If
+        several are equally long, return the first one. An empty text gives an empty text.
+    ID: Kembalikan bagian terpanjang dari teks (huruf yang berurutan) yang tidak punya karakter kembar. Kalau
+        ada beberapa yang sama panjang, kembalikan yang pertama. Teks kosong memberi teks kosong.
     Example / Contoh: longest_without_repeat("makanan")   -> "mak"
     """
     pass
@@ -73,10 +75,11 @@ def longest_without_repeat(text):
 def most_meetings(meetings):
     """
     Exercise 4 / Soal 4: One room.
-    EN: There is only one room. meetings is a list of tuples (start, end), start < end. How many meetings can take place at
-        most? A meeting may start at the moment the previous one ends. Return the number.
-    ID: Hanya ada satu ruangan. meetings adalah list berisi tuple (start, end), start < end. Paling banyak berapa rapat yang bisa
-        berlangsung? Sebuah rapat boleh mulai tepat saat rapat sebelumnya selesai. Kembalikan jumlahnya.
+    EN: There is only one room. meetings is a list of tuples (start, end), start < end. How many meetings can
+        take place at most? A meeting may start at the moment the previous one ends. Return the number.
+    ID: Hanya ada satu ruangan. meetings adalah list berisi tuple (start, end), start < end. Paling banyak
+        berapa rapat yang bisa berlangsung? Sebuah rapat boleh mulai tepat saat rapat sebelumnya selesai.
+        Kembalikan jumlahnya.
     Example / Contoh: most_meetings([(9, 12), (8, 10), (10, 11), (11, 13)])   -> 3
     """
     pass
@@ -85,11 +88,12 @@ def most_meetings(meetings):
 def exact_orders(menu, money):
     """
     Exercise 5 / Soal 5: Spend it all.
-    EN: menu is a dict: dish -> price (above 0). Return a list with ALL ways to spend exactly `money` (above 0). Every way is
-        a list of dishes, in the order of the menu, and every dish is ordered at most once. The ways may come in any order.
-    ID: menu adalah dict: menu -> harga (di atas 0). Kembalikan list berisi SEMUA cara menghabiskan tepat `money` (di atas 0).
-        Setiap cara adalah list berisi nama menu, dengan urutan seperti di menu, dan setiap menu dipesan paling banyak sekali.
-        Urutan cara-caranya bebas.
+    EN: menu is a dict: dish -> price (above 0). Return a list with ALL ways to spend exactly `money` (above
+        0). Every way is a list of dishes, in the order of the menu, and every dish is ordered at most once.
+        The ways may come in any order.
+    ID: menu adalah dict: menu -> harga (di atas 0). Kembalikan list berisi SEMUA cara menghabiskan tepat
+        `money` (di atas 0). Setiap cara adalah list berisi nama menu, dengan urutan seperti di menu, dan
+        setiap menu dipesan paling banyak sekali. Urutan cara-caranya bebas.
     Example / Contoh: exact_orders({"tea": 3, "soto": 12, "rice": 5, "egg": 4, "tofu": 2}, 9)
         -> [["tea", "egg", "tofu"], ["rice", "egg"]]
     """
@@ -99,10 +103,12 @@ def exact_orders(menu, money):
 def fewest_coins(coins, amount):
     """
     Exercise 6 / Soal 6: The smallest number of coins.
-    EN: You have as many as you like of every coin in the list. Return the smallest number of coins that gives exactly `amount`,
-        or None if it can't be done. Amount 0 needs 0 coins. Careful: always taking the biggest coin first is NOT right.
-    ID: Setiap koin di list tersedia sebanyak yang kamu mau. Kembalikan jumlah koin paling sedikit yang tepat berjumlah `amount`,
-        atau None kalau tidak mungkin. Jumlah 0 butuh 0 koin. Hati-hati: selalu mengambil koin terbesar dulu itu TIDAK benar.
+    EN: You have as many as you like of every coin in the list. Return the smallest number of coins that gives
+        exactly `amount`, or None if it can't be done. Amount 0 needs 0 coins. Careful: always taking the
+        biggest coin first is NOT right.
+    ID: Setiap koin di list tersedia sebanyak yang kamu mau. Kembalikan jumlah koin paling sedikit yang tepat
+        berjumlah `amount`, atau None kalau tidak mungkin. Jumlah 0 butuh 0 koin. Hati-hati: selalu mengambil
+        koin terbesar dulu itu TIDAK benar.
     Example / Contoh: fewest_coins([1, 7, 10], 14)   -> 2   (7 + 7, not / bukan 10 + 1 + 1 + 1 + 1)
     """
     pass
@@ -111,10 +117,12 @@ def fewest_coins(coins, amount):
 def best_plan(tasks, hours):
     """
     Exercise 7 / Soal 7: The evening before the deadline.
-    EN: tasks is a list of tuples (name, hours needed, points), with whole hours above 0. You have `hours` hours. A task gives its
-        points only if you finish it completely, and you can do it only once. Return the largest number of points.
-    ID: tasks adalah list berisi tuple (nama, jam yang dibutuhkan, poin), dengan jam bulat di atas 0. Kamu punya `hours` jam. Sebuah
-        tugas hanya memberi poin kalau selesai seluruhnya, dan hanya bisa dikerjakan sekali. Kembalikan poin terbanyak.
+    EN: tasks is a list of tuples (name, hours needed, points), with whole hours above 0. You have `hours`
+        hours. A task gives its points only if you finish it completely, and you can do it only once. Return
+        the largest number of points.
+    ID: tasks adalah list berisi tuple (nama, jam yang dibutuhkan, poin), dengan jam bulat di atas 0. Kamu
+        punya `hours` jam. Sebuah tugas hanya memberi poin kalau selesai seluruhnya, dan hanya bisa dikerjakan
+        sekali. Kembalikan poin terbanyak.
     Example / Contoh: best_plan([("math", 4, 40), ("web", 3, 28), ("essay", 2, 15)], 5)   -> 43   (web + essay)
     """
     pass
@@ -123,10 +131,11 @@ def best_plan(tasks, hours):
 def edit_distance(a, b):
     """
     Exercise 8 / Soal 8: Did you mean...?
-    EN: How many typing steps turn the word a into b? One step: put in a letter, take out a letter, or replace one letter by
-        another. Return the smallest number of steps. Spell checkers use exactly this.
-    ID: Berapa langkah ketik untuk mengubah kata a menjadi b? Satu langkah: menyisipkan satu huruf, membuang satu huruf, atau
-        mengganti satu huruf dengan yang lain. Kembalikan jumlah langkah paling sedikit. Pemeriksa ejaan memakai persis ini.
+    EN: How many typing steps turn the word a into b? One step: put in a letter, take out a letter, or replace
+        one letter by another. Return the smallest number of steps. Spell checkers use exactly this.
+    ID: Berapa langkah ketik untuk mengubah kata a menjadi b? Satu langkah: menyisipkan satu huruf, membuang
+        satu huruf, atau mengganti satu huruf dengan yang lain. Kembalikan jumlah langkah paling sedikit.
+        Pemeriksa ejaan memakai persis ini.
     Example / Contoh: edit_distance("sotto", "soto")   -> 1        edit_distance("bakso", "basi")   -> 2
     """
     pass
@@ -139,10 +148,12 @@ def edit_distance(a, b):
 def solve_sudoku(board):
     """
     Exercise 9 / Soal 9 (Challenge): Sudoku.
-    EN: board is a list of 9 lists with 9 numbers, 0 = empty. Return a NEW, completely filled board: every row, every column and
-        every 3 x 3 block has the numbers 1 to 9 once. Return None if there is no solution.
-    ID: board adalah list berisi 9 list dengan 9 angka, 0 = kosong. Kembalikan papan BARU yang terisi penuh: setiap baris, setiap
-        kolom, dan setiap blok 3 x 3 berisi angka 1 sampai 9 tepat sekali. Kembalikan None kalau tidak ada solusinya.
+    EN: board is a list of 9 lists with 9 numbers, 0 = empty. Return a NEW, completely filled board: every
+        row, every column and every 3 x 3 block has the numbers 1 to 9 once. Return None if there is no
+        solution.
+    ID: board adalah list berisi 9 list dengan 9 angka, 0 = kosong. Kembalikan papan BARU yang terisi penuh:
+        setiap baris, setiap kolom, dan setiap blok 3 x 3 berisi angka 1 sampai 9 tepat sekali. Kembalikan
+        None kalau tidak ada solusinya.
     """
     pass
 
@@ -150,12 +161,12 @@ def solve_sudoku(board):
 def show_changes(old, new):
     """
     Exercise 10 / Soal 10 (Challenge): Your own git diff.
-    EN: old and new are lists of lines. Return a list of lines like git diff: "  " in front of a line that stayed, "- " in front of
-        a line that was taken out, "+ " in front of a line that was put in. All lines keep their order, and as many lines as
-        possible must stay.
-    ID: old dan new adalah list berisi baris teks. Kembalikan list baris seperti git diff: "  " di depan baris yang tetap, "- " di depan
-        baris yang dibuang, "+ " di depan baris yang ditambahkan. Semua baris tetap pada urutannya, dan sebanyak mungkin baris
-        harus dianggap tetap.
+    EN: old and new are lists of lines. Return a list of lines like git diff: "  " in front of a line that
+        stayed, "- " in front of a line that was taken out, "+ " in front of a line that was put in. All lines
+        keep their order, and as many lines as possible must stay.
+    ID: old dan new adalah list berisi baris teks. Kembalikan list baris seperti git diff: "  " di depan baris
+        yang tetap, "- " di depan baris yang dibuang, "+ " di depan baris yang ditambahkan. Semua baris tetap
+        pada urutannya, dan sebanyak mungkin baris harus dianggap tetap.
     Example / Contoh: show_changes(["a", "b", "c"], ["a", "x", "c"])   -> ["  a", "- b", "+ x", "  c"]
     """
     pass
@@ -193,7 +204,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

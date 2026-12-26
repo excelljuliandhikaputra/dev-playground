@@ -50,11 +50,15 @@ from pathlib import Path
 def next_version(released, changes):
     """
     Exercise 1 / Soal 1: 1.10 comes after 1.9.
-    EN: released is a list of version numbers like "1.9.2", in any order. changes is a list of the words "fix", "feature" and "breaking". Take the newest version and return the next one as text:
-            only fixes: the last number + 1     at least one feature: the middle number + 1, then 0     something breaking: the first number + 1, then 0.0
+    EN: released is a list of version numbers like "1.9.2", in any order. changes is a list of the words
+        "fix", "feature" and "breaking". Take the newest version and return the next one as text:
+            only fixes: the last number + 1     at least one feature: the middle number + 1, then 0
+                                                something breaking: the first number + 1, then 0.0
         Without changes, return the newest version itself.
-    ID: released adalah list nomor versi seperti "1.9.2", urutannya acak. changes adalah list berisi kata "fix", "feature", dan "breaking". Ambil versi terbaru dan kembalikan versi berikutnya sebagai teks:
-            hanya fix: angka terakhir + 1     minimal satu feature: angka tengah + 1, lalu 0     ada yang breaking: angka pertama + 1, lalu 0.0
+    ID: released adalah list nomor versi seperti "1.9.2", urutannya acak. changes adalah list berisi kata
+        "fix", "feature", dan "breaking". Ambil versi terbaru dan kembalikan versi berikutnya sebagai teks:
+            hanya fix: angka terakhir + 1     minimal satu feature: angka tengah + 1, lalu 0     ada yang
+                                              breaking: angka pertama + 1, lalu 0.0
         Kalau tidak ada perubahan, kembalikan versi terbarunya sendiri.
     Example / Contoh: next_version(["1.9.2", "1.10.0"], ["fix", "feature"])   -> "1.11.0"
     """
@@ -64,10 +68,15 @@ def next_version(released, changes):
 def convert(text, example):
     """
     Exercise 2 / Soal 2: "false" is not False.
-    EN: Settings from the environment are always texts. Turn the text into the same type as `example`: str, int, float, bool or list. For bool, "1", "true", "yes" and "on" mean True, "0", "false", "no" and "off" mean False (capital
-        letters don't matter). For a list, split at the commas and remove the spaces around every part; empty parts don't count. A text that doesn't fit raises a ValueError.
-    ID: Pengaturan dari environment selalu berupa teks. Ubah teksnya menjadi tipe yang sama dengan `example`: str, int, float, bool, atau list. Untuk bool, "1", "true", "yes", dan "on" berarti True, "0", "false", "no", dan "off" berarti False (huruf
-        besar tidak berpengaruh). Untuk list, pisahkan di koma dan buang spasi di pinggir setiap bagian; bagian kosong tidak dihitung. Teks yang tidak cocok menghasilkan ValueError.
+    EN: Settings from the environment are always texts. Turn the text into the same type as `example`: str,
+        int, float, bool or list. For bool, "1", "true", "yes" and "on" mean True, "0", "false", "no" and
+        "off" mean False (capital letters don't matter). For a list, split at the commas and remove the spaces
+        around every part; empty parts don't count. A text that doesn't fit raises a ValueError.
+    ID: Pengaturan dari environment selalu berupa teks. Ubah teksnya menjadi tipe yang sama dengan `example`:
+        str, int, float, bool, atau list. Untuk bool, "1", "true", "yes", dan "on" berarti True, "0", "false",
+        "no", dan "off" berarti False (huruf besar tidak berpengaruh). Untuk list, pisahkan di koma dan buang
+        spasi di pinggir setiap bagian; bagian kosong tidak dihitung. Teks yang tidak cocok menghasilkan
+        ValueError.
     Example / Contoh: convert("off", True)   -> False      convert("teh, kopi", [])   -> ["teh", "kopi"]
     """
     pass
@@ -84,12 +93,15 @@ def load_settings(text, environment, defaults):
             1. environment, a dict of texts: the key "port" is called "KANTIN_PORT" there (use convert)
             2. text, the content of a TOML file
             3. defaults
-        Raise a ValueError with the name of the key in the message if the file has a key that isn't in defaults, or a value with another type than the default.
-    ID: Kembalikan dict dengan key yang sama seperti `defaults`. Nilai sebuah key diambil dari tempat pertama yang punya:
+        Raise a ValueError with the name of the key in the message if the file has a key that isn't in
+        defaults, or a value with another type than the default.
+    ID: Kembalikan dict dengan key yang sama seperti `defaults`. Nilai sebuah key diambil dari tempat pertama
+        yang punya:
             1. environment, dict berisi teks: key "port" di sana bernama "KANTIN_PORT" (pakai convert)
             2. text, isi sebuah file TOML
             3. defaults
-        Hasilkan ValueError yang pesannya berisi nama key-nya kalau file punya key yang tidak ada di defaults, atau nilai yang tipenya berbeda dari nilai default-nya.
+        Hasilkan ValueError yang pesannya berisi nama key-nya kalau file punya key yang tidak ada di defaults,
+        atau nilai yang tipenya berbeda dari nilai default-nya.
     """
     pass
 
@@ -97,10 +109,14 @@ def load_settings(text, environment, defaults):
 def make_logger(path, loud=False):
     """
     Exercise 4 / Soal 4: A diary for your program.
-    EN: Return the logger with the name "kantin". Every message from DEBUG on goes into the file `path` (utf-8), one line each, like "WARNING: the milk is empty". On the screen (stderr) only messages from WARNING on appear, or from INFO on if loud is True.
-        If make_logger is called again, no message may appear twice: remove and close the old handlers first.
-    ID: Kembalikan logger bernama "kantin". Setiap pesan mulai dari DEBUG masuk ke file `path` (utf-8), masing-masing satu baris, seperti "WARNING: the milk is empty". Di layar (stderr) hanya muncul pesan mulai dari WARNING, atau mulai dari INFO kalau loud
-        bernilai True. Kalau make_logger dipanggil lagi, tidak boleh ada pesan yang muncul dua kali: lepas dan tutup dulu handler yang lama.
+    EN: Return the logger with the name "kantin". Every message from DEBUG on goes into the file `path`
+        (utf-8), one line each, like "WARNING: the milk is empty". On the screen (stderr) only messages from
+        WARNING on appear, or from INFO on if loud is True. If make_logger is called again, no message may
+        appear twice: remove and close the old handlers first.
+    ID: Kembalikan logger bernama "kantin". Setiap pesan mulai dari DEBUG masuk ke file `path` (utf-8),
+        masing-masing satu baris, seperti "WARNING: the milk is empty". Di layar (stderr) hanya muncul pesan
+        mulai dari WARNING, atau mulai dari INFO kalau loud bernilai True. Kalau make_logger dipanggil lagi,
+        tidak boleh ada pesan yang muncul dua kali: lepas dan tutup dulu handler yang lama.
     """
     pass
 
@@ -108,10 +124,15 @@ def make_logger(path, loud=False):
 def save_safely(path, data):
     """
     Exercise 5 / Soal 5: The power goes out while you save.
-    EN: Save data as JSON (utf-8) in the file `path`. First write everything into a new file in the same folder, then put it in the place of the old one with os.replace. So `path` always contains the complete old or the complete new data. If something goes wrong (for
-        example, data can't be written as JSON), the error comes out as usual, the old file is unchanged, and no other file stays behind.
-    ID: Simpan data sebagai JSON (utf-8) di file `path`. Tulis dulu semuanya ke file baru di folder yang sama, lalu letakkan di tempat file lama dengan os.replace. Jadi `path` selalu berisi data lama yang lengkap atau data baru yang lengkap. Kalau ada yang salah (misalnya
-        data tidak bisa ditulis sebagai JSON), error-nya tetap keluar seperti biasa, file lama tidak berubah, dan tidak ada file lain yang tertinggal.
+    EN: Save data as JSON (utf-8) in the file `path`. First write everything into a new file in the same
+        folder, then put it in the place of the old one with os.replace. So `path` always contains the
+        complete old or the complete new data. If something goes wrong (for example, data can't be written as
+        JSON), the error comes out as usual, the old file is unchanged, and no other file stays behind.
+    ID: Simpan data sebagai JSON (utf-8) di file `path`. Tulis dulu semuanya ke file baru di folder yang sama,
+        lalu letakkan di tempat file lama dengan os.replace. Jadi `path` selalu berisi data lama yang lengkap
+        atau data baru yang lengkap. Kalau ada yang salah (misalnya data tidak bisa ditulis sebagai JSON),
+        error-nya tetap keluar seperti biasa, file lama tidak berubah, dan tidak ada file lain yang
+        tertinggal.
     """
     pass
 
@@ -119,10 +140,17 @@ def save_safely(path, data):
 def upgrade(data, steps):
     """
     Exercise 6 / Soal 6: Old files meet a new program.
-    EN: Your program saves dicts with a "version". Files from the very beginning don't have one, they are version 1. steps is a list of functions: steps[0] turns a dict of version 1 into version 2, steps[1] turns 2 into 3, and so on. Every step returns the new dict, and some of them also
-        change the dict they receive. Return the data in the newest version, with the right "version" in it. If the data is newer than your program, raise a ValueError. The dict you receive must not change.
-    ID: Programmu menyimpan dict dengan "version". File dari awal sekali belum punya, jadi itu versi 1. steps adalah list berisi fungsi: steps[0] mengubah dict versi 1 menjadi versi 2, steps[1] mengubah 2 menjadi 3, dan seterusnya. Setiap langkah mengembalikan dict barunya, dan beberapa di antaranya
-        juga mengubah dict yang diterima. Kembalikan datanya dalam versi terbaru, dengan "version" yang benar di dalamnya. Kalau datanya lebih baru dari programmu, hasilkan ValueError. Dict yang kamu terima tidak boleh berubah.
+    EN: Your program saves dicts with a "version". Files from the very beginning don't have one, they are
+        version 1. steps is a list of functions: steps[0] turns a dict of version 1 into version 2, steps[1]
+        turns 2 into 3, and so on. Every step returns the new dict, and some of them also change the dict they
+        receive. Return the data in the newest version, with the right "version" in it. If the data is newer
+        than your program, raise a ValueError. The dict you receive must not change.
+    ID: Programmu menyimpan dict dengan "version". File dari awal sekali belum punya, jadi itu versi 1. steps
+        adalah list berisi fungsi: steps[0] mengubah dict versi 1 menjadi versi 2, steps[1] mengubah 2 menjadi
+        3, dan seterusnya. Setiap langkah mengembalikan dict barunya, dan beberapa di antaranya juga mengubah
+        dict yang diterima. Kembalikan datanya dalam versi terbaru, dengan "version" yang benar di dalamnya.
+        Kalau datanya lebih baru dari programmu, hasilkan ValueError. Dict yang kamu terima tidak boleh
+        berubah.
     """
     pass
 
@@ -130,10 +158,14 @@ def upgrade(data, steps):
 def try_again(action, times, sleep):
     """
     Exercise 7 / Soal 7: The network is only sometimes broken.
-    EN: Call action() and return its result. If it raises a ConnectionError or a TimeoutError, wait and try again, at most `times` calls in total. Wait with sleep(seconds): 1 second after the first failure, then 2, 4, 8, ... If the last call fails, too, its error comes out, without
-        another sleep. Every other error comes out immediately.
-    ID: Panggil action() dan kembalikan hasilnya. Kalau menghasilkan ConnectionError atau TimeoutError, tunggu lalu coba lagi, maksimal `times` panggilan seluruhnya. Tunggu dengan sleep(detik): 1 detik setelah kegagalan pertama, lalu 2, 4, 8, ... Kalau panggilan terakhir juga gagal, error-nya
-        keluar, tanpa sleep lagi. Error lain langsung keluar.
+    EN: Call action() and return its result. If it raises a ConnectionError or a TimeoutError, wait and try
+        again, at most `times` calls in total. Wait with sleep(seconds): 1 second after the first failure,
+        then 2, 4, 8, ... If the last call fails, too, its error comes out, without another sleep. Every other
+        error comes out immediately.
+    ID: Panggil action() dan kembalikan hasilnya. Kalau menghasilkan ConnectionError atau TimeoutError, tunggu
+        lalu coba lagi, maksimal `times` panggilan seluruhnya. Tunggu dengan sleep(detik): 1 detik setelah
+        kegagalan pertama, lalu 2, 4, 8, ... Kalau panggilan terakhir juga gagal, error-nya keluar, tanpa
+        sleep lagi. Error lain langsung keluar.
     """
     pass
 
@@ -141,12 +173,19 @@ def try_again(action, times, sleep):
 def send_reminders(tasks, now, send, logger):
     """
     Exercise 8 / Soal 8: Don't wait until tomorrow to test it.
-    EN: Every task is a dict with "name", "title", "due" (a datetime) and "done". For every task that isn't done and is due in the next 24 hours (now and exactly 24 hours count, too late tasks don't), call send(name, text) with a text like "Homework 3: 5 h left" (whole hours, rounded
-        down). If send raises an Exception, log it with logger.error (the title must be in the message) and go on with the next task. Return how many reminders were really sent.
-        `now` and `send` come from outside. That's why the checker can test this function without a clock and without sending anything.
-    ID: Setiap tugas adalah dict dengan "name", "title", "due" (datetime), dan "done". Untuk setiap tugas yang belum selesai dan jatuh tempo dalam 24 jam ke depan (sekarang dan tepat 24 jam ikut dihitung, yang sudah lewat tidak), panggil send(name, text) dengan teks seperti "Homework 3: 5 h left" (jam
-        bulat, dibulatkan ke bawah). Kalau send menghasilkan Exception, catat dengan logger.error (judulnya harus ada di pesannya) dan lanjutkan ke tugas berikutnya. Kembalikan berapa pengingat yang benar-benar terkirim.
-        `now` dan `send` datang dari luar. Karena itu checker bisa menguji fungsi ini tanpa jam dan tanpa mengirim apa pun.
+    EN: Every task is a dict with "name", "title", "due" (a datetime) and "done". For every task that isn't
+        done and is due in the next 24 hours (now and exactly 24 hours count, too late tasks don't), call
+        send(name, text) with a text like "Homework 3: 5 h left" (whole hours, rounded down). If send raises
+        an Exception, log it with logger.error (the title must be in the message) and go on with the next
+        task. Return how many reminders were really sent. `now` and `send` come from outside. That's why the
+        checker can test this function without a clock and without sending anything.
+    ID: Setiap tugas adalah dict dengan "name", "title", "due" (datetime), dan "done". Untuk setiap tugas yang
+        belum selesai dan jatuh tempo dalam 24 jam ke depan (sekarang dan tepat 24 jam ikut dihitung, yang
+        sudah lewat tidak), panggil send(name, text) dengan teks seperti "Homework 3: 5 h left" (jam bulat,
+        dibulatkan ke bawah). Kalau send menghasilkan Exception, catat dengan logger.error (judulnya harus ada
+        di pesannya) dan lanjutkan ke tugas berikutnya. Kembalikan berapa pengingat yang benar-benar terkirim.
+        `now` dan `send` datang dari luar. Karena itu checker bisa menguji fungsi ini tanpa jam dan tanpa
+        mengirim apa pun.
     """
     pass
 
@@ -158,18 +197,25 @@ def send_reminders(tasks, now, send, logger):
 def main(arguments, menu):
     """
     Exercise 9 / Soal 9 (Challenge): 0 means that everything is fine.
-    EN: The command line of a small program. arguments is a list of texts (without the name of the program), menu is a dict name -> price that you change. Build it with argparse:
+    EN: The command line of a small program. arguments is a list of texts (without the name of the program),
+        menu is a dict name -> price that you change. Build it with argparse:
             add NAME PRICE     puts it on the menu (PRICE: int)
             remove NAME        takes it off the menu
             list               prints one line per item, sorted by name: "teh 5000"
-        Return the exit code: 0 if everything is fine, 1 if it can't be done (the price isn't positive, or NAME isn't on the menu). Then print one line to sys.stderr that begins with "error:" and change nothing. Wrong usage gives 2 and --help gives 0: argparse prints the text itself and
+        Return the exit code: 0 if everything is fine, 1 if it can't be done (the price isn't positive, or
+        NAME isn't on the menu). Then print one line to sys.stderr that begins with "error:" and change
+        nothing. Wrong usage gives 2 and --help gives 0: argparse prints the text itself and
         raises a SystemExit. Return its code, so that main never raises an error.
-    ID: Command line sebuah program kecil. arguments adalah list teks (tanpa nama programnya), menu adalah dict nama -> harga yang kamu ubah. Buat dengan argparse:
+    ID: Command line sebuah program kecil. arguments adalah list teks (tanpa nama programnya), menu adalah
+        dict nama -> harga yang kamu ubah. Buat dengan argparse:
             add NAME PRICE     memasukkannya ke menu (PRICE: int)
             remove NAME        mengeluarkannya dari menu
             list               mencetak satu baris per item, terurut berdasarkan nama: "teh 5000"
-        Kembalikan exit code: 0 kalau semuanya baik, 1 kalau tidak bisa dilakukan (harganya tidak positif, atau NAME tidak ada di menu). Dalam kasus itu, cetak satu baris ke sys.stderr yang diawali "error:" dan jangan ubah apa pun. Pemakaian yang salah menghasilkan 2 dan --help menghasilkan 0: argparse mencetak
-        teksnya sendiri dan menghasilkan SystemExit. Kembalikan code-nya, supaya main tidak pernah menghasilkan error.
+        Kembalikan exit code: 0 kalau semuanya baik, 1 kalau tidak bisa dilakukan (harganya tidak positif,
+        atau NAME tidak ada di menu). Dalam kasus itu, cetak satu baris ke sys.stderr yang diawali "error:"
+        dan jangan ubah apa pun. Pemakaian yang salah menghasilkan 2 dan --help menghasilkan 0: argparse
+        mencetak teksnya sendiri dan menghasilkan SystemExit. Kembalikan code-nya, supaya main tidak pernah
+        menghasilkan error.
     """
     pass
 
@@ -177,17 +223,27 @@ def main(arguments, menu):
 def make_project(folder, name):
     """
     Exercise 10 / Soal 10 (Challenge): A home for the next project.
-    EN: Create a new project in `folder` (a Path). For name = "kantin-teknik" it looks like this. In Python, the package has _ instead of -, because "import kantin-teknik" would be a minus:
+    EN: Create a new project in `folder` (a Path). For name = "kantin-teknik" it looks like this. In Python,
+        the package has _ instead of -, because "import kantin-teknik" would be a minus:
             README.md                               begins with "# kantin-teknik"
-            pyproject.toml                          [build-system], [project] with name, version "0.1.0" and requires-python, [project.scripts] with kantin-teknik = "kantin_teknik.main:main"
+            pyproject.toml                          [build-system], [project] with name, version "0.1.0" and
+                                                    requires-python, [project.scripts] with kantin-teknik =
+                                                    "kantin_teknik.main:main"
             src/kantin_teknik/__init__.py           can be empty
-            src/kantin_teknik/main.py               a function main() that prints "Hello from kantin-teknik!" and returns 0
+            src/kantin_teknik/main.py               a function main() that prints "Hello from kantin-teknik!"
+                                                    and returns 0
             src/kantin_teknik/__main__.py           makes `python -m kantin_teknik` work
             tests/test_main.py                      at least one unittest that calls main() and passes
-        If folder already contains something, raise a FileExistsError and change nothing. If it doesn't exist, create it.
-    ID: Buat proyek baru di `folder` (sebuah Path). Untuk name = "kantin-teknik" bentuknya seperti di atas. Di Python, package-nya memakai _ sebagai ganti -, karena "import kantin-teknik" berarti pengurangan. README.md diawali "# kantin-teknik"; pyproject.toml berisi [build-system], [project] dengan name, version
-        "0.1.0", dan requires-python, lalu [project.scripts]; __init__.py boleh kosong; main.py berisi fungsi main() yang mencetak "Hello from kantin-teknik!" dan mengembalikan 0; __main__.py membuat `python -m kantin_teknik` berjalan; tests/test_main.py berisi minimal satu unittest yang memanggil main() dan lolos.
-        Kalau folder sudah berisi sesuatu, hasilkan FileExistsError dan jangan ubah apa pun. Kalau belum ada, buat foldernya.
+        If folder already contains something, raise a FileExistsError and change nothing. If it doesn't exist,
+        create it.
+    ID: Buat proyek baru di `folder` (sebuah Path). Untuk name = "kantin-teknik" bentuknya seperti di atas. Di
+        Python, package-nya memakai _ sebagai ganti -, karena "import kantin-teknik" berarti pengurangan.
+        README.md diawali "# kantin-teknik"; pyproject.toml berisi [build-system], [project] dengan name,
+        version "0.1.0", dan requires-python, lalu [project.scripts]; __init__.py boleh kosong; main.py berisi
+        fungsi main() yang mencetak "Hello from kantin-teknik!" dan mengembalikan 0; __main__.py membuat
+        `python -m kantin_teknik` berjalan; tests/test_main.py berisi minimal satu unittest yang memanggil
+        main() dan lolos. Kalau folder sudah berisi sesuatu, hasilkan FileExistsError dan jangan ubah apa pun.
+        Kalau belum ada, buat foldernya.
     """
     pass
 
@@ -202,7 +258,8 @@ def _start(folder, *arguments):
 
 
 def show_project():
-    """Create a project with your function, show all files, and start it. / Buat proyek dengan fungsimu, tampilkan semua file, lalu jalankan."""
+    """Create a project with your function, show all files, and start it. / Buat proyek dengan fungsimu,
+    tampilkan semua file, lalu jalankan."""
     with tempfile.TemporaryDirectory() as home:
         folder = Path(home) / "kantin-teknik"
         make_project(folder, "kantin-teknik")
@@ -246,7 +303,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

@@ -33,11 +33,13 @@ import sys
 
 class Value:
     """
-    EN: A number that remembers where it came from (finished). The operators call YOUR functions from Exercises 2 to 4.
+    EN: A number that remembers where it came from (finished). The operators call YOUR functions from
+        Exercises 2 to 4.
             data      the number itself
             grad      how much the end result changes if this number changes (Exercise 7 fills it in)
             parents   a tuple of pairs (parent, slope): the Values it was made from, and the slope for each one
-    ID: Angka yang ingat dari mana ia berasal (sudah jadi). Operatornya memanggil fungsi BUATANMU dari Soal 2 sampai 4.
+    ID: Angka yang ingat dari mana ia berasal (sudah jadi). Operatornya memanggil fungsi BUATANMU dari Soal 2
+        sampai 4.
             data      angkanya sendiri
             grad      seberapa besar hasil akhir berubah kalau angka ini berubah (diisi oleh Soal 7)
             parents   tuple berisi pasangan (parent, slope): Value asalnya, dan slope untuk masing-masing
@@ -85,8 +87,8 @@ def slope(f, x):
     Exercise 1 / Soal 1: Measure it.
     EN: Return the slope of the function f at x, measured with two points: h = 0.00001 to the right and h to the left
         of x. This is slow, but almost always right. You will use it to check everything else.
-    ID: Kembalikan slope fungsi f di x, diukur dengan dua titik: h = 0.00001 di kanan dan h di kiri x. Cara ini lambat,
-        tapi hampir selalu benar. Kamu akan memakainya untuk memeriksa yang lain.
+    ID: Kembalikan slope fungsi f di x, diukur dengan dua titik: h = 0.00001 di kanan dan h di kiri x. Cara
+        ini lambat, tapi hampir selalu benar. Kamu akan memakainya untuk memeriksa yang lain.
     Example / Contoh: slope(lambda x: x ** 2, 3)   -> about 6 / sekitar 6
     """
     pass
@@ -95,8 +97,8 @@ def slope(f, x):
 def add(a, b):
     """
     Exercise 2 / Soal 2: Plus.
-    EN: a and b are Values. Return a new Value with their sum as data. Its parents are a and b, each with its slope: if
-        a grows by 1, how much does a + b grow?
+    EN: a and b are Values. Return a new Value with their sum as data. Its parents are a and b, each with its
+        slope: if a grows by 1, how much does a + b grow?
     ID: a dan b adalah Value. Kembalikan Value baru dengan jumlahnya sebagai data. Parent-nya a dan b, masing-masing
         dengan slope-nya: kalau a naik 1, berapa kenaikan a + b?
     Shape / Bentuk: Value(..., ((a, ...), (b, ...)))
@@ -120,8 +122,8 @@ def multiply(a, b):
 def power(a, n):
     """
     Exercise 4 / Soal 4: To the power of n.
-    EN: a is a Value, n a normal number (not a Value). Return a new Value for a ** n with ONE parent. The slope follows
-        from the power rule. With n = -1 this also gives you division.
+    EN: a is a Value, n a normal number (not a Value). Return a new Value for a ** n with ONE parent. The
+        slope follows from the power rule. With n = -1 this also gives you division.
     ID: a adalah Value, n angka biasa (bukan Value). Kembalikan Value baru untuk a ** n dengan SATU parent. Slope-nya
         mengikuti power rule. Dengan n = -1, kamu sekaligus mendapat pembagian.
     """
@@ -131,10 +133,10 @@ def power(a, n):
 def relu(a):
     """
     Exercise 5 / Soal 5: The bend in the line.
-    EN: Return a new Value: a itself if a is positive, else 0. One parent. For a positive number the slope is 1, for 0 and
-        negative numbers it is 0.
-    ID: Kembalikan Value baru: a itu sendiri kalau positif, selain itu 0. Satu parent. Untuk angka positif slope-nya 1,
-        untuk 0 dan angka negatif slope-nya 0.
+    EN: Return a new Value: a itself if a is positive, else 0. One parent. For a positive number the slope is
+        1, for 0 and negative numbers it is 0.
+    ID: Kembalikan Value baru: a itu sendiri kalau positif, selain itu 0. Satu parent. Untuk angka positif
+        slope-nya 1, untuk 0 dan angka negatif slope-nya 0.
     """
     pass
 
@@ -142,10 +144,12 @@ def relu(a):
 def in_order(end):
     """
     Exercise 6 / Soal 6: Parents first.
-    EN: Return a list with `end` and ALL Values it was made from (parents, their parents, ...). Every Value appears exactly
-        once, even if it was used several times, and every Value comes AFTER all of its parents. So `end` is last.
-    ID: Kembalikan list berisi `end` dan SEMUA Value asalnya (parent, parent dari parent, ...). Setiap Value muncul tepat
-        sekali, walaupun dipakai beberapa kali, dan setiap Value ada SETELAH semua parent-nya. Jadi `end` paling akhir.
+    EN: Return a list with `end` and ALL Values it was made from (parents, their parents, ...). Every Value
+        appears exactly once, even if it was used several times, and every Value comes AFTER all of its
+        parents. So `end` is last.
+    ID: Kembalikan list berisi `end` dan SEMUA Value asalnya (parent, parent dari parent, ...). Setiap Value
+        muncul tepat sekali, walaupun dipakai beberapa kali, dan setiap Value ada SETELAH semua parent-nya.
+        Jadi `end` paling akhir.
     """
     pass
 
@@ -153,10 +157,13 @@ def in_order(end):
 def backward(end):
     """
     Exercise 7 / Soal 7: The chain rule, for everything at once.
-    EN: Fill in .grad of `end` and of all Values it was made from. First set all of them to 0.0, then end.grad to 1.0. Then
-        go through in_order from back to front: every Value gives each parent  its own grad * the slope  on top of what
+    EN: Fill in .grad of `end` and of all Values it was made from. First set all of them to 0.0, then end.grad
+        to 1.0. Then
+        go through in_order from back to front: every Value gives each parent  its own grad * the slope  on
+        top of what
         that parent already has. Return nothing.
-    ID: Isi .grad milik `end` dan semua Value asalnya. Pertama, jadikan semuanya 0.0, lalu end.grad menjadi 1.0. Setelah itu
+    ID: Isi .grad milik `end` dan semua Value asalnya. Pertama, jadikan semuanya 0.0, lalu end.grad menjadi
+        1.0. Setelah itu
         telusuri in_order dari belakang ke depan: setiap Value memberi setiap parent-nya  grad miliknya * slope,
         ditambahkan ke yang sudah dimiliki parent itu. Tidak mengembalikan apa pun.
     Example / Contoh:
@@ -170,7 +177,8 @@ def neuron(weights, bias, inputs, bent):
     Exercise 8 / Soal 8: One neuron.
     EN: weights is a list of Values, bias a Value, inputs a list with just as many numbers or Values. Return the Value
         weight * input + weight * input + ... + bias. If bent is True, put relu around it. Now you can write + and *.
-    ID: weights adalah list berisi Value, bias sebuah Value, inputs list berisi angka atau Value dengan jumlah yang sama.
+    ID: weights adalah list berisi Value, bias sebuah Value, inputs list berisi angka atau Value dengan jumlah
+        yang sama.
         Kembalikan Value  weight * input + weight * input + ... + bias. Kalau bent bernilai True, bungkus dengan relu.
         Sekarang kamu boleh langsung menulis + dan *.
     """
@@ -195,8 +203,8 @@ class Network:
             layers         list berisi layer. Layer adalah list berisi neuron. Neuron adalah tuple (weights, bias).
                            rng = random.Random(seed); setiap weight adalah Value(rng.uniform(-1, 1)), berurutan layer
                            demi layer, neuron demi neuron. Setiap bias adalah Value(0.0).
-            __call__(x)    x adalah list berisi angka. Kembalikan list berisi output layer terakhir. Semua layer memakai
-                           relu, kecuali yang terakhir.
+            __call__(x)    x adalah list berisi angka. Kembalikan list berisi output layer terakhir. Semua
+                           layer memakai relu, kecuali yang terakhir.
             parameters()   satu list datar berisi semua weight dan bias
     """
     pass
@@ -205,12 +213,14 @@ class Network:
 def train(network, X, y, rate, steps):
     """
     Exercise 10 / Soal 10 (Challenge): Learn.
-    EN: The network has one output. In every step: calculate the loss (the average of (output - target) ** 2 over all rows) as
-        one Value, call backward on it, and change the data of every parameter by - rate * grad. Return a list with the
-        loss of every step, as normal numbers, measured BEFORE the change of that step.
-    ID: Network-nya punya satu output. Di setiap langkah: hitung loss (rata-rata (output - target) ** 2 dari semua baris) sebagai
-        satu Value, panggil backward dengannya, lalu ubah data setiap parameter sebesar - rate * grad. Kembalikan list
-        berisi loss setiap langkah, sebagai angka biasa, diukur SEBELUM perubahan di langkah itu.
+    EN: The network has one output. In every step: calculate the loss (the average of (output - target) ** 2
+        over all rows) as one Value, call backward on it, and change the data of every parameter by - rate *
+        grad. Return a list with the loss of every step, as normal numbers, measured BEFORE the change of that
+        step.
+    ID: Network-nya punya satu output. Di setiap langkah: hitung loss (rata-rata (output - target) ** 2 dari
+        semua baris) sebagai satu Value, panggil backward dengannya, lalu ubah data setiap parameter sebesar -
+        rate * grad. Kembalikan list berisi loss setiap langkah, sebagai angka biasa, diukur SEBELUM perubahan
+        di langkah itu.
     """
     pass
 
@@ -269,7 +279,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

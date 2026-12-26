@@ -19,8 +19,9 @@ ID - Cara pakai:
 
 Rules / Aturan:
     - Only use the standard library. / Hanya pakai library standar.
-    - Some tests are big. A right answer that compares everything with everything is too slow, and the checker stops it.
-      Beberapa tesnya besar. Jawaban benar yang membandingkan semua dengan semua terlalu lambat, dan checker menghentikannya.
+    - Some tests are big. A right answer that compares everything with everything is too slow, and the checker
+      stops it. Beberapa tesnya besar. Jawaban benar yang membandingkan semua dengan semua terlalu lambat, dan
+      checker menghentikannya.
     - Never change the data you receive, don't rename anything, don't edit the checker.
       Jangan ubah data yang kamu terima, jangan ganti nama apa pun, jangan ubah checker.
 
@@ -37,7 +38,8 @@ from itertools import combinations
 
 
 def number_for(seed, word):
-    """Finished / Sudah jadi: a random-looking number for a word. The same seed and word always give the same number."""
+    """Finished / Sudah jadi: a random-looking number for a word. The same seed and word always give the same
+    number."""
     return zlib.crc32(f"{word}|{seed}".encode()) * 2654435761 % 2 ** 32
 
 
@@ -48,14 +50,18 @@ def number_for(seed, word):
 def rule_quality(baskets, first, second):
     """
     Exercise 1 / Soal 1: Who buys this also buys that.
-    EN: baskets is a list of sets, one set of products per customer. Both products appear at least once. Return a tuple with three numbers:
+    EN: baskets is a list of sets, one set of products per customer. Both products appear at least once.
+        Return a tuple with three numbers:
             support      the share of all baskets that contain both products
             confidence   the share of the baskets with `first` that also contain `second`
-            lift         confidence / the share of all baskets that contain `second` (above 1: they really belong together)
-    ID: baskets adalah list berisi set, satu set produk per pelanggan. Kedua produk muncul minimal satu kali. Kembalikan tuple berisi tiga angka:
+            lift         confidence / the share of all baskets that contain `second` (above 1: they really
+                         belong together)
+    ID: baskets adalah list berisi set, satu set produk per pelanggan. Kedua produk muncul minimal satu kali.
+        Kembalikan tuple berisi tiga angka:
             support      bagian dari semua keranjang yang berisi kedua produk
             confidence   bagian dari keranjang berisi `first` yang juga berisi `second`
-            lift         confidence / bagian dari semua keranjang yang berisi `second` (di atas 1: keduanya memang berkaitan)
+            lift         confidence / bagian dari semua keranjang yang berisi `second` (di atas 1: keduanya
+                         memang berkaitan)
     Example / Contoh: rule_quality([{"tea", "rice"}, {"tea"}, {"rice"}, {"egg"}], "tea", "rice")   -> (0.25, 0.5, 1.0)
     """
     pass
@@ -64,8 +70,10 @@ def rule_quality(baskets, first, second):
 def similarity(a, b):
     """
     Exercise 2 / Soal 2: How much do they have in common? (Jaccard)
-    EN: a and b are two sets. Return the number of items that are in both, divided by the number of items that are in at least one of them. Two empty sets have the similarity 0.
-    ID: a dan b adalah dua set. Kembalikan jumlah item yang ada di keduanya, dibagi jumlah item yang ada di minimal salah satunya. Dua set kosong punya kemiripan 0.
+    EN: a and b are two sets. Return the number of items that are in both, divided by the number of items that
+        are in at least one of them. Two empty sets have the similarity 0.
+    ID: a dan b adalah dua set. Kembalikan jumlah item yang ada di keduanya, dibagi jumlah item yang ada di
+        minimal salah satunya. Dua set kosong punya kemiripan 0.
     Example / Contoh: similarity({1, 2, 3}, {2, 3, 4})   -> 0.5
     """
     pass
@@ -74,8 +82,12 @@ def similarity(a, b):
 def how_strange(points, k):
     """
     Exercise 3 / Soal 3: Something is wrong here.
-    EN: points is a list of tuples (x, y). A point is strange if its neighbors are far away. Return a list: for every point, the distance to its k-th nearest OTHER point (math.dist). Another point can be at the same place, then the distance is 0. There are always more than k points.
-    ID: points adalah list berisi tuple (x, y). Sebuah titik itu aneh kalau tetangganya jauh. Kembalikan sebuah list: untuk setiap titik, jarak ke titik LAIN terdekat yang ke-k (math.dist). Titik lain bisa berada di tempat yang sama, maka jaraknya 0. Titiknya selalu lebih dari k.
+    EN: points is a list of tuples (x, y). A point is strange if its neighbors are far away. Return a list:
+        for every point, the distance to its k-th nearest OTHER point (math.dist). Another point can be at the
+        same place, then the distance is 0. There are always more than k points.
+    ID: points adalah list berisi tuple (x, y). Sebuah titik itu aneh kalau tetangganya jauh. Kembalikan
+        sebuah list: untuk setiap titik, jarak ke titik LAIN terdekat yang ke-k (math.dist). Titik lain bisa
+        berada di tempat yang sama, maka jaraknya 0. Titiknya selalu lebih dari k.
     Example / Contoh: how_strange([(0, 0), (0, 1), (0, 2), (9, 0)], 1)   -> [1.0, 1.0, 1.0, 9.0]
     """
     pass
@@ -88,11 +100,17 @@ def how_strange(points, k):
 def frequent_sets(baskets, least):
     """
     Exercise 4 / Soal 4: Everything that is often bought together (Apriori).
-    EN: Return a dict: frozenset of products -> in how many baskets all of them are, for every set with at least one product that is in `least` or more baskets. There can be 2000 different products, so you can't try every combination. The trick: if {tea, rice} is rare, {tea, rice, egg} can't be frequent. So begin with single products, and build bigger sets only
-        from frequent smaller ones.
-    ID: Kembalikan dict: frozenset berisi produk -> ada di berapa keranjang semuanya bersama, untuk setiap set dengan minimal satu produk yang ada di `least` keranjang atau lebih. Produknya bisa 2000 macam, jadi kamu tidak bisa mencoba setiap kombinasi. Triknya: kalau {teh, nasi} jarang, {teh, nasi, telur} tidak mungkin sering. Jadi mulai dari produk tunggal, dan
-        bentuk set yang lebih besar hanya dari set lebih kecil yang sering.
-    Example / Contoh: frequent_sets([{"a", "b"}, {"a", "b"}, {"a", "c"}], 2)   -> {frozenset({"a"}): 3, frozenset({"b"}): 2, frozenset({"a", "b"}): 2}
+    EN: Return a dict: frozenset of products -> in how many baskets all of them are, for every set with at
+        least one product that is in `least` or more baskets. There can be 2000 different products, so you
+        can't try every combination. The trick: if {tea, rice} is rare, {tea, rice, egg} can't be frequent. So
+        begin with single products, and build bigger sets only from frequent smaller ones.
+    ID: Kembalikan dict: frozenset berisi produk -> ada di berapa keranjang semuanya bersama, untuk setiap set
+        dengan minimal satu produk yang ada di `least` keranjang atau lebih. Produknya bisa 2000 macam, jadi
+        kamu tidak bisa mencoba setiap kombinasi. Triknya: kalau {teh, nasi} jarang, {teh, nasi, telur} tidak
+        mungkin sering. Jadi mulai dari produk tunggal, dan bentuk set yang lebih besar hanya dari set lebih
+        kecil yang sering.
+    Example / Contoh: frequent_sets([{"a", "b"}, {"a", "b"}, {"a", "c"}], 2)
+        -> {frozenset({"a"}): 3, frozenset({"b"}): 2, frozenset({"a", "b"}): 2}
     """
     pass
 
@@ -100,12 +118,18 @@ def frequent_sets(baskets, least):
 def important_pages(links, stay, rounds):
     """
     Exercise 5 / Soal 5: How a search engine sorts its results (PageRank).
-    EN: links: page -> list of the pages it links to (no page twice, every page is a key). A visitor clicks around at random. At the beginning, every page has the same chance: 1 / number of pages. In every round, calculate all new chances from the old ones:
-            - every page gives stay * its chance away, in equal parts to the pages it links to. A page without links gives it in equal parts to ALL pages, itself included
+    EN: links: page -> list of the pages it links to (no page twice, every page is a key). A visitor clicks
+        around at random. At the beginning, every page has the same chance: 1 / number of pages. In every
+        round, calculate all new chances from the old ones:
+            - every page gives stay * its chance away, in equal parts to the pages it links to. A page without
+              links gives it in equal parts to ALL pages, itself included
             - in addition, every page receives (1 - stay) / number of pages
         Return a dict page -> chance after this many rounds.
-    ID: links: halaman -> list halaman yang ditautnya (tidak ada yang dobel, setiap halaman adalah key). Seorang pengunjung mengklik secara acak. Di awal, setiap halaman punya peluang yang sama: 1 / jumlah halaman. Di setiap putaran, hitung semua peluang baru dari yang lama:
-            - setiap halaman membagikan stay * peluangnya, sama rata ke halaman yang ditautnya. Halaman tanpa tautan membagikannya sama rata ke SEMUA halaman, termasuk dirinya sendiri
+    ID: links: halaman -> list halaman yang ditautnya (tidak ada yang dobel, setiap halaman adalah key).
+        Seorang pengunjung mengklik secara acak. Di awal, setiap halaman punya peluang yang sama: 1 / jumlah
+        halaman. Di setiap putaran, hitung semua peluang baru dari yang lama:
+            - setiap halaman membagikan stay * peluangnya, sama rata ke halaman yang ditautnya. Halaman tanpa
+              tautan membagikannya sama rata ke SEMUA halaman, termasuk dirinya sendiri
             - selain itu, setiap halaman menerima (1 - stay) / jumlah halaman
         Kembalikan dict halaman -> peluang setelah sekian putaran.
     """
@@ -115,8 +139,12 @@ def important_pages(links, stay, rounds):
 def fingerprint(words, size):
     """
     Exercise 6 / Soal 6: A short fingerprint for a long text (MinHash).
-    EN: words is a set with at least one word. Return a list of `size` numbers: number i is the lowest number_for(i, word) of all words. The surprising part: the share of places where two fingerprints agree is about the similarity (Exercise 2) of the two sets, no matter how long the texts are.
-    ID: words adalah set berisi minimal satu kata. Kembalikan list berisi `size` angka: angka nomor i adalah number_for(i, kata) terendah dari semua kata. Yang mengejutkan: bagian tempat di mana dua sidik jari sama kira-kira sebesar kemiripan (Soal 2) kedua set itu, sepanjang apa pun teksnya.
+    EN: words is a set with at least one word. Return a list of `size` numbers: number i is the lowest
+        number_for(i, word) of all words. The surprising part: the share of places where two fingerprints
+        agree is about the similarity (Exercise 2) of the two sets, no matter how long the texts are.
+    ID: words adalah set berisi minimal satu kata. Kembalikan list berisi `size` angka: angka nomor i adalah
+        number_for(i, kata) terendah dari semua kata. Yang mengejutkan: bagian tempat di mana dua sidik jari
+        sama kira-kira sebesar kemiripan (Soal 2) kedua set itu, sepanjang apa pun teksnya.
     """
     pass
 
@@ -124,10 +152,16 @@ def fingerprint(words, size):
 def possible_twins(prints, band):
     """
     Exercise 7 / Soal 7: Find the copies without comparing everything (LSH).
-    EN: prints: name -> fingerprint, all of the same length. Cut every fingerprint into pieces of `band` numbers (the length can be divided by band). Two texts are possible twins if they agree in at least one whole piece at the same position. Return a set of tuples (name, name) with the smaller name first. There can be 20000 texts, so don't compare each with each:
-        put texts with the same piece into the same box.
-    ID: prints: nama -> sidik jari, semuanya sama panjang. Potong setiap sidik jari menjadi bagian berisi `band` angka (panjangnya bisa dibagi band). Dua teks mungkin kembar kalau minimal satu bagian utuh di posisi yang sama persis sama. Kembalikan set berisi tuple (nama, nama) dengan nama yang lebih kecil di depan. Teksnya bisa 20000, jadi jangan membandingkan
-        semua dengan semua: masukkan teks dengan bagian yang sama ke kotak yang sama.
+    EN: prints: name -> fingerprint, all of the same length. Cut every fingerprint into pieces of `band`
+        numbers (the length can be divided by band). Two texts are possible twins if they agree in at least
+        one whole piece at the same position. Return a set of tuples (name, name) with the smaller name first.
+        There can be 20000 texts, so don't compare each with each: put texts with the same piece into the same
+        box.
+    ID: prints: nama -> sidik jari, semuanya sama panjang. Potong setiap sidik jari menjadi bagian berisi
+        `band` angka (panjangnya bisa dibagi band). Dua teks mungkin kembar kalau minimal satu bagian utuh di
+        posisi yang sama persis sama. Kembalikan set berisi tuple (nama, nama) dengan nama yang lebih kecil di
+        depan. Teksnya bisa 20000, jadi jangan membandingkan semua dengan semua: masukkan teks dengan bagian
+        yang sama ke kotak yang sama.
     Example / Contoh: possible_twins({"a": [1, 2, 3, 4], "b": [1, 2, 9, 9], "c": [3, 4, 1, 2]}, 2)   -> {("a", "b")}
     """
     pass
@@ -136,10 +170,15 @@ def possible_twins(prints, band):
 def fair_sample(stream, k, rng):
     """
     Exercise 8 / Soal 8: A fair choice from an endless line (reservoir sampling).
-    EN: stream gives you items one after the other, you don't know how many, and they are too many for the memory. Return a list of k of them, so that every item has the same chance. If there are only k or fewer, return all of them. How: keep the first k. For item number n (from 1, n > k): rng.randrange(n) gives a place from 0 to n - 1. If it is lower than k,
-        replace the item at this place in your list.
-    ID: stream memberimu item satu per satu, kamu tidak tahu berapa banyak, dan terlalu banyak untuk disimpan di memori. Kembalikan list berisi k di antaranya, sehingga setiap item punya peluang yang sama. Kalau jumlahnya hanya k atau kurang, kembalikan semuanya. Caranya: simpan k yang pertama. Untuk item nomor n (mulai dari 1, n > k): rng.randrange(n) memberi
-        tempat dari 0 sampai n - 1. Kalau lebih kecil dari k, ganti item di tempat itu di list-mu.
+    EN: stream gives you items one after the other, you don't know how many, and they are too many for the
+        memory. Return a list of k of them, so that every item has the same chance. If there are only k or
+        fewer, return all of them. How: keep the first k. For item number n (from 1, n > k): rng.randrange(n)
+        gives a place from 0 to n - 1. If it is lower than k, replace the item at this place in your list.
+    ID: stream memberimu item satu per satu, kamu tidak tahu berapa banyak, dan terlalu banyak untuk disimpan
+        di memori. Kembalikan list berisi k di antaranya, sehingga setiap item punya peluang yang sama. Kalau
+        jumlahnya hanya k atau kurang, kembalikan semuanya. Caranya: simpan k yang pertama. Untuk item nomor n
+        (mulai dari 1, n > k): rng.randrange(n) memberi tempat dari 0 sampai n - 1. Kalau lebih kecil dari k,
+        ganti item di tempat itu di list-mu.
     """
     pass
 
@@ -151,10 +190,17 @@ def fair_sample(stream, k, rng):
 def dense_groups(points, radius, least):
     """
     Exercise 9 / Soal 9 (Challenge): Groups of any shape (DBSCAN).
-    EN: Two points are neighbors if their distance is <= radius; every point is also its own neighbor. A point with `least` or more neighbors is a core point. Core points that are neighbors belong to the same group. A point that isn't a core point, but has a core point as a neighbor, belongs to the group of one of them (any). All others are noise. Return a list with one
-        number per point: -1 for noise, otherwise the number of its group. The groups can have any numbers from 0, but every group its own.
-    ID: Dua titik bertetangga kalau jaraknya <= radius; setiap titik juga tetangga dirinya sendiri. Titik dengan `least` tetangga atau lebih adalah titik inti. Titik inti yang bertetangga termasuk kelompok yang sama. Titik yang bukan titik inti, tapi punya titik inti sebagai tetangga, termasuk kelompok salah satunya (bebas). Semua yang lain adalah noise. Kembalikan list
-        berisi satu angka per titik: -1 untuk noise, kalau tidak, nomor kelompoknya. Kelompoknya boleh bernomor berapa saja mulai dari 0, tapi setiap kelompok punya nomornya sendiri.
+    EN: Two points are neighbors if their distance is <= radius; every point is also its own neighbor. A point
+        with `least` or more neighbors is a core point. Core points that are neighbors belong to the same
+        group. A point that isn't a core point, but has a core point as a neighbor, belongs to the group of
+        one of them (any). All others are noise. Return a list with one number per point: -1 for noise,
+        otherwise the number of its group. The groups can have any numbers from 0, but every group its own.
+    ID: Dua titik bertetangga kalau jaraknya <= radius; setiap titik juga tetangga dirinya sendiri. Titik
+        dengan `least` tetangga atau lebih adalah titik inti. Titik inti yang bertetangga termasuk kelompok
+        yang sama. Titik yang bukan titik inti, tapi punya titik inti sebagai tetangga, termasuk kelompok
+        salah satunya (bebas). Semua yang lain adalah noise. Kembalikan list berisi satu angka per titik: -1
+        untuk noise, kalau tidak, nomor kelompoknya. Kelompoknya boleh bernomor berapa saja mulai dari 0, tapi
+        setiap kelompok punya nomornya sendiri.
     """
     pass
 
@@ -166,13 +212,17 @@ def often_seen(stream, memory):
             - if it has a counter, add 1
             - otherwise, if fewer than `memory` counters exist, give it a new one with 1
             - otherwise subtract 1 from ALL counters and remove those that are now 0 (the new item gets nothing)
-        Return the dict item -> counter at the end. Every item that makes up more than 1 / (memory + 1) of the stream is surely in it.
+        Return the dict item -> counter at the end. Every item that makes up more than 1 / (memory + 1) of the
+        stream is surely in it.
     ID: stream memberimu jutaan item, tapi kamu hanya boleh mengingat `memory` penghitung. Untuk setiap item:
             - kalau sudah punya penghitung, tambahkan 1
             - kalau belum, dan penghitungnya masih kurang dari `memory`, beri penghitung baru bernilai 1
-            - kalau tidak, kurangi SEMUA penghitung dengan 1 dan hapus yang sekarang 0 (item barunya tidak mendapat apa-apa)
-        Kembalikan dict item -> penghitung di akhir. Setiap item yang jumlahnya lebih dari 1 / (memory + 1) bagian dari stream pasti ada di dalamnya.
-    Example / Contoh: often_seen("aabcada", 2)   -> {"a": 3, "d": 1}   (a a b, then c takes 1 from a and b, then a d a)
+            - kalau tidak, kurangi SEMUA penghitung dengan 1 dan hapus yang sekarang 0 (item barunya tidak
+              mendapat apa-apa)
+        Kembalikan dict item -> penghitung di akhir. Setiap item yang jumlahnya lebih dari 1 / (memory + 1)
+        bagian dari stream pasti ada di dalamnya.
+    Example / Contoh: often_seen("aabcada", 2)
+        -> {"a": 3, "d": 1}   (a a b, then c takes 1 from a and b, then a d a)
     """
     pass
 
@@ -250,7 +300,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

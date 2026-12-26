@@ -73,9 +73,9 @@ class Reader:
             reader.take()         takes the next token and returns its value
             reader.expect("{")    takes the next token, which must be "{". Otherwise a KopiError
             reader.error("...")   gives a KopiError with the right line: raise reader.error("...")
-    ID: Berjalan melewati token, selalu maju. look() melihat nilai token berikutnya tanpa mengambilnya ("" di akhir), kind() memberi jenisnya,
-        take() mengambil dan mengembalikan nilainya, expect("{") mengambil token yang harus "{", dan error("...") memberi KopiError dengan
-        nomor baris yang benar.
+    ID: Berjalan melewati token, selalu maju. look() melihat nilai token berikutnya tanpa mengambilnya ("" di
+        akhir), kind() memberi jenisnya, take() mengambil dan mengembalikan nilainya, expect("{") mengambil
+        token yang harus "{", dan error("...") memberi KopiError dengan nomor baris yang benar.
     """
 
     def __init__(self, tokens):
@@ -111,12 +111,14 @@ class Reader:
 
 class World:
     """
-    EN: Everything a running program knows: names (dict), functions (dict: name -> (parameters, commands)), output (list of str).
-        world.step() counts the commands and stops programs that never end. world.inside(names) is the world inside a function:
-        its own names, but the same functions and the same output.
-    ID: Semua yang diketahui program yang sedang berjalan: names (dict), functions (dict: nama -> (parameter, perintah)), output (list berisi
-        str). world.step() menghitung perintah dan menghentikan program yang tidak pernah selesai. world.inside(names) adalah dunia di
-        dalam sebuah fungsi: nama-namanya sendiri, tapi fungsi dan output yang sama.
+    EN: Everything a running program knows: names (dict), functions (dict: name -> (parameters, commands)),
+        output (list of str). world.step() counts the commands and stops programs that never end.
+        world.inside(names) is the world inside a function: its own names, but the same functions and the same
+        output.
+    ID: Semua yang diketahui program yang sedang berjalan: names (dict), functions (dict: nama -> (parameter,
+        perintah)), output (list berisi str). world.step() menghitung perintah dan menghentikan program yang
+        tidak pernah selesai. world.inside(names) adalah dunia di dalam sebuah fungsi: nama-namanya sendiri,
+        tapi fungsi dan output yang sama.
     """
 
     def __init__(self):
@@ -145,10 +147,12 @@ def tokenize(code):
                "word"     one of WORDS
                "name"     letters, digits and _, but no digit at the beginning
                "sign"     == != <= >= < > = + - * / % ( ) { } ,
-           Skip spaces, and comments from # to the end of the line. Anything else: raise KopiError with the number of the line in it.
-       ID: Potong programnya menjadi token: list berisi tuple (jenis, nilai, baris). Baris dimulai dari 1. Jenisnya seperti di atas. Angka menjadi
-           int, atau float kalau ada titiknya. Teks tanpa tanda kutipnya, dan tidak bisa melewati akhir baris. Lewati spasi, dan komentar
-           dari # sampai akhir baris. Selain itu: raise KopiError dengan nomor barisnya di dalamnya.
+           Skip spaces, and comments from # to the end of the line. Anything else: raise KopiError with the
+           number of the line in it.
+       ID: Potong programnya menjadi token: list berisi tuple (jenis, nilai, baris). Baris dimulai dari 1.
+           Jenisnya seperti di atas. Angka menjadi int, atau float kalau ada titiknya. Teks tanpa tanda
+           kutipnya, dan tidak bisa melewati akhir baris. Lewati spasi, dan komentar dari # sampai akhir
+           baris. Selain itu: raise KopiError dengan nomor barisnya di dalamnya.
        Example / Contoh: tokenize('a = 2  # dua')   -> [("name", "a", 1), ("sign", "=", 1), ("number", 2, 1)]
     """
     pass
@@ -165,22 +169,26 @@ def read_atom(reader):
                a call       total(3, a + 1)   -> ("call", "total", [the values])      there can be 0 values
                brackets     ( value )         -> the tree of the value inside (no extra tuple)
                a minus      -atom             -> ("op", "-", ("number", 0), atom)
-           Values inside a call or brackets are read with read_value (number 4), so those checks come there. Anything else: raise
+           Values inside a call or brackets are read with read_value (number 4), so those checks come there.
+           Anything else: raise
            reader.error(...).
-       ID: Baca bagian terkecil sebuah perhitungan, dan kembalikan pohonnya: angka, teks, nama, panggilan fungsi (boleh tanpa nilai), kurung
-           (pohon dari nilai di dalamnya, tanpa tuple tambahan), atau minus. Nilai di dalam panggilan dan kurung dibaca dengan read_value (nomor
-           4), jadi pemeriksaannya ada di sana. Selain itu: raise reader.error(...).
+       ID: Baca bagian terkecil sebuah perhitungan, dan kembalikan pohonnya: angka, teks, nama, panggilan
+           fungsi (boleh tanpa nilai), kurung (pohon dari nilai di dalamnya, tanpa tuple tambahan), atau
+           minus. Nilai di dalam panggilan dan kurung dibaca dengan read_value (nomor 4), jadi pemeriksaannya
+           ada di sana. Selain itu: raise reader.error(...).
     """
     pass
 
 
 def read_level(reader, signs, read_part):
     """
-    3. EN: Read parts with read_part(reader), as long as one of `signs` stands between them. Go from left to right: 10 - 3 - 2 is (10 - 3) - 2, so
+    3. EN: Read parts with read_part(reader), as long as one of `signs` stands between them. Go from left to
+       right: 10 - 3 - 2 is (10 - 3) - 2, so
                ("op", "-", ("op", "-", 10, 3), 2)        (short for: ("number", 10) and so on)
            If there is no sign, return the tree of the single part.
-       ID: Baca bagian demi bagian dengan read_part(reader), selama salah satu dari `signs` ada di antaranya. Jalan dari kiri ke kanan: 10 - 3 - 2
-           adalah (10 - 3) - 2. Kalau tidak ada tandanya, kembalikan pohon dari satu bagian itu.
+       ID: Baca bagian demi bagian dengan read_part(reader), selama salah satu dari `signs` ada di antaranya.
+           Jalan dari kiri ke kanan: 10 - 3 - 2 adalah (10 - 3) - 2. Kalau tidak ada tandanya, kembalikan
+           pohon dari satu bagian itu.
        Example / Contoh: read_level(reader, ("*", "/", "%"), read_atom)
     """
     pass
@@ -188,10 +196,12 @@ def read_level(reader, signs, read_part):
 
 def read_value(reader):
     """
-    4. EN: Read a whole calculation. First * / %, then + -, and last of all < > <= >= == != . Use read_level three times: the parts of a comparison are
+    4. EN: Read a whole calculation. First * / %, then + -, and last of all < > <= >= == != . Use read_level
+       three times: the parts of a comparison are
            sums, the parts of a sum are products, and the parts of a product are atoms.
-       ID: Baca seluruh perhitungan. Pertama * / %, lalu + -, dan paling akhir < > <= >= == != . Pakai read_level tiga kali: bagian dari perbandingan
-           adalah penjumlahan, bagian dari penjumlahan adalah perkalian, dan bagian dari perkalian adalah atom.
+       ID: Baca seluruh perhitungan. Pertama * / %, lalu + -, dan paling akhir < > <= >= == != . Pakai
+           read_level tiga kali: bagian dari perbandingan adalah penjumlahan, bagian dari penjumlahan adalah
+           perkalian, dan bagian dari perkalian adalah atom.
        Example / Contoh: 1 + 2 * 3   -> ("op", "+", ("number", 1), ("op", "*", ("number", 2), ("number", 3)))
     """
     pass
@@ -199,8 +209,10 @@ def read_value(reader):
 
 def read_block(reader):
     """
-    5. EN: Read { commands } and return the list of commands. Every command is read with read_command (number 6). A block can be empty.
-       ID: Baca { perintah } dan kembalikan list perintahnya. Setiap perintah dibaca dengan read_command (nomor 6). Sebuah blok boleh kosong.
+    5. EN: Read { commands } and return the list of commands. Every command is read with read_command (number
+       6). A block can be empty.
+       ID: Baca { perintah } dan kembalikan list perintahnya. Setiap perintah dibaca dengan read_command
+           (nomor 6). Sebuah blok boleh kosong.
     """
     pass
 
@@ -213,8 +225,9 @@ def read_command(reader):
                selama value { }
                fungsi name(parameters) { }      0 or more names, with commas
            Anything else: raise reader.error(...).
-       ID: Baca satu perintah dan kembalikan pohonnya (lihat daftar di atas file ini). Bagian lainnya boleh tidak ada: list terakhirnya lalu kosong.
-           Parameter fungsi adalah 0 atau lebih nama, dengan koma. Selain itu: raise reader.error(...).
+       ID: Baca satu perintah dan kembalikan pohonnya (lihat daftar di atas file ini). Bagian lainnya boleh
+           tidak ada: list terakhirnya lalu kosong. Parameter fungsi adalah 0 atau lebih nama, dengan koma.
+           Selain itu: raise reader.error(...).
     """
     pass
 
@@ -225,10 +238,11 @@ def read_command(reader):
 
 def show(value):
     """
-    7. EN: How Kopi prints a value: True and False are benar and salah, a float without anything behind the dot is printed like an int (4.0 -> "4"), all
+    7. EN: How Kopi prints a value: True and False are benar and salah, a float without anything behind the
+       dot is printed like an int (4.0 -> "4"), all
            others like str.
-       ID: Cara Kopi mencetak sebuah nilai: True dan False menjadi benar dan salah, float tanpa angka di belakang koma dicetak seperti int (4.0 -> "4"),
-           yang lain seperti str.
+       ID: Cara Kopi mencetak sebuah nilai: True dan False menjadi benar dan salah, float tanpa angka di
+           belakang koma dicetak seperti int (4.0 -> "4"), yang lain seperti str.
     """
     pass
 
@@ -241,33 +255,38 @@ def combine(sign, left, right):
                < > <= >=       two numbers, or two texts
                == !=           everything
            In all other cases, raise a KopiError. Never let a Python error get out!
-       ID: Hitung left sign right, dengan nilai yang sudah jadi. + menyambung keduanya dengan show(...) kalau salah satunya teks, selain itu
-           menjumlahkan. - * / % hanya untuk angka, dan membagi dengan 0 (juga dengan %) adalah KopiError. < > <= >= untuk dua angka atau dua teks.
-           == != untuk semuanya. Dalam kasus lain, raise KopiError. Jangan sampai ada error Python yang keluar!
+       ID: Hitung left sign right, dengan nilai yang sudah jadi. + menyambung keduanya dengan show(...) kalau
+           salah satunya teks, selain itu menjumlahkan. - * / % hanya untuk angka, dan membagi dengan 0 (juga
+           dengan %) adalah KopiError. < > <= >= untuk dua angka atau dua teks. == != untuk semuanya. Dalam
+           kasus lain, raise KopiError. Jangan sampai ada error Python yang keluar!
     """
     pass
 
 
 def calculate(tree, world):
     """
-    9. EN: Return the value of a tree: a number, a text, a name (look it up in world.names; unknown: KopiError), an op (first both sides, then combine),
+    9. EN: Return the value of a tree: a number, a text, a name (look it up in world.names; unknown:
+       KopiError), an op (first both sides, then combine),
            or a call (first all its values, then call_function, number 11).
-       ID: Kembalikan nilai sebuah pohon: angka, teks, nama (cari di world.names; tidak dikenal: KopiError), op (kedua sisinya dulu, lalu combine),
-           atau panggilan (semua nilainya dulu, lalu call_function, nomor 11).
+       ID: Kembalikan nilai sebuah pohon: angka, teks, nama (cari di world.names; tidak dikenal: KopiError),
+           op (kedua sisinya dulu, lalu combine), atau panggilan (semua nilainya dulu, lalu call_function,
+           nomor 11).
     """
     pass
 
 
 def run_block(commands, world):
     """
-    10. EN: Run the commands one after the other. Call world.step() before every command and before every round of a loop.
+    10. EN: Run the commands one after the other. Call world.step() before every command and before every
+        round of a loop.
                 set        write into world.names                print      append show(value) to world.output
                 if, while  everything counts as true, except False, 0 and ""
                 function   store (parameters, commands) in world.functions
                 return     raise Return(value)                   call       calculate it and forget the result
-        ID: Jalankan perintahnya satu per satu. Panggil world.step() sebelum setiap perintah dan sebelum setiap putaran loop. set menulis ke
-            world.names, print menambahkan show(value) ke world.output, function menyimpan (parameter, perintah) di world.functions, return
-            melakukan raise Return(value), dan call dihitung lalu hasilnya dilupakan. Untuk if dan while, semuanya dianggap benar, kecuali
+        ID: Jalankan perintahnya satu per satu. Panggil world.step() sebelum setiap perintah dan sebelum
+            setiap putaran loop. set menulis ke world.names, print menambahkan show(value) ke world.output,
+            function menyimpan (parameter, perintah) di world.functions, return melakukan raise Return(value),
+            dan call dihitung lalu hasilnya dilupakan. Untuk if dan while, semuanya dianggap benar, kecuali
             False, 0, dan "".
     """
     pass
@@ -275,24 +294,30 @@ def run_block(commands, world):
 
 def call_function(name, values, world):
     """
-    11. EN: Run the function `name` with these finished values. Its world has its own names: a copy of world.names, plus the parameters with their
-            values. So it can read everything outside, but changes nothing there. Return the value that `kembali` gives, or 0 without `kembali`.
+    11. EN: Run the function `name` with these finished values. Its world has its own names: a copy of
+        world.names, plus the parameters with their
+            values. So it can read everything outside, but changes nothing there. Return the value that
+            `kembali` gives, or 0 without `kembali`.
             An unknown function or a wrong number of values is a KopiError.
-        ID: Jalankan fungsi `name` dengan nilai-nilai yang sudah jadi ini. Dunianya punya nama sendiri: salinan world.names, ditambah parameter dengan
-            nilainya. Jadi ia bisa membaca semua yang di luar, tapi tidak mengubah apa pun di sana. Kembalikan nilai dari `kembali`, atau 0
-            kalau tidak ada `kembali`. Fungsi yang tidak dikenal atau jumlah nilai yang salah adalah KopiError.
+        ID: Jalankan fungsi `name` dengan nilai-nilai yang sudah jadi ini. Dunianya punya nama sendiri:
+            salinan world.names, ditambah parameter dengan nilainya. Jadi ia bisa membaca semua yang di luar,
+            tapi tidak mengubah apa pun di sana. Kembalikan nilai dari `kembali`, atau 0 kalau tidak ada
+            `kembali`. Fungsi yang tidak dikenal atau jumlah nilai yang salah adalah KopiError.
     """
     pass
 
 
 def run_program(code):
     """
-    12. EN: Everything together: tokens, a tree for every command until the end, then run it. Return the list of printed lines. If there is a KopiError
-            (or a RecursionError, when a function calls itself forever), or a `kembali` outside of a function, the lines printed so far stay, and
+    12. EN: Everything together: tokens, a tree for every command until the end, then run it. Return the list
+        of printed lines. If there is a KopiError
+            (or a RecursionError, when a function calls itself forever), or a `kembali` outside of a function,
+            the lines printed so far stay, and
             one more line is added that starts with "KESALAHAN: ".
-        ID: Semuanya bersama: token, pohon untuk setiap perintah sampai habis, lalu jalankan. Kembalikan list berisi baris yang dicetak. Kalau ada
-            KopiError (atau RecursionError, saat sebuah fungsi memanggil dirinya sendiri tanpa henti), atau `kembali` di luar fungsi, baris yang
-            sudah dicetak tetap ada, dan ditambah satu baris lagi yang diawali "KESALAHAN: ".
+        ID: Semuanya bersama: token, pohon untuk setiap perintah sampai habis, lalu jalankan. Kembalikan list
+            berisi baris yang dicetak. Kalau ada KopiError (atau RecursionError, saat sebuah fungsi memanggil
+            dirinya sendiri tanpa henti), atau `kembali` di luar fungsi, baris yang sudah dicetak tetap ada,
+            dan ditambah satu baris lagi yang diawali "KESALAHAN: ".
     """
     pass
 
@@ -329,7 +354,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

@@ -8,7 +8,8 @@ EN - How to use:
        [TODO] = not started, [FAIL] = wrong, [PASS] = correct,
        [RULE] = right answer, but a rule was broken
     3. Afterwards:  python numerical_exercises_solved.py --virus     shows how a disease spreads (Exercise 8)
-                    python numerical_exercises_solved.py --ball      finds the best angle for a throw (Exercises 4 and 10)
+                    python numerical_exercises_solved.py --ball      finds the best angle for a throw
+                    (Exercises 4 and 10)
 ID - Cara pakai:
     1. Ganti setiap `pass` dengan kodemu sendiri.
     2. Jalankan:  python numerical_exercises_unsolved.py
@@ -18,9 +19,11 @@ ID - Cara pakai:
                      python numerical_exercises_solved.py --ball      mencari sudut lemparan terbaik (Soal 4 dan 10)
 
 Rules / Aturan:
-    - Only use the standard library and Topic 01-12 and 57 material. / Hanya pakai library standar dan materi Topik 01-12 dan 57.
-    - f is always a function that you receive and call: f(3.5). The checker counts the calls, because in real life one call can take minutes.
-      f selalu berupa fungsi yang kamu terima lalu kamu panggil: f(3.5). Checker menghitung panggilannya, karena di dunia nyata satu panggilan bisa butuh beberapa menit.
+    - Only use the standard library and Topic 01-12 and 57 material. / Hanya pakai library standar dan materi
+      Topik 01-12 dan 57.
+    - f is always a function that you receive and call: f(3.5). The checker counts the calls, because in real
+      life one call can take minutes. f selalu berupa fungsi yang kamu terima lalu kamu panggil: f(3.5).
+      Checker menghitung panggilannya, karena di dunia nyata satu panggilan bisa butuh beberapa menit.
     - Never change the data you receive, don't rename anything, don't edit the checker.
       Jangan ubah data yang kamu terima, jangan ganti nama apa pun, jangan ubah checker.
 
@@ -39,10 +42,15 @@ import sys
 def roots(a, b, c):
     """
     Exercise 1 / Soal 1: The school formula is right, and still wrong.
-    EN: Return a sorted list of all real solutions of a * x ** 2 + b * x + c == 0 (a isn't 0): two, one or none. Every solution must have 9 correct digits, also if b is huge. For roots(1, 10 ** 9, 1), the school formula says 0.0 for one of them, because it subtracts two almost equal numbers. Calculate the solution
-        without such a subtraction first. The other one follows from it, because x1 * x2 == c / a.
-    ID: Kembalikan list terurut berisi semua solusi real dari a * x ** 2 + b * x + c == 0 (a bukan 0): dua, satu, atau tidak ada. Setiap solusi harus punya 9 digit yang benar, juga kalau b sangat besar. Untuk roots(1, 10 ** 9, 1), rumus sekolah menghasilkan 0.0 untuk salah satunya, karena mengurangkan dua angka yang hampir
-        sama. Hitung dulu solusi yang tidak butuh pengurangan seperti itu. Yang satunya didapat darinya, karena x1 * x2 == c / a.
+    EN: Return a sorted list of all real solutions of a * x ** 2 + b * x + c == 0 (a isn't 0): two, one or
+        none. Every solution must have 9 correct digits, also if b is huge. For roots(1, 10 ** 9, 1), the
+        school formula says 0.0 for one of them, because it subtracts two almost equal numbers. Calculate the
+        solution without such a subtraction first. The other one follows from it, because x1 * x2 == c / a.
+    ID: Kembalikan list terurut berisi semua solusi real dari a * x ** 2 + b * x + c == 0 (a bukan 0): dua,
+        satu, atau tidak ada. Setiap solusi harus punya 9 digit yang benar, juga kalau b sangat besar. Untuk
+        roots(1, 10 ** 9, 1), rumus sekolah menghasilkan 0.0 untuk salah satunya, karena mengurangkan dua
+        angka yang hampir sama. Hitung dulu solusi yang tidak butuh pengurangan seperti itu. Yang satunya
+        didapat darinya, karena x1 * x2 == c / a.
     Example / Contoh: roots(1, -3, 2)   -> [1.0, 2.0]      roots(1, 0, 1)   -> []
     """
     pass
@@ -51,10 +59,16 @@ def roots(a, b, c):
 def find_root(f, low, high, tolerance):
     """
     Exercise 2 / Soal 2: Higher or lower?
-    EN: f has no jumps, and f(low) and f(high) have different signs, so somewhere between them f is 0. Halve the area again and again, and return a number that is at most `tolerance` away from such a place. If f is 0 at low or high, return that number. If both signs are the same, raise a ValueError.
-        Never call f outside of low and high. Compare the signs, don't multiply the values: 1e-200 * 1e-200 is 0.0 for a computer.
-    ID: f tidak punya lompatan, dan f(low) dan f(high) berbeda tanda, jadi di suatu tempat di antaranya f bernilai 0. Belah dua daerahnya berulang kali, dan kembalikan angka yang jaraknya paling jauh `tolerance` dari tempat itu. Kalau f bernilai 0 di low atau high, kembalikan angka itu. Kalau tandanya sama, hasilkan ValueError.
-        Jangan pernah memanggil f di luar low dan high. Bandingkan tandanya, jangan kalikan nilainya: 1e-200 * 1e-200 adalah 0.0 bagi komputer.
+    EN: f has no jumps, and f(low) and f(high) have different signs, so somewhere between them f is 0. Halve
+        the area again and again, and return a number that is at most `tolerance` away from such a place. If f
+        is 0 at low or high, return that number. If both signs are the same, raise a ValueError. Never call f
+        outside of low and high. Compare the signs, don't multiply the values: 1e-200 * 1e-200 is 0.0 for a
+        computer.
+    ID: f tidak punya lompatan, dan f(low) dan f(high) berbeda tanda, jadi di suatu tempat di antaranya f
+        bernilai 0. Belah dua daerahnya berulang kali, dan kembalikan angka yang jaraknya paling jauh
+        `tolerance` dari tempat itu. Kalau f bernilai 0 di low atau high, kembalikan angka itu. Kalau tandanya
+        sama, hasilkan ValueError. Jangan pernah memanggil f di luar low dan high. Bandingkan tandanya, jangan
+        kalikan nilainya: 1e-200 * 1e-200 adalah 0.0 bagi komputer.
     """
     pass
 
@@ -62,8 +76,13 @@ def find_root(f, low, high, tolerance):
 def newton(f, slope, start, tolerance):
     """
     Exercise 3 / Soal 3: Slide down the tangent.
-    EN: Begin at x = start and repeat: new x = x - f(x) / slope(x). slope is the derivative of f. Stop as soon as a step is at most `tolerance` long, and return the new x. This usually needs only about 5 steps, but it can fail: if the slope is 0, or if there is no end after 50 steps, raise a ValueError.
-    ID: Mulai dari x = start lalu ulangi: x baru = x - f(x) / slope(x). slope adalah turunan dari f. Berhenti begitu satu langkah panjangnya paling jauh `tolerance`, dan kembalikan x yang baru. Biasanya hanya butuh kira-kira 5 langkah, tapi bisa gagal: kalau kemiringannya 0, atau belum selesai setelah 50 langkah, hasilkan ValueError.
+    EN: Begin at x = start and repeat: new x = x - f(x) / slope(x). slope is the derivative of f. Stop as soon
+        as a step is at most `tolerance` long, and return the new x. This usually needs only about 5 steps,
+        but it can fail: if the slope is 0, or if there is no end after 50 steps, raise a ValueError.
+    ID: Mulai dari x = start lalu ulangi: x baru = x - f(x) / slope(x). slope adalah turunan dari f. Berhenti
+        begitu satu langkah panjangnya paling jauh `tolerance`, dan kembalikan x yang baru. Biasanya hanya
+        butuh kira-kira 5 langkah, tapi bisa gagal: kalau kemiringannya 0, atau belum selesai setelah 50
+        langkah, hasilkan ValueError.
     """
     pass
 
@@ -75,8 +94,13 @@ def newton(f, slope, start, tolerance):
 def lowest(f, low, high, tolerance):
     """
     Exercise 4 / Soal 4: The bottom of the valley.
-    EN: Between low and high, f only goes down until some place, and from there it only goes up. (This place can also be low or high.) Return a number that is at most `tolerance` away from it. You don't know the slope, so call f at two places inside: which side can't contain the bottom? At most 200 calls.
-    ID: Di antara low dan high, f hanya turun sampai suatu tempat, lalu dari sana hanya naik. (Tempat ini bisa juga low atau high.) Kembalikan angka yang jaraknya paling jauh `tolerance` dari tempat itu. Kamu tidak tahu kemiringannya, jadi panggil f di dua tempat di dalamnya: sisi mana yang tidak mungkin berisi dasarnya? Maksimal 200 panggilan.
+    EN: Between low and high, f only goes down until some place, and from there it only goes up. (This place
+        can also be low or high.) Return a number that is at most `tolerance` away from it. You don't know the
+        slope, so call f at two places inside: which side can't contain the bottom? At most 200 calls.
+    ID: Di antara low dan high, f hanya turun sampai suatu tempat, lalu dari sana hanya naik. (Tempat ini bisa
+        juga low atau high.) Kembalikan angka yang jaraknya paling jauh `tolerance` dari tempat itu. Kamu
+        tidak tahu kemiringannya, jadi panggil f di dua tempat di dalamnya: sisi mana yang tidak mungkin
+        berisi dasarnya? Maksimal 200 panggilan.
     """
     pass
 
@@ -84,8 +108,13 @@ def lowest(f, low, high, tolerance):
 def curve_through(points, x):
     """
     Exercise 5 / Soal 5: One curve through all points.
-    EN: points is a list of tuples (x, y) with different x. Exactly one polynomial of the lowest possible degree goes through all of them. Return its value at the place x. Lagrange's idea: for every point, build a product that is 1 at this point and 0 at all others. Then add y * product for all points.
-    ID: points adalah list berisi tuple (x, y) dengan x yang berbeda-beda. Tepat satu polinomial dengan derajat serendah mungkin melewati semuanya. Kembalikan nilainya di tempat x. Ide Lagrange: untuk setiap titik, buat hasil kali yang bernilai 1 di titik ini dan 0 di semua titik lain. Lalu jumlahkan y * hasil kali untuk semua titik.
+    EN: points is a list of tuples (x, y) with different x. Exactly one polynomial of the lowest possible
+        degree goes through all of them. Return its value at the place x. Lagrange's idea: for every point,
+        build a product that is 1 at this point and 0 at all others. Then add y * product for all points.
+    ID: points adalah list berisi tuple (x, y) dengan x yang berbeda-beda. Tepat satu polinomial dengan
+        derajat serendah mungkin melewati semuanya. Kembalikan nilainya di tempat x. Ide Lagrange: untuk
+        setiap titik, buat hasil kali yang bernilai 1 di titik ini dan 0 di semua titik lain. Lalu jumlahkan y
+        * hasil kali untuk semua titik.
     Example / Contoh: curve_through([(0, 0), (1, 1), (2, 4)], 3)   -> 9.0
     """
     pass
@@ -94,8 +123,14 @@ def curve_through(points, x):
 def simpson(f, low, high, parts):
     """
     Exercise 6 / Soal 6: The area under a curve.
-    EN: Divide the way from low to high into `parts` equal parts of the width h. That gives parts + 1 places, and Simpson's rule is: h / 3 * (first + 4 * second + 2 * third + 4 * fourth + ... + 4 * second to last + last). Return this number. Call f at most parts + 1 times. If parts isn't an even number above 0, raise a ValueError.
-    ID: Bagi jalan dari low ke high menjadi `parts` bagian yang sama dengan lebar h. Hasilnya parts + 1 tempat, dan aturan Simpson adalah: h / 3 * (pertama + 4 * kedua + 2 * ketiga + 4 * keempat + ... + 4 * kedua dari belakang + terakhir). Kembalikan angka ini. Panggil f maksimal parts + 1 kali. Kalau parts bukan bilangan genap di atas 0, hasilkan ValueError.
+    EN: Divide the way from low to high into `parts` equal parts of the width h. That gives parts + 1 places,
+        and Simpson's rule is: h / 3 * (first + 4 * second + 2 * third + 4 * fourth + ... + 4 * second to last
+        + last). Return this number. Call f at most parts + 1 times. If parts isn't an even number above 0,
+        raise a ValueError.
+    ID: Bagi jalan dari low ke high menjadi `parts` bagian yang sama dengan lebar h. Hasilnya parts + 1
+        tempat, dan aturan Simpson adalah: h / 3 * (pertama + 4 * kedua + 2 * ketiga + 4 * keempat + ... + 4 *
+        kedua dari belakang + terakhir). Kembalikan angka ini. Panggil f maksimal parts + 1 kali. Kalau parts
+        bukan bilangan genap di atas 0, hasilkan ValueError.
     """
     pass
 
@@ -103,10 +138,16 @@ def simpson(f, low, high, parts):
 def settle(matrix, right, tolerance):
     """
     Exercise 7 / Soal 7: Guess, correct, repeat.
-    EN: Solve a system of equations by repeating (Gauss-Seidel). Row i means: matrix[i][0] * x[0] + matrix[i][1] * x[1] + ... == right[i]. Begin with all x = 0.0. In one round, go through the rows and set x[i] so that row i is right, with the newest values of all other x. Stop after the first round in which no x changed by
-        more than `tolerance`, and return the list x. If that hasn't happened after 1000 rounds, raise a ValueError. matrix[i][i] is never 0.
-    ID: Selesaikan sistem persamaan dengan mengulang (Gauss-Seidel). Baris i berarti: matrix[i][0] * x[0] + matrix[i][1] * x[1] + ... == right[i]. Mulai dengan semua x = 0.0. Dalam satu putaran, lewati semua baris dan atur x[i] supaya baris i benar, dengan nilai terbaru dari semua x lainnya. Berhenti setelah putaran pertama di mana
-        tidak ada x yang berubah lebih dari `tolerance`, dan kembalikan list x. Kalau itu belum terjadi setelah 1000 putaran, hasilkan ValueError. matrix[i][i] tidak pernah 0.
+    EN: Solve a system of equations by repeating (Gauss-Seidel). Row i means: matrix[i][0] * x[0] +
+        matrix[i][1] * x[1] + ... == right[i]. Begin with all x = 0.0. In one round, go through the rows and
+        set x[i] so that row i is right, with the newest values of all other x. Stop after the first round in
+        which no x changed by more than `tolerance`, and return the list x. If that hasn't happened after 1000
+        rounds, raise a ValueError. matrix[i][i] is never 0.
+    ID: Selesaikan sistem persamaan dengan mengulang (Gauss-Seidel). Baris i berarti: matrix[i][0] * x[0] +
+        matrix[i][1] * x[1] + ... == right[i]. Mulai dengan semua x = 0.0. Dalam satu putaran, lewati semua
+        baris dan atur x[i] supaya baris i benar, dengan nilai terbaru dari semua x lainnya. Berhenti setelah
+        putaran pertama di mana tidak ada x yang berubah lebih dari `tolerance`, dan kembalikan list x. Kalau
+        itu belum terjadi setelah 1000 putaran, hasilkan ValueError. matrix[i][i] tidak pernah 0.
     """
     pass
 
@@ -114,13 +155,19 @@ def settle(matrix, right, tolerance):
 def runge_kutta(change, time, values, end, steps):
     """
     Exercise 8 / Soal 8: Predict the future in small steps.
-    EN: values is a list of numbers that change all the time. change(time, values) returns a list: how fast each of them changes at that moment (per unit of time). Go from `time` to `end` in `steps` equal steps of the length h, and return the values at the end (floats). One step (Runge-Kutta) looks at four speeds:
+    EN: values is a list of numbers that change all the time. change(time, values) returns a list: how fast
+        each of them changes at that moment (per unit of time). Go from `time` to `end` in `steps` equal steps
+        of the length h, and return the values at the end (floats). One step (Runge-Kutta) looks at four
+        speeds:
             k1 = change(time, values)                          k2 = change(time + h / 2, values + h / 2 * k1)
             k3 = change(time + h / 2, values + h / 2 * k2)     k4 = change(time + h, values + h * k3)
             new values = values + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
         The formulas are meant for every number in the lists. The lists that you receive must not change.
-    ID: values adalah list berisi angka yang terus berubah. change(time, values) mengembalikan list: seberapa cepat masing-masing berubah saat itu (per satuan waktu). Berjalanlah dari `time` ke `end` dalam `steps` langkah yang sama panjang, yaitu h, dan kembalikan nilainya di akhir (float). Satu langkah (Runge-Kutta) melihat
-        empat kecepatan, dengan rumus di atas. Rumusnya berlaku untuk setiap angka di dalam list. List yang kamu terima tidak boleh berubah.
+    ID: values adalah list berisi angka yang terus berubah. change(time, values) mengembalikan list: seberapa
+        cepat masing-masing berubah saat itu (per satuan waktu). Berjalanlah dari `time` ke `end` dalam
+        `steps` langkah yang sama panjang, yaitu h, dan kembalikan nilainya di akhir (float). Satu langkah
+        (Runge-Kutta) melihat empat kecepatan, dengan rumus di atas. Rumusnya berlaku untuk setiap angka di
+        dalam list. List yang kamu terima tidak boleh berubah.
     """
     pass
 
@@ -132,10 +179,17 @@ def runge_kutta(change, time, values, end, steps):
 def area(f, low, high, tolerance):
     """
     Exercise 9 / Soal 9 (Challenge): Work only where it is difficult.
-    EN: Return the area under f from low to high with an error of about `tolerance`. Some curves are calm almost everywhere and have one sharp peak. Equal parts would need millions of calls, you get 20000. The idea: calculate the area once with simpson(f, low, high, 2), and once as the sum of both halves. If the two results differ by at most
-        15 * tolerance, the sum of the halves is good enough. If not, call area for each half, with half of the tolerance.
-    ID: Kembalikan luas di bawah f dari low ke high dengan kesalahan kira-kira `tolerance`. Beberapa kurva tenang hampir di semua tempat dan punya satu puncak yang tajam. Bagian yang sama lebar butuh jutaan panggilan, kamu mendapat 20000. Idenya: hitung luasnya sekali dengan simpson(f, low, high, 2), dan sekali sebagai jumlah dari kedua
-        paruhnya. Kalau kedua hasilnya berbeda maksimal 15 * tolerance, jumlah kedua paruhnya sudah cukup baik. Kalau tidak, panggil area untuk setiap paruh, dengan setengah dari tolerance-nya.
+    EN: Return the area under f from low to high with an error of about `tolerance`. Some curves are calm
+        almost everywhere and have one sharp peak. Equal parts would need millions of calls, you get 20000.
+        The idea: calculate the area once with simpson(f, low, high, 2), and once as the sum of both halves.
+        If the two results differ by at most 15 * tolerance, the sum of the halves is good enough. If not,
+        call area for each half, with half of the tolerance.
+    ID: Kembalikan luas di bawah f dari low ke high dengan kesalahan kira-kira `tolerance`. Beberapa kurva
+        tenang hampir di semua tempat dan punya satu puncak yang tajam. Bagian yang sama lebar butuh jutaan
+        panggilan, kamu mendapat 20000. Idenya: hitung luasnya sekali dengan simpson(f, low, high, 2), dan
+        sekali sebagai jumlah dari kedua paruhnya. Kalau kedua hasilnya berbeda maksimal 15 * tolerance,
+        jumlah kedua paruhnya sudah cukup baik. Kalau tidak, panggil area untuk setiap paruh, dengan setengah
+        dari tolerance-nya.
     """
     pass
 
@@ -143,10 +197,18 @@ def area(f, low, high, tolerance):
 def landing(speed, angle, drag):
     """
     Exercise 10 / Soal 10 (Challenge): Where does the ball come down?
-    EN: A ball is thrown from the ground with `speed` (meters per second) and `angle` (degrees above the ground, more than 0). Two things change its velocity (vx, vy) per second: gravity, vy by -9.81, and the air, vx by -drag * v * vx and vy by -drag * v * vy. Here v is the speed at this moment, math.hypot(vx, vy). Return a tuple
-        (distance, time) for the moment when it is back at the height 0. Both must be exact to 0.001. Use runge_kutta with small steps for the values [x, y, vx, vy]. The ball never lands exactly at the end of a step, so take care of the last one.
-    ID: Sebuah bola dilempar dari tanah dengan `speed` (meter per detik) dan `angle` (derajat di atas tanah, lebih dari 0). Dua hal mengubah kecepatannya (vx, vy) per detik: gravitasi, vy sebesar -9.81, dan udara, vx sebesar -drag * v * vx dan vy sebesar -drag * v * vy. Di sini v adalah kelajuan saat itu, math.hypot(vx, vy). Kembalikan tuple
-        (jarak, waktu) untuk saat bola kembali di ketinggian 0. Keduanya harus tepat sampai 0.001. Pakai runge_kutta dengan langkah kecil untuk nilai [x, y, vx, vy]. Bola tidak pernah mendarat tepat di akhir sebuah langkah, jadi perhatikan langkah terakhirnya.
+    EN: A ball is thrown from the ground with `speed` (meters per second) and `angle` (degrees above the
+        ground, more than 0). Two things change its velocity (vx, vy) per second: gravity, vy by -9.81, and
+        the air, vx by -drag * v * vx and vy by -drag * v * vy. Here v is the speed at this moment,
+        math.hypot(vx, vy). Return a tuple (distance, time) for the moment when it is back at the height 0.
+        Both must be exact to 0.001. Use runge_kutta with small steps for the values [x, y, vx, vy]. The ball
+        never lands exactly at the end of a step, so take care of the last one.
+    ID: Sebuah bola dilempar dari tanah dengan `speed` (meter per detik) dan `angle` (derajat di atas tanah,
+        lebih dari 0). Dua hal mengubah kecepatannya (vx, vy) per detik: gravitasi, vy sebesar -9.81, dan
+        udara, vx sebesar -drag * v * vx dan vy sebesar -drag * v * vy. Di sini v adalah kelajuan saat itu,
+        math.hypot(vx, vy). Kembalikan tuple (jarak, waktu) untuk saat bola kembali di ketinggian 0. Keduanya
+        harus tepat sampai 0.001. Pakai runge_kutta dengan langkah kecil untuk nilai [x, y, vx, vy]. Bola
+        tidak pernah mendarat tepat di akhir sebuah langkah, jadi perhatikan langkah terakhirnya.
     """
     pass
 
@@ -212,7 +274,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

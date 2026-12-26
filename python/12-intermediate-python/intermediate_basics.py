@@ -182,7 +182,8 @@ print([student["name"] for student in by_name])     # ['Ani', 'Budi', 'Citra', '
 
 by_score = sorted(students, key=lambda student: student["score"], reverse=True)
 print([student["name"] for student in by_score])    # ['Citra', 'Ani', 'Eka', 'Budi']
-#                                       (Eka stays before Budi: a tie keeps the old order / kalau sama, urutan lama dipertahankan)
+#                                       (Eka stays before Budi: a tie keeps the old order / kalau sama, urutan
+#                                       lama dipertahankan)
 
 ranking = sorted(students, key=lambda student: (-student["score"], student["name"]))
 print([student["name"] for student in ranking])     # ['Citra', 'Ani', 'Budi', 'Eka']
@@ -194,7 +195,8 @@ weakest = min(students, key=lambda student: student["score"])
 print(weakest["name"])                  # Eka  (on a tie, the first one / kalau sama, yang pertama)
 
 print(sorted(course_names, key=len))    # ['English', 'Pancasila', 'Algorithms']
-#                                       (any one-parameter function works as key / fungsi apa pun dengan satu parameter bisa jadi key)
+#                                       (any one-parameter function works as key / fungsi apa pun dengan satu
+#                                       parameter bisa jadi key)
 
 # sorted(students)          -> TypeError: '<' not supported between instances of 'dict' and 'dict'
 #                              Python doesn't know HOW to compare two dicts: give key=
@@ -482,7 +484,8 @@ print(exam_day.strftime("%A, %d %B %Y"))    # Monday, 21 December 2026
 today = date.today()
 print(today)                            # today's date, e.g. 2026-12-16 (changes every day / berubah setiap hari)
 print(f"{(exam_day - today).days} days until the exam")
-#                                       (depends on today; negative after the exam / tergantung hari ini; negatif setelah ujian)
+#                                       (depends on today; negative after the exam / tergantung hari ini;
+#                                       negatif setelah ujian)
 
 due_text = "2026-12-25"                 # dates often arrive as text / tanggal sering datang sebagai teks
 year, month, day = [int(part) for part in due_text.split("-")]
@@ -532,7 +535,8 @@ profile = {"name": "Excell", "campus": "UNAIR", "semester": 1,
            "courses": ["Algorithms", "English"], "active": True, "gpa": None}
 profile_text = json.dumps(profile)
 print(profile_text)
-# {"name": "Excell", "campus": "UNAIR", "semester": 1, "courses": ["Algorithms", "English"], "active": true, "gpa": null}
+# {"name": "Excell", "campus": "UNAIR", "semester": 1, "courses": ["Algorithms", "English"], "active": true,
+# "gpa": null}
 print(type(profile_text))               # <class 'str'>
 print(json.dumps({"name": "Ani", "semester": 2}, indent=2))
 # {

@@ -132,8 +132,8 @@ print(steps.rolling(3).mean().dropna().tolist())        # [6.0, 15.0, 14.0]
 # 7. Looking back: shift
 # EN: shift(1) moves all values one row down, so every day sees the value of yesterday. That makes comparing easy, and
 #     no loop is needed. A condition in [ ] keeps only the rows you want.
-# ID: shift(1) menggeser semua nilai satu baris ke bawah, jadi setiap hari melihat nilai kemarin. Membandingkan menjadi
-#     mudah, tanpa loop. Syarat di dalam [ ] hanya mempertahankan baris yang kamu mau.
+# ID: shift(1) menggeser semua nilai satu baris ke bawah, jadi setiap hari melihat nilai kemarin.
+#     Membandingkan menjadi mudah, tanpa loop. Syarat di dalam [ ] hanya mempertahankan baris yang kamu mau.
 # ---------------------------------------------------------------------------
 print(steps.shift(1).tolist())                          # [nan, 3.0, 9.0, 6.0, 30.0]
 print((steps - steps.shift(1)).tolist())                # [nan, 6.0, -3.0, 24.0, -24.0]
@@ -160,9 +160,9 @@ print(past.tolist(), future.tolist())                   # [3, 9, 6] [30, 6]
 #     "like the same day last week". Such a guess is called a baseline. Often it is surprisingly good. If your model
 #     doesn't beat it, you don't need the model.
 #     A DataFrame may mix a single value (used for every row) and a list, if you give it an index.
-# ID: Sebelum melatih apa pun, buat tebakan yang gratis: "besok sama seperti hari ini", "selalu rata-ratanya", atau "sama
-#     seperti hari yang sama minggu lalu". Tebakan seperti ini disebut baseline. Sering kali hasilnya bagus, di luar
-#     dugaan. Kalau modelmu tidak mengalahkannya, kamu tidak butuh model itu.
+# ID: Sebelum melatih apa pun, buat tebakan yang gratis: "besok sama seperti hari ini", "selalu rata-ratanya",
+#     atau "sama seperti hari yang sama minggu lalu". Tebakan seperti ini disebut baseline. Sering kali
+#     hasilnya bagus, di luar dugaan. Kalau modelmu tidak mengalahkannya, kamu tidak butuh model itu.
 #     DataFrame boleh mencampur satu nilai (dipakai untuk setiap baris) dan sebuah list, kalau diberi index.
 # ---------------------------------------------------------------------------
 pattern = [10, 20, 30]
@@ -179,9 +179,9 @@ print(np.abs(future.to_numpy() - np.array([6, 6])).mean())  # 12.0
 # EN: A model for tomorrow may only use what you know today. rolling includes the current day, so as a feature it
 #     contains a part of the answer! This mistake is called leakage: wonderful scores at home, useless in real life.
 #     First shift(1), then rolling.
-# ID: Model untuk besok hanya boleh memakai yang kamu tahu hari ini. rolling menyertakan hari itu sendiri, jadi sebagai
-#     fitur ia berisi sebagian jawabannya! Kesalahan ini disebut leakage (kebocoran): skornya luar biasa di rumah, tapi
-#     tidak berguna di dunia nyata. shift(1) dulu, baru rolling.
+# ID: Model untuk besok hanya boleh memakai yang kamu tahu hari ini. rolling menyertakan hari itu sendiri,
+#     jadi sebagai fitur ia berisi sebagian jawabannya! Kesalahan ini disebut leakage (kebocoran): skornya
+#     luar biasa di rumah, tapi tidak berguna di dunia nyata. shift(1) dulu, baru rolling.
 # ---------------------------------------------------------------------------
 print(pd.DataFrame({"wrong": steps.rolling(2).mean(), "right": steps.shift(1).rolling(2).mean(), "target": steps}))
 #             wrong  right  target
@@ -194,8 +194,9 @@ print(pd.DataFrame({"wrong": steps.rolling(2).mean(), "right": steps.shift(1).ro
 
 # ---------------------------------------------------------------------------
 # 11. Backtesting
-# EN: One test period may be an easy one. So stand at several days in the past, predict from there, and compare with what
-#     really happened. A function can be an argument, so the same backtest can judge every forecast.
+# EN: One test period may be an easy one. So stand at several days in the past, predict from there, and
+#     compare with what really happened. A function can be an argument, so the same backtest can judge every
+#     forecast.
 # ID: Satu periode uji bisa saja kebetulan mudah. Jadi berdirilah di beberapa hari di masa lalu, ramal dari sana, dan
 #     bandingkan dengan yang benar-benar terjadi. Sebuah fungsi bisa menjadi argumen, jadi backtest yang sama bisa
 #     menilai semua ramalan.
@@ -224,6 +225,7 @@ for now in (2, 3, 4):
 #     - shift(7) pada data dengan hari yang hilang: itu bukan minggu lalu. asfreq dulu.
 #     - Bulan terakhir yang aneh: mungkin bulannya belum selesai. Bandingkan bulan yang utuh saja.
 #     - Perubahan persen dari 0: hasilnya inf. Tentukan sikapmu terhadap nol.
-#     - Pohon (Topik 35) tidak bisa meramal lebih tinggi dari yang pernah dilihatnya. Di data yang tumbuh, itu merugikan.
+#     - Pohon (Topik 35) tidak bisa meramal lebih tinggi dari yang pernah dilihatnya. Di data yang tumbuh, itu
+#       merugikan.
 #     - Hari libur, ujian, libur semester: kamu sudah tahu sebelumnya, tapi modelnya tidak, kecuali kamu beri tahu.
 # ---------------------------------------------------------------------------

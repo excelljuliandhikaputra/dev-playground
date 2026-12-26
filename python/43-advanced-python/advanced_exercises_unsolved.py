@@ -81,7 +81,8 @@ def make_course_class():
             name (str)   credits (int, 3 if not given)   scores (list, a new empty list for every object)
         If credits is below 1, creating the object raises a ValueError. A method average() returns the average score,
         or 0 if there are no scores.
-    ID: Di dalam fungsi ini, tulis class Course dengan @dataclass, lalu kembalikan class-nya (bukan sebuah objek). Field:
+    ID: Di dalam fungsi ini, tulis class Course dengan @dataclass, lalu kembalikan class-nya (bukan sebuah
+        objek). Field:
             name (str)   credits (int, 3 kalau tidak diisi)   scores (list, list kosong baru untuk setiap objek)
         Kalau credits di bawah 1, pembuatan objeknya memunculkan ValueError. Method average() mengembalikan rata-rata
         skor, atau 0 kalau belum ada skor.
@@ -99,9 +100,10 @@ class Temperature:
     EN: Temperature(20) has two attributes that always fit together: celsius and fahrenheit (celsius * 9 / 5 + 32).
         Both can be read AND set: after t.fahrenheit = 212, t.celsius is 100. Below -273.15 degrees Celsius nothing
         exists: raise a ValueError, no matter how the value is set, and keep the old value.
-    ID: Temperature(20) punya dua atribut yang selalu cocok satu sama lain: celsius dan fahrenheit (celsius * 9 / 5 + 32).
-        Keduanya bisa dibaca DAN diisi: setelah t.fahrenheit = 212, t.celsius bernilai 100. Di bawah -273.15 derajat
-        Celsius tidak ada apa-apa: munculkan ValueError, dengan cara apa pun nilainya diisi, dan pertahankan nilai lama.
+    ID: Temperature(20) punya dua atribut yang selalu cocok satu sama lain: celsius dan fahrenheit (celsius *
+        9 / 5 + 32). Keduanya bisa dibaca DAN diisi: setelah t.fahrenheit = 212, t.celsius bernilai 100. Di
+        bawah -273.15 derajat Celsius tidak ada apa-apa: munculkan ValueError, dengan cara apa pun nilainya
+        diisi, dan pertahankan nilai lama.
     """
     pass
 
@@ -112,7 +114,8 @@ def batches(items, size):
     EN: A generator: yield lists with `size` items each. The last list may be shorter, but never empty. items can be
         anything you can loop over, even something without an end. So don't collect everything first.
     ID: Sebuah generator: yield list berisi `size` elemen. List terakhir boleh lebih pendek, tapi tidak pernah kosong.
-        items bisa apa saja yang bisa di-loop, bahkan sesuatu yang tidak ada akhirnya. Jadi jangan kumpulkan semuanya dulu.
+        items bisa apa saja yang bisa di-loop, bahkan sesuatu yang tidak ada akhirnya. Jadi jangan kumpulkan
+        semuanya dulu.
     Example / Contoh: list(batches([1, 2, 3, 4, 5], 2))   -> [[1, 2], [3, 4], [5]]
     """
     pass
@@ -121,12 +124,13 @@ def batches(items, size):
 class MeanModel(Model):
     """
     Exercise 6 / Soal 6: Keep the promise.
-    EN: The simplest model of all: it always guesses the average of y. It inherits from Model (at the top of this file), so it
-        must have fit and predict. fit stores the average in self.mean_ and returns self. predict returns a list with
-        that average once per row of X. predict before fit raises a RuntimeError.
-    ID: Model yang paling sederhana: selalu menebak rata-rata y. Ia mewarisi Model (di bagian atas file ini), jadi harus punya
-        fit dan predict. fit menyimpan rata-ratanya di self.mean_ dan mengembalikan self. predict mengembalikan list
-        berisi rata-rata itu, sekali untuk setiap baris X. predict sebelum fit memunculkan RuntimeError.
+    EN: The simplest model of all: it always guesses the average of y. It inherits from Model (at the top of
+        this file), so it must have fit and predict. fit stores the average in self.mean_ and returns self.
+        predict returns a list with that average once per row of X. predict before fit raises a RuntimeError.
+    ID: Model yang paling sederhana: selalu menebak rata-rata y. Ia mewarisi Model (di bagian atas file ini),
+        jadi harus punya fit dan predict. fit menyimpan rata-ratanya di self.mean_ dan mengembalikan self.
+        predict mengembalikan list berisi rata-rata itu, sekali untuk setiap baris X. predict sebelum fit
+        memunculkan RuntimeError.
     """
     pass
 
@@ -134,10 +138,12 @@ class MeanModel(Model):
 def count_calls(func):
     """
     Exercise 7 / Soal 7: A wrapper around a function.
-    EN: Write a decorator. The new function does exactly the same as func (with any arguments), but it counts how often it
-        was called, in its attribute `calls`, which starts at 0. Name and docstring of func must survive.
-    ID: Tulis sebuah decorator. Fungsi barunya melakukan persis hal yang sama dengan func (dengan argumen apa pun), tapi
-        menghitung berapa kali ia dipanggil, di atribut `calls`, yang mulai dari 0. Nama dan docstring func harus bertahan.
+    EN: Write a decorator. The new function does exactly the same as func (with any arguments), but it counts
+        how often it was called, in its attribute `calls`, which starts at 0. Name and docstring of func must
+        survive.
+    ID: Tulis sebuah decorator. Fungsi barunya melakukan persis hal yang sama dengan func (dengan argumen apa
+        pun), tapi menghitung berapa kali ia dipanggil, di atribut `calls`, yang mulai dari 0. Nama dan
+        docstring func harus bertahan.
     Example / Contoh:
         @count_calls
         def greet(name): ...
@@ -154,11 +160,13 @@ class Pipeline(Model):
             fit(X, y)     for every step, in order: fit it on X, then replace X by its transform. At the end, fit the
                           model on the last X. Return self.
             predict(X)    only transform with every step (never fit again!), then return the guesses of the model.
-    ID: Pipeline(steps, model) adalah tiruan kecil dari yang ada di scikit-learn. steps adalah list berisi objek dengan
-        method fit(X) dan transform(X); transform mengembalikan X yang baru. model punya fit(X, y) dan predict(X).
-            fit(X, y)     untuk setiap step, berurutan: fit dengan X, lalu ganti X dengan hasil transform-nya. Di akhir,
-                          fit modelnya dengan X terakhir. Kembalikan self.
-            predict(X)    hanya transform dengan setiap step (jangan pernah fit lagi!), lalu kembalikan tebakan modelnya.
+    ID: Pipeline(steps, model) adalah tiruan kecil dari yang ada di scikit-learn. steps adalah list berisi
+        objek dengan method fit(X) dan transform(X); transform mengembalikan X yang baru. model punya fit(X,
+        y) dan predict(X).
+            fit(X, y)     untuk setiap step, berurutan: fit dengan X, lalu ganti X dengan hasil transform-nya.
+                          Di akhir, fit modelnya dengan X terakhir. Kembalikan self.
+            predict(X)    hanya transform dengan setiap step (jangan pernah fit lagi!), lalu kembalikan
+                          tebakan modelnya.
     """
     pass
 
@@ -170,12 +178,12 @@ class Pipeline(Model):
 def try_again(times):
     """
     Exercise 9 / Soal 9 (Challenge): A decorator with a setting.
-    EN: @try_again(3) calls the function again if it raises an exception, at most 3 times altogether, and returns the first
-        result that works. If the last try fails too, its exception comes through. Name and docstring survive.
-        Every new call gets all its tries again.
-    ID: @try_again(3) memanggil fungsinya lagi kalau muncul exception, paling banyak 3 kali seluruhnya, dan mengembalikan hasil
-        pertama yang berhasil. Kalau percobaan terakhir juga gagal, exception-nya diteruskan. Nama dan docstring bertahan.
-        Setiap pemanggilan baru mendapat semua kesempatannya lagi.
+    EN: @try_again(3) calls the function again if it raises an exception, at most 3 times altogether, and
+        returns the first result that works. If the last try fails too, its exception comes through. Name and
+        docstring survive. Every new call gets all its tries again.
+    ID: @try_again(3) memanggil fungsinya lagi kalau muncul exception, paling banyak 3 kali seluruhnya, dan
+        mengembalikan hasil pertama yang berhasil. Kalau percobaan terakhir juga gagal, exception-nya
+        diteruskan. Nama dan docstring bertahan. Setiap pemanggilan baru mendapat semua kesempatannya lagi.
     """
     pass
 
@@ -188,9 +196,10 @@ class changed:
                 ...          here settings has the new values, and s is settings itself
         Afterwards settings is exactly as before: old values are back, keys that were new are gone. Also if the block
         crashes, and then the exception must still come through.
-    ID: Sebuah context manager yang mengubah dict untuk sementara, seperti contoh di atas. Di dalam blok, settings punya nilai
-        baru, dan s adalah settings itu sendiri. Setelahnya settings persis seperti semula: nilai lama kembali, key yang
-        tadinya tidak ada hilang lagi. Juga kalau bloknya crash, dan exception-nya tetap harus diteruskan.
+    ID: Sebuah context manager yang mengubah dict untuk sementara, seperti contoh di atas. Di dalam blok,
+        settings punya nilai baru, dan s adalah settings itu sendiri. Setelahnya settings persis seperti
+        semula: nilai lama kembali, key yang tadinya tidak ada hilang lagi. Juga kalau bloknya crash, dan
+        exception-nya tetap harus diteruskan.
     """
     pass
 
@@ -227,7 +236,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

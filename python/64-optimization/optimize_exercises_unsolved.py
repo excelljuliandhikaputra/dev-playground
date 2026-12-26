@@ -7,15 +7,18 @@ EN - How to use:
     2. Run:  python optimize_exercises_unsolved.py
        [TODO] = not started, [FAIL] = wrong, [PASS] = correct,
        [RULE] = right answer, but a rule was broken
-    3. Afterwards:  python optimize_exercises_solved.py --counters     how many counters does the canteen need? (Exercise 1)
-                    python optimize_exercises_solved.py --route        a delivery route gets shorter and shorter (Exercises 6, 7)
+    3. Afterwards:  python optimize_exercises_solved.py --counters     how many counters does the canteen
+       need? (Exercise 1)
+                    python optimize_exercises_solved.py --route        a delivery route gets shorter and
+                    shorter (Exercises 6, 7)
 ID - Cara pakai:
     1. Ganti setiap `pass` dengan kodemu sendiri.
     2. Jalankan:  python optimize_exercises_unsolved.py
        [TODO] = belum dikerjakan, [FAIL] = salah, [PASS] = benar,
        [RULE] = jawaban benar, tapi ada aturan yang dilanggar
     3. Setelah itu:  python optimize_exercises_solved.py --counters     berapa loket yang dibutuhkan kantin? (Soal 1)
-                     python optimize_exercises_solved.py --route        rute pengantaran menjadi makin pendek (Soal 6, 7)
+                     python optimize_exercises_solved.py --route        rute pengantaran menjadi makin pendek
+                     (Soal 6, 7)
 
 Rules / Aturan:
     - Only use the standard library. / Hanya pakai library standar.
@@ -36,7 +39,8 @@ from itertools import combinations, permutations
 
 
 def route_length(cities, order):
-    """Finished / Sudah jadi: the length of a round trip. / panjang perjalanan pulang-pergi. cities: list of (x, y), order: list of city numbers."""
+    """Finished / Sudah jadi: the length of a round trip. / panjang perjalanan pulang-pergi. cities: list of
+    (x, y), order: list of city numbers."""
     return sum(math.dist(cities[order[place - 1]], cities[order[place]]) for place in range(len(order)))
 
 
@@ -47,8 +51,14 @@ def route_length(cities, order):
 def average_wait(customers, counters):
     """
     Exercise 1 / Soal 1: The line at the canteen.
-    EN: customers is a list of tuples (arrives, minutes), in the order in which they arrive. There is one line and `counters` counters (at least 1). The first in the line always goes to the counter that is free earliest, and stays there for `minutes`. Return how long the customers wait in the line on average, 0 if there are no customers.
-    ID: customers adalah list berisi tuple (tiba, menit), sesuai urutan kedatangannya. Ada satu antrean dan `counters` loket (minimal 1). Yang terdepan selalu pergi ke loket yang paling cepat kosong, dan berada di sana selama `menit`. Kembalikan rata-rata lama pelanggan menunggu di antrean, 0 kalau tidak ada pelanggan.
+    EN: customers is a list of tuples (arrives, minutes), in the order in which they arrive. There is one line
+        and `counters` counters (at least 1). The first in the line always goes to the counter that is free
+        earliest, and stays there for `minutes`. Return how long the customers wait in the line on average, 0
+        if there are no customers.
+    ID: customers adalah list berisi tuple (tiba, menit), sesuai urutan kedatangannya. Ada satu antrean dan
+        `counters` loket (minimal 1). Yang terdepan selalu pergi ke loket yang paling cepat kosong, dan berada
+        di sana selama `menit`. Kembalikan rata-rata lama pelanggan menunggu di antrean, 0 kalau tidak ada
+        pelanggan.
     Example / Contoh: average_wait([(0, 5), (1, 5), (2, 5)], 1)   -> 4.0   (0, 4 and 8 minutes; with 2 counters: 1.0)
     """
     pass
@@ -57,11 +67,19 @@ def average_wait(customers, counters):
 def how_many_to_bake(demand, cost, price):
     """
     Exercise 2 / Soal 2: How many cakes for tomorrow?
-    EN: demand is a list: how many cakes people wanted on each of the last days. One cake costs you `cost` and is sold for `price` (more than cost). What isn't sold is thrown away in the evening, and you can't sell more than you baked. Return how many cakes per day would have given the highest profit over all these days, if you bake the same number every day. If there are several
-        best numbers, return the smallest.
-    ID: demand adalah list: berapa kue yang ingin dibeli orang di setiap hari sebelumnya. Satu kue butuh biaya `cost` dan dijual seharga `price` (lebih dari cost). Yang tidak terjual dibuang di malam hari, dan kamu tidak bisa menjual lebih dari yang dibuat. Kembalikan berapa kue per hari yang akan memberi keuntungan terbesar selama semua hari itu, kalau kamu membuat jumlah
-        yang sama setiap hari. Kalau ada beberapa jumlah terbaik, kembalikan yang terkecil.
-    Example / Contoh: how_many_to_bake([10, 20, 30], 1, 10)   -> 30        how_many_to_bake([10, 20, 30], 8, 10)   -> 10
+    EN: demand is a list: how many cakes people wanted on each of the last days. One cake costs you `cost` and
+        is sold for `price` (more than cost). What isn't sold is thrown away in the evening, and you can't
+        sell more than you baked. Return how many cakes per day would have given the highest profit over all
+        these days, if you bake the same number every day. If there are several best numbers, return the
+        smallest.
+    ID: demand adalah list: berapa kue yang ingin dibeli orang di setiap hari sebelumnya. Satu kue butuh biaya
+        `cost` dan dijual seharga `price` (lebih dari cost). Yang tidak terjual dibuang di malam hari, dan
+        kamu tidak bisa menjual lebih dari yang dibuat. Kembalikan berapa kue per hari yang akan memberi
+        keuntungan terbesar selama semua hari itu, kalau kamu membuat jumlah yang sama setiap hari. Kalau ada
+        beberapa jumlah terbaik, kembalikan yang terkecil.
+    Example / Contoh: how_many_to_bake([10, 20, 30], 1, 10)   -> 30        how_many_to_bake([10, 20, 30], 8,
+        10)
+        -> 10
     """
     pass
 
@@ -69,10 +87,16 @@ def how_many_to_bake(demand, cost, price):
 def pack_boxes(sizes, limit):
     """
     Exercise 3 / Soal 3: As few boxes as possible (first fit decreasing).
-    EN: sizes is a list of whole numbers, none bigger than limit. A box has room for a total size of `limit`. Finding the perfect answer can take very long, but this simple rule is never far away from it: take the things from the biggest to the smallest, and put each one into the first box where it still fits. If it fits nowhere, open a new box. Return a list of boxes, each one a
-        list of sizes in the order in which you put them in.
-    ID: sizes adalah list berisi bilangan bulat, tidak ada yang lebih besar dari limit. Sebuah kotak punya tempat untuk ukuran total `limit`. Mencari jawaban sempurna bisa butuh waktu sangat lama, tapi aturan sederhana ini tidak pernah jauh darinya: ambil barang dari yang terbesar ke terkecil, dan masukkan masing-masing ke kotak pertama yang masih muat. Kalau tidak muat di mana
-        pun, buka kotak baru. Kembalikan list berisi kotak, masing-masing list berisi ukuran sesuai urutan memasukkannya.
+    EN: sizes is a list of whole numbers, none bigger than limit. A box has room for a total size of `limit`.
+        Finding the perfect answer can take very long, but this simple rule is never far away from it: take
+        the things from the biggest to the smallest, and put each one into the first box where it still fits.
+        If it fits nowhere, open a new box. Return a list of boxes, each one a list of sizes in the order in
+        which you put them in.
+    ID: sizes adalah list berisi bilangan bulat, tidak ada yang lebih besar dari limit. Sebuah kotak punya
+        tempat untuk ukuran total `limit`. Mencari jawaban sempurna bisa butuh waktu sangat lama, tapi aturan
+        sederhana ini tidak pernah jauh darinya: ambil barang dari yang terbesar ke terkecil, dan masukkan
+        masing-masing ke kotak pertama yang masih muat. Kalau tidak muat di mana pun, buka kotak baru.
+        Kembalikan list berisi kotak, masing-masing list berisi ukuran sesuai urutan memasukkannya.
     Example / Contoh: pack_boxes([2, 5, 4, 7, 1, 3], 10)   -> [[7, 3], [5, 4, 1], [2]]
     """
     pass
@@ -85,12 +109,21 @@ def pack_boxes(sizes, limit):
 def best_corner(goal, limits):
     """
     Exercise 4 / Soal 4: Tables and chairs (linear programming with a drawing).
-    EN: You make x tables and y chairs, both 0 or more, and halves are allowed. goal = (a, b): the profit is a * x + b * y. limits is a list of tuples (p, q, r), each one means p * x + q * y <= r. Return the best point as a tuple (x, y). If several are equally good, any of them is fine. You can be sure that at least one point is allowed, and that the profit can't grow forever.
-        The secret: a corner is always among the best points. A corner is where two border lines cross, and x = 0 and y = 0 are border lines too.
-    ID: Kamu membuat x meja dan y kursi, keduanya 0 atau lebih, dan setengah boleh. goal = (a, b): keuntungannya a * x + b * y. limits adalah list berisi tuple (p, q, r), masing-masing berarti p * x + q * y <= r. Kembalikan titik terbaik sebagai tuple (x, y). Kalau ada beberapa yang sama bagusnya, yang mana pun boleh. Dijamin minimal satu titik diperbolehkan, dan
-        keuntungannya tidak bisa naik selamanya. Rahasianya: selalu ada sudut di antara titik-titik terbaik. Sudut adalah tempat dua garis batas berpotongan, dan x = 0 dan y = 0 juga garis batas.
+    EN: You make x tables and y chairs, both 0 or more, and halves are allowed. goal = (a, b): the profit is a
+        * x + b * y. limits is a list of tuples (p, q, r), each one means p * x + q * y <= r. Return the best
+        point as a tuple (x, y). If several are equally good, any of them is fine. You can be sure that at
+        least one point is allowed, and that the profit can't grow forever. The secret: a corner is always
+        among the best points. A corner is where two border lines cross, and x = 0 and y = 0 are border lines
+        too.
+    ID: Kamu membuat x meja dan y kursi, keduanya 0 atau lebih, dan setengah boleh. goal = (a, b):
+        keuntungannya a * x + b * y. limits adalah list berisi tuple (p, q, r), masing-masing berarti p * x +
+        q * y <= r. Kembalikan titik terbaik sebagai tuple (x, y). Kalau ada beberapa yang sama bagusnya, yang
+        mana pun boleh. Dijamin minimal satu titik diperbolehkan, dan keuntungannya tidak bisa naik selamanya.
+        Rahasianya: selalu ada sudut di antara titik-titik terbaik. Sudut adalah tempat dua garis batas
+        berpotongan, dan x = 0 dan y = 0 juga garis batas.
     Example / Contoh: best_corner((3, 2), [(1, 1, 4), (1, 0, 3)])   -> (3.0, 1.0)   (profit 11)
-    Two lines (p1, q1, r1) and (p2, q2, r2) cross at / berpotongan di:   d = p1 * q2 - p2 * q1,   x = (r1 * q2 - r2 * q1) / d,   y = (p1 * r2 - p2 * r1) / d      (d = 0: parallel / sejajar)
+    Two lines (p1, q1, r1) and (p2, q2, r2) cross at / berpotongan di:   d = p1 * q2 - p2 * q1,   x = (r1 * q2
+    - r2 * q1) / d,   y = (p1 * r2 - p2 * r1) / d      (d = 0: parallel / sejajar)
     """
     pass
 
@@ -98,11 +131,20 @@ def best_corner(goal, limits):
 def cheapest_first(supply, demand, costs):
     """
     Exercise 5 / Soal 5: From the warehouses to the shops (least cost method).
-    EN: supply[i] is how much warehouse i has, demand[j] how much shop j needs, costs[i][j] what one piece costs on the way from i to j. The warehouses have enough for all shops. Rule: take the cheapest way where the warehouse still has something and the shop still needs something, and send as much as possible. Repeat until all shops have enough. With equal costs, the lower
-        warehouse number comes first, then the lower shop number. Return a tuple: a dict (i, j) -> amount for all ways that are used, and the total cost.
-    ID: supply[i] adalah berapa banyak yang dimiliki gudang i, demand[j] berapa yang dibutuhkan toko j, costs[i][j] biaya satu barang dalam perjalanan dari i ke j. Gudangnya punya cukup untuk semua toko. Aturan: ambil jalur termurah di mana gudangnya masih punya dan tokonya masih butuh, lalu kirim sebanyak mungkin. Ulangi sampai semua toko cukup. Kalau biayanya sama, nomor gudang
-        yang lebih kecil lebih dulu, lalu nomor toko yang lebih kecil. Kembalikan tuple: dict (i, j) -> jumlah untuk semua jalur yang dipakai, dan total biayanya.
-    Example / Contoh: cheapest_first([5, 5], [4, 6], [[1, 3], [2, 5]])   -> ({(0, 0): 4, (0, 1): 1, (1, 1): 5}, 32)   (cheap at first, expensive at the end)
+    EN: supply[i] is how much warehouse i has, demand[j] how much shop j needs, costs[i][j] what one piece
+        costs on the way from i to j. The warehouses have enough for all shops. Rule: take the cheapest way
+        where the warehouse still has something and the shop still needs something, and send as much as
+        possible. Repeat until all shops have enough. With equal costs, the lower warehouse number comes
+        first, then the lower shop number. Return a tuple: a dict (i, j) -> amount for all ways that are used,
+        and the total cost.
+    ID: supply[i] adalah berapa banyak yang dimiliki gudang i, demand[j] berapa yang dibutuhkan toko j,
+        costs[i][j] biaya satu barang dalam perjalanan dari i ke j. Gudangnya punya cukup untuk semua toko.
+        Aturan: ambil jalur termurah di mana gudangnya masih punya dan tokonya masih butuh, lalu kirim
+        sebanyak mungkin. Ulangi sampai semua toko cukup. Kalau biayanya sama, nomor gudang yang lebih kecil
+        lebih dulu, lalu nomor toko yang lebih kecil. Kembalikan tuple: dict (i, j) -> jumlah untuk semua
+        jalur yang dipakai, dan total biayanya.
+    Example / Contoh: cheapest_first([5, 5], [4, 6], [[1, 3], [2, 5]])
+        -> ({(0, 0): 4, (0, 1): 1, (1, 1): 5}, 32)   (cheap at first, expensive at the end)
     """
     pass
 
@@ -110,10 +152,18 @@ def cheapest_first(supply, demand, costs):
 def untangle(cities, order):
     """
     Exercise 6 / Soal 6: Untangle the route (2-opt).
-    EN: order is a round trip through all cities (at the end back to the first). If two parts of the way cross each other, it gets shorter when you turn around the section between them: [0, 3, 2, 1, 4] with the section at the places 1 to 3 turned around is [0, 1, 2, 3, 4]. Turn sections around as long as you find one that makes the trip shorter (by more than 0.000001). Return the new
-        order. Any order is right if no single turn makes it shorter anymore. There can be 60 cities: calculate only the two connections that change, not the whole route.
-    ID: order adalah perjalanan pulang-pergi melewati semua kota (di akhir kembali ke yang pertama). Kalau dua bagian jalannya bersilangan, rutenya menjadi lebih pendek kalau kamu membalik bagian di antaranya: [0, 3, 2, 1, 4] dengan bagian di tempat 1 sampai 3 dibalik menjadi [0, 1, 2, 3, 4]. Balik bagian-bagian selama kamu menemukan yang membuat perjalanannya lebih pendek (lebih
-        dari 0.000001). Kembalikan urutan barunya. Urutan apa pun benar kalau tidak ada satu pembalikan pun yang membuatnya lebih pendek lagi. Kotanya bisa 60: hitung hanya dua sambungan yang berubah, bukan seluruh rutenya.
+    EN: order is a round trip through all cities (at the end back to the first). If two parts of the way cross
+        each other, it gets shorter when you turn around the section between them: [0, 3, 2, 1, 4] with the
+        section at the places 1 to 3 turned around is [0, 1, 2, 3, 4]. Turn sections around as long as you
+        find one that makes the trip shorter (by more than 0.000001). Return the new order. Any order is right
+        if no single turn makes it shorter anymore. There can be 60 cities: calculate only the two connections
+        that change, not the whole route.
+    ID: order adalah perjalanan pulang-pergi melewati semua kota (di akhir kembali ke yang pertama). Kalau dua
+        bagian jalannya bersilangan, rutenya menjadi lebih pendek kalau kamu membalik bagian di antaranya: [0,
+        3, 2, 1, 4] dengan bagian di tempat 1 sampai 3 dibalik menjadi [0, 1, 2, 3, 4]. Balik bagian-bagian
+        selama kamu menemukan yang membuat perjalanannya lebih pendek (lebih dari 0.000001). Kembalikan urutan
+        barunya. Urutan apa pun benar kalau tidak ada satu pembalikan pun yang membuatnya lebih pendek lagi.
+        Kotanya bisa 60: hitung hanya dua sambungan yang berubah, bukan seluruh rutenya.
     """
     pass
 
@@ -121,14 +171,21 @@ def untangle(cities, order):
 def cool_down(start, cost, change, heat, cooling, steps, rng):
     """
     Exercise 7 / Soal 7: Sometimes a step back (simulated annealing).
-    EN: If you only accept better solutions, you get stuck in the first small valley. So accept worse ones too, often at the beginning and almost never at the end. Begin with `start`. In each of the `steps` steps:
+    EN: If you only accept better solutions, you get stuck in the first small valley. So accept worse ones
+        too, often at the beginning and almost never at the end. Begin with `start`. In each of the `steps`
+        steps:
             1. new = change(current, rng)
-            2. If cost(new) isn't higher than cost(current), take new. Otherwise take it only if rng.random() < math.exp((cost(current) - cost(new)) / heat). Call rng.random() only in this case.
+            2. If cost(new) isn't higher than cost(current), take new. Otherwise take it only if rng.random()
+               < math.exp((cost(current) - cost(new)) / heat). Call rng.random() only in this case.
             3. heat = heat * cooling
         Return the solution with the lowest cost that you have ever seen, not the last one.
-    ID: Kalau kamu hanya menerima solusi yang lebih baik, kamu terjebak di lembah kecil pertama. Jadi terima juga yang lebih buruk, sering di awal dan hampir tidak pernah di akhir. Mulai dengan `start`. Di setiap langkah dari `steps` langkah:
+    ID: Kalau kamu hanya menerima solusi yang lebih baik, kamu terjebak di lembah kecil pertama. Jadi terima
+        juga yang lebih buruk, sering di awal dan hampir tidak pernah di akhir. Mulai dengan `start`. Di
+        setiap langkah dari `steps` langkah:
             1. new = change(current, rng)
-            2. Kalau cost(new) tidak lebih tinggi dari cost(current), ambil new. Kalau lebih tinggi, ambil hanya kalau rng.random() < math.exp((cost(current) - cost(new)) / heat). Panggil rng.random() hanya di kasus ini.
+            2. Kalau cost(new) tidak lebih tinggi dari cost(current), ambil new. Kalau lebih tinggi, ambil
+               hanya kalau rng.random() < math.exp((cost(current) - cost(new)) / heat). Panggil rng.random()
+               hanya di kasus ini.
             3. heat = heat * cooling
         Kembalikan solusi dengan biaya terendah yang pernah kamu lihat, bukan yang terakhir.
     """
@@ -138,10 +195,16 @@ def cool_down(start, cost, change, heat, cooling, steps, rng):
 def best_team(hours):
     """
     Exercise 8 / Soal 8: Who does what? (assignment problem)
-    EN: hours[person][task] is how long this person needs for this task. There are as many tasks as persons, and everybody gets exactly one. Return a list: the task of person 0, of person 1, ... so that the total is as low as possible (if there are several best answers, any of them). With 14 persons there are 87 billion ways, so you can't try them all. But after the first k persons it
-        only matters WHICH tasks are taken, not by whom.
-    ID: hours[orang][tugas] adalah berapa lama orang ini butuh untuk tugas ini. Jumlah tugasnya sama dengan jumlah orangnya, dan setiap orang mendapat tepat satu. Kembalikan list: tugas orang 0, orang 1, ... sehingga totalnya serendah mungkin (kalau ada beberapa jawaban terbaik, yang mana pun boleh). Dengan 14 orang ada 87 miliar cara, jadi kamu tidak bisa mencoba semuanya. Tapi
-        setelah k orang pertama, yang penting hanya tugas MANA yang sudah diambil, bukan oleh siapa.
+    EN: hours[person][task] is how long this person needs for this task. There are as many tasks as persons,
+        and everybody gets exactly one. Return a list: the task of person 0, of person 1, ... so that the
+        total is as low as possible (if there are several best answers, any of them). With 14 persons there
+        are 87 billion ways, so you can't try them all. But after the first k persons it only matters WHICH
+        tasks are taken, not by whom.
+    ID: hours[orang][tugas] adalah berapa lama orang ini butuh untuk tugas ini. Jumlah tugasnya sama dengan
+        jumlah orangnya, dan setiap orang mendapat tepat satu. Kembalikan list: tugas orang 0, orang 1, ...
+        sehingga totalnya serendah mungkin (kalau ada beberapa jawaban terbaik, yang mana pun boleh). Dengan
+        14 orang ada 87 miliar cara, jadi kamu tidak bisa mencoba semuanya. Tapi setelah k orang pertama, yang
+        penting hanya tugas MANA yang sudah diambil, bukan oleh siapa.
     Example / Contoh: best_team([[4, 1], [2, 8]])   -> [1, 0]   (1 + 2 = 3)
     """
     pass
@@ -154,10 +217,16 @@ def best_team(hours):
 def simplex(goal, limits, most):
     """
     Exercise 9 / Soal 9 (Challenge): More than two products (the simplex method).
-    EN: Like Exercise 4, but with any number of products, so a drawing doesn't help anymore. goal[j] is the profit of product j. limits[i][j] is how much product j needs of material i, and most[i] (0 or more) how much of it you have. All amounts are 0 or more. Return a tuple: the highest profit, and a list with the amount of every product. If the profit can grow forever, return None.
-        If several plans are equally good, any of them is fine.
-    ID: Seperti Soal 4, tapi dengan berapa pun jumlah produknya, jadi gambar tidak membantu lagi. goal[j] adalah keuntungan produk j. limits[i][j] adalah berapa banyak bahan i yang dibutuhkan produk j, dan most[i] (0 atau lebih) berapa banyak yang kamu punya. Semua jumlah 0 atau lebih. Kembalikan tuple: keuntungan tertinggi, dan list berisi jumlah setiap produk. Kalau keuntungannya
-        bisa naik selamanya, kembalikan None. Kalau beberapa rencana sama bagusnya, yang mana pun boleh.
+    EN: Like Exercise 4, but with any number of products, so a drawing doesn't help anymore. goal[j] is the
+        profit of product j. limits[i][j] is how much product j needs of material i, and most[i] (0 or more)
+        how much of it you have. All amounts are 0 or more. Return a tuple: the highest profit, and a list
+        with the amount of every product. If the profit can grow forever, return None. If several plans are
+        equally good, any of them is fine.
+    ID: Seperti Soal 4, tapi dengan berapa pun jumlah produknya, jadi gambar tidak membantu lagi. goal[j]
+        adalah keuntungan produk j. limits[i][j] adalah berapa banyak bahan i yang dibutuhkan produk j, dan
+        most[i] (0 atau lebih) berapa banyak yang kamu punya. Semua jumlah 0 atau lebih. Kembalikan tuple:
+        keuntungan tertinggi, dan list berisi jumlah setiap produk. Kalau keuntungannya bisa naik selamanya,
+        kembalikan None. Kalau beberapa rencana sama bagusnya, yang mana pun boleh.
     Example / Contoh: simplex([3, 2], [[1, 1], [1, 0]], [4, 3])   -> (11.0, [3.0, 1.0])
     The steps are in part 6 of the lesson. / Langkah-langkahnya ada di bagian 6 materi.
     """
@@ -167,10 +236,19 @@ def simplex(goal, limits, most):
 def best_load(things, limit):
     """
     Exercise 10 / Soal 10 (Challenge): Don't look where nothing can be (branch and bound).
-    EN: things is a list of tuples (weight, value), whole numbers above 0. Return the highest total value of things that weigh at most `limit` together, everything at most once. In Topic 45 you did this with a table over all weights, but here the weights go up to a billion. And 40 things have 10**12 combinations. So stop early: imagine that you may cut things into pieces. Then the best
-        is easy to calculate (highest value per weight first), and it is never too low. If even this isn't better than your best answer so far, you don't have to look any further.
-    ID: things adalah list berisi tuple (berat, nilai), bilangan bulat di atas 0. Kembalikan nilai total tertinggi dari barang yang beratnya bersama-sama paling banyak `limit`, setiap barang paling banyak sekali. Di Topik 45 kamu melakukannya dengan tabel semua berat, tapi di sini beratnya sampai satu miliar. Dan 40 barang punya 10**12 kombinasi. Jadi berhenti lebih awal: bayangkan
-        kamu boleh memotong barang. Maka yang terbaik mudah dihitung (nilai per berat tertinggi dulu), dan hasilnya tidak pernah terlalu rendah. Kalau itu pun tidak lebih baik dari jawaban terbaikmu sejauh ini, kamu tidak perlu mencari lebih jauh.
+    EN: things is a list of tuples (weight, value), whole numbers above 0. Return the highest total value of
+        things that weigh at most `limit` together, everything at most once. In Topic 45 you did this with a
+        table over all weights, but here the weights go up to a billion. And 40 things have 10**12
+        combinations. So stop early: imagine that you may cut things into pieces. Then the best is easy to
+        calculate (highest value per weight first), and it is never too low. If even this isn't better than
+        your best answer so far, you don't have to look any further.
+    ID: things adalah list berisi tuple (berat, nilai), bilangan bulat di atas 0. Kembalikan nilai total
+        tertinggi dari barang yang beratnya bersama-sama paling banyak `limit`, setiap barang paling banyak
+        sekali. Di Topik 45 kamu melakukannya dengan tabel semua berat, tapi di sini beratnya sampai satu
+        miliar. Dan 40 barang punya 10**12 kombinasi. Jadi berhenti lebih awal: bayangkan kamu boleh memotong
+        barang. Maka yang terbaik mudah dihitung (nilai per berat tertinggi dulu), dan hasilnya tidak pernah
+        terlalu rendah. Kalau itu pun tidak lebih baik dari jawaban terbaikmu sejauh ini, kamu tidak perlu
+        mencari lebih jauh.
     Example / Contoh: best_load([(4, 40), (3, 28), (2, 15)], 5)   -> 43
     """
     pass
@@ -243,7 +321,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

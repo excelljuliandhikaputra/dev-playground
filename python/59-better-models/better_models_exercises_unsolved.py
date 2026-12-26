@@ -7,13 +7,15 @@ EN - How to use:
     2. Run:  python better_models_exercises_unsolved.py
        [TODO] = not started, [FAIL] = wrong, [PASS] = correct,
        [RULE] = right answer, but a rule was broken
-    3. Afterwards:  python better_models_exercises_solved.py --compare     your models against scikit-learn, real data, about 10 seconds (Exercises 1, 2, 4, 6, 7, 8, 9)
+    3. Afterwards:  python better_models_exercises_solved.py --compare     your models against scikit-learn,
+       real data, about 10 seconds (Exercises 1, 2, 4, 6, 7, 8, 9)
 ID - Cara pakai:
     1. Ganti setiap `pass` dengan kodemu sendiri.
     2. Jalankan:  python better_models_exercises_unsolved.py
        [TODO] = belum dikerjakan, [FAIL] = salah, [PASS] = benar,
        [RULE] = jawaban benar, tapi ada aturan yang dilanggar
-    3. Setelah itu:  python better_models_exercises_solved.py --compare     modelmu melawan scikit-learn, data asli, kira-kira 10 detik (Soal 1, 2, 4, 6, 7, 8, 9)
+    3. Setelah itu:  python better_models_exercises_solved.py --compare     modelmu melawan scikit-learn, data
+       asli, kira-kira 10 detik (Soal 1, 2, 4, 6, 7, 8, 9)
 
 Rules / Aturan:
     - Only use NumPy and the standard library. scikit-learn is only used by --compare.
@@ -21,7 +23,8 @@ Rules / Aturan:
     - "Error" always means the mean squared error: the mean of (prediction - truth) ** 2.
       "Error" selalu berarti mean squared error: rata-rata dari (prediksi - kebenaran) ** 2.
     - A fit function gets (X, y) and returns a model. A predict function gets (model, X) and returns an array.
-      Fungsi fit menerima (X, y) dan mengembalikan sebuah model. Fungsi predict menerima (model, X) dan mengembalikan array.
+      Fungsi fit menerima (X, y) dan mengembalikan sebuah model. Fungsi predict menerima (model, X) dan
+      mengembalikan array.
     - Never change the data you receive, don't rename anything, don't edit the checker.
       Jangan ubah data yang kamu terima, jangan ganti nama apa pun, jangan ubah checker.
 
@@ -48,8 +51,12 @@ except ModuleNotFoundError as error:
 def make_folds(rows, k):
     """
     Exercise 1 / Soal 1: Everybody is tested once.
-    EN: Share out the row numbers 0, 1, ..., rows - 1 to k groups, like cards: row 0 to the first group, row 1 to the second one, and after the last group begin again with the first one. Return a list with k lists.
-    ID: Bagikan nomor baris 0, 1, ..., rows - 1 ke k kelompok, seperti membagi kartu: baris 0 ke kelompok pertama, baris 1 ke kelompok kedua, dan setelah kelompok terakhir mulai lagi dari yang pertama. Kembalikan list berisi k list.
+    EN: Share out the row numbers 0, 1, ..., rows - 1 to k groups, like cards: row 0 to the first group, row 1
+        to the second one, and after the last group begin again with the first one. Return a list with k
+        lists.
+    ID: Bagikan nomor baris 0, 1, ..., rows - 1 ke k kelompok, seperti membagi kartu: baris 0 ke kelompok
+        pertama, baris 1 ke kelompok kedua, dan setelah kelompok terakhir mulai lagi dari yang pertama.
+        Kembalikan list berisi k list.
     Example / Contoh: make_folds(7, 3)   -> [[0, 3, 6], [1, 4], [2, 5]]
     """
     pass
@@ -58,8 +65,11 @@ def make_folds(rows, k):
 def cross_error(fit, predict, X, y, k):
     """
     Exercise 2 / Soal 2: An honest grade (cross-validation).
-    EN: Use the groups of make_folds. For every group: fit a new model with all OTHER rows, predict the rows of the group, and calculate the error. Return the mean of the k errors as a float.
-    ID: Pakai kelompok dari make_folds. Untuk setiap kelompok: latih model baru dengan semua baris LAIN, prediksi baris di kelompok itu, lalu hitung error-nya. Kembalikan rata-rata dari k error itu sebagai float.
+    EN: Use the groups of make_folds. For every group: fit a new model with all OTHER rows, predict the rows
+        of the group, and calculate the error. Return the mean of the k errors as a float.
+    ID: Pakai kelompok dari make_folds. Untuk setiap kelompok: latih model baru dengan semua baris LAIN,
+        prediksi baris di kelompok itu, lalu hitung error-nya. Kembalikan rata-rata dari k error itu sebagai
+        float.
     """
     pass
 
@@ -67,8 +77,14 @@ def cross_error(fit, predict, X, y, k):
 def grid_search(options, score):
     """
     Exercise 3 / Soal 3: Try everything.
-    EN: options: name -> list of values. score(settings) gets a dict name -> value and returns an error (lower is better). Try every combination exactly once, and return a tuple (best settings, its error). If several are equally good, take the first one. Order: the LAST name changes fastest, like the digits of a clock.
-    ID: options: nama -> list berisi nilai. score(settings) menerima dict nama -> nilai dan mengembalikan error (makin kecil makin baik). Coba setiap kombinasi tepat satu kali, lalu kembalikan tuple (pengaturan terbaik, error-nya). Kalau ada beberapa yang sama baiknya, ambil yang pertama. Urutannya: nama TERAKHIR berubah paling cepat, seperti angka di jam digital.
+    EN: options: name -> list of values. score(settings) gets a dict name -> value and returns an error (lower
+        is better). Try every combination exactly once, and return a tuple (best settings, its error). If
+        several are equally good, take the first one. Order: the LAST name changes fastest, like the digits of
+        a clock.
+    ID: options: nama -> list berisi nilai. score(settings) menerima dict nama -> nilai dan mengembalikan
+        error (makin kecil makin baik). Coba setiap kombinasi tepat satu kali, lalu kembalikan tuple
+        (pengaturan terbaik, error-nya). Kalau ada beberapa yang sama baiknya, ambil yang pertama. Urutannya:
+        nama TERAKHIR berubah paling cepat, seperti angka di jam digital.
     Example / Contoh: with options {"depth": [1, 2], "rate": [0.1, 0.5]} the second try is {"depth": 1, "rate": 0.5}
     """
     pass
@@ -81,10 +97,18 @@ def grid_search(options, score):
 def fit_ridge(X, y, strength):
     """
     Exercise 4 / Soal 4: Keep the weights small (ridge regression).
-    EN: The prediction is X @ weights + start. Find the weights and the start that make this sum as small as possible: the sum of all squared errors + strength * the sum of all squared weights. start isn't punished. Return a tuple (weights as an array, start as a float).
-        How: subtract the mean of every column from X, and the mean of y from y. Then solve (X.T @ X + strength * I) weights = X.T @ y, where I is the identity matrix (np.eye). At the end, find the start: the prediction for the mean row must be the mean of y.
-    ID: Prediksinya X @ weights + start. Cari weights dan start yang membuat jumlah ini sekecil mungkin: jumlah semua error kuadrat + strength * jumlah semua weight kuadrat. start tidak dihukum. Kembalikan tuple (weights sebagai array, start sebagai float).
-        Caranya: kurangi X dengan rata-rata setiap kolomnya, dan y dengan rata-ratanya. Lalu selesaikan (X.T @ X + strength * I) weights = X.T @ y, dengan I matriks identitas (np.eye). Terakhir, cari start: prediksi untuk baris rata-rata harus sama dengan rata-rata y.
+    EN: The prediction is X @ weights + start. Find the weights and the start that make this sum as small as
+        possible: the sum of all squared errors + strength * the sum of all squared weights. start isn't
+        punished. Return a tuple (weights as an array, start as a float). How: subtract the mean of every
+        column from X, and the mean of y from y. Then solve (X.T @ X + strength * I) weights = X.T @ y, where
+        I is the identity matrix (np.eye). At the end, find the start: the prediction for the mean row must be
+        the mean of y.
+    ID: Prediksinya X @ weights + start. Cari weights dan start yang membuat jumlah ini sekecil mungkin:
+        jumlah semua error kuadrat + strength * jumlah semua weight kuadrat. start tidak dihukum. Kembalikan
+        tuple (weights sebagai array, start sebagai float). Caranya: kurangi X dengan rata-rata setiap
+        kolomnya, dan y dengan rata-ratanya. Lalu selesaikan (X.T @ X + strength * I) weights = X.T @ y,
+        dengan I matriks identitas (np.eye). Terakhir, cari start: prediksi untuk baris rata-rata harus sama
+        dengan rata-rata y.
     """
     pass
 
@@ -92,10 +116,16 @@ def fit_ridge(X, y, strength):
 def stop_round(errors, patience):
     """
     Exercise 5 / Soal 5: Stop when it doesn't get better (early stopping).
-    EN: errors gives you the error on new data after round 1, 2, 3, ... Stop as soon as there was no new lowest error for `patience` rounds in a row, or when there are no more errors. Return the number of the round with the lowest error that you have seen (the first one, if equal).
-        errors can be a generator that really trains the model, and every round costs time. So don't take more errors than you need.
-    ID: errors memberimu error pada data baru setelah putaran 1, 2, 3, ... Berhenti begitu tidak ada error terendah baru selama `patience` putaran berturut-turut, atau kalau error-nya habis. Kembalikan nomor putaran dengan error terendah yang sudah kamu lihat (yang pertama, kalau sama).
-        errors bisa berupa generator yang benar-benar melatih modelnya, dan setiap putaran butuh waktu. Jadi jangan mengambil error lebih banyak dari yang kamu butuhkan.
+    EN: errors gives you the error on new data after round 1, 2, 3, ... Stop as soon as there was no new
+        lowest error for `patience` rounds in a row, or when there are no more errors. Return the number of
+        the round with the lowest error that you have seen (the first one, if equal). errors can be a
+        generator that really trains the model, and every round costs time. So don't take more errors than you
+        need.
+    ID: errors memberimu error pada data baru setelah putaran 1, 2, 3, ... Berhenti begitu tidak ada error
+        terendah baru selama `patience` putaran berturut-turut, atau kalau error-nya habis. Kembalikan nomor
+        putaran dengan error terendah yang sudah kamu lihat (yang pertama, kalau sama). errors bisa berupa
+        generator yang benar-benar melatih modelnya, dan setiap putaran butuh waktu. Jadi jangan mengambil
+        error lebih banyak dari yang kamu butuhkan.
     Example / Contoh: stop_round([9, 7, 8, 7.5, 3], 2)   -> 2
     """
     pass
@@ -104,9 +134,15 @@ def stop_round(errors, patience):
 def best_stump(X, y):
     """
     Exercise 6 / Soal 6: A tree with one question.
-    EN: A stump asks one question: is the value in this column <= limit? If yes, it predicts the mean y of all rows with yes, otherwise the mean y of the others. Possible limits are halfway between two neighboring different values of a column. Return the stump with the lowest error as a tuple (column, limit, mean if yes, mean if no). If no column has two different values, return None.
-    ID: Stump mengajukan satu pertanyaan: apakah nilai di kolom ini <= limit? Kalau ya, prediksinya rata-rata y dari semua baris yang menjawab ya, kalau tidak, rata-rata y dari yang lain. Limit yang mungkin ada di tengah antara dua nilai berbeda yang bertetangga di sebuah kolom. Kembalikan stump dengan error terendah sebagai tuple
-        (kolom, limit, rata-rata kalau ya, rata-rata kalau tidak). Kalau tidak ada kolom yang punya dua nilai berbeda, kembalikan None.
+    EN: A stump asks one question: is the value in this column <= limit? If yes, it predicts the mean y of all
+        rows with yes, otherwise the mean y of the others. Possible limits are halfway between two neighboring
+        different values of a column. Return the stump with the lowest error as a tuple (column, limit, mean
+        if yes, mean if no). If no column has two different values, return None.
+    ID: Stump mengajukan satu pertanyaan: apakah nilai di kolom ini <= limit? Kalau ya, prediksinya rata-rata
+        y dari semua baris yang menjawab ya, kalau tidak, rata-rata y dari yang lain. Limit yang mungkin ada
+        di tengah antara dua nilai berbeda yang bertetangga di sebuah kolom. Kembalikan stump dengan error
+        terendah sebagai tuple (kolom, limit, rata-rata kalau ya, rata-rata kalau tidak). Kalau tidak ada
+        kolom yang punya dua nilai berbeda, kembalikan None.
     Example / Contoh: best_stump(np.array([[1], [2], [8]]), np.array([5, 7, 30]))   -> (0, 5.0, 6.0, 30.0)
     """
     pass
@@ -115,8 +151,11 @@ def best_stump(X, y):
 def boost_predict(model, X):
     """
     Exercise 7 / Soal 7: Many small corrections.
-    EN: model is a tuple (start, rate, stumps); every stump looks like in Exercise 6. The prediction for a row is start + rate * (the sum of the answers of all stumps). Return an array with one prediction per row.
-    ID: model adalah tuple (start, rate, stumps); setiap stump bentuknya seperti di Soal 6. Prediksi untuk sebuah baris adalah start + rate * (jumlah jawaban semua stump). Kembalikan array berisi satu prediksi per baris.
+    EN: model is a tuple (start, rate, stumps); every stump looks like in Exercise 6. The prediction for a row
+        is start + rate * (the sum of the answers of all stumps). Return an array with one prediction per row.
+    ID: model adalah tuple (start, rate, stumps); setiap stump bentuknya seperti di Soal 6. Prediksi untuk
+        sebuah baris adalah start + rate * (jumlah jawaban semua stump). Kembalikan array berisi satu prediksi
+        per baris.
     """
     pass
 
@@ -124,8 +163,12 @@ def boost_predict(model, X):
 def boost(X, y, rounds, rate):
     """
     Exercise 8 / Soal 8: Learn from what is still wrong (gradient boosting).
-    EN: Begin with the mean of y as the prediction for every row. Then, in every round: calculate what is still missing (y - prediction), find the best stump for these missing amounts, and add rate * its answers to the predictions. Return the model as a tuple (start, rate, stumps) for boost_predict.
-    ID: Mulai dengan rata-rata y sebagai prediksi untuk setiap baris. Lalu, di setiap putaran: hitung apa yang masih kurang (y - prediksi), cari stump terbaik untuk kekurangan itu, lalu tambahkan rate * jawabannya ke prediksi. Kembalikan modelnya sebagai tuple (start, rate, stumps) untuk boost_predict.
+    EN: Begin with the mean of y as the prediction for every row. Then, in every round: calculate what is
+        still missing (y - prediction), find the best stump for these missing amounts, and add rate * its
+        answers to the predictions. Return the model as a tuple (start, rate, stumps) for boost_predict.
+    ID: Mulai dengan rata-rata y sebagai prediksi untuk setiap baris. Lalu, di setiap putaran: hitung apa yang
+        masih kurang (y - prediksi), cari stump terbaik untuk kekurangan itu, lalu tambahkan rate * jawabannya
+        ke prediksi. Kembalikan modelnya sebagai tuple (start, rate, stumps) untuk boost_predict.
     """
     pass
 
@@ -137,9 +180,14 @@ def boost(X, y, rounds, rate):
 def out_of_fold(models, X, y, k):
     """
     Exercise 9 / Soal 9 (Challenge): Let the models work together (stacking).
-    EN: models is a list of tuples (fit, predict). A second model shall learn how much to trust each of them. For that it needs predictions that weren't made by heart. Return an array with one row per row of X and one column per model: the prediction of this model for this row, made by a version that was trained WITHOUT the group of this row (groups from make_folds).
-    ID: models adalah list berisi tuple (fit, predict). Model kedua harus belajar seberapa besar ia bisa mempercayai masing-masing. Untuk itu ia butuh prediksi yang bukan hasil hafalan. Kembalikan array dengan satu baris per baris X dan satu kolom per model: prediksi model ini untuk baris ini, dibuat oleh versi yang dilatih TANPA kelompok baris ini
-        (kelompok dari make_folds).
+    EN: models is a list of tuples (fit, predict). A second model shall learn how much to trust each of them.
+        For that it needs predictions that weren't made by heart. Return an array with one row per row of X
+        and one column per model: the prediction of this model for this row, made by a version that was
+        trained WITHOUT the group of this row (groups from make_folds).
+    ID: models adalah list berisi tuple (fit, predict). Model kedua harus belajar seberapa besar ia bisa
+        mempercayai masing-masing. Untuk itu ia butuh prediksi yang bukan hasil hafalan. Kembalikan array
+        dengan satu baris per baris X dan satu kolom per model: prediksi model ini untuk baris ini, dibuat
+        oleh versi yang dilatih TANPA kelompok baris ini (kelompok dari make_folds).
     """
     pass
 
@@ -147,16 +195,20 @@ def out_of_fold(models, X, y, k):
 def boost_yes_no(X, y, rounds, rate):
     """
     Exercise 10 / Soal 10 (Challenge): Boosting for yes or no.
-    EN: y contains 0 and 1, both appear. Now the model predicts a score, and the chance for 1 is 1 / (1 + e ** -score). Begin with the score log(p / (1 - p)), where p is the share of ones. In every round:
+    EN: y contains 0 and 1, both appear. Now the model predicts a score, and the chance for 1 is 1 / (1 + e **
+        -score). Begin with the score log(p / (1 - p)), where p is the share of ones. In every round:
             1. calculate the chances, and what is missing: y - chance
             2. find the best stump for the missing amounts, but only keep its column and its limit
-            3. the answer on each side is: sum of the missing amounts / sum of chance * (1 - chance), only with the rows of this side
+            3. the answer on each side is: sum of the missing amounts / sum of chance * (1 - chance), only
+               with the rows of this side
             4. add rate * the answers to the scores
         Return the model as a tuple (start, rate, stumps), so that boost_predict returns the scores.
-    ID: y berisi 0 dan 1, keduanya muncul. Sekarang modelnya memprediksi skor, dan peluang untuk 1 adalah 1 / (1 + e ** -skor). Mulai dengan skor log(p / (1 - p)), dengan p bagian angka satu. Di setiap putaran:
+    ID: y berisi 0 dan 1, keduanya muncul. Sekarang modelnya memprediksi skor, dan peluang untuk 1 adalah 1 /
+        (1 + e ** -skor). Mulai dengan skor log(p / (1 - p)), dengan p bagian angka satu. Di setiap putaran:
             1. hitung peluangnya, dan apa yang kurang: y - peluang
             2. cari stump terbaik untuk kekurangan itu, tapi simpan hanya kolom dan limit-nya
-            3. jawaban di setiap sisi adalah: jumlah kekurangan / jumlah peluang * (1 - peluang), hanya dengan baris di sisi ini
+            3. jawaban di setiap sisi adalah: jumlah kekurangan / jumlah peluang * (1 - peluang), hanya dengan
+               baris di sisi ini
             4. tambahkan rate * jawabannya ke skor
         Kembalikan modelnya sebagai tuple (start, rate, stumps), supaya boost_predict mengembalikan skornya.
     """
@@ -168,7 +220,8 @@ def boost_yes_no(X, y, rounds, rate):
 # ---------------------------------------------------------------------------
 
 def compare_models():
-    """EN: Real data: 442 patients with diabetes, how much worse is it after a year? / ID: Data asli: 442 pasien diabetes, seberapa memburuk setelah setahun?"""
+    """EN: Real data: 442 patients with diabetes, how much worse is it after a year? / ID: Data asli: 442
+    pasien diabetes, seberapa memburuk setelah setahun?"""
     from sklearn.datasets import load_diabetes
     from sklearn.ensemble import GradientBoostingRegressor
     from sklearn.model_selection import train_test_split
@@ -220,7 +273,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

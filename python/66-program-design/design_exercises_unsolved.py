@@ -36,8 +36,13 @@ from datetime import date, timedelta
 def lowest_price(price, offers):
     """
     Exercise 1 / Soal 1: Functions in a list (strategy).
-    EN: offers is a list of functions. Each one takes a price and returns the price with this offer. Only one offer can be used. Return the lowest price, or the normal price if no offer is better. Tomorrow the shop will have new offers: your function must work without any change, so no `if` for a certain offer.
-    ID: offers adalah list berisi fungsi. Masing-masing menerima harga dan mengembalikan harga dengan penawaran itu. Hanya satu penawaran yang boleh dipakai. Kembalikan harga terendah, atau harga normal kalau tidak ada penawaran yang lebih baik. Besok toko punya penawaran baru: fungsimu harus tetap jalan tanpa diubah, jadi jangan memakai `if` untuk penawaran tertentu.
+    EN: offers is a list of functions. Each one takes a price and returns the price with this offer. Only one
+        offer can be used. Return the lowest price, or the normal price if no offer is better. Tomorrow the
+        shop will have new offers: your function must work without any change, so no `if` for a certain offer.
+    ID: offers adalah list berisi fungsi. Masing-masing menerima harga dan mengembalikan harga dengan
+        penawaran itu. Hanya satu penawaran yang boleh dipakai. Kembalikan harga terendah, atau harga normal
+        kalau tidak ada penawaran yang lebih baik. Besok toko punya penawaran baru: fungsimu harus tetap jalan
+        tanpa diubah, jadi jangan memakai `if` untuk penawaran tertentu.
     Example / Contoh: lowest_price(100, [lambda price: price - 5, lambda price: price * 0.9])   -> 90.0
     """
     pass
@@ -46,12 +51,20 @@ def lowest_price(price, offers):
 class Machine:
     """
     Exercise 2 / Soal 2: An order can't arrive before it was sent (state).
-    EN: table says what is possible in every state, for example {"new": {"pay": "paid"}, "paid": {"send": "sent"}}: in the state "new", the action "pay" leads to "paid". Write these methods:
-            Machine(table, start)    the attribute `state` is start, the attribute `history` is a list with all states so far, also the first
-            do(action)               go to the next state and return it. If this action isn't possible now, raise a ValueError and change nothing. A state without an entry in the table has no actions
-    ID: table mengatakan apa yang mungkin di setiap state, misalnya {"new": {"pay": "paid"}, "paid": {"send": "sent"}}: di state "new", aksi "pay" menuju ke "paid". Tulis method berikut:
-            Machine(table, start)    atribut `state` berisi start, atribut `history` adalah list berisi semua state sejauh ini, termasuk yang pertama
-            do(action)               pindah ke state berikutnya dan kembalikan. Kalau aksi ini tidak mungkin sekarang, raise ValueError dan jangan ubah apa pun. State yang tidak ada di table tidak punya aksi
+    EN: table says what is possible in every state, for example {"new": {"pay": "paid"}, "paid": {"send":
+        "sent"}}: in the state "new", the action "pay" leads to "paid". Write these methods:
+            Machine(table, start)    the attribute `state` is start, the attribute `history` is a list with
+                                     all states so far, also the first
+            do(action)               go to the next state and return it. If this action isn't possible now,
+                                     raise a ValueError and change nothing. A state without an entry in the
+                                     table has no actions
+    ID: table mengatakan apa yang mungkin di setiap state, misalnya {"new": {"pay": "paid"}, "paid": {"send":
+        "sent"}}: di state "new", aksi "pay" menuju ke "paid". Tulis method berikut:
+            Machine(table, start)    atribut `state` berisi start, atribut `history` adalah list berisi semua
+                                     state sejauh ini, termasuk yang pertama
+            do(action)               pindah ke state berikutnya dan kembalikan. Kalau aksi ini tidak mungkin
+                                     sekarang, raise ValueError dan jangan ubah apa pun. State yang tidak ada
+                                     di table tidak punya aksi
     """
     pass
 
@@ -59,16 +72,23 @@ class Machine:
 class Box:
     """
     Exercise 3 / Soal 3: A box in a box in a box (composite).
-    EN: Everything in this shop has the method weight(). A box can contain things and other boxes, as deep as you like. Whoever asks for the weight doesn't need to know what is inside. Write these methods:
+    EN: Everything in this shop has the method weight(). A box can contain things and other boxes, as deep as
+        you like. Whoever asks for the weight doesn't need to know what is inside. Write these methods:
             Box(own)       an empty box that weighs `own` itself
-            add(thing)     put a thing or another box into it, and return the box itself, so that box.add(a).add(b) works
-            weight()       the weight of the box with everything in it, right now (something can be added to an inner box later)
-            count()        how many things are in it in total. Boxes don't count, only what is in them. A thing doesn't have the method count, only a Box has it: isinstance(thing, Box)
-    ID: Semua di toko ini punya method weight(). Sebuah kotak bisa berisi barang dan kotak lain, sedalam apa pun. Yang menanyakan beratnya tidak perlu tahu apa isinya. Tulis method berikut:
+            add(thing)     put a thing or another box into it, and return the box itself, so that
+                           box.add(a).add(b) works
+            weight()       the weight of the box with everything in it, right now (something can be added to
+                           an inner box later)
+            count()        how many things are in it in total. Boxes don't count, only what is in them. A
+                           thing doesn't have the method count, only a Box has it: isinstance(thing, Box)
+    ID: Semua di toko ini punya method weight(). Sebuah kotak bisa berisi barang dan kotak lain, sedalam apa
+        pun. Yang menanyakan beratnya tidak perlu tahu apa isinya. Tulis method berikut:
             Box(own)       kotak kosong yang beratnya sendiri `own`
-            add(thing)     masukkan barang atau kotak lain, lalu kembalikan kotak itu sendiri, supaya box.add(a).add(b) bisa dipakai
+            add(thing)     masukkan barang atau kotak lain, lalu kembalikan kotak itu sendiri, supaya
+                           box.add(a).add(b) bisa dipakai
             weight()       berat kotak dengan semua isinya, saat ini juga (kotak di dalamnya bisa ditambah lagi nanti)
-            count()        berapa barang di dalamnya secara total. Kotak tidak dihitung, hanya isinya. Barang tidak punya method count, hanya Box yang punya: isinstance(thing, Box)
+            count()        berapa barang di dalamnya secara total. Kotak tidak dihitung, hanya isinya. Barang
+                           tidak punya method count, hanya Box yang punya: isinstance(thing, Box)
     """
     pass
 
@@ -80,17 +100,25 @@ class Box:
 class Bell:
     """
     Exercise 4 / Soal 4: Tell everybody who wants to know (observer).
-    EN: The part of a program that saves a grade shouldn't have to know about e-mails and charts. It only rings a bell. Write these methods:
+    EN: The part of a program that saves a grade shouldn't have to know about e-mails and charts. It only
+        rings a bell. Write these methods:
             Bell()               nobody listens yet
-            listen(func)         from now on, func is called at every ring. The same function a second time changes nothing
+            listen(func)         from now on, func is called at every ring. The same function a second time
+                                 changes nothing
             leave(func)          func isn't called anymore. If it didn't listen, nothing happens
-            ring(message)        call all functions with the message, in the order in which they came. One of them can crash with an Exception: the others must still be called. Return the list of functions that crashed
+            ring(message)        call all functions with the message, in the order in which they came. One of
+                                 them can crash with an Exception: the others must still be called. Return the
+                                 list of functions that crashed
         A function may call leave or listen while the bell is ringing. This counts from the next ring on.
-    ID: Bagian program yang menyimpan nilai tidak perlu tahu tentang e-mail dan grafik. Ia hanya membunyikan bel. Tulis method berikut:
+    ID: Bagian program yang menyimpan nilai tidak perlu tahu tentang e-mail dan grafik. Ia hanya membunyikan
+        bel. Tulis method berikut:
             Bell()               belum ada yang mendengarkan
-            listen(func)         mulai sekarang, func dipanggil setiap kali bel berbunyi. Fungsi yang sama untuk kedua kalinya tidak mengubah apa-apa
+            listen(func)         mulai sekarang, func dipanggil setiap kali bel berbunyi. Fungsi yang sama
+                                 untuk kedua kalinya tidak mengubah apa-apa
             leave(func)          func tidak dipanggil lagi. Kalau ia memang tidak mendengarkan, tidak terjadi apa-apa
-            ring(message)        panggil semua fungsi dengan pesannya, sesuai urutan datangnya. Salah satunya bisa crash dengan Exception: yang lain harus tetap dipanggil. Kembalikan list berisi fungsi yang crash
+            ring(message)        panggil semua fungsi dengan pesannya, sesuai urutan datangnya. Salah satunya
+                                 bisa crash dengan Exception: yang lain harus tetap dipanggil. Kembalikan list
+                                 berisi fungsi yang crash
         Sebuah fungsi boleh memanggil leave atau listen saat bel sedang berbunyi. Itu berlaku mulai bunyi berikutnya.
     """
     pass
@@ -101,14 +129,26 @@ class Commands:
     Exercise 5 / Soal 5: Add a command without touching the program (registry).
     EN: Write these methods:
             Commands()               no commands yet
-            command(name)            a decorator:  @bot.command("add")  above a function saves it under this name. The function itself stays usable as before. If the name is already taken, raise a ValueError
+            command(name)            a decorator:  @bot.command("add")  above a function saves it under this
+                                     name. The function itself stays usable as before. If the name is already
+                                     taken, raise a ValueError
             names()                  all names, sorted
-            run(line)                line is a text like "add milk eggs": the first word is the name, the others are the arguments, all of them texts. Call the function and return its result. Capital letters in the name don't matter ("ADD milk"), but the arguments stay as they are. For an unknown name or an empty line, raise a ValueError
+            run(line)                line is a text like "add milk eggs": the first word is the name, the
+                                     others are the arguments, all of them texts. Call the function and return
+                                     its result. Capital letters in the name don't matter ("ADD milk"), but
+                                     the arguments stay as they are. For an unknown name or an empty line,
+                                     raise a ValueError
     ID: Tulis method berikut:
             Commands()               belum ada perintah
-            command(name)            sebuah decorator:  @bot.command("add")  di atas sebuah fungsi menyimpannya dengan nama ini. Fungsinya sendiri tetap bisa dipakai seperti biasa. Kalau namanya sudah dipakai, raise ValueError
+            command(name)            sebuah decorator:  @bot.command("add")  di atas sebuah fungsi
+                                     menyimpannya dengan nama ini. Fungsinya sendiri tetap bisa dipakai
+                                     seperti biasa. Kalau namanya sudah dipakai, raise ValueError
             names()                  semua nama, terurut
-            run(line)                line adalah teks seperti "add milk eggs": kata pertama adalah namanya, yang lain adalah argumennya, semuanya teks. Panggil fungsinya dan kembalikan hasilnya. Huruf besar di nama tidak berpengaruh ("ADD milk"), tapi argumennya tetap apa adanya. Untuk nama yang tidak dikenal atau baris kosong, raise ValueError
+            run(line)                line adalah teks seperti "add milk eggs": kata pertama adalah namanya,
+                                     yang lain adalah argumennya, semuanya teks. Panggil fungsinya dan
+                                     kembalikan hasilnya. Huruf besar di nama tidak berpengaruh ("ADD milk"),
+                                     tapi argumennya tetap apa adanya. Untuk nama yang tidak dikenal atau
+                                     baris kosong, raise ValueError
     All names given to command() are lowercase. / Semua nama yang diberikan ke command() memakai huruf kecil.
     """
     pass
@@ -120,15 +160,21 @@ class History:
     EN: Every step comes with its opposite. Write these methods:
             History()              nothing has happened yet
             do(action, reverse)    both are functions without arguments. Call action() and remember the step
-            undo()                 call the reverse of the last step that isn't undone yet, and return True. Return False if there is none
-            redo()                 call the action of the step that was undone last, and return True. Return False if there is none
-        After a new do(), nothing can be redone anymore, exactly like in every editor. If action() crashes, the step isn't remembered, and nothing else changes.
+            undo()                 call the reverse of the last step that isn't undone yet, and return True.
+                                   Return False if there is none
+            redo()                 call the action of the step that was undone last, and return True. Return
+                                   False if there is none
+        After a new do(), nothing can be redone anymore, exactly like in every editor. If action() crashes,
+        the step isn't remembered, and nothing else changes.
     ID: Setiap langkah datang bersama kebalikannya. Tulis method berikut:
             History()              belum terjadi apa-apa
             do(action, reverse)    keduanya fungsi tanpa argumen. Panggil action() dan ingat langkahnya
-            undo()                 panggil reverse dari langkah terakhir yang belum dibatalkan, lalu kembalikan True. Kembalikan False kalau tidak ada
-            redo()                 panggil action dari langkah yang terakhir dibatalkan, lalu kembalikan True. Kembalikan False kalau tidak ada
-        Setelah do() yang baru, tidak ada lagi yang bisa di-redo, persis seperti di setiap editor. Kalau action() crash, langkahnya tidak diingat, dan tidak ada yang lain yang berubah.
+            undo()                 panggil reverse dari langkah terakhir yang belum dibatalkan, lalu
+                                   kembalikan True. Kembalikan False kalau tidak ada
+            redo()                 panggil action dari langkah yang terakhir dibatalkan, lalu kembalikan True.
+                                   Kembalikan False kalau tidak ada
+        Setelah do() yang baru, tidak ada lagi yang bisa di-redo, persis seperti di setiap editor. Kalau
+        action() crash, langkahnya tidak diingat, dan tidak ada yang lain yang berubah.
     """
     pass
 
@@ -136,10 +182,17 @@ class History:
 def remind(tasks, today, send):
     """
     Exercise 7 / Soal 7: Test it without sending a single mail (dependency injection).
-    EN: tasks is a list of dicts with the keys "name", "email", "due" (a date) and "done" (True or False). For every task that isn't done and is due exactly tomorrow, call send(email, text) with the text "NAME is due tomorrow". Today's date and the function that sends come from outside, so the checker can use its own. send can raise an OSError when the network is broken: then go
-        on with the next task. Return a tuple of two lists: the names of the tasks where it worked, and the names where it failed.
-    ID: tasks adalah list berisi dict dengan key "name", "email", "due" (sebuah date), dan "done" (True atau False). Untuk setiap tugas yang belum selesai dan deadline-nya tepat besok, panggil send(email, text) dengan teks "NAME is due tomorrow". Tanggal hari ini dan fungsi pengirimnya datang dari luar, jadi checker bisa memakai miliknya sendiri. send bisa me-raise OSError saat
-        jaringannya rusak: lanjutkan dengan tugas berikutnya. Kembalikan tuple berisi dua list: nama tugas yang berhasil, dan nama yang gagal.
+    EN: tasks is a list of dicts with the keys "name", "email", "due" (a date) and "done" (True or False). For
+        every task that isn't done and is due exactly tomorrow, call send(email, text) with the text "NAME is
+        due tomorrow". Today's date and the function that sends come from outside, so the checker can use its
+        own. send can raise an OSError when the network is broken: then go on with the next task. Return a
+        tuple of two lists: the names of the tasks where it worked, and the names where it failed.
+    ID: tasks adalah list berisi dict dengan key "name", "email", "due" (sebuah date), dan "done" (True atau
+        False). Untuk setiap tugas yang belum selesai dan deadline-nya tepat besok, panggil send(email, text)
+        dengan teks "NAME is due tomorrow". Tanggal hari ini dan fungsi pengirimnya datang dari luar, jadi
+        checker bisa memakai miliknya sendiri. send bisa me-raise OSError saat jaringannya rusak: lanjutkan
+        dengan tugas berikutnya. Kembalikan tuple berisi dua list: nama tugas yang berhasil, dan nama yang
+        gagal.
     """
     pass
 
@@ -147,14 +200,22 @@ def remind(tasks, today, send):
 class Cached:
     """
     Exercise 8 / Soal 8: Don't ask the weather service every second (proxy).
-    EN: load(key) is a slow function, for example one that asks a server. clock() returns the time in seconds. Write these methods:
+    EN: load(key) is a slow function, for example one that asks a server. clock() returns the time in seconds.
+        Write these methods:
             Cached(load, seconds, clock)
-            get(key)      return what load(key) returned. Ask load again only if the saved answer is `seconds` old or older. If load crashes with an Exception and there is an old answer, return the old one (better than nothing; the next get tries again). If there is none, let the exception through
+            get(key)      return what load(key) returned. Ask load again only if the saved answer is `seconds`
+                          old or older. If load crashes with an Exception and there is an old answer, return
+                          the old one (better than nothing; the next get tries again). If there is none, let
+                          the exception through
             forget(key)   throw the saved answer away. If there is none, nothing happens
         None can also be an answer. The time comes only from clock(), never from the module time.
-    ID: load(key) adalah fungsi yang lambat, misalnya yang bertanya ke server. clock() mengembalikan waktu dalam detik. Tulis method berikut:
+    ID: load(key) adalah fungsi yang lambat, misalnya yang bertanya ke server. clock() mengembalikan waktu
+        dalam detik. Tulis method berikut:
             Cached(load, seconds, clock)
-            get(key)      kembalikan apa yang dikembalikan load(key). Tanya load lagi hanya kalau jawaban yang tersimpan sudah berumur `seconds` atau lebih. Kalau load crash dengan Exception dan ada jawaban lama, kembalikan yang lama (lebih baik daripada tidak ada; get berikutnya mencoba lagi). Kalau tidak ada, biarkan exception-nya lewat
+            get(key)      kembalikan apa yang dikembalikan load(key). Tanya load lagi hanya kalau jawaban yang
+                          tersimpan sudah berumur `seconds` atau lebih. Kalau load crash dengan Exception dan
+                          ada jawaban lama, kembalikan yang lama (lebih baik daripada tidak ada; get
+                          berikutnya mencoba lagi). Kalau tidak ada, biarkan exception-nya lewat
             forget(key)   buang jawaban yang tersimpan. Kalau tidak ada, tidak terjadi apa-apa
         None juga bisa menjadi jawaban. Waktunya hanya dari clock(), tidak pernah dari modul time.
     """
@@ -168,11 +229,21 @@ class Cached:
 def chain(layers, last):
     """
     Exercise 9 / Soal 9 (Challenge): One layer around the other (middleware).
-    EN: Every web framework works like this. last(request) gives the answer. Each layer is a function layer(request, following): it can look at the request, change it, answer on its own, or call following(request) to get the answer of the next layer, and change this answer too. Return ONE function with the argument request. It calls the first layer; `following` of the first layer calls the
-        second one, and so on; `following` of the last layer calls last. Without layers it does the same as last. The returned function is called many times.
-    ID: Setiap web framework bekerja seperti ini. last(request) memberi jawabannya. Setiap layer adalah fungsi layer(request, following): ia bisa melihat request-nya, mengubahnya, menjawab sendiri, atau memanggil following(request) untuk mendapat jawaban layer berikutnya, dan mengubah jawaban itu juga. Kembalikan SATU fungsi dengan argumen request. Fungsi itu memanggil layer pertama;
-        `following` dari layer pertama memanggil yang kedua, dan seterusnya; `following` dari layer terakhir memanggil last. Tanpa layer, ia melakukan hal yang sama dengan last. Fungsi yang dikembalikan dipanggil berkali-kali.
-    Example / Contoh: with  def loud(request, following): return following(request) + "!"   chain([loud, loud], str.upper)("hi")   -> "HI!!"
+    EN: Every web framework works like this. last(request) gives the answer. Each layer is a function
+        layer(request, following): it can look at the request, change it, answer on its own, or call
+        following(request) to get the answer of the next layer, and change this answer too. Return ONE
+        function with the argument request. It calls the first layer; `following` of the first layer calls the
+        second one, and so on; `following` of the last layer calls last. Without layers it does the same as
+        last. The returned function is called many times.
+    ID: Setiap web framework bekerja seperti ini. last(request) memberi jawabannya. Setiap layer adalah fungsi
+        layer(request, following): ia bisa melihat request-nya, mengubahnya, menjawab sendiri, atau memanggil
+        following(request) untuk mendapat jawaban layer berikutnya, dan mengubah jawaban itu juga. Kembalikan
+        SATU fungsi dengan argumen request. Fungsi itu memanggil layer pertama; `following` dari layer pertama
+        memanggil yang kedua, dan seterusnya; `following` dari layer terakhir memanggil last. Tanpa layer, ia
+        melakukan hal yang sama dengan last. Fungsi yang dikembalikan dipanggil berkali-kali.
+    Example / Contoh: with  def loud(request, following): return following(request) + "!"   chain([loud,
+        loud], str.upper)("hi")
+        -> "HI!!"
     """
     pass
 
@@ -182,14 +253,26 @@ class Workshop:
     Exercise 10 / Soal 10 (Challenge): Who needs what? (dependency injection container)
     EN: pytest and many big frameworks work like this. Write these methods:
             Workshop()              nothing is known yet
-            add(name, build)        build is a function that makes the thing `name`. The names of its parameters are the names of other things that it needs. Nothing is built yet, and the needed things can be added later
-            get(name)               return the thing. Build it first if necessary, together with everything it needs. Everything is built only once: the next get returns the same object. If a name is unknown, or if things need each other in a circle, raise a ValueError
+            add(name, build)        build is a function that makes the thing `name`. The names of its
+                                    parameters are the names of other things that it needs. Nothing is built
+                                    yet, and the needed things can be added later
+            get(name)               return the thing. Build it first if necessary, together with everything it
+                                    needs. Everything is built only once: the next get returns the same
+                                    object. If a name is unknown, or if things need each other in a circle,
+                                    raise a ValueError
         inspect.signature(build).parameters gives the names of the parameters. / memberi nama-nama parameternya.
     ID: pytest dan banyak framework besar bekerja seperti ini. Tulis method berikut:
             Workshop()              belum ada yang dikenal
-            add(name, build)        build adalah fungsi yang membuat benda `name`. Nama parameternya adalah nama benda lain yang dibutuhkannya. Belum ada yang dibuat, dan benda yang dibutuhkan boleh ditambahkan nanti
-            get(name)               kembalikan bendanya. Buat dulu kalau perlu, bersama semua yang dibutuhkannya. Semuanya dibuat hanya sekali: get berikutnya mengembalikan objek yang sama. Kalau sebuah nama tidak dikenal, atau benda-bendanya saling membutuhkan dalam lingkaran, raise ValueError
-    Example / Contoh: workshop.add("greeting", lambda name: "Hi " + name)   workshop.add("name", lambda: "Ani")   workshop.get("greeting")   -> "Hi Ani"
+            add(name, build)        build adalah fungsi yang membuat benda `name`. Nama parameternya adalah
+                                    nama benda lain yang dibutuhkannya. Belum ada yang dibuat, dan benda yang
+                                    dibutuhkan boleh ditambahkan nanti
+            get(name)               kembalikan bendanya. Buat dulu kalau perlu, bersama semua yang
+                                    dibutuhkannya. Semuanya dibuat hanya sekali: get berikutnya mengembalikan
+                                    objek yang sama. Kalau sebuah nama tidak dikenal, atau benda-bendanya
+                                    saling membutuhkan dalam lingkaran, raise ValueError
+    Example / Contoh: workshop.add("greeting", lambda name: "Hi " + name)   workshop.add("name", lambda:
+        "Ani")   workshop.get("greeting")
+        -> "Hi Ani"
     """
     pass
 
@@ -267,7 +350,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

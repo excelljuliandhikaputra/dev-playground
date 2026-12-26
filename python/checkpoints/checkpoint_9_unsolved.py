@@ -37,19 +37,22 @@ SOLVED = "12345678."
 def worth_checking(labels, chances, capacity):
     """
     Task 1 / Soal 1
-    EN: A clinic can only examine `capacity` people, so it takes those with the highest chances. labels (0 or 1: really
-        ill) and chances are arrays, at least one person is ill. Return a tuple of three floats:
+    EN: A clinic can only examine `capacity` people, so it takes those with the highest chances. labels (0 or
+        1: really ill) and chances are arrays, at least one person is ill. Return a tuple of three floats:
             found    how many ill people are among the examined ones
             share    found / all ill people
             times    how many times more this is than with `capacity` people chosen at random (on average)
-        If several people at the border have the same chance, but not all of them fit, some of them are chosen at random:
+        If several people at the border have the same chance, but not all of them fit, some of them are chosen
+        at random:
         use the average.
-    ID: Sebuah klinik hanya bisa memeriksa `capacity` orang, jadi mereka memilih yang peluangnya tertinggi. labels (0 atau
-        1: benar-benar sakit) dan chances adalah array, minimal satu orang sakit. Kembalikan tuple berisi tiga float:
+    ID: Sebuah klinik hanya bisa memeriksa `capacity` orang, jadi mereka memilih yang peluangnya tertinggi.
+        labels (0 atau 1: benar-benar sakit) dan chances adalah array, minimal satu orang sakit. Kembalikan
+        tuple berisi tiga float:
             found    berapa orang sakit di antara yang diperiksa
             share    found / semua orang sakit
             times    berapa kali lebih banyak dibanding `capacity` orang yang dipilih acak (rata-rata)
-        Kalau beberapa orang di batasnya punya peluang yang sama, tapi tidak semuanya muat, sebagian dipilih secara acak:
+        Kalau beberapa orang di batasnya punya peluang yang sama, tapi tidak semuanya muat, sebagian dipilih
+        secara acak:
         pakai rata-ratanya.
     Example / Contoh: labels [1, 0, 1, 0], chances [0.9, 0.5, 0.5, 0.1], capacity 2   -> (1.5, 0.75, 1.5)
     """
@@ -62,12 +65,15 @@ def working_hours(plan):
     EN: plan is a DataFrame from a spreadsheet: the column "name" and one column per day. A cell contains one or more
         shifts like "08.00-12.30", "8 - 12, 13:30-17" or "22-6" (this one ends on the next day). Everything without a
         shift ("libur", "-", missing) means 0 hours. A name can appear in several rows.
-        Return a DataFrame with the columns "name" and "hours" (float), one row per name, most hours first, equal hours
+        Return a DataFrame with the columns "name" and "hours" (float), one row per name, most hours first,
+        equal hours
         sorted by name. The index is 0, 1, 2, ...
     ID: plan adalah DataFrame dari sebuah spreadsheet: kolom "name" dan satu kolom per hari. Satu sel berisi satu atau
-        beberapa shift seperti "08.00-12.30", "8 - 12, 13:30-17", atau "22-6" (yang ini selesai keesokan harinya). Semua
+        beberapa shift seperti "08.00-12.30", "8 - 12, 13:30-17", atau "22-6" (yang ini selesai keesokan
+        harinya). Semua
         yang tidak berisi shift ("libur", "-", kosong) berarti 0 jam. Satu nama bisa muncul di beberapa baris.
-        Kembalikan DataFrame dengan kolom "name" dan "hours" (float), satu baris per nama, jam terbanyak dulu, jam yang
+        Kembalikan DataFrame dengan kolom "name" dan "hours" (float), satu baris per nama, jam terbanyak dulu,
+        jam yang
         sama diurutkan berdasarkan nama. Index-nya 0, 1, 2, ...
     """
     pass
@@ -76,14 +82,15 @@ def working_hours(plan):
 def solve_puzzle(board):
     """
     Task 3 / Soal 3
-    EN: A sliding puzzle has 3 x 3 fields, eight tiles and one gap. board is a text with 9 characters, row by row, "." is
-        the gap. A tile beside the gap (left, right, above, below) can be moved into it. Return the list of tiles to move
-        until the board is SOLVED ("12345678."), with as few moves as possible. All boards in the test can be solved, some
-        need more than 20 moves, and you have a few seconds.
-    ID: Sebuah puzzle geser punya 3 x 3 kotak, delapan keping, dan satu celah. board adalah teks berisi 9 karakter, baris
-        demi baris, "." adalah celahnya. Keping di sebelah celah (kiri, kanan, atas, bawah) bisa digeser ke celah itu.
-        Kembalikan list berisi keping yang digeser sampai papannya SOLVED ("12345678."), dengan langkah sesedikit mungkin.
-        Semua papan di tes bisa diselesaikan, beberapa butuh lebih dari 20 langkah, dan waktumu beberapa detik.
+    EN: A sliding puzzle has 3 x 3 fields, eight tiles and one gap. board is a text with 9 characters, row by
+        row, "." is the gap. A tile beside the gap (left, right, above, below) can be moved into it. Return
+        the list of tiles to move until the board is SOLVED ("12345678."), with as few moves as possible. All
+        boards in the test can be solved, some need more than 20 moves, and you have a few seconds.
+    ID: Sebuah puzzle geser punya 3 x 3 kotak, delapan keping, dan satu celah. board adalah teks berisi 9
+        karakter, baris demi baris, "." adalah celahnya. Keping di sebelah celah (kiri, kanan, atas, bawah)
+        bisa digeser ke celah itu. Kembalikan list berisi keping yang digeser sampai papannya SOLVED
+        ("12345678."), dengan langkah sesedikit mungkin. Semua papan di tes bisa diselesaikan, beberapa butuh
+        lebih dari 20 langkah, dan waktumu beberapa detik.
     Example / Contoh: solve_puzzle("1234567.8")   -> ["8"]        solve_puzzle("12345.786")   -> ["6"]
     """
     pass
@@ -92,15 +99,16 @@ def solve_puzzle(board):
 def winning_move(piles, most):
     """
     Task 4 / Soal 4
-    EN: piles is a tuple with the number of sticks in every pile. Two players take turns: choose one pile and take 1 to
-        `most` sticks from it. Whoever takes the very last stick wins. Return the move (number of the pile, amount) after
-        which you win even if the other player makes no mistake. If several moves win, return the smallest tuple. If no
-        move wins, return None. Up to 4 piles with 9 sticks: don't calculate the same position twice.
-    ID: piles adalah tuple berisi jumlah batang di setiap tumpukan. Dua pemain bergantian: pilih satu tumpukan dan ambil 1
-        sampai `most` batang darinya. Yang mengambil batang paling terakhir menang. Kembalikan langkah (nomor tumpukan,
-        jumlah) yang membuatmu pasti menang walaupun lawanmu tidak membuat kesalahan. Kalau beberapa langkah menang,
-        kembalikan tuple terkecil. Kalau tidak ada, kembalikan None. Bisa sampai 4 tumpukan berisi 9 batang: jangan
-        menghitung posisi yang sama dua kali.
+    EN: piles is a tuple with the number of sticks in every pile. Two players take turns: choose one pile and
+        take 1 to `most` sticks from it. Whoever takes the very last stick wins. Return the move (number of
+        the pile, amount) after which you win even if the other player makes no mistake. If several moves win,
+        return the smallest tuple. If no move wins, return None. Up to 4 piles with 9 sticks: don't calculate
+        the same position twice.
+    ID: piles adalah tuple berisi jumlah batang di setiap tumpukan. Dua pemain bergantian: pilih satu tumpukan
+        dan ambil 1 sampai `most` batang darinya. Yang mengambil batang paling terakhir menang. Kembalikan
+        langkah (nomor tumpukan, jumlah) yang membuatmu pasti menang walaupun lawanmu tidak membuat kesalahan.
+        Kalau beberapa langkah menang, kembalikan tuple terkecil. Kalau tidak ada, kembalikan None. Bisa
+        sampai 4 tumpukan berisi 9 batang: jangan menghitung posisi yang sama dua kali.
     Example / Contoh: winning_move((5,), 3)   -> (0, 1)   because 4 sticks are left   winning_move((4,), 3)   -> None
     """
     pass
@@ -109,14 +117,17 @@ def winning_move(piles, most):
 def how_sure(labels, first, second, rounds, rng):
     """
     Task 5 / Soal 5
-    EN: Two models predicted chances for the same people. The error of a model is the average of (chance - label) ** 2.
-        The second model is a little better, but is that only luck? Repeat `rounds` times: draw as many people as there are,
-        with replacement (the same ones for both models), and compare the errors on them. Return the share of rounds in
-        which the second model has the smaller error. labels, first and second are arrays, rng is a NumPy generator.
+    EN: Two models predicted chances for the same people. The error of a model is the average of (chance -
+        label) ** 2. The second model is a little better, but is that only luck? Repeat `rounds` times: draw
+        as many people as there are, with replacement (the same ones for both models), and compare the errors
+        on them. Return the share of rounds in which the second model has the smaller error. labels, first and
+        second are arrays, rng is a NumPy generator.
     ID: Dua model memprediksi peluang untuk orang-orang yang sama. Kesalahan sebuah model adalah rata-rata dari
-        (chance - label) ** 2. Model kedua sedikit lebih baik, tapi apakah itu cuma kebetulan? Ulangi `rounds` kali: ambil
+        (chance - label) ** 2. Model kedua sedikit lebih baik, tapi apakah itu cuma kebetulan? Ulangi `rounds`
+        kali: ambil
         orang sebanyak jumlah aslinya, dengan pengembalian (orang yang sama untuk kedua model), lalu bandingkan
-        kesalahannya. Kembalikan proporsi ronde di mana kesalahan model kedua lebih kecil. labels, first, dan second adalah
+        kesalahannya. Kembalikan proporsi ronde di mana kesalahan model kedua lebih kecil. labels, first, dan
+        second adalah
         array, rng adalah generator NumPy.
     """
     pass
@@ -128,15 +139,19 @@ def reconcile(book, bank):
     EN: Which payments in the cash book really arrived at the bank?
             book: columns "day" ("2026-12-14"), "name", "amount" (int)
             bank: columns "date" ("16/12/2026", the day first), "sender", "amount" ("Rp 24.000")
-        Go through book from top to bottom. A payment belongs to the first row of bank (from the top) that isn't used yet,
-        has the same amount, arrived 0, 1 or 2 days later, and has a similar name: difflib with cutoff 0.8, where capital
+        Go through book from top to bottom. A payment belongs to the first row of bank (from the top) that
+        isn't used yet,
+        has the same amount, arrived 0, 1 or 2 days later, and has a similar name: difflib with cutoff 0.8,
+        where capital
         letters and extra spaces don't matter. Return a tuple of three lists with index values:
             pairs (book, bank)      rows of book without a partner      rows of bank without a partner
     ID: Pembayaran mana di buku kas yang benar-benar sampai di bank?
             book: kolom "day" ("2026-12-14"), "name", "amount" (int)
             bank: kolom "date" ("16/12/2026", hari dulu), "sender", "amount" ("Rp 24.000")
-        Telusuri book dari atas ke bawah. Satu pembayaran cocok dengan baris bank pertama (dari atas) yang belum dipakai,
-        jumlahnya sama, sampai 0, 1, atau 2 hari kemudian, dan namanya mirip: difflib dengan cutoff 0.8, huruf besar dan
+        Telusuri book dari atas ke bawah. Satu pembayaran cocok dengan baris bank pertama (dari atas) yang
+        belum dipakai,
+        jumlahnya sama, sampai 0, 1, atau 2 hari kemudian, dan namanya mirip: difflib dengan cutoff 0.8, huruf
+        besar dan
         spasi berlebih tidak berpengaruh. Kembalikan tuple berisi tiga list nilai index:
             pasangan (book, bank)      baris book tanpa pasangan      baris bank tanpa pasangan
     """
@@ -175,7 +190,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

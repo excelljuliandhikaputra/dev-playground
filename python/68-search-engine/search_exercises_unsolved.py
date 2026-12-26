@@ -7,13 +7,15 @@ EN - How to use:
     2. Run:  python search_exercises_unsolved.py
        [TODO] = not started, [FAIL] = wrong, [PASS] = correct,
        [RULE] = right answer, but a rule was broken
-    3. Afterwards:  python search_exercises_solved.py --search matrix determinant     search all lessons of this course (Exercises 1, 6, 9, 10)
+    3. Afterwards:  python search_exercises_solved.py --search matrix determinant     search all lessons of
+       this course (Exercises 1, 6, 9, 10)
 ID - Cara pakai:
     1. Ganti setiap `pass` dengan kodemu sendiri.
     2. Jalankan:  python search_exercises_unsolved.py
        [TODO] = belum dikerjakan, [FAIL] = salah, [PASS] = benar,
        [RULE] = jawaban benar, tapi ada aturan yang dilanggar
-    3. Setelah itu:  python search_exercises_solved.py --search matriks determinan     cari di semua materi kursus ini (Soal 1, 6, 9, 10)
+    3. Setelah itu:  python search_exercises_solved.py --search matriks determinan     cari di semua materi
+       kursus ini (Soal 1, 6, 9, 10)
 
 Rules / Aturan:
     - Only use the standard library. / Hanya pakai library standar.
@@ -62,9 +64,14 @@ def unpack(data):
 def build_index(texts):
     """
     Exercise 1 / Soal 1: Like the last pages of a book (inverted index).
-    EN: texts is a dict: name -> text. Return a dict: word -> dict, and this inner dict says how often the word is in which text: name -> count. Use tokens(text) to get the words. A text without the word doesn't appear in the inner dict.
-    ID: texts adalah dict: name -> teks. Kembalikan dict: kata -> dict, dan dict di dalamnya mengatakan seberapa sering kata itu ada di teks yang mana: name -> jumlah. Pakai tokens(text) untuk mendapat kata-katanya. Teks yang tidak mengandung kata itu tidak muncul di dict dalamnya.
-    Example / Contoh: build_index({"a": "Rice, rice!", "b": "fried rice"})   -> {"rice": {"a": 2, "b": 1}, "fried": {"b": 1}}
+    EN: texts is a dict: name -> text. Return a dict: word -> dict, and this inner dict says how often the
+        word is in which text: name -> count. Use tokens(text) to get the words. A text without the word
+        doesn't appear in the inner dict.
+    ID: texts adalah dict: name -> teks. Kembalikan dict: kata -> dict, dan dict di dalamnya mengatakan
+        seberapa sering kata itu ada di teks yang mana: name -> jumlah. Pakai tokens(text) untuk mendapat
+        kata-katanya. Teks yang tidak mengandung kata itu tidak muncul di dict dalamnya.
+    Example / Contoh: build_index({"a": "Rice, rice!", "b": "fried rice"})
+        -> {"rice": {"a": 2, "b": 1}, "fried": {"b": 1}}
     """
     pass
 
@@ -72,8 +79,12 @@ def build_index(texts):
 def find_all(index, must, must_not):
     """
     Exercise 2 / Soal 2: rice AND chicken, but NOT spicy.
-    EN: index is the result of Exercise 1. must and must_not are lists of words, must has at least one. Return a sorted list with the names of all texts that contain every word of must and none of must_not. A word can be missing in the index.
-    ID: index adalah hasil dari Soal 1. must dan must_not adalah list berisi kata, must berisi minimal satu. Kembalikan list terurut berisi nama semua teks yang mengandung setiap kata di must dan tidak satu pun dari must_not. Sebuah kata bisa saja tidak ada di index.
+    EN: index is the result of Exercise 1. must and must_not are lists of words, must has at least one. Return
+        a sorted list with the names of all texts that contain every word of must and none of must_not. A word
+        can be missing in the index.
+    ID: index adalah hasil dari Soal 1. must dan must_not adalah list berisi kata, must berisi minimal satu.
+        Kembalikan list terurut berisi nama semua teks yang mengandung setiap kata di must dan tidak satu pun
+        dari must_not. Sebuah kata bisa saja tidak ada di index.
     """
     pass
 
@@ -81,12 +92,15 @@ def find_all(index, must, must_not):
 def quality_at(result, good, k):
     """
     Exercise 3 / Soal 3: How good is a search engine? (precision and recall)
-    EN: result is the list that the search engine shows, the best first. good is a set with all names that really fit. Look only at the first k results. Return a tuple of two numbers:
+    EN: result is the list that the search engine shows, the best first. good is a set with all names that
+        really fit. Look only at the first k results. Return a tuple of two numbers:
             precision   which share of the k places is good (always divide by k, also if there are fewer results)
             recall      which share of all good names was found
         k is at least 1, and good isn't empty.
-    ID: result adalah list yang ditampilkan mesin pencari, yang terbaik dulu. good adalah set berisi semua nama yang benar-benar cocok. Lihat hanya k hasil pertama. Kembalikan tuple berisi dua angka:
-            precision   berapa bagian dari k tempat itu yang bagus (selalu bagi dengan k, juga kalau hasilnya lebih sedikit)
+    ID: result adalah list yang ditampilkan mesin pencari, yang terbaik dulu. good adalah set berisi semua
+        nama yang benar-benar cocok. Lihat hanya k hasil pertama. Kembalikan tuple berisi dua angka:
+            precision   berapa bagian dari k tempat itu yang bagus (selalu bagi dengan k, juga kalau hasilnya
+                        lebih sedikit)
             recall      berapa bagian dari semua nama yang bagus yang ditemukan
         k minimal 1, dan good tidak kosong.
     Example / Contoh: quality_at(["a", "x", "b", "c"], {"a", "b", "c", "d"}, 2)   -> (0.5, 0.25)
@@ -101,8 +115,14 @@ def quality_at(result, good, k):
 def find_phrase(places, words):
     """
     Exercise 4 / Soal 4: "machine learning" in quotation marks (phrase search).
-    EN: places is a dict: word -> name -> sorted list of the positions where the word is in this text (0 is the first word). words is a list with at least one word. Return a sorted list of tuples (name, position): all places where these words stand directly after each other in this order. position is the place of the first word. A word can be missing in places.
-    ID: places adalah dict: kata -> name -> list terurut berisi posisi kata itu di teks tersebut (0 adalah kata pertama). words adalah list berisi minimal satu kata. Kembalikan list terurut berisi tuple (name, posisi): semua tempat di mana kata-kata ini berdiri langsung berurutan dalam urutan ini. posisi adalah tempat kata pertamanya. Sebuah kata bisa saja tidak ada di places.
+    EN: places is a dict: word -> name -> sorted list of the positions where the word is in this text (0 is
+        the first word). words is a list with at least one word. Return a sorted list of tuples (name,
+        position): all places where these words stand directly after each other in this order. position is the
+        place of the first word. A word can be missing in places.
+    ID: places adalah dict: kata -> name -> list terurut berisi posisi kata itu di teks tersebut (0 adalah
+        kata pertama). words adalah list berisi minimal satu kata. Kembalikan list terurut berisi tuple (name,
+        posisi): semua tempat di mana kata-kata ini berdiri langsung berurutan dalam urutan ini. posisi adalah
+        tempat kata pertamanya. Sebuah kata bisa saja tidak ada di places.
     Example / Contoh: find_phrase({"fried": {"a": [0, 4]}, "rice": {"a": [1, 9]}}, ["fried", "rice"])   -> [("a", 0)]
     """
     pass
@@ -111,10 +131,16 @@ def find_phrase(places, words):
 def root_of(word, roots):
     """
     Exercise 5 / Soal 5: menulis, tulisan, tertulis are all tulis (stemming).
-    EN: roots is a set of Indonesian root words. An Indonesian word can be built like this:   beginning + root + ending + last ending   with the lists BEGINNINGS, ENDINGS and LAST_ENDINGS above. ("mem", "p") means: "mem" swallowed the p, so memukul = mem + (p)ukul. Return the root that the word is built from. If several are possible, take the longest one, and of equally long ones the first in the
-        alphabet. If none is possible, return the word itself.
-    ID: roots adalah set berisi kata dasar bahasa Indonesia. Sebuah kata bisa dibentuk seperti ini:   awalan + kata dasar + akhiran + akhiran terakhir   dengan list BEGINNINGS, ENDINGS, dan LAST_ENDINGS di atas. ("mem", "p") berarti: "mem" menelan huruf p, jadi memukul = mem + (p)ukul. Kembalikan kata dasar pembentuk kata itu. Kalau ada beberapa kemungkinan, ambil yang terpanjang,
-        dan dari yang sama panjang, yang pertama menurut alfabet. Kalau tidak ada yang mungkin, kembalikan katanya sendiri.
+    EN: roots is a set of Indonesian root words. An Indonesian word can be built like this:   beginning + root
+        + ending + last ending   with the lists BEGINNINGS, ENDINGS and LAST_ENDINGS above. ("mem", "p")
+        means: "mem" swallowed the p, so memukul = mem + (p)ukul. Return the root that the word is built from.
+        If several are possible, take the longest one, and of equally long ones the first in the alphabet. If
+        none is possible, return the word itself.
+    ID: roots adalah set berisi kata dasar bahasa Indonesia. Sebuah kata bisa dibentuk seperti ini:   awalan +
+        kata dasar + akhiran + akhiran terakhir   dengan list BEGINNINGS, ENDINGS, dan LAST_ENDINGS di atas.
+        ("mem", "p") berarti: "mem" menelan huruf p, jadi memukul = mem + (p)ukul. Kembalikan kata dasar
+        pembentuk kata itu. Kalau ada beberapa kemungkinan, ambil yang terpanjang, dan dari yang sama panjang,
+        yang pertama menurut alfabet. Kalau tidak ada yang mungkin, kembalikan katanya sendiri.
     Example / Contoh: root_of("mengirimkannya", {"kirim", "tulis"})   -> "kirim"
     """
     pass
@@ -123,13 +149,22 @@ def root_of(word, roots):
 def bm25(index, lengths, words):
     """
     Exercise 6 / Soal 6: Which text fits best? (BM25)
-    EN: index is the result of Exercise 1, lengths says how many words every text has (name -> number), words is the search. Return a dict: name -> score, for all texts that contain at least one of the words. The score is the sum over all words (a word that isn't in the index gives nothing, a word that is there two times in the search counts two times):
+    EN: index is the result of Exercise 1, lengths says how many words every text has (name -> number), words
+        is the search. Return a dict: name -> score, for all texts that contain at least one of the words. The
+        score is the sum over all words (a word that isn't in the index gives nothing, a word that is there
+        two times in the search counts two times):
             rare * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * length / average))
             rare = math.log(1 + (N - n + 0.5) / (n + 0.5))
-        f: how often the word is in this text.   length: the length of this text.   average: the average length of all texts.   N: how many texts there are.   n: in how many texts the word is.
-    ID: index adalah hasil dari Soal 1, lengths mengatakan berapa kata di setiap teks (name -> jumlah), words adalah pencariannya. Kembalikan dict: name -> skor, untuk semua teks yang mengandung minimal satu dari kata-katanya. Skornya adalah jumlah dari semua kata (kata yang tidak ada di index tidak memberi apa-apa, kata yang muncul dua kali di pencarian dihitung dua kali), dengan rumus di
-        atas.
-        f: seberapa sering kata itu ada di teks ini.   length: panjang teks ini.   average: rata-rata panjang semua teks.   N: berapa banyak teks yang ada.   n: di berapa teks kata itu ada.
+        f: how often the word is in this text.   length: the length of this text.   average: the average
+                                                 length of all texts.   N: how many texts there are.   n: in
+                                                 how many texts the word is.
+    ID: index adalah hasil dari Soal 1, lengths mengatakan berapa kata di setiap teks (name -> jumlah), words
+        adalah pencariannya. Kembalikan dict: name -> skor, untuk semua teks yang mengandung minimal satu dari
+        kata-katanya. Skornya adalah jumlah dari semua kata (kata yang tidak ada di index tidak memberi
+        apa-apa, kata yang muncul dua kali di pencarian dihitung dua kali), dengan rumus di atas.
+        f: seberapa sering kata itu ada di teks ini.   length: panjang teks ini.   average: rata-rata panjang
+                                                       semua teks.   N: berapa banyak teks yang ada.   n: di
+                                                       berapa teks kata itu ada.
     """
     pass
 
@@ -137,13 +172,18 @@ def bm25(index, lengths, words):
 def pack(numbers):
     """
     Exercise 7 / Soal 7: An index that fits on the disk (gaps and 7 bits).
-    EN: numbers is a sorted list of different whole numbers >= 0 (the numbers of the texts that contain a word). Return them as bytes:
+    EN: numbers is a sorted list of different whole numbers >= 0 (the numbers of the texts that contain a
+        word). Return them as bytes:
             1. Save only the gaps: the first number, then always the difference to the number before.
-            2. Write every gap in pieces of 7 bits, the lowest piece first (gap % 128, then gap // 128 and so on). All pieces except the last one of a gap get + 128, that means "there is more".
+            2. Write every gap in pieces of 7 bits, the lowest piece first (gap % 128, then gap // 128 and so
+               on). All pieces except the last one of a gap get + 128, that means "there is more".
         unpack above is the opposite and helps you to test.
-    ID: numbers adalah list terurut berisi bilangan bulat berbeda >= 0 (nomor teks yang mengandung sebuah kata). Kembalikan sebagai bytes:
+    ID: numbers adalah list terurut berisi bilangan bulat berbeda >= 0 (nomor teks yang mengandung sebuah
+        kata). Kembalikan sebagai bytes:
             1. Simpan hanya selisihnya: angka pertama, lalu selalu selisih dengan angka sebelumnya.
-            2. Tulis setiap selisih dalam potongan 7 bit, potongan terendah dulu (gap % 128, lalu gap // 128, dan seterusnya). Semua potongan kecuali yang terakhir dari sebuah selisih mendapat + 128, artinya "masih ada lagi".
+            2. Tulis setiap selisih dalam potongan 7 bit, potongan terendah dulu (gap % 128, lalu gap // 128,
+               dan seterusnya). Semua potongan kecuali yang terakhir dari sebuah selisih mendapat + 128,
+               artinya "masih ada lagi".
         unpack di atas adalah kebalikannya dan membantumu menguji.
     Example / Contoh: pack([5, 8, 400])   -> bytes([5, 3, 136, 3])   (gaps 5, 3, 392, and 392 = 8 + 3 * 128)
     """
@@ -153,10 +193,17 @@ def pack(numbers):
 def ndcg(result, points, k):
     """
     Exercise 8 / Soal 8: The best one should be on top (nDCG).
-    EN: People gave points to the texts: points is a dict name -> 0 to 3. A name that isn't in it has 0 points. The value of a list is the sum over its first k places:   points / math.log2(place + 1)   where the first place is 1. Return the value of result, divided by the value of the best possible list (all texts in points, most points first). If the best possible value is 0, return 0.
-    ID: Orang-orang memberi poin ke teks-teksnya: points adalah dict name -> 0 sampai 3. Nama yang tidak ada di sana punya 0 poin. Nilai sebuah list adalah jumlah dari k tempat pertamanya:   poin / math.log2(tempat + 1)   dengan tempat pertama adalah 1. Kembalikan nilai result, dibagi nilai list terbaik yang mungkin (semua teks di points, poin terbanyak dulu). Kalau nilai terbaiknya 0,
-        kembalikan 0.
-    Example / Contoh: ndcg(["b", "a"], {"a": 3, "b": 0}, 2)   -> 0.63093   (the only good one is on place 2: 1 / log2(3))
+    EN: People gave points to the texts: points is a dict name -> 0 to 3. A name that isn't in it has 0
+        points. The value of a list is the sum over its first k places:   points / math.log2(place + 1)
+        where the first place is 1. Return the value of result, divided by the value of the best possible list
+        (all texts in points, most points first). If the best possible value is 0, return 0.
+    ID: Orang-orang memberi poin ke teks-teksnya: points adalah dict name -> 0 sampai 3. Nama yang tidak ada
+        di sana punya 0 poin. Nilai sebuah list adalah jumlah dari k tempat pertamanya:   poin /
+        math.log2(tempat + 1)   dengan tempat pertama adalah 1. Kembalikan nilai result, dibagi nilai list
+        terbaik yang mungkin (semua teks di points, poin terbanyak dulu). Kalau nilai terbaiknya 0, kembalikan
+        0.
+    Example / Contoh: ndcg(["b", "a"], {"a": 3, "b": 0}, 2)
+        -> 0.63093   (the only good one is on place 2: 1 / log2(3))
     """
     pass
 
@@ -168,10 +215,19 @@ def ndcg(result, points, k):
 def did_you_mean(word, counts):
     """
     Exercise 9 / Soal 9 (Challenge): Did you mean...?
-    EN: counts is a dict: word -> how often it was seen. If the word is in it, return it. Otherwise look for all words in counts that become this word by ONE typing mistake: a letter is missing, there is one letter too many, one letter is wrong, or two neighbors are swapped. Return the most frequent of them, equal ones: the first in the alphabet. If there is none, return the word itself. All words
-        consist of the letters a to z. counts can have 60000 words and there are many questions: comparing with every word takes too long. Better make all possible corrections of the word and look them up.
-    ID: counts adalah dict: kata -> seberapa sering terlihat. Kalau katanya ada di sana, kembalikan. Kalau tidak, cari semua kata di counts yang menjadi kata ini karena SATU salah ketik: satu huruf hilang, satu huruf kelebihan, satu huruf salah, atau dua tetangga tertukar. Kembalikan yang paling sering, kalau sama: yang pertama menurut alfabet. Kalau tidak ada, kembalikan katanya sendiri. Semua
-        kata terdiri dari huruf a sampai z. counts bisa berisi 60000 kata dan ada banyak pertanyaan: membandingkan dengan setiap kata terlalu lama. Lebih baik buat semua kemungkinan perbaikan dari katanya dan cari di dict.
+    EN: counts is a dict: word -> how often it was seen. If the word is in it, return it. Otherwise look for
+        all words in counts that become this word by ONE typing mistake: a letter is missing, there is one
+        letter too many, one letter is wrong, or two neighbors are swapped. Return the most frequent of them,
+        equal ones: the first in the alphabet. If there is none, return the word itself. All words consist of
+        the letters a to z. counts can have 60000 words and there are many questions: comparing with every
+        word takes too long. Better make all possible corrections of the word and look them up.
+    ID: counts adalah dict: kata -> seberapa sering terlihat. Kalau katanya ada di sana, kembalikan. Kalau
+        tidak, cari semua kata di counts yang menjadi kata ini karena SATU salah ketik: satu huruf hilang,
+        satu huruf kelebihan, satu huruf salah, atau dua tetangga tertukar. Kembalikan yang paling sering,
+        kalau sama: yang pertama menurut alfabet. Kalau tidak ada, kembalikan katanya sendiri. Semua kata
+        terdiri dari huruf a sampai z. counts bisa berisi 60000 kata dan ada banyak pertanyaan: membandingkan
+        dengan setiap kata terlalu lama. Lebih baik buat semua kemungkinan perbaikan dari katanya dan cari di
+        dict.
     Example / Contoh: did_you_mean("amtriks", {"matriks": 5, "metrik": 9})   -> "matriks"
     """
     pass
@@ -180,9 +236,15 @@ def did_you_mean(word, counts):
 def best_part(words, query, size):
     """
     Exercise 10 / Soal 10 (Challenge): The two lines under a search result (snippet).
-    EN: words is a long text as a list of words, query is a set of words. Look at all parts of the text with `size` words directly after each other, and return the start of the part that contains the most DIFFERENT words of the query. Equal ones: the first part. If the text has fewer words than size, return 0. A test has 200000 words and a size of 3000: don't count every part again from the beginning. When
-        the part moves one step, one word comes in and one goes out.
-    ID: words adalah teks panjang sebagai list berisi kata, query adalah set berisi kata. Lihat semua bagian teks yang berisi `size` kata berurutan, dan kembalikan awal dari bagian yang mengandung kata query BERBEDA paling banyak. Kalau sama: bagian pertama. Kalau teksnya punya lebih sedikit kata daripada size, kembalikan 0. Salah satu tes punya 200000 kata dan size 3000: jangan menghitung setiap bagian
+    EN: words is a long text as a list of words, query is a set of words. Look at all parts of the text with
+        `size` words directly after each other, and return the start of the part that contains the most
+        DIFFERENT words of the query. Equal ones: the first part. If the text has fewer words than size,
+        return 0. A test has 200000 words and a size of 3000: don't count every part again from the beginning.
+        When the part moves one step, one word comes in and one goes out.
+    ID: words adalah teks panjang sebagai list berisi kata, query adalah set berisi kata. Lihat semua bagian
+        teks yang berisi `size` kata berurutan, dan kembalikan awal dari bagian yang mengandung kata query
+        BERBEDA paling banyak. Kalau sama: bagian pertama. Kalau teksnya punya lebih sedikit kata daripada
+        size, kembalikan 0. Salah satu tes punya 200000 kata dan size 3000: jangan menghitung setiap bagian
         dari awal lagi. Saat bagiannya bergeser satu langkah, satu kata masuk dan satu keluar.
     Example / Contoh: best_part(["a", "x", "a", "a", "b", "x"], {"a", "b"}, 2)   -> 3
     """
@@ -244,7 +306,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

@@ -7,13 +7,15 @@ EN - How to use:
     2. Run:  python safe_exercises_unsolved.py
        [TODO] = not started, [FAIL] = wrong, [PASS] = correct,
        [RULE] = right answer, but a rule was broken
-    3. Afterwards:  python safe_exercises_solved.py --scan ..     look for risky lines in all Python files of a folder (Exercise 10)
+    3. Afterwards:  python safe_exercises_solved.py --scan ..     look for risky lines in all Python files of
+       a folder (Exercise 10)
 ID - Cara pakai:
     1. Ganti setiap `pass` dengan kodemu sendiri.
     2. Jalankan:  python safe_exercises_unsolved.py
        [TODO] = belum dikerjakan, [FAIL] = salah, [PASS] = benar,
        [RULE] = jawaban benar, tapi ada aturan yang dilanggar
-    3. Setelah itu:  python safe_exercises_solved.py --scan ..     cari baris berisiko di semua file Python dalam sebuah folder (Soal 10)
+    3. Setelah itu:  python safe_exercises_solved.py --scan ..     cari baris berisiko di semua file Python
+       dalam sebuah folder (Soal 10)
 
 Rules / Aturan:
     - Only use the standard library. / Hanya pakai library standar.
@@ -45,8 +47,12 @@ SIGNS = {".png": b"\x89PNG\r\n\x1a\n", ".jpg": b"\xff\xd8\xff", ".pdf": b"%PDF-"
 def good_username(text):
     """
     Exercise 1 / Soal 1: Say what is allowed, not what is forbidden.
-    EN: Return True if the text is a good user name, otherwise False: 3 to 20 characters, only the letters a to z, the digits 0 to 9 and _, and the first one is a letter. Nothing else, also no line break at the end and no digits from other alphabets.
-    ID: Kembalikan True kalau teksnya adalah username yang baik, kalau tidak, False: 3 sampai 20 karakter, hanya huruf a sampai z, angka 0 sampai 9, dan _, dan yang pertama adalah huruf. Tidak boleh ada yang lain, termasuk baris baru di akhir dan angka dari alfabet lain.
+    EN: Return True if the text is a good user name, otherwise False: 3 to 20 characters, only the letters a
+        to z, the digits 0 to 9 and _, and the first one is a letter. Nothing else, also no line break at the
+        end and no digits from other alphabets.
+    ID: Kembalikan True kalau teksnya adalah username yang baik, kalau tidak, False: 3 sampai 20 karakter,
+        hanya huruf a sampai z, angka 0 sampai 9, dan _, dan yang pertama adalah huruf. Tidak boleh ada yang
+        lain, termasuk baris baru di akhir dan angka dari alfabet lain.
     Example / Contoh: good_username("ani_05")   -> True        good_username("Ani")   -> False
     """
     pass
@@ -55,8 +61,14 @@ def good_username(text):
 def hide_secrets(line):
     """
     Exercise 2 / Soal 2: Passwords don't belong in a log file.
-    EN: line is one line of a log. It can contain parts like key=value. A key consists of letters, digits, _ and -. If a key contains the word password, token or secret (capital letters don't matter), replace its value by ***. The value goes until the next space or & or the end of the line, and it can be empty (then also write ***). Everything else stays as it is.
-    ID: line adalah satu baris log. Isinya bisa punya bagian seperti key=value. Key terdiri dari huruf, angka, _, dan -. Kalau sebuah key mengandung kata password, token, atau secret (huruf besar tidak berpengaruh), ganti nilainya dengan ***. Nilainya berlanjut sampai spasi, &, atau akhir baris berikutnya, dan bisa kosong (tetap tulis ***). Yang lain tetap seperti semula.
+    EN: line is one line of a log. It can contain parts like key=value. A key consists of letters, digits, _
+        and -. If a key contains the word password, token or secret (capital letters don't matter), replace
+        its value by ***. The value goes until the next space or & or the end of the line, and it can be empty
+        (then also write ***). Everything else stays as it is.
+    ID: line adalah satu baris log. Isinya bisa punya bagian seperti key=value. Key terdiri dari huruf, angka,
+        _, dan -. Kalau sebuah key mengandung kata password, token, atau secret (huruf besar tidak
+        berpengaruh), ganti nilainya dengan ***. Nilainya berlanjut sampai spasi, &, atau akhir baris
+        berikutnya, dan bisa kosong (tetap tulis ***). Yang lain tetap seperti semula.
     Example / Contoh: hide_secrets("GET /login?user=ani&password=abc 200")   -> "GET /login?user=ani&password=*** 200"
     """
     pass
@@ -65,13 +77,17 @@ def hide_secrets(line):
 def allowed(user, action, note):
     """
     Exercise 3 / Soal 3: Who may do this? (access control)
-    EN: user is a dict with "name" and "role", or None if nobody is logged in. note is a dict with "owner" (a name), "shared" (a list of names) and "public" (True or False). Return True if this action is allowed, otherwise False:
+    EN: user is a dict with "name" and "role", or None if nobody is logged in. note is a dict with "owner" (a
+        name), "shared" (a list of names) and "public" (True or False). Return True if this action is allowed,
+        otherwise False:
             - everybody, also None, can "read" a public note
             - the owner can "read", "edit" and "delete"
             - people in "shared" can "read" and "edit"
             - the role "admin" can "read" and "delete" (but edit only if another rule allows it)
         Everything that isn't mentioned here is forbidden, also actions that you don't know.
-    ID: user adalah dict berisi "name" dan "role", atau None kalau tidak ada yang login. note adalah dict berisi "owner" (sebuah nama), "shared" (list berisi nama), dan "public" (True atau False). Kembalikan True kalau aksinya diizinkan, kalau tidak, False:
+    ID: user adalah dict berisi "name" dan "role", atau None kalau tidak ada yang login. note adalah dict
+        berisi "owner" (sebuah nama), "shared" (list berisi nama), dan "public" (True atau False). Kembalikan
+        True kalau aksinya diizinkan, kalau tidak, False:
             - semua orang, termasuk None, boleh "read" catatan yang public
             - pemiliknya boleh "read", "edit", dan "delete"
             - orang di "shared" boleh "read" dan "edit"
@@ -88,10 +104,15 @@ def allowed(user, action, note):
 def search_students(conn, text, sort):
     """
     Exercise 4 / Soal 4: A search box that nobody can trick (SQL injection).
-    EN: conn is an open SQLite database with the table students(name, city, gpa). Return a list of tuples (name, city, gpa) of all students whose name contains the text (capital letters don't matter), sorted by the column `sort`, equal ones by name. text and sort come from a website, so they can be anything:
+    EN: conn is an open SQLite database with the table students(name, city, gpa). Return a list of tuples
+        (name, city, gpa) of all students whose name contains the text (capital letters don't matter), sorted
+        by the column `sort`, equal ones by name. text and sort come from a website, so they can be anything:
             - text is always only a text to look for, also if it contains ' or % or _ or looks like SQL
             - sort has to be "name", "city" or "gpa". For everything else, raise a ValueError
-    ID: conn adalah database SQLite yang terbuka dengan tabel students(name, city, gpa). Kembalikan list berisi tuple (name, city, gpa) dari semua mahasiswa yang namanya mengandung teksnya (huruf besar tidak berpengaruh), diurutkan menurut kolom `sort`, yang sama menurut name. text dan sort datang dari sebuah website, jadi isinya bisa apa saja:
+    ID: conn adalah database SQLite yang terbuka dengan tabel students(name, city, gpa). Kembalikan list
+        berisi tuple (name, city, gpa) dari semua mahasiswa yang namanya mengandung teksnya (huruf besar tidak
+        berpengaruh), diurutkan menurut kolom `sort`, yang sama menurut name. text dan sort datang dari sebuah
+        website, jadi isinya bisa apa saja:
             - text selalu hanya teks yang dicari, juga kalau mengandung ' atau % atau _ atau terlihat seperti SQL
             - sort harus "name", "city", atau "gpa". Untuk yang lain, raise ValueError
     """
@@ -101,9 +122,15 @@ def search_students(conn, text, sort):
 def safe_path(folder, name):
     """
     Exercise 5 / Soal 5: Stay in your folder (path traversal).
-    EN: A website shows files from one folder (a Path). name comes from the address, for example "math/week1.txt". Return the full path as a resolved Path, if it is inside of the folder or one of its subfolders. If it leads to somewhere else, or to the folder itself, raise a ValueError. The file doesn't have to exist. "math/../notes.txt" is fine, because it ends inside of the folder.
-    ID: Sebuah website menampilkan file dari satu folder (sebuah Path). name datang dari alamatnya, misalnya "math/week1.txt". Kembalikan path lengkapnya sebagai Path yang sudah di-resolve, kalau letaknya di dalam folder itu atau salah satu subfoldernya. Kalau menuju ke tempat lain, atau ke folder itu sendiri, raise ValueError. File-nya tidak harus ada. "math/../notes.txt" boleh, karena
-        berakhir di dalam folder.
+    EN: A website shows files from one folder (a Path). name comes from the address, for example
+        "math/week1.txt". Return the full path as a resolved Path, if it is inside of the folder or one of its
+        subfolders. If it leads to somewhere else, or to the folder itself, raise a ValueError. The file
+        doesn't have to exist. "math/../notes.txt" is fine, because it ends inside of the folder.
+    ID: Sebuah website menampilkan file dari satu folder (sebuah Path). name datang dari alamatnya, misalnya
+        "math/week1.txt". Kembalikan path lengkapnya sebagai Path yang sudah di-resolve, kalau letaknya di
+        dalam folder itu atau salah satu subfoldernya. Kalau menuju ke tempat lain, atau ke folder itu
+        sendiri, raise ValueError. File-nya tidak harus ada. "math/../notes.txt" boleh, karena berakhir di
+        dalam folder.
     """
     pass
 
@@ -111,11 +138,17 @@ def safe_path(folder, name):
 def comment_html(name, link, text):
     """
     Exercise 6 / Soal 6: A comment is not a program (XSS).
-    EN: All three come from a visitor. Return the HTML of the comment:   <p><a href="LINK">NAME</a>: TEXT</p>   Send all three through html.escape, so that the browser shows them as text. But that isn't enough for the link: a link like javascript:... runs code when somebody clicks on it. So use the link only if it begins with http:// or https:// (capital letters don't matter). Otherwise return
-        <p>NAME: TEXT</p>
-    ID: Ketiganya datang dari pengunjung. Kembalikan HTML komentarnya:   <p><a href="LINK">NAME</a>: TEXT</p>   Lewatkan ketiganya ke html.escape, supaya browser menampilkannya sebagai teks. Tapi untuk link itu belum cukup: link seperti javascript:... menjalankan kode saat ada yang mengekliknya. Jadi pakai link-nya hanya kalau diawali http:// atau https:// (huruf besar tidak berpengaruh). Kalau tidak,
+    EN: All three come from a visitor. Return the HTML of the comment:   <p><a href="LINK">NAME</a>: TEXT</p>
+        Send all three through html.escape, so that the browser shows them as text. But that isn't enough for
+        the link: a link like javascript:... runs code when somebody clicks on it. So use the link only if it
+        begins with http:// or https:// (capital letters don't matter). Otherwise return <p>NAME: TEXT</p>
+    ID: Ketiganya datang dari pengunjung. Kembalikan HTML komentarnya:   <p><a href="LINK">NAME</a>: TEXT</p>
+        Lewatkan ketiganya ke html.escape, supaya browser menampilkannya sebagai teks. Tapi untuk link itu
+        belum cukup: link seperti javascript:... menjalankan kode saat ada yang mengekliknya. Jadi pakai
+        link-nya hanya kalau diawali http:// atau https:// (huruf besar tidak berpengaruh). Kalau tidak,
         kembalikan <p>NAME: TEXT</p>
-    Example / Contoh: comment_html("Ani", "https://a.id", "1 < 2")   -> '<p><a href="https://a.id">Ani</a>: 1 &lt; 2</p>'
+    Example / Contoh: comment_html("Ani", "https://a.id", "1 < 2")
+        -> '<p><a href="https://a.id">Ani</a>: 1 &lt; 2</p>'
     """
     pass
 
@@ -123,15 +156,19 @@ def comment_html(name, link, text):
 def upload_problems(name, data, limit):
     """
     Exercise 7 / Soal 7: Is this really a picture?
-    EN: Somebody uploads a file: its name and its content as bytes. Return a list with everything that is wrong, in this order:
+    EN: Somebody uploads a file: its name and its content as bytes. Return a list with everything that is
+        wrong, in this order:
             "size"      the content is empty or has more than `limit` bytes
             "type"      the name doesn't end with .png, .jpg or .pdf (capital letters don't matter)
-            "content"   the ending is one of these three, but the content doesn't begin with the bytes that belong to it, see SIGNS above
+            "content"   the ending is one of these three, but the content doesn't begin with the bytes that
+                        belong to it, see SIGNS above
         An empty list means that everything is fine.
-    ID: Seseorang mengunggah file: namanya dan isinya sebagai bytes. Kembalikan list berisi semua yang salah, dalam urutan ini:
+    ID: Seseorang mengunggah file: namanya dan isinya sebagai bytes. Kembalikan list berisi semua yang salah,
+        dalam urutan ini:
             "size"      isinya kosong atau lebih dari `limit` byte
             "type"      namanya tidak diakhiri .png, .jpg, atau .pdf (huruf besar tidak berpengaruh)
-            "content"   akhirannya salah satu dari ketiga ini, tapi isinya tidak diawali byte yang sesuai, lihat SIGNS di atas
+            "content"   akhirannya salah satu dari ketiga ini, tapi isinya tidak diawali byte yang sesuai,
+                        lihat SIGNS di atas
         List kosong berarti semuanya baik.
     Example / Contoh: upload_problems("cat.png.exe", b"MZ...", 100)   -> ["type"]
     """
@@ -141,13 +178,15 @@ def upload_problems(name, data, limit):
 def read_profile(text):
     """
     Exercise 8 / Soal 8: Only the fields that you expect.
-    EN: text is JSON from a visitor who changes their profile. Return a dict with "name", "age" and "tags", or raise a ValueError if anything is wrong:
+    EN: text is JSON from a visitor who changes their profile. Return a dict with "name", "age" and "tags", or
+        raise a ValueError if anything is wrong:
             - the text has at most 1000 characters, is correct JSON, and contains an object ({...})
             - "name" is a text. Remove the spaces around it; after that it has 1 to 50 characters
             - "age" is a whole number from 1 to 120 (true isn't a number!)
             - "tags" is a list with at most 5 texts. This key can be missing, then use an empty list
             - there are no other keys. A visitor could send "is_admin": true, and nobody should save that
-    ID: text adalah JSON dari pengunjung yang mengubah profilnya. Kembalikan dict berisi "name", "age", dan "tags", atau raise ValueError kalau ada yang salah:
+    ID: text adalah JSON dari pengunjung yang mengubah profilnya. Kembalikan dict berisi "name", "age", dan
+        "tags", atau raise ValueError kalau ada yang salah:
             - teksnya maksimal 1000 karakter, JSON yang benar, dan berisi objek ({...})
             - "name" adalah teks. Hapus spasi di sekelilingnya; setelah itu panjangnya 1 sampai 50 karakter
             - "age" adalah bilangan bulat dari 1 sampai 120 (true bukan angka!)
@@ -164,10 +203,17 @@ def read_profile(text):
 def calculate(text):
     """
     Exercise 9 / Soal 9 (Challenge): A calculator without eval.
-    EN: text is something like "2 * (3 + 4)" from a visitor. eval(text) would also run every other Python code, for example delete files. So let ast.parse(text, mode="eval") read it, and walk through the tree yourself. Allowed are only: whole numbers and floats, + - * /, brackets, and a minus in front of something. Return the result. Raise a ValueError for everything else: names, calls, texts, True,
-        ** (it can take years), broken text, division by zero, or more than 100 characters.
-    ID: text adalah sesuatu seperti "2 * (3 + 4)" dari pengunjung. eval(text) juga akan menjalankan kode Python lain apa pun, misalnya menghapus file. Jadi biarkan ast.parse(text, mode="eval") membacanya, lalu lewati pohonnya sendiri. Yang diizinkan hanya: bilangan bulat dan float, + - * /, kurung, dan minus di depan sesuatu. Kembalikan hasilnya. Raise ValueError untuk semua yang lain: nama,
-        panggilan fungsi, teks, True, ** (bisa memakan waktu bertahun-tahun), teks yang rusak, pembagian dengan nol, atau lebih dari 100 karakter.
+    EN: text is something like "2 * (3 + 4)" from a visitor. eval(text) would also run every other Python
+        code, for example delete files. So let ast.parse(text, mode="eval") read it, and walk through the tree
+        yourself. Allowed are only: whole numbers and floats, + - * /, brackets, and a minus in front of
+        something. Return the result. Raise a ValueError for everything else: names, calls, texts, True, **
+        (it can take years), broken text, division by zero, or more than 100 characters.
+    ID: text adalah sesuatu seperti "2 * (3 + 4)" dari pengunjung. eval(text) juga akan menjalankan kode
+        Python lain apa pun, misalnya menghapus file. Jadi biarkan ast.parse(text, mode="eval") membacanya,
+        lalu lewati pohonnya sendiri. Yang diizinkan hanya: bilangan bulat dan float, + - * /, kurung, dan
+        minus di depan sesuatu. Kembalikan hasilnya. Raise ValueError untuk semua yang lain: nama, panggilan
+        fungsi, teks, True, ** (bisa memakan waktu bertahun-tahun), teks yang rusak, pembagian dengan nol,
+        atau lebih dari 100 karakter.
     """
     pass
 
@@ -175,18 +221,28 @@ def calculate(text):
 def find_risks(code):
     """
     Exercise 10 / Soal 10 (Challenge): Your own security scanner.
-    EN: code is the text of a Python program. Don't run it, only read it with ast.parse. Return a sorted list of tuples (line, kind) without duplicates. line is the lineno of the call or the assignment, kind is one of these:
+    EN: code is the text of a Python program. Don't run it, only read it with ast.parse. Return a sorted list
+        of tuples (line, kind) without duplicates. line is the lineno of the call or the assignment, kind is
+        one of these:
             "eval"      a call of eval(...) or exec(...). A method like model.eval() doesn't count
             "shell"     any call with the argument shell=True
-            "sql"       a call of a method .execute(...) or .executemany(...) whose first argument is an f-string, or put together with + or %
-            "secret"    a text that isn't empty is assigned to a name that contains password, token or secret (capital letters don't matter):  DB_PASSWORD = "abc"
-        Comments and texts that only mention these things don't count. That is why you need the tree, a search for words isn't enough.
-    ID: code adalah teks sebuah program Python. Jangan jalankan, hanya baca dengan ast.parse. Kembalikan list terurut berisi tuple (baris, jenis) tanpa duplikat. Barisnya adalah lineno dari panggilan atau assignment-nya, jenisnya salah satu dari ini:
+            "sql"       a call of a method .execute(...) or .executemany(...) whose first argument is an
+                        f-string, or put together with + or %
+            "secret"    a text that isn't empty is assigned to a name that contains password, token or secret
+                        (capital letters don't matter):  DB_PASSWORD = "abc"
+        Comments and texts that only mention these things don't count. That is why you need the tree, a search
+        for words isn't enough.
+    ID: code adalah teks sebuah program Python. Jangan jalankan, hanya baca dengan ast.parse. Kembalikan list
+        terurut berisi tuple (baris, jenis) tanpa duplikat. Barisnya adalah lineno dari panggilan atau
+        assignment-nya, jenisnya salah satu dari ini:
             "eval"      panggilan eval(...) atau exec(...). Method seperti model.eval() tidak dihitung
             "shell"     panggilan apa pun dengan argumen shell=True
-            "sql"       panggilan method .execute(...) atau .executemany(...) yang argumen pertamanya f-string, atau digabung dengan + atau %
-            "secret"    teks yang tidak kosong di-assign ke nama yang mengandung password, token, atau secret (huruf besar tidak berpengaruh):  DB_PASSWORD = "abc"
-        Komentar dan teks yang hanya menyebut hal-hal ini tidak dihitung. Karena itulah kamu butuh pohonnya, mencari kata saja tidak cukup.
+            "sql"       panggilan method .execute(...) atau .executemany(...) yang argumen pertamanya
+                        f-string, atau digabung dengan + atau %
+            "secret"    teks yang tidak kosong di-assign ke nama yang mengandung password, token, atau secret
+                        (huruf besar tidak berpengaruh):  DB_PASSWORD = "abc"
+        Komentar dan teks yang hanya menyebut hal-hal ini tidak dihitung. Karena itulah kamu butuh pohonnya,
+        mencari kata saja tidak cukup.
     """
     pass
 
@@ -243,7 +299,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

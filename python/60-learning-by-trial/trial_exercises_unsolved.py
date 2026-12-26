@@ -8,7 +8,8 @@ EN - How to use:
        [TODO] = not started, [FAIL] = wrong, [PASS] = correct,
        [RULE] = right answer, but a rule was broken
     3. Afterwards:  python trial_exercises_solved.py --watch     watch the robot get better (Exercises 1, 3, 4, 5, 6)
-                    python trial_exercises_solved.py --nim       play against a program that taught itself (Exercise 9)
+                    python trial_exercises_solved.py --nim       play against a program that taught itself
+                                                                 (Exercise 9)
 ID - Cara pakai:
     1. Ganti setiap `pass` dengan kodemu sendiri.
     2. Jalankan:  python trial_exercises_unsolved.py
@@ -20,13 +21,19 @@ ID - Cara pakai:
 The world of the robot / Dunia robotnya:
     WORLD = ["S.#G",
              "...."]
-    EN: A list of texts of the same length. S = start, . = free, # = wall, G = goal, X = trap. A place is a tuple (row, column), S is at (0, 0). The actions are the letters in ACTIONS: U = up, D = down, L = left, R = right.
-    ID: List berisi teks yang sama panjang. S = start, . = kosong, # = dinding, G = tujuan, X = jebakan. Tempat adalah tuple (baris, kolom), S ada di (0, 0). Aksinya adalah huruf di ACTIONS: U = atas, D = bawah, L = kiri, R = kanan.
+    EN: A list of texts of the same length. S = start, . = free, # = wall, G = goal, X = trap. A place is a
+        tuple (row, column), S is at (0, 0). The actions are the letters in ACTIONS: U = up, D = down, L =
+        left, R = right.
+    ID: List berisi teks yang sama panjang. S = start, . = kosong, # = dinding, G = tujuan, X = jebakan.
+        Tempat adalah tuple (baris, kolom), S ada di (0, 0). Aksinya adalah huruf di ACTIONS: U = atas, D =
+        bawah, L = kiri, R = kanan.
 
 Rules / Aturan:
     - Only use the standard library. / Hanya pakai library standar.
-    - rng is a random.Random: rng.random() gives a number from 0 to 1, rng.choice(row) one item of the row. Use only rng for chance, never random directly.
-      rng adalah random.Random: rng.random() memberi angka dari 0 sampai 1, rng.choice(row) satu item dari deretan. Untuk keacakan pakai hanya rng, jangan random langsung.
+    - rng is a random.Random: rng.random() gives a number from 0 to 1, rng.choice(row) one item of the row.
+      Use only rng for chance, never random directly. rng adalah random.Random: rng.random() memberi angka
+      dari 0 sampai 1, rng.choice(row) satu item dari deretan. Untuk keacakan pakai hanya rng, jangan random
+      langsung.
     - Never change the data you receive, don't rename anything, don't edit the checker.
       Jangan ubah data yang kamu terima, jangan ganti nama apa pun, jangan ubah checker.
 
@@ -48,8 +55,14 @@ MOVES = {"U": (-1, 0), "D": (1, 0), "L": (0, -1), "R": (0, 1)}
 def step(world, place, action):
     """
     Exercise 1 / Soal 1: One step in the world.
-    EN: The robot does one action. If there is a wall or the end of the world in the way, it stays where it is. Return a tuple (new place, reward, done). Reaching the goal: reward 10 and done is True. Falling into a trap: reward -10 and done is True. Every other step, also against a wall: reward -1 and done is False.
-    ID: Robot melakukan satu aksi. Kalau ada dinding atau ujung dunia di jalannya, ia tetap di tempat. Kembalikan tuple (tempat baru, reward, done). Mencapai tujuan: reward 10 dan done bernilai True. Jatuh ke jebakan: reward -10 dan done bernilai True. Setiap langkah lain, juga yang menabrak dinding: reward -1 dan done bernilai False.
+    EN: The robot does one action. If there is a wall or the end of the world in the way, it stays where it
+        is. Return a tuple (new place, reward, done). Reaching the goal: reward 10 and done is True. Falling
+        into a trap: reward -10 and done is True. Every other step, also against a wall: reward -1 and done is
+        False.
+    ID: Robot melakukan satu aksi. Kalau ada dinding atau ujung dunia di jalannya, ia tetap di tempat.
+        Kembalikan tuple (tempat baru, reward, done). Mencapai tujuan: reward 10 dan done bernilai True. Jatuh
+        ke jebakan: reward -10 dan done bernilai True. Setiap langkah lain, juga yang menabrak dinding: reward
+        -1 dan done bernilai False.
     Example / Contoh: step(["S.#G", "...."], (0, 1), "D")   -> ((1, 1), -1, False)
     """
     pass
@@ -58,8 +71,11 @@ def step(world, place, action):
 def total_reward(rewards, discount):
     """
     Exercise 2 / Soal 2: Sooner is better.
-    EN: Return the sum of all rewards, but every one counts less than the one before: the first one fully, the second one times discount, the third one times discount ** 2, and so on. An empty list gives 0.
-    ID: Kembalikan jumlah semua reward, tapi setiap reward dihitung lebih kecil dari yang sebelumnya: yang pertama penuh, yang kedua dikali discount, yang ketiga dikali discount ** 2, dan seterusnya. List kosong menghasilkan 0.
+    EN: Return the sum of all rewards, but every one counts less than the one before: the first one fully, the
+        second one times discount, the third one times discount ** 2, and so on. An empty list gives 0.
+    ID: Kembalikan jumlah semua reward, tapi setiap reward dihitung lebih kecil dari yang sebelumnya: yang
+        pertama penuh, yang kedua dikali discount, yang ketiga dikali discount ** 2, dan seterusnya. List
+        kosong menghasilkan 0.
     Example / Contoh: total_reward([-1, -1, 10], 0.5)   -> 1.0
     """
     pass
@@ -68,8 +84,13 @@ def total_reward(rewards, discount):
 def choose(q, place, chance, rng):
     """
     Exercise 3 / Soal 3: Try something new, or do what works?
-    EN: q is the experience of the robot: a dict (place, action) -> how good this action is here. What isn't in q counts as 0. With the probability `chance`, return a completely random action. Otherwise return the best known action for this place (the first one in ACTIONS, if several are equally good).
-    ID: q adalah pengalaman robot: dict (tempat, aksi) -> seberapa bagus aksi ini di sini. Yang tidak ada di q dihitung 0. Dengan peluang `chance`, kembalikan aksi yang benar-benar acak. Kalau tidak, kembalikan aksi terbaik yang diketahui untuk tempat ini (yang pertama di ACTIONS, kalau ada beberapa yang sama bagusnya).
+    EN: q is the experience of the robot: a dict (place, action) -> how good this action is here. What isn't
+        in q counts as 0. With the probability `chance`, return a completely random action. Otherwise return
+        the best known action for this place (the first one in ACTIONS, if several are equally good).
+    ID: q adalah pengalaman robot: dict (tempat, aksi) -> seberapa bagus aksi ini di sini. Yang tidak ada di q
+        dihitung 0. Dengan peluang `chance`, kembalikan aksi yang benar-benar acak. Kalau tidak, kembalikan
+        aksi terbaik yang diketahui untuk tempat ini (yang pertama di ACTIONS, kalau ada beberapa yang sama
+        bagusnya).
     """
     pass
 
@@ -81,12 +102,15 @@ def choose(q, place, chance, rng):
 def new_value(q, place, action, reward, new_place, done, rate, discount):
     """
     Exercise 4 / Soal 4: Learn from one step (Q-learning).
-    EN: The robot did `action` at `place`, got `reward`, and is now at `new_place`. Return the new value for (place, action), without changing q:
+    EN: The robot did `action` at `place`, got `reward`, and is now at `new_place`. Return the new value for
+        (place, action), without changing q:
             old value + rate * (reward + discount * the best value at new_place - old value)
         If done is True, the game is over: then nothing comes after the reward. What isn't in q counts as 0.
-    ID: Robot melakukan `action` di `place`, mendapat `reward`, dan sekarang ada di `new_place`. Kembalikan nilai baru untuk (place, action), tanpa mengubah q:
+    ID: Robot melakukan `action` di `place`, mendapat `reward`, dan sekarang ada di `new_place`. Kembalikan
+        nilai baru untuk (place, action), tanpa mengubah q:
             nilai lama + rate * (reward + discount * nilai terbaik di new_place - nilai lama)
-        Kalau done bernilai True, permainannya selesai: setelah reward itu tidak ada apa-apa lagi. Yang tidak ada di q dihitung 0.
+        Kalau done bernilai True, permainannya selesai: setelah reward itu tidak ada apa-apa lagi. Yang tidak
+        ada di q dihitung 0.
     """
     pass
 
@@ -94,8 +118,12 @@ def new_value(q, place, action, reward, new_place, done, rate, discount):
 def train(world, games, rate, discount, chance, rng):
     """
     Exercise 5 / Soal 5: Practice makes perfect.
-    EN: Begin with an empty q and play this many games. Every game begins at S and ends when a step is done, or after 200 steps. In every step: choose an action, do the step, and write the new value into q. Return q. Use your functions from Exercises 1, 3 and 4.
-    ID: Mulai dengan q kosong dan mainkan sebanyak ini permainan. Setiap permainan mulai di S dan berakhir ketika sebuah langkah bernilai done, atau setelah 200 langkah. Di setiap langkah: pilih aksi, lakukan langkahnya, lalu tulis nilai barunya ke q. Kembalikan q. Pakai fungsimu dari Soal 1, 3, dan 4.
+    EN: Begin with an empty q and play this many games. Every game begins at S and ends when a step is done,
+        or after 200 steps. In every step: choose an action, do the step, and write the new value into q.
+        Return q. Use your functions from Exercises 1, 3 and 4.
+    ID: Mulai dengan q kosong dan mainkan sebanyak ini permainan. Setiap permainan mulai di S dan berakhir
+        ketika sebuah langkah bernilai done, atau setelah 200 langkah. Di setiap langkah: pilih aksi, lakukan
+        langkahnya, lalu tulis nilai barunya ke q. Kembalikan q. Pakai fungsimu dari Soal 1, 3, dan 4.
     """
     pass
 
@@ -103,8 +131,12 @@ def train(world, games, rate, discount, chance, rng):
 def best_way(world, q):
     """
     Exercise 6 / Soal 6: Show me what you have learned.
-    EN: Begin at S and always do the best known action (chance 0). Return the list of all places on the way, S and G included. If the robot falls into a trap, or comes to a place where it has already been (then it would walk in circles forever), return None.
-    ID: Mulai di S dan selalu lakukan aksi terbaik yang diketahui (chance 0). Kembalikan list berisi semua tempat di jalannya, termasuk S dan G. Kalau robot jatuh ke jebakan, atau sampai di tempat yang sudah pernah dilewatinya (berarti ia akan berputar-putar selamanya), kembalikan None.
+    EN: Begin at S and always do the best known action (chance 0). Return the list of all places on the way, S
+        and G included. If the robot falls into a trap, or comes to a place where it has already been (then it
+        would walk in circles forever), return None.
+    ID: Mulai di S dan selalu lakukan aksi terbaik yang diketahui (chance 0). Kembalikan list berisi semua
+        tempat di jalannya, termasuk S dan G. Kalau robot jatuh ke jebakan, atau sampai di tempat yang sudah
+        pernah dilewatinya (berarti ia akan berputar-putar selamanya), kembalikan None.
     """
     pass
 
@@ -112,9 +144,15 @@ def best_way(world, q):
 def plan(world, discount):
     """
     Exercise 7 / Soal 7: If you know the rules, you can just think (value iteration).
-    EN: Return a dict place -> value for S and all free places: how much discounted reward the robot gets from here, if it always does the best. Begin with 0 everywhere. Then calculate for every place: the best of the four actions, where an action is worth reward + discount * the value of the new place (or only the reward, if done). Repeat until no value changes by more than 1e-9.
-    ID: Kembalikan dict tempat -> nilai untuk S dan semua tempat kosong: berapa reward (dengan discount) yang didapat robot dari sini, kalau ia selalu melakukan yang terbaik. Mulai dengan 0 di mana-mana. Lalu hitung untuk setiap tempat: yang terbaik dari empat aksi, dengan nilai aksi = reward + discount * nilai tempat barunya (atau hanya reward, kalau done).
-        Ulangi sampai tidak ada nilai yang berubah lebih dari 1e-9.
+    EN: Return a dict place -> value for S and all free places: how much discounted reward the robot gets from
+        here, if it always does the best. Begin with 0 everywhere. Then calculate for every place: the best of
+        the four actions, where an action is worth reward + discount * the value of the new place (or only the
+        reward, if done). Repeat until no value changes by more than 1e-9.
+    ID: Kembalikan dict tempat -> nilai untuk S dan semua tempat kosong: berapa reward (dengan discount) yang
+        didapat robot dari sini, kalau ia selalu melakukan yang terbaik. Mulai dengan 0 di mana-mana. Lalu
+        hitung untuk setiap tempat: yang terbaik dari empat aksi, dengan nilai aksi = reward + discount *
+        nilai tempat barunya (atau hanya reward, kalau done). Ulangi sampai tidak ada nilai yang berubah lebih
+        dari 1e-9.
     """
     pass
 
@@ -122,9 +160,14 @@ def plan(world, discount):
 def plan_on_ice(world, discount, slip):
     """
     Exercise 8 / Soal 8: On slippery ground.
-    EN: The same as Exercise 7, but the ground is icy: with the probability slip, the robot goes sideways instead. Half of that to each side: if it wants to go U or D, it slips to L or R, and if it wants to go L or R, it slips to U or D. The value of an action is now the average over the three possible results, each weighted with its probability.
-    ID: Sama seperti Soal 7, tapi tanahnya licin: dengan peluang slip, robot malah bergerak ke samping. Masing-masing setengahnya ke setiap sisi: kalau ingin ke U atau D, ia tergelincir ke L atau R, dan kalau ingin ke L atau R, ia tergelincir ke U atau D. Nilai sebuah aksi sekarang adalah rata-rata dari tiga hasil yang mungkin, masing-masing dengan bobot
-        peluangnya.
+    EN: The same as Exercise 7, but the ground is icy: with the probability slip, the robot goes sideways
+        instead. Half of that to each side: if it wants to go U or D, it slips to L or R, and if it wants to
+        go L or R, it slips to U or D. The value of an action is now the average over the three possible
+        results, each weighted with its probability.
+    ID: Sama seperti Soal 7, tapi tanahnya licin: dengan peluang slip, robot malah bergerak ke samping.
+        Masing-masing setengahnya ke setiap sisi: kalau ingin ke U atau D, ia tergelincir ke L atau R, dan
+        kalau ingin ke L atau R, ia tergelincir ke U atau D. Nilai sebuah aksi sekarang adalah rata-rata dari
+        tiga hasil yang mungkin, masing-masing dengan bobot peluangnya.
     """
     pass
 
@@ -136,12 +179,22 @@ def plan_on_ice(world, discount, slip):
 def learn_nim(stones, takes, games, rng):
     """
     Exercise 9 / Soal 9 (Challenge): A program that teaches itself.
-    EN: Two players take stones from a pile, in turns. takes lists how many you may take at once, 1 is always allowed. Who takes the last stone wins. Let the program play `games` games against itself, and return a dict pile -> how many to take, for every pile from 1 to stones. From every pile that can be won, the move must be a winning one.
-        How: q[pile, take] is good for the player who moves. If the last stone is gone, the move is worth 1. Otherwise the other player is next, and what is good for them is bad for you: the move is worth MINUS the best value of the pile that is left. Begin each game with a random pile, and play completely random moves: you also learn from bad moves.
-    ID: Dua pemain bergantian mengambil batu dari satu tumpukan. takes berisi berapa batu yang boleh diambil sekaligus, 1 selalu boleh. Yang mengambil batu terakhir menang. Biarkan programnya bermain `games` permainan melawan dirinya sendiri, lalu kembalikan dict tumpukan -> berapa yang diambil, untuk setiap tumpukan dari 1 sampai stones. Dari setiap tumpukan yang
-        bisa dimenangkan, langkahnya harus langkah yang menang.
-        Caranya: q[tumpukan, ambil] bagus untuk pemain yang sedang jalan. Kalau batu terakhir habis, langkah itu bernilai 1. Kalau tidak, giliran pemain lain, dan yang bagus untuknya buruk untukmu: langkah itu bernilai MINUS nilai terbaik dari tumpukan yang tersisa. Mulai setiap permainan dengan tumpukan acak, dan mainkan langkah yang benar-benar acak: dari langkah
-        buruk pun kamu belajar.
+    EN: Two players take stones from a pile, in turns. takes lists how many you may take at once, 1 is always
+        allowed. Who takes the last stone wins. Let the program play `games` games against itself, and return
+        a dict pile -> how many to take, for every pile from 1 to stones. From every pile that can be won, the
+        move must be a winning one. How: q[pile, take] is good for the player who moves. If the last stone is
+        gone, the move is worth 1. Otherwise the other player is next, and what is good for them is bad for
+        you: the move is worth MINUS the best value of the pile that is left. Begin each game with a random
+        pile, and play completely random moves: you also learn from bad moves.
+    ID: Dua pemain bergantian mengambil batu dari satu tumpukan. takes berisi berapa batu yang boleh diambil
+        sekaligus, 1 selalu boleh. Yang mengambil batu terakhir menang. Biarkan programnya bermain `games`
+        permainan melawan dirinya sendiri, lalu kembalikan dict tumpukan -> berapa yang diambil, untuk setiap
+        tumpukan dari 1 sampai stones. Dari setiap tumpukan yang bisa dimenangkan, langkahnya harus langkah
+        yang menang.
+        Caranya: q[tumpukan, ambil] bagus untuk pemain yang sedang jalan. Kalau batu terakhir habis, langkah
+        itu bernilai 1. Kalau tidak, giliran pemain lain, dan yang bagus untuknya buruk untukmu: langkah itu
+        bernilai MINUS nilai terbaik dari tumpukan yang tersisa. Mulai setiap permainan dengan tumpukan acak,
+        dan mainkan langkah yang benar-benar acak: dari langkah buruk pun kamu belajar.
     """
     pass
 
@@ -149,9 +202,14 @@ def learn_nim(stones, takes, games, rng):
 def try_moves(pile, takes, games, rng):
     """
     Exercise 10 / Soal 10 (Challenge): Think by playing (Monte Carlo).
-    EN: The game of Exercise 9, but without any experience. For every allowed move from this pile: make the move, then let BOTH players play random moves (each allowed one equally likely) until the end. Do this `games` times per move. Return a dict take -> the share of games that you won, from 0 to 1. Programs that play Go begin with this idea.
-    ID: Permainan dari Soal 9, tapi tanpa pengalaman apa pun. Untuk setiap langkah yang boleh dari tumpukan ini: lakukan langkahnya, lalu biarkan KEDUA pemain memainkan langkah acak (setiap langkah yang boleh sama mungkinnya) sampai selesai. Lakukan ini `games` kali per langkah. Kembalikan dict ambil -> bagian permainan yang kamu menangkan, dari 0 sampai 1.
-        Program yang bermain Go berawal dari ide ini.
+    EN: The game of Exercise 9, but without any experience. For every allowed move from this pile: make the
+        move, then let BOTH players play random moves (each allowed one equally likely) until the end. Do this
+        `games` times per move. Return a dict take -> the share of games that you won, from 0 to 1. Programs
+        that play Go begin with this idea.
+    ID: Permainan dari Soal 9, tapi tanpa pengalaman apa pun. Untuk setiap langkah yang boleh dari tumpukan
+        ini: lakukan langkahnya, lalu biarkan KEDUA pemain memainkan langkah acak (setiap langkah yang boleh
+        sama mungkinnya) sampai selesai. Lakukan ini `games` kali per langkah. Kembalikan dict ambil -> bagian
+        permainan yang kamu menangkan, dari 0 sampai 1. Program yang bermain Go berawal dari ide ini.
     """
     pass
 
@@ -230,7 +288,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

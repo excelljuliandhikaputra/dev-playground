@@ -198,8 +198,9 @@ print("e)", table)                                      # e) [[0, 7], [0, 7]]
 
 # ---------------------------------------------------------------------------
 # 8. assert: say what must be true
-# EN: assert condition, "message" does nothing if the condition is true, and stops with an AssertionError if not. Write
-#     one for every bug you fix: then it can't come back without you noticing. (More about this in Topic 23.)
+# EN: assert condition, "message" does nothing if the condition is true, and stops with an AssertionError if
+#     not. Write one for every bug you fix: then it can't come back without you noticing. (More about this in
+#     Topic 23.)
 # ID: assert kondisi, "pesan" tidak melakukan apa pun kalau kondisinya benar, dan berhenti dengan AssertionError kalau
 #     salah. Tulis satu untuk setiap bug yang kamu perbaiki: maka bug itu tidak bisa kembali tanpa ketahuan. (Lebih
 #     lengkap di Topik 23.)
@@ -239,5 +240,6 @@ except AssertionError as error:
 #     3. Tebak SATU penyebab, lalu periksa dengan print. Jangan ubah kodenya dulu.
 #     4. Ubah SATU hal. Jalankan lagi. Tidak membantu? Kembalikan dulu sebelum mencoba ide berikutnya.
 #     5. Uji juga contoh-contoh lama, lalu hapus print-mu.
-#     Buntu 15 menit? Jelaskan kodenya dengan suara keras, baris demi baris. Sering kali kamu mendengar salahnya sendiri.
+#     Buntu 15 menit? Jelaskan kodenya dengan suara keras, baris demi baris. Sering kali kamu mendengar
+#     salahnya sendiri.
 # ---------------------------------------------------------------------------

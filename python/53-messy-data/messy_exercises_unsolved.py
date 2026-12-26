@@ -51,10 +51,12 @@ MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "mei": 5, "jun": 6, "jul": 7, 
 def to_number(text):
     """
     Exercise 1 / Soal 1: "Rp 1,5 juta" is a number, too.
-    EN: Turn a price written by a person into a float. A dot separates thousands, a comma the decimals. "Rp" and spaces don't matter, neither do capital letters.
-        "rb" and "ribu" mean * 1000, "jt" and "juta" mean * 1000000. A minus can stand in front. Everything else ("", "-", "gratis", NaN) gives None.
-    ID: Ubah harga yang ditulis orang menjadi float. Titik memisahkan ribuan, koma memisahkan desimal. "Rp" dan spasi tidak berpengaruh, huruf besar juga tidak. "rb" dan "ribu" berarti
-        * 1000, "jt" dan "juta" berarti * 1000000. Boleh ada minus di depan. Selain itu ("", "-", "gratis", NaN) menghasilkan None.
+    EN: Turn a price written by a person into a float. A dot separates thousands, a comma the decimals. "Rp"
+        and spaces don't matter, neither do capital letters. "rb" and "ribu" mean * 1000, "jt" and "juta" mean
+        * 1000000. A minus can stand in front. Everything else ("", "-", "gratis", NaN) gives None.
+    ID: Ubah harga yang ditulis orang menjadi float. Titik memisahkan ribuan, koma memisahkan desimal. "Rp"
+        dan spasi tidak berpengaruh, huruf besar juga tidak. "rb" dan "ribu" berarti * 1000, "jt" dan "juta"
+        berarti * 1000000. Boleh ada minus di depan. Selain itu ("", "-", "gratis", NaN) menghasilkan None.
     Example / Contoh: "Rp 12.500" -> 12500.0   "1,5 juta" -> 1500000.0   "25rb" -> 25000.0   "-" -> None
     """
     pass
@@ -63,11 +65,16 @@ def to_number(text):
 def fix_typos(values, known, closeness=0.75):
     """
     Exercise 2 / Soal 2: Surabya, SURABAYA, Surabaya.
-    EN: values is a Series of texts, known a list with the right spellings. Return a Series with the same index: every text becomes the most similar one of `known`.
-        Capital letters and spaces around the text don't matter. If nothing is similar enough (difflib, cutoff=closeness) or the value is missing, it becomes NaN.
-    ID: values adalah Series berisi teks, known adalah list berisi ejaan yang benar. Kembalikan Series dengan index yang sama: setiap teks menjadi yang paling mirip di `known`. Huruf
-        besar dan spasi di pinggir tidak berpengaruh. Kalau tidak ada yang cukup mirip (difflib, cutoff=closeness) atau nilainya kosong, hasilnya NaN.
-    Example / Contoh: ["Surabya", " MALANG", "Paris"] with known ["Surabaya", "Malang"]   -> ["Surabaya", "Malang", NaN]
+    EN: values is a Series of texts, known a list with the right spellings. Return a Series with the same
+        index: every text becomes the most similar one of `known`. Capital letters and spaces around the text
+        don't matter. If nothing is similar enough (difflib, cutoff=closeness) or the value is missing, it
+        becomes NaN.
+    ID: values adalah Series berisi teks, known adalah list berisi ejaan yang benar. Kembalikan Series dengan
+        index yang sama: setiap teks menjadi yang paling mirip di `known`. Huruf besar dan spasi di pinggir
+        tidak berpengaruh. Kalau tidak ada yang cukup mirip (difflib, cutoff=closeness) atau nilainya kosong,
+        hasilnya NaN.
+    Example / Contoh: ["Surabya", " MALANG", "Paris"] with known ["Surabaya", "Malang"]
+        -> ["Surabaya", "Malang", NaN]
     """
     pass
 
@@ -75,10 +82,14 @@ def fix_typos(values, known, closeness=0.75):
 def to_long(table, key):
     """
     Exercise 3 / Soal 3: From wide to long.
-    EN: Spreadsheets like to have one column per month. pandas likes one row per number. key is the name of the column that stays, all other columns are months. Return a table with the
-        columns [key, "month", "sales"], without missing sales, sorted by key; the months of one key stay in the order of the columns. The index is 0, 1, 2, ...
-    ID: Spreadsheet suka punya satu kolom per bulan. pandas suka satu baris per angka. key adalah nama kolom yang tetap, semua kolom lain adalah bulan. Kembalikan tabel dengan kolom
-        [key, "month", "sales"], tanpa sales yang kosong, terurut berdasarkan key; bulan-bulan dari satu key tetap mengikuti urutan kolomnya. Index-nya 0, 1, 2, ...
+    EN: Spreadsheets like to have one column per month. pandas likes one row per number. key is the name of
+        the column that stays, all other columns are months. Return a table with the columns [key, "month",
+        "sales"], without missing sales, sorted by key; the months of one key stay in the order of the
+        columns. The index is 0, 1, 2, ...
+    ID: Spreadsheet suka punya satu kolom per bulan. pandas suka satu baris per angka. key adalah nama kolom
+        yang tetap, semua kolom lain adalah bulan. Kembalikan tabel dengan kolom [key, "month", "sales"],
+        tanpa sales yang kosong, terurut berdasarkan key; bulan-bulan dari satu key tetap mengikuti urutan
+        kolomnya. Index-nya 0, 1, 2, ...
     """
     pass
 
@@ -90,11 +101,15 @@ def to_long(table, key):
 def read_dates(values):
     """
     Exercise 4 / Soal 4: Three ways to write one day.
-    EN: values is a Series of texts. Return a Series of real dates (datetime64) with the same index. These three ways appear, always with the DAY before the month in the last two:
+    EN: values is a Series of texts. Return a Series of real dates (datetime64) with the same index. These
+        three ways appear, always with the DAY before the month in the last two:
             "2026-08-17"      "17/8/2026"      "17 Agustus 2026" or "17 Agu 2026" (MONTHS has the first three letters)
-        Spaces around the text and capital letters don't matter. Everything else, also days that don't exist (31/02/2026), becomes NaT.
-    ID: values adalah Series berisi teks. Kembalikan Series berisi tanggal asli (datetime64) dengan index yang sama. Tiga cara penulisan di atas muncul, dan di dua yang terakhir HARI selalu
-        sebelum bulan (MONTHS berisi tiga huruf pertama). Spasi di pinggir dan huruf besar tidak berpengaruh. Selain itu, termasuk hari yang tidak ada (31/02/2026), menjadi NaT.
+        Spaces around the text and capital letters don't matter. Everything else, also days that don't exist
+        (31/02/2026), becomes NaT.
+    ID: values adalah Series berisi teks. Kembalikan Series berisi tanggal asli (datetime64) dengan index yang
+        sama. Tiga cara penulisan di atas muncul, dan di dua yang terakhir HARI selalu sebelum bulan (MONTHS
+        berisi tiga huruf pertama). Spasi di pinggir dan huruf besar tidak berpengaruh. Selain itu, termasuk
+        hari yang tidak ada (31/02/2026), menjadi NaT.
     """
     pass
 
@@ -102,12 +117,15 @@ def read_dates(values):
 def split_orders(values):
     """
     Exercise 5 / Soal 5: Three pieces of information in one cell.
-    EN: Every text looks like "2x Kopi Susu (250 ml)". The amount in front and the size at the end can be missing. Return a DataFrame with the same index and the columns
+    EN: Every text looks like "2x Kopi Susu (250 ml)". The amount in front and the size at the end can be
+        missing. Return a DataFrame with the same index and the columns
             "amount"   a whole number, 1 if nothing is written
             "item"     the name without spaces around it
             "ml"       the size as a number, NaN if nothing is written
-    ID: Setiap teks bentuknya seperti "2x Kopi Susu (250 ml)". Jumlah di depan dan ukuran di belakang bisa tidak ada. Kembalikan DataFrame dengan index yang sama dan kolom: "amount" (bilangan
-        bulat, 1 kalau tidak ditulis), "item" (nama tanpa spasi di pinggir), "ml" (ukurannya sebagai angka, NaN kalau tidak ditulis).
+    ID: Setiap teks bentuknya seperti "2x Kopi Susu (250 ml)". Jumlah di depan dan ukuran di belakang bisa
+        tidak ada. Kembalikan DataFrame dengan index yang sama dan kolom: "amount" (bilangan bulat, 1 kalau
+        tidak ditulis), "item" (nama tanpa spasi di pinggir), "ml" (ukurannya sebagai angka, NaN kalau tidak
+        ditulis).
     Example / Contoh: "3 x Teh Tarik"   -> 3, "Teh Tarik", NaN
     """
     pass
@@ -116,12 +134,16 @@ def split_orders(values):
 def stack(parts, names):
     """
     Exercise 6 / Soal 6: Every branch has its own spreadsheet.
-    EN: parts: name of the branch -> DataFrame. The same column has different names in different files. names: every spelling -> the right name, for example {"harga": "price",
-        "Price": "price", "menu": "item"}. Return ONE table: first the column "source" with the name of the branch, then the right names in the order of their first appearance in names.
-        Columns that aren't in names are dropped, columns that a branch doesn't have are NaN there. The index is 0, 1, 2, ...
-    ID: parts: nama cabang -> DataFrame. Kolom yang sama punya nama berbeda di setiap file. names: setiap ejaan -> nama yang benar, misalnya {"harga": "price", "Price": "price",
-        "menu": "item"}. Kembalikan SATU tabel: pertama kolom "source" berisi nama cabang, lalu nama-nama yang benar sesuai urutan kemunculan pertamanya di names. Kolom yang tidak ada di
-        names dibuang, kolom yang tidak dimiliki sebuah cabang bernilai NaN di sana. Index-nya 0, 1, 2, ...
+    EN: parts: name of the branch -> DataFrame. The same column has different names in different files. names:
+        every spelling -> the right name, for example {"harga": "price", "Price": "price", "menu": "item"}.
+        Return ONE table: first the column "source" with the name of the branch, then the right names in the
+        order of their first appearance in names. Columns that aren't in names are dropped, columns that a
+        branch doesn't have are NaN there. The index is 0, 1, 2, ...
+    ID: parts: nama cabang -> DataFrame. Kolom yang sama punya nama berbeda di setiap file. names: setiap
+        ejaan -> nama yang benar, misalnya {"harga": "price", "Price": "price", "menu": "item"}. Kembalikan
+        SATU tabel: pertama kolom "source" berisi nama cabang, lalu nama-nama yang benar sesuai urutan
+        kemunculan pertamanya di names. Kolom yang tidak ada di names dibuang, kolom yang tidak dimiliki
+        sebuah cabang bernilai NaN di sana. Index-nya 0, 1, 2, ...
     """
     pass
 
@@ -129,10 +151,12 @@ def stack(parts, names):
 def fill_by_group(table, column, group):
     """
     Exercise 7 / Soal 7: A better guess than the average of everybody.
-    EN: Return a copy of the table where the missing numbers in `column` are filled with the MEDIAN of the same group (the column `group`). If a whole group has no numbers, or the group itself is
-        missing, use the median of the whole column.
-    ID: Kembalikan salinan tabel dengan angka yang kosong di `column` diisi MEDIAN dari kelompok yang sama (kolom `group`). Kalau satu kelompok tidak punya angka sama sekali, atau kelompoknya
-        sendiri kosong, pakai median seluruh kolom.
+    EN: Return a copy of the table where the missing numbers in `column` are filled with the MEDIAN of the
+        same group (the column `group`). If a whole group has no numbers, or the group itself is missing, use
+        the median of the whole column.
+    ID: Kembalikan salinan tabel dengan angka yang kosong di `column` diisi MEDIAN dari kelompok yang sama
+        (kolom `group`). Kalau satu kelompok tidak punya angka sama sekali, atau kelompoknya sendiri kosong,
+        pakai median seluruh kolom.
     """
     pass
 
@@ -140,12 +164,15 @@ def fill_by_group(table, column, group):
 def problems(table, rules):
     """
     Exercise 8 / Soal 8: Don't repair in silence, report.
-    EN: rules: column -> dict, every key is optional:  "required": True    "low": number    "high": number    "allowed": list
-        Return a list of tuples (index of the row, column, reason), row by row, inside a row in the order of rules. The reasons are "missing" (only if required), "too low" (below low), "too high" (above high),
-        "unknown" (not in allowed). A missing value never has another problem.
-    ID: rules: kolom -> dict, setiap key boleh ada atau tidak:  "required": True    "low": angka    "high": angka    "allowed": list
-        Kembalikan list berisi tuple (index baris, kolom, alasan), baris demi baris, di dalam satu baris sesuai urutan rules. Alasannya "missing" (hanya kalau required), "too low" (di bawah low), "too high" (di atas
-        high), "unknown" (tidak ada di allowed). Nilai yang kosong tidak pernah punya masalah lain.
+    EN: rules: column -> dict, every key is optional:  "required": True    "low": number    "high": number
+        "allowed": list Return a list of tuples (index of the row, column, reason), row by row, inside a row
+        in the order of rules. The reasons are "missing" (only if required), "too low" (below low), "too high"
+        (above high), "unknown" (not in allowed). A missing value never has another problem.
+    ID: rules: kolom -> dict, setiap key boleh ada atau tidak:  "required": True    "low": angka    "high":
+        angka    "allowed": list Kembalikan list berisi tuple (index baris, kolom, alasan), baris demi baris,
+        di dalam satu baris sesuai urutan rules. Alasannya "missing" (hanya kalau required), "too low" (di
+        bawah low), "too high" (di atas high), "unknown" (tidak ada di allowed). Nilai yang kosong tidak
+        pernah punya masalah lain.
     """
     pass
 
@@ -157,13 +184,17 @@ def problems(table, rules):
 def one_per_person(table, key):
     """
     Exercise 9 / Soal 9 (Challenge): Three rows, one person.
-    EN: "Budi Santoso", " budi  santoso" and "BUDI SANTOSO" in the column `key` are the same person: capital letters and the number of spaces don't matter. Return one row per person:
+    EN: "Budi Santoso", " budi  santoso" and "BUDI SANTOSO" in the column `key` are the same person: capital
+        letters and the number of spaces don't matter. Return one row per person:
             1. Begin with the row that has the FEWEST missing values (equal: the upper one).
-            2. Fill its gaps with the values of the person's other rows, again the row with fewer missing values first.
+            2. Fill its gaps with the values of the person's other rows, again the row with fewer missing
+               values first.
         The people stay in the order of their first row, the index is 0, 1, 2, ..., and the columns stay as they are.
-    ID: "Budi Santoso", " budi  santoso", dan "BUDI SANTOSO" di kolom `key` adalah orang yang sama: huruf besar dan jumlah spasi tidak berpengaruh. Kembalikan satu baris per orang:
+    ID: "Budi Santoso", " budi  santoso", dan "BUDI SANTOSO" di kolom `key` adalah orang yang sama: huruf
+        besar dan jumlah spasi tidak berpengaruh. Kembalikan satu baris per orang:
             1. Mulai dari baris dengan nilai kosong PALING SEDIKIT (kalau sama: yang lebih atas).
-            2. Isi bagian kosongnya dengan nilai dari baris lain milik orang itu, lagi-lagi baris dengan nilai kosong lebih sedikit lebih dulu.
+            2. Isi bagian kosongnya dengan nilai dari baris lain milik orang itu, lagi-lagi baris dengan nilai
+               kosong lebih sedikit lebih dulu.
         Orang-orangnya tetap sesuai urutan baris pertama mereka, index-nya 0, 1, 2, ..., dan kolomnya tetap.
     """
     pass
@@ -174,15 +205,20 @@ def read_export(path):
     Exercise 10 / Soal 10 (Challenge): A file straight from Excel.
     EN: Read an exported file and return a DataFrame. Everything stays text, empty cells are NaN.
             1. The encoding is "utf-8-sig", and if that raises a UnicodeDecodeError, "cp1252".
-            2. The separator is the first one of ; (semicolon), \\t (tab), , (comma) that appears at least twice in some line. The first such line is the header. Everything above it is only a title.
+            2. The separator is the first one of ; (semicolon), \\t (tab), , (comma) that appears at least
+               twice in some line. The first such line is the header. Everything above it is only a title.
             3. Spaces around the names of the columns are removed.
-            4. Rows that are completely empty are dropped, and also rows whose first cell begins with "total" (capital letters don't matter).
+            4. Rows that are completely empty are dropped, and also rows whose first cell begins with "total"
+               (capital letters don't matter).
         The index is 0, 1, 2, ... A cell in "quotes" can contain the separator.
     ID: Baca sebuah file hasil ekspor dan kembalikan DataFrame. Semuanya tetap teks, sel kosong menjadi NaN.
             1. Encoding-nya "utf-8-sig", dan kalau itu menghasilkan UnicodeDecodeError, "cp1252".
-            2. Pemisahnya adalah yang pertama dari ; (titik koma), \\t (tab), , (koma) yang muncul minimal dua kali di sebuah baris. Baris pertama yang seperti itu adalah header. Semua di atasnya hanya judul.
+            2. Pemisahnya adalah yang pertama dari ; (titik koma), \\t (tab), , (koma) yang muncul minimal dua
+               kali di sebuah baris. Baris pertama yang seperti itu adalah header. Semua di atasnya hanya
+               judul.
             3. Spasi di pinggir nama kolom dibuang.
-            4. Baris yang kosong seluruhnya dibuang, begitu juga baris yang sel pertamanya diawali "total" (huruf besar tidak berpengaruh).
+            4. Baris yang kosong seluruhnya dibuang, begitu juga baris yang sel pertamanya diawali "total"
+               (huruf besar tidak berpengaruh).
         Index-nya 0, 1, 2, ... Sel di dalam "tanda kutip" boleh berisi pemisahnya.
     """
     pass
@@ -208,7 +244,8 @@ TOTAL;;;;Rp 1.339.000
 
 
 def clean():
-    """From the raw file to a finished table with your functions. / Dari file mentah ke tabel jadi memakai fungsimu."""
+    """From the raw file to a finished table with your functions. / Dari file mentah ke tabel jadi memakai
+    fungsimu."""
     print("The file / Isi file:\n\n" + EXPORT)
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "export.csv"
@@ -255,7 +292,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

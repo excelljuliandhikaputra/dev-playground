@@ -34,9 +34,9 @@ def smallest_network(addresses):
     EN: addresses is a list with at least one IP address. Return the smallest network that contains all of them, as
         text: the first address of the network, a slash, and the number of network bits (0 to 32). Don't use the
         module ipaddress.
-    ID: addresses adalah list berisi minimal satu alamat IP. Kembalikan jaringan terkecil yang berisi semuanya, sebagai
-        teks: alamat pertama jaringannya, garis miring, dan jumlah bit jaringannya (0 sampai 32). Jangan memakai modul
-        ipaddress.
+    ID: addresses adalah list berisi minimal satu alamat IP. Kembalikan jaringan terkecil yang berisi
+        semuanya, sebagai teks: alamat pertama jaringannya, garis miring, dan jumlah bit jaringannya (0 sampai
+        32). Jangan memakai modul ipaddress.
     Example / Contoh: smallest_network(["192.168.1.5", "192.168.1.9"])   -> "192.168.1.0/28"
     """
     pass
@@ -49,9 +49,9 @@ class MessageReader:
         as UTF-8. The network cuts the bytes wherever it wants.
             reader = MessageReader()
             reader.feed(data)     data: the next bytes. Returns the list of messages (str) that are complete now
-    ID: Sebuah chat mengirim setiap pesan seperti ini: 2 byte berisi panjangnya ("big": berapa BYTE yang mengikuti), lalu
-        pesannya sebagai UTF-8. Jaringan memotong byte-nya di mana saja. feed(data) menerima byte berikutnya dan
-        mengembalikan list pesan (str) yang sekarang sudah lengkap.
+    ID: Sebuah chat mengirim setiap pesan seperti ini: 2 byte berisi panjangnya ("big": berapa BYTE yang
+        mengikuti), lalu pesannya sebagai UTF-8. Jaringan memotong byte-nya di mana saja. feed(data) menerima
+        byte berikutnya dan mengembalikan list pesan (str) yang sekarang sudah lengkap.
     Example / Contoh: feed(b"\\x00\\x02hi\\x00\\x03y")   -> ["hi"],   then / lalu feed(b"es")   -> ["yes"]
     """
     pass
@@ -82,15 +82,16 @@ class Shelf:
 def move(shelves, source, target, amount):
     """
     Task 4 / Soal 4
-    EN: shelves is a dict: name -> Shelf. Move `amount` things from the shelf `source` to the shelf `target` and return
-        True. If there are not enough, change nothing and return False. If both are the same shelf, change nothing,
-        and only return if there are enough.
+    EN: shelves is a dict: name -> Shelf. Move `amount` things from the shelf `source` to the shelf `target`
+        and return True. If there are not enough, change nothing and return False. If both are the same shelf,
+        change nothing, and only return if there are enough.
         Many threads call move at the same time. Nobody may ever see a wrong total, so hold the locks of BOTH shelves
         from the check to the last change. And they may never wait for each other in a circle.
-    ID: shelves adalah dict: nama -> Shelf. Pindahkan `amount` barang dari rak `source` ke rak `target` dan kembalikan True.
-        Kalau tidak cukup, jangan ubah apa pun dan kembalikan False. Kalau keduanya rak yang sama, jangan ubah apa pun, dan
-        hanya kembalikan apakah barangnya cukup.
-        Banyak thread memanggil move bersamaan. Tidak boleh ada yang melihat total yang salah, jadi pegang lock KEDUA rak
+    ID: shelves adalah dict: nama -> Shelf. Pindahkan `amount` barang dari rak `source` ke rak `target` dan
+        kembalikan True. Kalau tidak cukup, jangan ubah apa pun dan kembalikan False. Kalau keduanya rak yang
+        sama, jangan ubah apa pun, dan hanya kembalikan apakah barangnya cukup.
+        Banyak thread memanggil move bersamaan. Tidak boleh ada yang melihat total yang salah, jadi pegang
+        lock KEDUA rak
         dari pemeriksaan sampai perubahan terakhir. Dan mereka tidak boleh saling menunggu dalam lingkaran.
     """
     pass
@@ -104,11 +105,11 @@ def read_signed(keys, text):
         The signature is the HMAC (sha256, hex) of everything before the last dot, as UTF-8, with the key keys[name].
         keys is a dict: name -> bytes. Return the message, or None if anything is wrong. The text comes from outside,
         so it can contain anything, but it may never crash your function.
-    ID: Sebuah server menandatangani pesannya, dan ia mengganti kuncinya setiap bulan. text terlihat seperti "k2.hello.9f3a...":
-        nama kuncinya (tanpa titik), pesannya (boleh berisi titik), tanda tangannya. Tanda tangannya adalah HMAC (sha256, hex)
-        dari semua yang ada sebelum titik terakhir, sebagai UTF-8, dengan kunci keys[nama]. keys adalah dict: nama -> bytes.
-        Kembalikan pesannya, atau None kalau ada yang salah. Teksnya datang dari luar, jadi isinya bisa apa saja, tapi tidak
-        boleh membuat fungsimu crash.
+    ID: Sebuah server menandatangani pesannya, dan ia mengganti kuncinya setiap bulan. text terlihat seperti
+        "k2.hello.9f3a...": nama kuncinya (tanpa titik), pesannya (boleh berisi titik), tanda tangannya. Tanda
+        tangannya adalah HMAC (sha256, hex) dari semua yang ada sebelum titik terakhir, sebagai UTF-8, dengan
+        kunci keys[nama]. keys adalah dict: nama -> bytes. Kembalikan pesannya, atau None kalau ada yang
+        salah. Teksnya datang dari luar, jadi isinya bisa apa saja, tapi tidak boleh membuat fungsimu crash.
     """
     pass
 
@@ -116,13 +117,14 @@ def read_signed(keys, text):
 def calculate(text):
     """
     Task 6 / Soal 6
-    EN: Calculate a text with whole numbers, + - * ^ and brackets. Spaces don't matter. ^ is "to the power of" and comes
-        first, then *, then + and -. + - * go from left to right, but ^ goes from RIGHT to LEFT: 2^3^2 is 2^(3^2) = 512.
-        A - only stands between two values. If the text isn't a correct calculation, raise a ValueError. No eval!
-    ID: Hitung sebuah teks berisi bilangan bulat, + - * ^ dan kurung. Spasi tidak berpengaruh. ^ adalah pangkat dan dihitung
-        lebih dulu, lalu *, lalu + dan -. + - * berjalan dari kiri ke kanan, tapi ^ dari KANAN ke KIRI: 2^3^2 adalah
-        2^(3^2) = 512. Tanda - hanya ada di antara dua nilai. Kalau teksnya bukan perhitungan yang benar, raise ValueError.
-        Tanpa eval!
+    EN: Calculate a text with whole numbers, + - * ^ and brackets. Spaces don't matter. ^ is "to the power of"
+        and comes first, then *, then + and -. + - * go from left to right, but ^ goes from RIGHT to LEFT:
+        2^3^2 is 2^(3^2) = 512. A - only stands between two values. If the text isn't a correct calculation,
+        raise a ValueError. No eval!
+    ID: Hitung sebuah teks berisi bilangan bulat, + - * ^ dan kurung. Spasi tidak berpengaruh. ^ adalah
+        pangkat dan dihitung lebih dulu, lalu *, lalu + dan -. + - * berjalan dari kiri ke kanan, tapi ^ dari
+        KANAN ke KIRI: 2^3^2 adalah 2^(3^2) = 512. Tanda - hanya ada di antara dua nilai. Kalau teksnya bukan
+        perhitungan yang benar, raise ValueError. Tanpa eval!
     Example / Contoh: calculate("10 - 2 * (1 + 1) ^ 2")   -> 2
     """
     pass
@@ -160,7 +162,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr
@@ -395,7 +398,8 @@ def _limited(t, label, func, seconds=4):
     thread.join(seconds)
     if thread.is_alive():
         _HUNG.append(label)
-        # EN: stops an endless loop, so that it doesn't slow down the next exercises / ID: menghentikan loop tanpa akhir
+        # EN: stops an endless loop, so that it doesn't slow down the next exercises / ID: menghentikan loop
+        #     tanpa akhir
         ctypes.pythonapi.PyThreadState_SetAsyncExc(ctypes.c_ulong(thread.ident), ctypes.py_object(SystemExit))
         raise RuntimeError(f"it hangs: not finished after {seconds} seconds. Does something wait forever?")
     if "error" in box:

@@ -18,7 +18,8 @@ ID - Cara pakai:
        Fungsimu memeriksa model seperti di Topik 22 (bagian ini butuh scikit-learn).
 
 Words / Istilah:
-    labels  = the truth, an array of 1 (it happened) and 0 (it didn't) / kenyataannya, array berisi 1 (terjadi) dan 0 (tidak)
+    labels  = the truth, an array of 1 (it happened) and 0 (it didn't) / kenyataannya, array berisi 1
+            (terjadi) dan 0 (tidak)
     chances = what the model said, an array of numbers from 0 to 1 / yang dikatakan model, array angka dari 0 sampai 1
     Nothing is rounded. / Tidak ada yang dibulatkan.
 
@@ -52,11 +53,12 @@ from pathlib import Path
 def rank_quality(labels, chances):
     """
     Exercise 1 / Soal 1: Does it put the right ones on top?
-    EN: Take every pair of one row with label 1 and one row with label 0. In how many of these pairs did the 1 get the higher chance?
-        Return this share. A pair with equal chances counts as half. (Everybody calls this number AUC.) Both labels exist.
-    ID: Ambil setiap pasangan yang terdiri dari satu baris berlabel 1 dan satu baris berlabel 0. Di berapa banyak pasangan si 1 mendapat
-        peluang yang lebih tinggi? Kembalikan proporsinya. Pasangan dengan peluang yang sama dihitung setengah. (Angka ini disebut
-        AUC.) Kedua label pasti ada.
+    EN: Take every pair of one row with label 1 and one row with label 0. In how many of these pairs did the 1
+        get the higher chance? Return this share. A pair with equal chances counts as half. (Everybody calls
+        this number AUC.) Both labels exist.
+    ID: Ambil setiap pasangan yang terdiri dari satu baris berlabel 1 dan satu baris berlabel 0. Di berapa
+        banyak pasangan si 1 mendapat peluang yang lebih tinggi? Kembalikan proporsinya. Pasangan dengan
+        peluang yang sama dihitung setengah. (Angka ini disebut AUC.) Kedua label pasti ada.
     Example / Contoh: rank_quality(np.array([1, 0, 1, 0]), np.array([0.9, 0.3, 0.3, 0.1]))   -> 0.875
     """
     pass
@@ -69,9 +71,10 @@ def chance_error(labels, chances):
             error   the average of (chance - label) squared. (This is called the Brier score.)
             skill   how much better than somebody who always says the share of ones: 1 - error / error of that person.
                     1 is perfect, 0 is useless, below 0 is worse than useless. Both labels exist.
-    ID: Kembalikan tuple (error, skill). error adalah rata-rata dari (peluang - label) kuadrat (disebut Brier score). skill adalah seberapa jauh
-        lebih baik daripada orang yang selalu menyebut proporsi angka satu: 1 - error / error orang itu. 1 berarti sempurna, 0 tidak berguna,
-        di bawah 0 lebih buruk daripada tidak berguna. Kedua label pasti ada.
+    ID: Kembalikan tuple (error, skill). error adalah rata-rata dari (peluang - label) kuadrat (disebut Brier
+        score). skill adalah seberapa jauh lebih baik daripada orang yang selalu menyebut proporsi angka satu:
+        1 - error / error orang itu. 1 berarti sempurna, 0 tidak berguna, di bawah 0 lebih buruk daripada
+        tidak berguna. Kedua label pasti ada.
     Example / Contoh: chance_error(np.array([1, 0]), np.array([0.8, 0.4]))   -> (0.1, 0.6)
     """
     pass
@@ -80,13 +83,15 @@ def chance_error(labels, chances):
 def cheapest_threshold(labels, chances, cost_missed, cost_alarm):
     """
     Exercise 3 / Soal 3: What does a mistake cost?
-    EN: A student is flagged if chance >= threshold. A flagged 0 costs cost_alarm (a talk that wasn't needed), a 1 that wasn't flagged costs
-        cost_missed (nobody helped). Try every different value in chances as threshold, and also 1.1 (flag nobody). Return a tuple
-        (threshold, total cost) with the lowest cost. If several are equally cheap, take the highest threshold.
-    ID: Seorang mahasiswa ditandai kalau chance >= threshold. Angka 0 yang ditandai berbiaya cost_alarm (obrolan yang tidak perlu), angka 1 yang
-        tidak ditandai berbiaya cost_missed (tidak ada yang membantu). Coba setiap nilai yang berbeda di chances sebagai threshold, dan juga
-        1.1 (tidak menandai siapa pun). Kembalikan tuple (threshold, total biaya) dengan biaya terendah. Kalau ada beberapa yang sama
-        murahnya, ambil threshold tertinggi.
+    EN: A student is flagged if chance >= threshold. A flagged 0 costs cost_alarm (a talk that wasn't needed),
+        a 1 that wasn't flagged costs cost_missed (nobody helped). Try every different value in chances as
+        threshold, and also 1.1 (flag nobody). Return a tuple (threshold, total cost) with the lowest cost. If
+        several are equally cheap, take the highest threshold.
+    ID: Seorang mahasiswa ditandai kalau chance >= threshold. Angka 0 yang ditandai berbiaya cost_alarm
+        (obrolan yang tidak perlu), angka 1 yang tidak ditandai berbiaya cost_missed (tidak ada yang
+        membantu). Coba setiap nilai yang berbeda di chances sebagai threshold, dan juga 1.1 (tidak menandai
+        siapa pun). Kembalikan tuple (threshold, total biaya) dengan biaya terendah. Kalau ada beberapa yang
+        sama murahnya, ambil threshold tertinggi.
     Example / Contoh: cheapest_threshold(np.array([1, 0, 1, 0]), np.array([0.9, 0.6, 0.4, 0.1]), 5, 1)   -> (0.4, 1)
     """
     pass
@@ -99,16 +104,18 @@ def cheapest_threshold(labels, chances, cost_missed, cost_alarm):
 def calibration_table(labels, chances, bins):
     """
     Exercise 4 / Soal 4: Does 70% mean 70%?
-    EN: Of all students with "70%", about 70% should really fail. Cut 0 to 1 into `bins` parts of the same width. A chance on a border belongs to
-        the upper part, but 1.0 belongs to the last one. Return a DataFrame with one row per part that isn't empty, from low to high:
+    EN: Of all students with "70%", about 70% should really fail. Cut 0 to 1 into `bins` parts of the same
+        width. A chance on a border belongs to the upper part, but 1.0 belongs to the last one. Return a
+        DataFrame with one row per part that isn't empty, from low to high:
             "said"       the average chance in this part
             "happened"   the share of ones in this part
             "count"      how many rows
         The index is 0, 1, 2, ...
-    ID: Dari semua mahasiswa dengan "70%", kira-kira 70% seharusnya benar-benar gagal. Potong 0 sampai 1 menjadi `bins` bagian yang sama lebar.
-        Peluang tepat di batas masuk bagian atas, tapi 1.0 masuk bagian terakhir. Kembalikan DataFrame dengan satu baris per bagian yang tidak
-        kosong, dari rendah ke tinggi: "said" (rata-rata peluang), "happened" (proporsi angka satu), "count" (jumlah baris). Index-nya
-        0, 1, 2, ...
+    ID: Dari semua mahasiswa dengan "70%", kira-kira 70% seharusnya benar-benar gagal. Potong 0 sampai 1
+        menjadi `bins` bagian yang sama lebar. Peluang tepat di batas masuk bagian atas, tapi 1.0 masuk bagian
+        terakhir. Kembalikan DataFrame dengan satu baris per bagian yang tidak kosong, dari rendah ke tinggi:
+        "said" (rata-rata peluang), "happened" (proporsi angka satu), "count" (jumlah baris). Index-nya 0, 1,
+        2, ...
     """
     pass
 
@@ -116,13 +123,15 @@ def calibration_table(labels, chances, bins):
 def importance(score, table, labels, repeats, rng):
     """
     Exercise 5 / Soal 5: What does the model really look at?
-    EN: score(table, labels) returns how good the finished model is on a table (higher is better). Destroy one column: shuffle its values, and leave all
-        other columns as they are. How much worse is the model now? Do this `repeats` times per column with rng.permutation, and take the average:
+    EN: score(table, labels) returns how good the finished model is on a table (higher is better). Destroy one
+        column: shuffle its values, and leave all other columns as they are. How much worse is the model now?
+        Do this `repeats` times per column with rng.permutation, and take the average:
             importance = score of the real table - average score of the shuffled tables
         Return a Series: the column names as index, the largest importance first.
-    ID: score(table, labels) mengembalikan seberapa bagus model yang sudah jadi pada sebuah tabel (lebih tinggi lebih baik). Rusak satu kolom: acak
-        nilainya, dan biarkan kolom lainnya. Seberapa jauh modelnya memburuk? Lakukan `repeats` kali per kolom dengan rng.permutation, dan
-        ambil rata-ratanya. Kembalikan Series: nama kolom sebagai index, importance terbesar lebih dulu.
+    ID: score(table, labels) mengembalikan seberapa bagus model yang sudah jadi pada sebuah tabel (lebih
+        tinggi lebih baik). Rusak satu kolom: acak nilainya, dan biarkan kolom lainnya. Seberapa jauh modelnya
+        memburuk? Lakukan `repeats` kali per kolom dengan rng.permutation, dan ambil rata-ratanya. Kembalikan
+        Series: nama kolom sebagai index, importance terbesar lebih dulu.
     """
     pass
 
@@ -130,17 +139,19 @@ def importance(score, table, labels, repeats, rng):
 def by_group(labels, flagged, groups):
     """
     Exercise 6 / Soal 6: Good for everybody?
-    EN: One good number can hide that a model fails for one group. flagged is an array of True/False, groups an array of names. Return a DataFrame with
-        one row per group (the names as index, sorted):
+    EN: One good number can hide that a model fails for one group. flagged is an array of True/False, groups
+        an array of names. Return a DataFrame with one row per group (the names as index, sorted):
             "count"    how many rows
             "flagged"  the share of this group that is flagged
             "found"    of all ones in this group: which share is flagged? (recall)
             "alarm"    of all zeros in this group: which share is flagged?
         If a group has no ones (or no zeros), the value is NaN.
-    ID: Satu angka yang bagus bisa menyembunyikan bahwa modelnya gagal untuk satu kelompok. flagged adalah array True/False, groups array berisi nama.
-        Kembalikan DataFrame dengan satu baris per kelompok (nama sebagai index, terurut): "count" (jumlah baris), "flagged" (proporsi kelompok
-        ini yang ditandai), "found" (dari semua angka satu di kelompok ini, berapa proporsi yang ditandai), "alarm" (dari semua angka nol di
-        kelompok ini, berapa proporsi yang ditandai). Kalau sebuah kelompok tidak punya angka satu (atau nol), nilainya NaN.
+    ID: Satu angka yang bagus bisa menyembunyikan bahwa modelnya gagal untuk satu kelompok. flagged adalah
+        array True/False, groups array berisi nama. Kembalikan DataFrame dengan satu baris per kelompok (nama
+        sebagai index, terurut): "count" (jumlah baris), "flagged" (proporsi kelompok ini yang ditandai),
+        "found" (dari semua angka satu di kelompok ini, berapa proporsi yang ditandai), "alarm" (dari semua
+        angka nol di kelompok ini, berapa proporsi yang ditandai). Kalau sebuah kelompok tidak punya angka
+        satu (atau nol), nilainya NaN.
     """
     pass
 
@@ -149,15 +160,16 @@ def moved(old, new, bins):
     """
     Exercise 7 / Soal 7: The world has changed.
     EN: The model learned from `old` values. Are the `new` ones still like them?
-            1. Cut `old` into `bins` parts with about the same number of values: the inner borders are the quantiles 1/bins, 2/bins, ...
-               (np.quantile). A value on a border belongs to the upper part.
+            1. Cut `old` into `bins` parts with about the same number of values: the inner borders are the
+               quantiles 1/bins, 2/bins, ... (np.quantile). A value on a border belongs to the upper part.
             2. a = share of the old values in every part, b = share of the new ones. Shares below 0.001 become 0.001.
             3. Return the sum of (b - a) * log(b / a).   (This is called PSI.)
         0 means the same. Many teams say: from 0.1 on look closer, from 0.25 on don't trust the model anymore.
     ID: Model belajar dari nilai `old`. Apakah nilai `new` masih mirip?
-            1. Potong `old` menjadi `bins` bagian dengan jumlah nilai yang kira-kira sama: batas dalamnya adalah kuantil 1/bins, 2/bins, ...
-               (np.quantile). Nilai tepat di batas masuk bagian atas.
-            2. a = proporsi nilai lama di setiap bagian, b = proporsi nilai baru. Proporsi di bawah 0.001 menjadi 0.001.
+            1. Potong `old` menjadi `bins` bagian dengan jumlah nilai yang kira-kira sama: batas dalamnya
+               adalah kuantil 1/bins, 2/bins, ... (np.quantile). Nilai tepat di batas masuk bagian atas.
+            2. a = proporsi nilai lama di setiap bagian, b = proporsi nilai baru. Proporsi di bawah 0.001
+               menjadi 0.001.
             3. Kembalikan jumlah dari (b - a) * log(b / a).   (Disebut PSI.)
         0 berarti sama. Banyak tim memakai patokan: mulai 0.1 periksa lagi, mulai 0.25 jangan percaya modelnya lagi.
     """
@@ -167,15 +179,16 @@ def moved(old, new, bins):
 def never_seen(history, new):
     """
     Exercise 8 / Soal 8: "I don't know" is an answer, too.
-    EN: A model answers every question, also about things it has never seen. Return a list with one list per row of `new`: the names of the columns (in
-        the order of `new`) where the value is strange:
+    EN: A model answers every question, also about things it has never seen. Return a list with one list per
+        row of `new`: the names of the columns (in the order of `new`) where the value is strange:
             missing (NaN), or
             a number below the smallest or above the largest value of this column in `history`, or
             a text that isn't in this column of `history`
         Both tables have the same columns. An empty list means: nothing is strange.
-    ID: Model menjawab setiap pertanyaan, juga tentang hal yang belum pernah dilihatnya. Kembalikan list berisi satu list per baris `new`: nama
-        kolom (sesuai urutan `new`) yang nilainya aneh: kosong (NaN), atau angka di bawah nilai terkecil atau di atas nilai terbesar kolom itu
-        di `history`, atau teks yang tidak ada di kolom itu di `history`. Kedua tabel punya kolom yang sama. List kosong berarti tidak ada
+    ID: Model menjawab setiap pertanyaan, juga tentang hal yang belum pernah dilihatnya. Kembalikan list
+        berisi satu list per baris `new`: nama kolom (sesuai urutan `new`) yang nilainya aneh: kosong (NaN),
+        atau angka di bawah nilai terkecil atau di atas nilai terbesar kolom itu di `history`, atau teks yang
+        tidak ada di kolom itu di `history`. Kedua tabel punya kolom yang sama. List kosong berarti tidak ada
         yang aneh.
     """
     pass
@@ -188,12 +201,14 @@ def never_seen(history, new):
 def repair_chances(labels, chances, new_chances, bins):
     """
     Exercise 9 / Soal 9 (Challenge): Teach it to be honest.
-    EN: A model that says 90% when 70% happen is still useful, if you translate its chances. Cut 0 to 1 into `bins` parts like in Exercise 4. For every
-        value in new_chances, return the share of ones among the known rows (labels, chances) in the same part. If this part has no known rows,
-        keep the chance as it is. Return an array.
-    ID: Model yang menyebut 90% padahal yang terjadi 70% tetap berguna, kalau peluangnya kamu terjemahkan. Potong 0 sampai 1 menjadi `bins` bagian
-        seperti di Soal 4. Untuk setiap nilai di new_chances, kembalikan proporsi angka satu di antara baris yang sudah diketahui (labels, chances)
-        di bagian yang sama. Kalau bagian itu tidak punya baris yang diketahui, biarkan peluangnya. Kembalikan sebuah array.
+    EN: A model that says 90% when 70% happen is still useful, if you translate its chances. Cut 0 to 1 into
+        `bins` parts like in Exercise 4. For every value in new_chances, return the share of ones among the
+        known rows (labels, chances) in the same part. If this part has no known rows, keep the chance as it
+        is. Return an array.
+    ID: Model yang menyebut 90% padahal yang terjadi 70% tetap berguna, kalau peluangnya kamu terjemahkan.
+        Potong 0 sampai 1 menjadi `bins` bagian seperti di Soal 4. Untuk setiap nilai di new_chances,
+        kembalikan proporsi angka satu di antara baris yang sudah diketahui (labels, chances) di bagian yang
+        sama. Kalau bagian itu tidak punya baris yang diketahui, biarkan peluangnya. Kembalikan sebuah array.
     """
     pass
 
@@ -201,14 +216,17 @@ def repair_chances(labels, chances, new_chances, bins):
 def smallest_change(chance_of, row, options, limit):
     """
     Exercise 10 / Soal 10 (Challenge): "And what can I do about it?"
-    EN: chance_of(row) returns the chance for a dict like {"hours": 4, "sleep": 5}. options says what the student could change: column -> list of
-        possible values, for example {"hours": [6, 8], "sleep": [7]}. Find the way to get a chance below `limit` with as FEW changed columns
-        as possible. If there are several ways with the same number, take the one with the lowest chance (still equal: any of them). Return a
-        dict with only the changes, {} if the chance is already below the limit, and None if it is impossible.
-    ID: chance_of(row) mengembalikan peluang untuk dict seperti {"hours": 4, "sleep": 5}. options menyebut apa yang bisa diubah mahasiswa itu: kolom ->
-        list nilai yang mungkin, misalnya {"hours": [6, 8], "sleep": [7]}. Cari cara mendapat peluang di bawah `limit` dengan mengubah SESEDIKIT
-        mungkin kolom. Kalau ada beberapa cara dengan jumlah yang sama, ambil yang peluangnya terendah (masih sama: bebas). Kembalikan dict
-        berisi perubahannya saja, {} kalau peluangnya sudah di bawah limit, dan None kalau mustahil.
+    EN: chance_of(row) returns the chance for a dict like {"hours": 4, "sleep": 5}. options says what the
+        student could change: column -> list of possible values, for example {"hours": [6, 8], "sleep": [7]}.
+        Find the way to get a chance below `limit` with as FEW changed columns as possible. If there are
+        several ways with the same number, take the one with the lowest chance (still equal: any of them).
+        Return a dict with only the changes, {} if the chance is already below the limit, and None if it is
+        impossible.
+    ID: chance_of(row) mengembalikan peluang untuk dict seperti {"hours": 4, "sleep": 5}. options menyebut apa
+        yang bisa diubah mahasiswa itu: kolom -> list nilai yang mungkin, misalnya {"hours": [6, 8], "sleep":
+        [7]}. Cari cara mendapat peluang di bawah `limit` dengan mengubah SESEDIKIT mungkin kolom. Kalau ada
+        beberapa cara dengan jumlah yang sama, ambil yang peluangnya terendah (masih sama: bebas). Kembalikan
+        dict berisi perubahannya saja, {} kalau peluangnya sudah di bawah limit, dan None kalau mustahil.
     """
     pass
 
@@ -218,7 +236,8 @@ def smallest_change(chance_of, row, options, limit):
 # ---------------------------------------------------------------------------
 
 def audit():
-    """Examine a model on the data of Topic 22 with your functions. / Memeriksa model dengan data Topik 22 memakai fungsimu."""
+    """Examine a model on the data of Topic 22 with your functions. / Memeriksa model dengan data Topik 22
+    memakai fungsimu."""
     from sklearn.ensemble import RandomForestClassifier
     from sklearn.linear_model import LogisticRegression
     from sklearn.model_selection import cross_val_predict
@@ -296,7 +315,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

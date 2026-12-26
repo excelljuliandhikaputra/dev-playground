@@ -50,7 +50,8 @@ def after_tests(share, found, false_alarm, results):
         (positive) and False (negative), and every test is a new, independent try. How big is the chance that this
         person is ill? Not rounded.
     ID: Sebanyak `share` dari semua orang mengidap sebuah penyakit. Sebuah tes positif untuk `found` dari orang yang
-        sakit, dan untuk `false_alarm` dari orang yang sehat. Satu orang menjalani tes itu beberapa kali; results adalah
+        sakit, dan untuk `false_alarm` dari orang yang sehat. Satu orang menjalani tes itu beberapa kali;
+        results adalah
         list berisi True (positif) dan False (negatif), dan setiap tes adalah percobaan baru yang terpisah. Seberapa
         besar peluang orang ini sakit? Tanpa pembulatan.
     Example / Contoh: after_tests(0.01, 0.9, 0.1, [True])   -> 0.0833 (about / sekitar)
@@ -81,8 +82,9 @@ def read_records(data):
 def ways_to_pay(coins, amount):
     """
     Task 4 / Soal 4
-    EN: In how many different ways can you pay exactly `amount` with these coins? There are enough coins of every kind,
-        and the order doesn't matter: 1 + 2 and 2 + 1 are the same way. Paying 0 is possible in one way.
+    EN: In how many different ways can you pay exactly `amount` with these coins? There are enough coins of
+        every kind, and the order doesn't matter: 1 + 2 and 2 + 1 are the same way. Paying 0 is possible in
+        one way.
     ID: Ada berapa cara berbeda untuk membayar tepat sebesar `amount` dengan koin-koin ini? Setiap jenis koin cukup
         banyak, dan urutannya tidak penting: 1 + 2 dan 2 + 1 adalah cara yang sama. Membayar 0 punya satu cara.
     Example / Contoh: ways_to_pay([1, 2, 5], 5)   -> 4   (5, 2+2+1, 2+1+1+1, 1+1+1+1+1)
@@ -93,12 +95,13 @@ def ways_to_pay(coins, amount):
 def chance_b_is_better(clicks_a, shown_a, clicks_b, shown_b, draws, rng):
     """
     Task 5 / Soal 5
-    EN: Poster A was shown shown_a times and got clicks_a clicks, poster B in the same way. Nobody knows the real click
-        rates, but rng.beta(1 + clicks, 1 + shown without a click) draws one possible rate. Draw a rate for both posters
-        `draws` times, and return the share of draws in which B has the higher rate.
-    ID: Poster A ditampilkan shown_a kali dan mendapat clicks_a klik, begitu juga poster B. Tidak ada yang tahu click rate
-        yang sebenarnya, tapi rng.beta(1 + klik, 1 + tampil tanpa klik) mengambil satu kemungkinan. Ambil click rate untuk
-        kedua poster sebanyak `draws` kali, dan kembalikan proporsi saat click rate B lebih tinggi.
+    EN: Poster A was shown shown_a times and got clicks_a clicks, poster B in the same way. Nobody knows the
+        real click rates, but rng.beta(1 + clicks, 1 + shown without a click) draws one possible rate. Draw a
+        rate for both posters `draws` times, and return the share of draws in which B has the higher rate.
+    ID: Poster A ditampilkan shown_a kali dan mendapat clicks_a klik, begitu juga poster B. Tidak ada yang
+        tahu click rate yang sebenarnya, tapi rng.beta(1 + klik, 1 + tampil tanpa klik) mengambil satu
+        kemungkinan. Ambil click rate untuk kedua poster sebanyak `draws` kali, dan kembalikan proporsi saat
+        click rate B lebih tinggi.
     """
     pass
 
@@ -106,14 +109,14 @@ def chance_b_is_better(clicks_a, shown_a, clicks_b, shown_b, draws, rng):
 def meeting_times(calendars):
     """
     Task 6 / Soal 6
-    EN: Every person has a calendar for one day, stored in ONE number: bit h is 1 if the person is busy in the hour from h
-        to h + 1 (the last bit is hour 0; 2 ** 9 means busy from 9 to 10). calendars is a list of such numbers. Return all
-        times between 8 and 18 o'clock when EVERYBODY is free, as a list of tuples (start, end), as long as possible and in
-        order.
-    ID: Setiap orang punya kalender untuk satu hari, disimpan dalam SATU angka: bit h bernilai 1 kalau orang itu sibuk pada
-        jam h sampai h + 1 (bit terakhir adalah jam 0; 2 ** 9 berarti sibuk dari jam 9 sampai 10). calendars adalah list
-        berisi angka seperti itu. Kembalikan semua waktu antara jam 8 dan 18 saat SEMUA orang kosong, sebagai list berisi
-        tuple (mulai, selesai), sepanjang mungkin dan berurutan.
+    EN: Every person has a calendar for one day, stored in ONE number: bit h is 1 if the person is busy in the
+        hour from h to h + 1 (the last bit is hour 0; 2 ** 9 means busy from 9 to 10). calendars is a list of
+        such numbers. Return all times between 8 and 18 o'clock when EVERYBODY is free, as a list of tuples
+        (start, end), as long as possible and in order.
+    ID: Setiap orang punya kalender untuk satu hari, disimpan dalam SATU angka: bit h bernilai 1 kalau orang
+        itu sibuk pada jam h sampai h + 1 (bit terakhir adalah jam 0; 2 ** 9 berarti sibuk dari jam 9 sampai
+        10). calendars adalah list berisi angka seperti itu. Kembalikan semua waktu antara jam 8 dan 18 saat
+        SEMUA orang kosong, sebagai list berisi tuple (mulai, selesai), sepanjang mungkin dan berurutan.
     Example / Contoh: meeting_times([2 ** 9, 2 ** 9 + 2 ** 12])   -> [(8, 9), (10, 12), (13, 18)]
     """
     pass
@@ -151,7 +154,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

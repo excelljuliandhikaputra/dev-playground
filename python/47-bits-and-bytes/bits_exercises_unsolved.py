@@ -41,7 +41,8 @@ def to_binary(number):
     """
     Exercise 1 / Soal 1: Only 0 and 1.
     EN: Return a whole number (0 or larger) as binary text. Without bin(), format() or an f-string like {number:b}.
-    ID: Kembalikan bilangan bulat (0 atau lebih) sebagai teks biner. Tanpa bin(), format(), atau f-string seperti {number:b}.
+    ID: Kembalikan bilangan bulat (0 atau lebih) sebagai teks biner. Tanpa bin(), format(), atau f-string
+        seperti {number:b}.
     Example / Contoh: to_binary(10)   -> "1010"        to_binary(0)   -> "0"
     """
     pass
@@ -52,8 +53,8 @@ def from_base(text, base):
     Exercise 2 / Soal 2: And back again.
     EN: text is a number in another base (2 to 16), with the digits 0-9 and a-f (or A-F). Return it as a normal int.
         Without int().
-    ID: text adalah angka dalam basis lain (2 sampai 16), dengan digit 0-9 dan a-f (atau A-F). Kembalikan sebagai int biasa.
-        Tanpa int().
+    ID: text adalah angka dalam basis lain (2 sampai 16), dengan digit 0-9 dan a-f (atau A-F). Kembalikan
+        sebagai int biasa. Tanpa int().
     Example / Contoh: from_base("1010", 2)   -> 10        from_base("fF", 16)   -> 255
     """
     pass
@@ -62,10 +63,11 @@ def from_base(text, base):
 def rights(number):
     """
     Exercise 3 / Soal 3: Three switches in one number.
-    EN: On Linux, one number from 0 to 7 says what you may do with a file: the bit 4 means "read", 2 means "write", 1 means "run".
-        Return a list with the names of all switched-on rights, in this order.
-    ID: Di Linux, satu angka dari 0 sampai 7 menentukan apa yang boleh kamu lakukan dengan sebuah file: bit 4 berarti "read", 2 berarti
-        "write", 1 berarti "run". Kembalikan list berisi nama semua hak yang menyala, dengan urutan ini.
+    EN: On Linux, one number from 0 to 7 says what you may do with a file: the bit 4 means "read", 2 means
+        "write", 1 means "run". Return a list with the names of all switched-on rights, in this order.
+    ID: Di Linux, satu angka dari 0 sampai 7 menentukan apa yang boleh kamu lakukan dengan sebuah file: bit 4
+        berarti "read", 2 berarti "write", 1 berarti "run". Kembalikan list berisi nama semua hak yang
+        menyala, dengan urutan ini.
     Example / Contoh: rights(5)   -> ["read", "run"]
     """
     pass
@@ -78,10 +80,10 @@ def rights(number):
 def signed(bits):
     """
     Exercise 4 / Soal 4: Where is the minus?
-    EN: bits is binary text of any length, in two's complement: the first bit counts NEGATIVE, all others as usual. With 4 bits, the
-        places are worth -8, 4, 2 and 1. Return the number.
-    ID: bits adalah teks biner dengan panjang berapa pun, dalam two's complement: bit pertama dihitung NEGATIF, yang lain seperti biasa.
-        Dengan 4 bit, nilai tempatnya -8, 4, 2, dan 1. Kembalikan angkanya.
+    EN: bits is binary text of any length, in two's complement: the first bit counts NEGATIVE, all others as
+        usual. With 4 bits, the places are worth -8, 4, 2 and 1. Return the number.
+    ID: bits adalah teks biner dengan panjang berapa pun, dalam two's complement: bit pertama dihitung
+        NEGATIF, yang lain seperti biasa. Dengan 4 bit, nilai tempatnya -8, 4, 2, dan 1. Kembalikan angkanya.
     Example / Contoh: signed("0101")   -> 5        signed("1101")   -> -3   (-8 + 4 + 1)
     """
     pass
@@ -90,12 +92,12 @@ def signed(bits):
 def scramble(data, key):
     """
     Exercise 5 / Soal 5: A secret with one operator.
-    EN: data and key are bytes. Combine every byte of data with one byte of the key, using ^ (XOR): the first with the first, and so on. When
-        the key is used up, start it again from the beginning. Return bytes. The same function with the same key also
-        turns the result back into the original!
-    ID: data dan key berupa bytes. Gabungkan setiap byte di data dengan satu byte dari key memakai ^ (XOR): yang pertama dengan yang pertama, dan
-        seterusnya. Kalau key-nya habis, mulai lagi dari awal. Kembalikan bytes. Fungsi yang sama dengan key yang sama juga
-        mengembalikan hasilnya ke bentuk asli!
+    EN: data and key are bytes. Combine every byte of data with one byte of the key, using ^ (XOR): the first
+        with the first, and so on. When the key is used up, start it again from the beginning. Return bytes.
+        The same function with the same key also turns the result back into the original!
+    ID: data dan key berupa bytes. Gabungkan setiap byte di data dengan satu byte dari key memakai ^ (XOR):
+        yang pertama dengan yang pertama, dan seterusnya. Kalau key-nya habis, mulai lagi dari awal.
+        Kembalikan bytes. Fungsi yang sama dengan key yang sama juga mengembalikan hasilnya ke bentuk asli!
     """
     pass
 
@@ -103,10 +105,11 @@ def scramble(data, key):
 def squeeze(data):
     """
     Exercise 6 / Soal 6: Say it shorter.
-    EN: Compress bytes: every run of equal bytes becomes two bytes, first how often, then which one. One byte can only count to 255, so a longer
-        run is split: first 255, then the rest. Return bytes.
-    ID: Kompres bytes: setiap deretan byte yang sama menjadi dua byte, pertama berapa kali, lalu byte yang mana. Satu byte hanya bisa menghitung
-        sampai 255, jadi deretan yang lebih panjang dipecah: 255 dulu, lalu sisanya. Kembalikan bytes.
+    EN: Compress bytes: every run of equal bytes becomes two bytes, first how often, then which one. One byte
+        can only count to 255, so a longer run is split: first 255, then the rest. Return bytes.
+    ID: Kompres bytes: setiap deretan byte yang sama menjadi dua byte, pertama berapa kali, lalu byte yang
+        mana. Satu byte hanya bisa menghitung sampai 255, jadi deretan yang lebih panjang dipecah: 255 dulu,
+        lalu sisanya. Kembalikan bytes.
     Example / Contoh: squeeze(b"aaaab")   -> bytes([4, 97, 1, 98])
     """
     pass
@@ -125,13 +128,14 @@ def unsqueeze(data):
 def utf8(letter):
     """
     Exercise 8 / Soal 8: One letter, one to four bytes.
-    EN: Return the UTF-8 bytes of one character, without encode(). code = ord(letter) decides about the form (x = the bits of code):
+    EN: Return the UTF-8 bytes of one character, without encode(). code = ord(letter) decides about the form
+        (x = the bits of code):
             code below 128          0xxxxxxx
             code below 2048         110xxxxx 10xxxxxx
             code below 65536        1110xxxx 10xxxxxx 10xxxxxx
             all others              11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
-    ID: Kembalikan bytes UTF-8 dari satu karakter, tanpa encode(). code = ord(letter) menentukan bentuknya, seperti di atas (x = bit
-        milik code).
+    ID: Kembalikan bytes UTF-8 dari satu karakter, tanpa encode(). code = ord(letter) menentukan bentuknya,
+        seperti di atas (x = bit milik code).
     Example / Contoh: utf8("A")   -> b"A"        utf8("é")   -> bytes([195, 169])
     """
     pass
@@ -144,19 +148,22 @@ def utf8(letter):
 def picture_file(pixels):
     """
     Exercise 9 / Soal 9 (Challenge): Your own image file.
-    EN: pixels is a list of rows from top to bottom, every pixel is a tuple (red, green, blue) with 0 to 255. Return the bytes of a BMP file. All
-        numbers in the header are written "little": number.to_bytes(4, "little").
+    EN: pixels is a list of rows from top to bottom, every pixel is a tuple (red, green, blue) with 0 to 255.
+        Return the bytes of a BMP file. All numbers in the header are written "little": number.to_bytes(4,
+        "little").
             b"BM"                                              2 bytes
             size of the whole file, 0, 54                      4 bytes each
             40, width, height                                  4 bytes each
             1, 24                                              2 bytes each
             0, size of all rows together, 0, 0, 0, 0           4 bytes each
-        Then the rows, from BOTTOM to top. A pixel is written as blue, green, red. Every row is filled up with zeros until its length can be
+        Then the rows, from BOTTOM to top. A pixel is written as blue, green, red. Every row is filled up with
+        zeros until its length can be
         divided by 4.
-    ID: pixels adalah list berisi baris dari atas ke bawah, setiap piksel berupa tuple (red, green, blue) dengan nilai 0 sampai 255. Kembalikan bytes
-        dari sebuah file BMP. Semua angka di header ditulis "little": number.to_bytes(4, "little"). Isi header-nya seperti di atas
-        (size of the whole file = ukuran seluruh file, size of all rows together = ukuran semua baris).
-        Lalu baris-barisnya, dari BAWAH ke atas. Sebuah piksel ditulis sebagai blue, green, red. Setiap baris ditambah nol sampai panjangnya
+    ID: pixels adalah list berisi baris dari atas ke bawah, setiap piksel berupa tuple (red, green, blue)
+        dengan nilai 0 sampai 255. Kembalikan bytes dari sebuah file BMP. Semua angka di header ditulis
+        "little": number.to_bytes(4, "little"). Isi header-nya seperti di atas (size of the whole file =
+        ukuran seluruh file, size of all rows together = ukuran semua baris). Lalu baris-barisnya, dari BAWAH
+        ke atas. Sebuah piksel ditulis sebagai blue, green, red. Setiap baris ditambah nol sampai panjangnya
         habis dibagi 4.
     """
     pass
@@ -165,14 +172,18 @@ def picture_file(pixels):
 def shortest_codes(text):
     """
     Exercise 10 / Soal 10 (Challenge): Frequent letters get short codes.
-    EN: Every zip file uses this idea (Huffman). Put every letter with its count into a heap. While there is more than one group: take out the two groups
-        with the smallest counts, put a "0" in front of all codes of one group and a "1" in front of the codes of the other, and put both back as one
-        group. Return a dict letter -> code. A text with only one kind of letter gets the code "0", an empty text gives {}.
-        There are several right answers. The checker tests that no code is the beginning of another one, and that the text can't get shorter.
-    ID: Setiap file zip memakai ide ini (Huffman). Masukkan setiap huruf dengan jumlahnya ke sebuah heap. Selama masih ada lebih dari satu kelompok: ambil dua
-        kelompok dengan jumlah terkecil, taruh "0" di depan semua kode kelompok yang satu dan "1" di depan kode kelompok yang lain, lalu kembalikan
-        keduanya sebagai satu kelompok. Kembalikan dict huruf -> kode. Teks dengan satu jenis huruf mendapat kode "0", teks kosong memberi {}.
-        Ada beberapa jawaban yang benar. Checker menguji bahwa tidak ada kode yang menjadi awal kode lain, dan teksnya tidak bisa lebih pendek lagi.
+    EN: Every zip file uses this idea (Huffman). Put every letter with its count into a heap. While there is
+        more than one group: take out the two groups with the smallest counts, put a "0" in front of all codes
+        of one group and a "1" in front of the codes of the other, and put both back as one group. Return a
+        dict letter -> code. A text with only one kind of letter gets the code "0", an empty text gives {}.
+        There are several right answers. The checker tests that no code is the beginning of another one, and
+        that the text can't get shorter.
+    ID: Setiap file zip memakai ide ini (Huffman). Masukkan setiap huruf dengan jumlahnya ke sebuah heap.
+        Selama masih ada lebih dari satu kelompok: ambil dua kelompok dengan jumlah terkecil, taruh "0" di
+        depan semua kode kelompok yang satu dan "1" di depan kode kelompok yang lain, lalu kembalikan keduanya
+        sebagai satu kelompok. Kembalikan dict huruf -> kode. Teks dengan satu jenis huruf mendapat kode "0",
+        teks kosong memberi {}. Ada beberapa jawaban yang benar. Checker menguji bahwa tidak ada kode yang
+        menjadi awal kode lain, dan teksnya tidak bisa lebih pendek lagi.
     """
     pass
 
@@ -236,7 +247,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

@@ -7,18 +7,21 @@ EN - How to use:
     2. Run:  python engine_exercises_unsolved.py
        [TODO] = not started, [FAIL] = wrong, [PASS] = correct,
        [RULE] = right answer, but a rule was broken
-    3. Afterwards:  python engine_exercises_solved.py --speed     SQLite with and without an index, and your B-tree (Exercise 9)
+    3. Afterwards:  python engine_exercises_solved.py --speed     SQLite with and without an index, and your
+       B-tree (Exercise 9)
 ID - Cara pakai:
     1. Ganti setiap `pass` dengan kodemu sendiri. Untuk class, tulis semua method-nya di tempat `pass`.
     2. Jalankan:  python engine_exercises_unsolved.py
        [TODO] = belum dikerjakan, [FAIL] = salah, [PASS] = benar,
        [RULE] = jawaban benar, tapi ada aturan yang dilanggar
-    3. Setelah itu:  python engine_exercises_solved.py --speed     SQLite dengan dan tanpa index, dan B-tree buatanmu (Soal 9)
+    3. Setelah itu:  python engine_exercises_solved.py --speed     SQLite dengan dan tanpa index, dan B-tree
+       buatanmu (Soal 9)
 
 Rules / Aturan:
     - Only use the standard library. / Hanya pakai library standar.
-    - Never change the data you receive (only Exercise 9 may change its tree), don't rename anything, don't edit the checker.
-      Jangan ubah data yang kamu terima (hanya Soal 9 yang boleh mengubah pohonnya), jangan ganti nama apa pun, jangan ubah checker.
+    - Never change the data you receive (only Exercise 9 may change its tree), don't rename anything, don't
+      edit the checker. Jangan ubah data yang kamu terima (hanya Soal 9 yang boleh mengubah pohonnya), jangan
+      ganti nama apa pun, jangan ubah checker.
 
 Stuck? Open HINTS.md. / Buntu? Buka HINTS.md.
 Save your answers as engine_exercises_solved.py. / Simpan jawabanmu sebagai engine_exercises_solved.py.
@@ -34,7 +37,8 @@ import time
 
 
 def spots(text, size, count):
-    """Finished / Sudah jadi: `count` places from 0 to size - 1 that belong to this text, always the same ones. / `count` tempat dari 0 sampai size - 1 milik teks ini, selalu sama."""
+    """Finished / Sudah jadi: `count` places from 0 to size - 1 that belong to this text, always the same
+    ones. / `count` tempat dari 0 sampai size - 1 milik teks ini, selalu sama."""
     return [int.from_bytes(hashlib.sha256(f"{number}:{text}".encode()).digest()[:8], "big") % size for number in range(count)]
 
 
@@ -45,8 +49,14 @@ def spots(text, size, count):
 def read_row(page, number):
     """
     Exercise 1 / Soal 1: A table is only bytes.
-    EN: page is a bytes object with the rows of a table, one after the other. Every row has 18 bytes: 4 bytes for the id, 12 bytes for the name (UTF-8, filled up with zero bytes at the end), 2 bytes for the GPA times 100. The numbers are saved with the biggest byte first ("big"). Return row `number` (the first one is 0) as a tuple (id, name, gpa), or None if the page doesn't have this row.
-    ID: page adalah objek bytes berisi baris-baris sebuah tabel secara berurutan. Setiap baris punya 18 byte: 4 byte untuk id, 12 byte untuk nama (UTF-8, diisi byte nol di akhirnya), 2 byte untuk IPK dikali 100. Angkanya disimpan dengan byte terbesar dulu ("big"). Kembalikan baris nomor `number` (yang pertama 0) sebagai tuple (id, name, gpa), atau None kalau halamannya tidak punya baris ini.
+    EN: page is a bytes object with the rows of a table, one after the other. Every row has 18 bytes: 4 bytes
+        for the id, 12 bytes for the name (UTF-8, filled up with zero bytes at the end), 2 bytes for the GPA
+        times 100. The numbers are saved with the biggest byte first ("big"). Return row `number` (the first
+        one is 0) as a tuple (id, name, gpa), or None if the page doesn't have this row.
+    ID: page adalah objek bytes berisi baris-baris sebuah tabel secara berurutan. Setiap baris punya 18 byte:
+        4 byte untuk id, 12 byte untuk nama (UTF-8, diisi byte nol di akhirnya), 2 byte untuk IPK dikali 100.
+        Angkanya disimpan dengan byte terbesar dulu ("big"). Kembalikan baris nomor `number` (yang pertama 0)
+        sebagai tuple (id, name, gpa), atau None kalau halamannya tidak punya baris ini.
     """
     pass
 
@@ -54,8 +64,14 @@ def read_row(page, number):
 def pages_to_read(ranges, low, high):
     """
     Exercise 2 / Soal 2: The fastest page is the one you don't read (zone map).
-    EN: For every page of a table, the database remembers the smallest and the largest value: ranges is a list of tuples (smallest, largest), or None for an empty page. Somebody looks for all values from low to high (both included). Return a list with the numbers of all pages that could contain one (the first page is 0).
-    ID: Untuk setiap halaman sebuah tabel, database mengingat nilai terkecil dan terbesarnya: ranges adalah list berisi tuple (terkecil, terbesar), atau None untuk halaman kosong. Seseorang mencari semua nilai dari low sampai high (termasuk keduanya). Kembalikan list berisi nomor semua halaman yang mungkin mengandungnya (halaman pertama 0).
+    EN: For every page of a table, the database remembers the smallest and the largest value: ranges is a list
+        of tuples (smallest, largest), or None for an empty page. Somebody looks for all values from low to
+        high (both included). Return a list with the numbers of all pages that could contain one (the first
+        page is 0).
+    ID: Untuk setiap halaman sebuah tabel, database mengingat nilai terkecil dan terbesarnya: ranges adalah
+        list berisi tuple (terkecil, terbesar), atau None untuk halaman kosong. Seseorang mencari semua nilai
+        dari low sampai high (termasuk keduanya). Kembalikan list berisi nomor semua halaman yang mungkin
+        mengandungnya (halaman pertama 0).
     Example / Contoh: pages_to_read([(1, 5), (6, 9), None, (4, 7)], 5, 5)   -> [0, 3]
     """
     pass
@@ -64,10 +80,17 @@ def pages_to_read(ranges, low, high):
 def join(left, right):
     """
     Exercise 3 / Soal 3: How JOIN really works (hash join).
-    EN: left and right are tables, lists of tuples (key, value). Return a sorted list of tuples (key, left value, right value) for every pair of rows with the same key. A key can be there several times on both sides, then every pair counts. Rows with the key None never fit to anything, just like NULL in SQL. Both tables can have 100000 rows, so don't compare every row with every row.
-    ID: left dan right adalah tabel, yaitu list berisi tuple (key, value). Kembalikan list terurut berisi tuple (key, nilai kiri, nilai kanan) untuk setiap pasangan baris dengan key yang sama. Sebuah key bisa muncul beberapa kali di kedua sisi, lalu setiap pasangan dihitung. Baris dengan key None tidak pernah cocok dengan apa pun, sama seperti NULL di SQL. Kedua tabel bisa punya 100000 baris, jadi
-        jangan membandingkan setiap baris dengan setiap baris.
-    Example / Contoh: join([(1, "Ani"), (2, "Budi")], [(1, "SQL"), (1, "Web")])   -> [(1, "Ani", "SQL"), (1, "Ani", "Web")]
+    EN: left and right are tables, lists of tuples (key, value). Return a sorted list of tuples (key, left
+        value, right value) for every pair of rows with the same key. A key can be there several times on both
+        sides, then every pair counts. Rows with the key None never fit to anything, just like NULL in SQL.
+        Both tables can have 100000 rows, so don't compare every row with every row.
+    ID: left dan right adalah tabel, yaitu list berisi tuple (key, value). Kembalikan list terurut berisi
+        tuple (key, nilai kiri, nilai kanan) untuk setiap pasangan baris dengan key yang sama. Sebuah key bisa
+        muncul beberapa kali di kedua sisi, lalu setiap pasangan dihitung. Baris dengan key None tidak pernah
+        cocok dengan apa pun, sama seperti NULL di SQL. Kedua tabel bisa punya 100000 baris, jadi jangan
+        membandingkan setiap baris dengan setiap baris.
+    Example / Contoh: join([(1, "Ani"), (2, "Budi")], [(1, "SQL"), (1, "Web")])
+        -> [(1, "Ani", "SQL"), (1, "Ani", "Web")]
     """
     pass
 
@@ -79,9 +102,16 @@ def join(left, right):
 def encode_column(values):
     """
     Exercise 4 / Soal 4: 1 million rows, 3 cities (column store).
-    EN: values is one column of a table, a list of texts. Many of them are the same, so save it in two parts. Return a tuple (names, runs): names is a sorted list of all different texts. runs is a list of tuples (number, count): the text names[number] comes `count` times directly after each other. Two runs next to each other never have the same number.
-    ID: values adalah satu kolom dari tabel, yaitu list berisi teks. Banyak yang sama, jadi simpan dalam dua bagian. Kembalikan tuple (names, runs): names adalah list terurut berisi semua teks yang berbeda. runs adalah list berisi tuple (nomor, jumlah): teks names[nomor] muncul `jumlah` kali langsung berurutan. Dua run yang bersebelahan tidak pernah punya nomor yang sama.
-    Example / Contoh: encode_column(["Malang", "Malang", "Batu", "Malang"])   -> (["Batu", "Malang"], [(1, 2), (0, 1), (1, 1)])
+    EN: values is one column of a table, a list of texts. Many of them are the same, so save it in two parts.
+        Return a tuple (names, runs): names is a sorted list of all different texts. runs is a list of tuples
+        (number, count): the text names[number] comes `count` times directly after each other. Two runs next
+        to each other never have the same number.
+    ID: values adalah satu kolom dari tabel, yaitu list berisi teks. Banyak yang sama, jadi simpan dalam dua
+        bagian. Kembalikan tuple (names, runs): names adalah list terurut berisi semua teks yang berbeda. runs
+        adalah list berisi tuple (nomor, jumlah): teks names[nomor] muncul `jumlah` kali langsung berurutan.
+        Dua run yang bersebelahan tidak pernah punya nomor yang sama.
+    Example / Contoh: encode_column(["Malang", "Malang", "Batu", "Malang"])
+        -> (["Batu", "Malang"], [(1, 2), (0, 1), (1, 1)])
     """
     pass
 
@@ -89,14 +119,19 @@ def encode_column(values):
 class Bloom:
     """
     Exercise 5 / Soal 5: "Surely not" or "maybe" (Bloom filter).
-    EN: A small memory of `size` switches, all off at the beginning. It answers in no time whether it is worth looking on the disk. Write these methods:
+    EN: A small memory of `size` switches, all off at the beginning. It answers in no time whether it is worth
+        looking on the disk. Write these methods:
             Bloom(size, count)
             add(text)       switch on all places spots(text, size, count)
-            maybe(text)     True if all places of this text are on (maybe it was added, maybe other texts switched them on), False if one is off (it was surely never added)
-    ID: Memori kecil berisi `size` sakelar, awalnya semua mati. Ia menjawab seketika apakah ada gunanya mencari di disk. Tulis method berikut:
+            maybe(text)     True if all places of this text are on (maybe it was added, maybe other texts
+                            switched them on), False if one is off (it was surely never added)
+    ID: Memori kecil berisi `size` sakelar, awalnya semua mati. Ia menjawab seketika apakah ada gunanya
+        mencari di disk. Tulis method berikut:
             Bloom(size, count)
             add(text)       nyalakan semua tempat spots(text, size, count)
-            maybe(text)     True kalau semua tempat teks ini menyala (mungkin sudah ditambahkan, mungkin teks lain yang menyalakannya), False kalau ada satu yang mati (pasti belum pernah ditambahkan)
+            maybe(text)     True kalau semua tempat teks ini menyala (mungkin sudah ditambahkan, mungkin teks
+                            lain yang menyalakannya), False kalau ada satu yang mati (pasti belum pernah
+                            ditambahkan)
     """
     pass
 
@@ -104,10 +139,17 @@ class Bloom:
 def merge_sorted(parts):
     """
     Exercise 6 / Soal 6: Sort more than fits into the memory (external merge).
-    EN: Write a generator (yield). parts is a list of iterables, each of them is already sorted. Give all values in sorted order, one after the other. The parts are huge files, some even endless, so never read a whole part: remember only the next value of each one. There can be 2000 parts, so don't look at all of them for every value; a heap (heapq.heappush, heapq.heappop) knows the smallest one quickly. heapq.merge
-        would do everything alone, so it isn't allowed here.
-    ID: Tulis sebuah generator (yield). parts adalah list berisi iterable, masing-masing sudah terurut. Berikan semua nilainya secara terurut, satu per satu. Bagian-bagiannya adalah file raksasa, bahkan ada yang tidak berujung, jadi jangan pernah membaca seluruh bagian: ingat hanya nilai berikutnya dari masing-masing. Bisa ada 2000 bagian, jadi jangan melihat semuanya untuk setiap nilai; sebuah heap
-        (heapq.heappush, heapq.heappop) tahu yang terkecil dengan cepat. heapq.merge akan melakukan semuanya sendiri, jadi di sini tidak boleh dipakai.
+    EN: Write a generator (yield). parts is a list of iterables, each of them is already sorted. Give all
+        values in sorted order, one after the other. The parts are huge files, some even endless, so never
+        read a whole part: remember only the next value of each one. There can be 2000 parts, so don't look at
+        all of them for every value; a heap (heapq.heappush, heapq.heappop) knows the smallest one quickly.
+        heapq.merge would do everything alone, so it isn't allowed here.
+    ID: Tulis sebuah generator (yield). parts adalah list berisi iterable, masing-masing sudah terurut.
+        Berikan semua nilainya secara terurut, satu per satu. Bagian-bagiannya adalah file raksasa, bahkan ada
+        yang tidak berujung, jadi jangan pernah membaca seluruh bagian: ingat hanya nilai berikutnya dari
+        masing-masing. Bisa ada 2000 bagian, jadi jangan melihat semuanya untuk setiap nilai; sebuah heap
+        (heapq.heappush, heapq.heappop) tahu yang terkecil dengan cepat. heapq.merge akan melakukan semuanya
+        sendiri, jadi di sini tidak boleh dipakai.
     Example / Contoh: list(merge_sorted([[1, 4], [2, 3, 9], []]))   -> [1, 2, 3, 4, 9]
     """
     pass
@@ -116,18 +158,32 @@ def merge_sorted(parts):
 class Store:
     """
     Exercise 7 / Soal 7: Never change a file, only write new ones (LSM tree).
-    EN: Many modern databases work like this. New values go into a small memory. When it is full, it is written as a new file. Write these methods:
-            Store(limit)       empty. The attribute `files` is a list, the oldest file first. A file is a sorted list of tuples (key, value)
-            set(key, value)    put it into the memory (an old value there is replaced). If the memory now has `limit` different keys, add it to files as a new file, and begin with an empty memory
-            delete(key)        exactly like set(key, None). None means "deleted"; it is needed because older files can still contain the key
-            get(key)           the newest value: first look into the memory, then into the files from the newest to the oldest. None if it isn't there or was deleted
-            compact()          make one file out of all files: only the newest value of every key, and no deleted keys. If nothing is left, files is empty. The memory doesn't change
-    ID: Banyak database modern bekerja seperti ini. Nilai baru masuk ke memori kecil. Kalau penuh, memorinya ditulis sebagai file baru. Tulis method berikut:
-            Store(limit)       kosong. Atribut `files` adalah list, file tertua dulu. Sebuah file adalah list terurut berisi tuple (key, value)
-            set(key, value)    masukkan ke memori (nilai lama di sana diganti). Kalau memorinya sekarang punya `limit` key berbeda, tambahkan ke files sebagai file baru, dan mulai lagi dengan memori kosong
-            delete(key)        persis seperti set(key, None). None berarti "dihapus"; ini dibutuhkan karena file yang lebih tua bisa masih berisi key itu
-            get(key)           nilai terbaru: cari dulu di memori, lalu di file dari yang terbaru sampai yang tertua. None kalau tidak ada atau sudah dihapus
-            compact()          jadikan semua file satu file: hanya nilai terbaru setiap key, tanpa key yang dihapus. Kalau tidak ada yang tersisa, files kosong. Memorinya tidak berubah
+    EN: Many modern databases work like this. New values go into a small memory. When it is full, it is
+        written as a new file. Write these methods:
+            Store(limit)       empty. The attribute `files` is a list, the oldest file first. A file is a
+                               sorted list of tuples (key, value)
+            set(key, value)    put it into the memory (an old value there is replaced). If the memory now has
+                               `limit` different keys, add it to files as a new file, and begin with an empty
+                               memory
+            delete(key)        exactly like set(key, None). None means "deleted"; it is needed because older
+                               files can still contain the key
+            get(key)           the newest value: first look into the memory, then into the files from the
+                               newest to the oldest. None if it isn't there or was deleted
+            compact()          make one file out of all files: only the newest value of every key, and no
+                               deleted keys. If nothing is left, files is empty. The memory doesn't change
+    ID: Banyak database modern bekerja seperti ini. Nilai baru masuk ke memori kecil. Kalau penuh, memorinya
+        ditulis sebagai file baru. Tulis method berikut:
+            Store(limit)       kosong. Atribut `files` adalah list, file tertua dulu. Sebuah file adalah list
+                               terurut berisi tuple (key, value)
+            set(key, value)    masukkan ke memori (nilai lama di sana diganti). Kalau memorinya sekarang punya
+                               `limit` key berbeda, tambahkan ke files sebagai file baru, dan mulai lagi
+                               dengan memori kosong
+            delete(key)        persis seperti set(key, None). None berarti "dihapus"; ini dibutuhkan karena
+                               file yang lebih tua bisa masih berisi key itu
+            get(key)           nilai terbaru: cari dulu di memori, lalu di file dari yang terbaru sampai yang
+                               tertua. None kalau tidak ada atau sudah dihapus
+            compact()          jadikan semua file satu file: hanya nilai terbaru setiap key, tanpa key yang
+                               dihapus. Kalau tidak ada yang tersisa, files kosong. Memorinya tidak berubah
     """
     pass
 
@@ -135,10 +191,20 @@ class Store:
 def serial_order(schedule):
     """
     Exercise 8 / Soal 8: Was this mix of transactions fair? (serializability)
-    EN: Several transactions run at the same time. schedule is a list of steps (name, "read" or "write", item), in the order in which they really happened. Two steps are in conflict if they belong to different transactions, use the same item, and at least one of them is a write. Then the transaction of the earlier step has to come before the other one. Return a list with the names of all transactions in an order that
-        obeys all conflicts, as if they had run one after the other. If several orders are possible, take the first name in the alphabet whenever you have the choice. If no order is possible (a circle), return None.
-    ID: Beberapa transaksi berjalan bersamaan. schedule adalah list berisi langkah (name, "read" atau "write", item), sesuai urutan terjadinya. Dua langkah berkonflik kalau milik transaksi yang berbeda, memakai item yang sama, dan minimal salah satunya write. Maka transaksi dari langkah yang lebih awal harus datang sebelum yang lain. Kembalikan list berisi nama semua transaksi dalam urutan yang mematuhi
-        semua konflik, seolah-olah berjalan satu per satu. Kalau ada beberapa urutan yang mungkin, ambil nama pertama menurut alfabet setiap kali ada pilihan. Kalau tidak ada urutan yang mungkin (lingkaran), kembalikan None.
+    EN: Several transactions run at the same time. schedule is a list of steps (name, "read" or "write",
+        item), in the order in which they really happened. Two steps are in conflict if they belong to
+        different transactions, use the same item, and at least one of them is a write. Then the transaction
+        of the earlier step has to come before the other one. Return a list with the names of all transactions
+        in an order that obeys all conflicts, as if they had run one after the other. If several orders are
+        possible, take the first name in the alphabet whenever you have the choice. If no order is possible (a
+        circle), return None.
+    ID: Beberapa transaksi berjalan bersamaan. schedule adalah list berisi langkah (name, "read" atau "write",
+        item), sesuai urutan terjadinya. Dua langkah berkonflik kalau milik transaksi yang berbeda, memakai
+        item yang sama, dan minimal salah satunya write. Maka transaksi dari langkah yang lebih awal harus
+        datang sebelum yang lain. Kembalikan list berisi nama semua transaksi dalam urutan yang mematuhi semua
+        konflik, seolah-olah berjalan satu per satu. Kalau ada beberapa urutan yang mungkin, ambil nama
+        pertama menurut alfabet setiap kali ada pilihan. Kalau tidak ada urutan yang mungkin (lingkaran),
+        kembalikan None.
     Example / Contoh: serial_order([("B", "write", "x"), ("A", "read", "x")])   -> ["B", "A"]
     """
     pass
@@ -151,15 +217,26 @@ def serial_order(schedule):
 def insert(root, key, limit):
     """
     Exercise 9 / Soal 9 (Challenge): The tree behind every index (B-tree).
-    EN: A node is a dict {"keys": sorted list, "children": list}. A leaf has no children: []. Any other node has one child more than keys: child 0 has everything smaller than keys[0], child 1 what lies between keys[0] and keys[1], and so on. Put the key into the tree and return the root (it can be a new one; root is None for an empty tree). You may change the nodes. If the key is already there, nothing changes.
+    EN: A node is a dict {"keys": sorted list, "children": list}. A leaf has no children: []. Any other node
+        has one child more than keys: child 0 has everything smaller than keys[0], child 1 what lies between
+        keys[0] and keys[1], and so on. Put the key into the tree and return the root (it can be a new one;
+        root is None for an empty tree). You may change the nodes. If the key is already there, nothing
+        changes.
             1. Go down to the right leaf and put the key there, sorted.
-            2. If a node now has more than `limit` keys, cut it: the key at the position len(keys) // 2 goes up into the parent, everything left of it stays in the node, everything right of it becomes a new node next to it. The parent can be too full now, so repeat.
+            2. If a node now has more than `limit` keys, cut it: the key at the position len(keys) // 2 goes
+               up into the parent, everything left of it stays in the node, everything right of it becomes a
+               new node next to it. The parent can be too full now, so repeat.
             3. If the root was cut, make a new root with one key and two children.
         That is why all leaves are always equally deep.
-    ID: Sebuah node adalah dict {"keys": list terurut, "children": list}. Daun tidak punya anak: []. Node lain punya anak satu lebih banyak dari keys: anak 0 berisi semua yang lebih kecil dari keys[0], anak 1 yang di antara keys[0] dan keys[1], dan seterusnya. Masukkan key ke pohonnya dan kembalikan root-nya (bisa jadi yang baru; root adalah None untuk pohon kosong). Kamu boleh mengubah node-nya.
-        Kalau key-nya sudah ada, tidak ada yang berubah.
+    ID: Sebuah node adalah dict {"keys": list terurut, "children": list}. Daun tidak punya anak: []. Node lain
+        punya anak satu lebih banyak dari keys: anak 0 berisi semua yang lebih kecil dari keys[0], anak 1 yang
+        di antara keys[0] dan keys[1], dan seterusnya. Masukkan key ke pohonnya dan kembalikan root-nya (bisa
+        jadi yang baru; root adalah None untuk pohon kosong). Kamu boleh mengubah node-nya. Kalau key-nya
+        sudah ada, tidak ada yang berubah.
             1. Turun ke daun yang tepat dan masukkan key-nya di sana, tetap terurut.
-            2. Kalau sebuah node sekarang punya lebih dari `limit` key, potong: key di posisi len(keys) // 2 naik ke parent-nya, semua di kirinya tetap di node itu, semua di kanannya menjadi node baru di sebelahnya. Parent-nya bisa jadi sekarang terlalu penuh, jadi ulangi.
+            2. Kalau sebuah node sekarang punya lebih dari `limit` key, potong: key di posisi len(keys) // 2
+               naik ke parent-nya, semua di kirinya tetap di node itu, semua di kanannya menjadi node baru di
+               sebelahnya. Parent-nya bisa jadi sekarang terlalu penuh, jadi ulangi.
             3. Kalau root-nya terpotong, buat root baru dengan satu key dan dua anak.
         Karena itu semua daun selalu sama dalamnya.
     """
@@ -169,11 +246,22 @@ def insert(root, key, limit):
 def cheapest_plan(sizes, share):
     """
     Exercise 10 / Soal 10 (Challenge): In which order should the tables be joined? (query planner)
-    EN: sizes is a list: table number i has sizes[i] rows. share is a dict (a, b) -> which part of all pairs of rows survives when tables a and b (a < b) are in the same result. A pair that isn't in share: 1. If a set of tables is joined, the result has   all their sizes multiplied * all shares of pairs inside of the set multiplied   rows; the order doesn't matter for that. A plan begins with one table and adds
-        one more table each time. Its cost is the sum of the rows of all results on the way, from two tables up to the final one. Return the cost of the cheapest plan (0 for a single table). There are up to 14 tables: 14! orders are too many, but there are only 16384 sets.
-    ID: sizes adalah list: tabel nomor i punya sizes[i] baris. share adalah dict (a, b) -> bagian mana dari semua pasangan baris yang tersisa kalau tabel a dan b (a < b) ada di hasil yang sama. Pasangan yang tidak ada di share: 1. Kalau sekumpulan tabel digabung, hasilnya punya   semua ukurannya dikalikan * semua share pasangan di dalam kumpulan itu dikalikan   baris; urutannya tidak berpengaruh untuk itu.
-        Sebuah rencana mulai dari satu tabel dan menambah satu tabel setiap kali. Biayanya adalah jumlah baris semua hasil di sepanjang jalan, dari dua tabel sampai hasil akhir. Kembalikan biaya rencana termurah (0 untuk satu tabel). Ada sampai 14 tabel: 14! urutan terlalu banyak, tapi hanya ada 16384 kumpulan.
-    Example / Contoh: cheapest_plan([100, 10, 1000], {(0, 1): 0.1, (1, 2): 0.001})   -> 110   (first 1 with 2: 10 rows, then with 0: 100 rows)
+    EN: sizes is a list: table number i has sizes[i] rows. share is a dict (a, b) -> which part of all pairs
+        of rows survives when tables a and b (a < b) are in the same result. A pair that isn't in share: 1. If
+        a set of tables is joined, the result has   all their sizes multiplied * all shares of pairs inside of
+        the set multiplied   rows; the order doesn't matter for that. A plan begins with one table and adds
+        one more table each time. Its cost is the sum of the rows of all results on the way, from two tables
+        up to the final one. Return the cost of the cheapest plan (0 for a single table). There are up to 14
+        tables: 14! orders are too many, but there are only 16384 sets.
+    ID: sizes adalah list: tabel nomor i punya sizes[i] baris. share adalah dict (a, b) -> bagian mana dari
+        semua pasangan baris yang tersisa kalau tabel a dan b (a < b) ada di hasil yang sama. Pasangan yang
+        tidak ada di share: 1. Kalau sekumpulan tabel digabung, hasilnya punya   semua ukurannya dikalikan *
+        semua share pasangan di dalam kumpulan itu dikalikan   baris; urutannya tidak berpengaruh untuk itu.
+        Sebuah rencana mulai dari satu tabel dan menambah satu tabel setiap kali. Biayanya adalah jumlah baris
+        semua hasil di sepanjang jalan, dari dua tabel sampai hasil akhir. Kembalikan biaya rencana termurah
+        (0 untuk satu tabel). Ada sampai 14 tabel: 14! urutan terlalu banyak, tapi hanya ada 16384 kumpulan.
+    Example / Contoh: cheapest_plan([100, 10, 1000], {(0, 1): 0.1, (1, 2): 0.001})
+        -> 110   (first 1 with 2: 10 rows, then with 0: 100 rows)
     """
     pass
 
@@ -237,7 +325,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

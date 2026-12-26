@@ -53,11 +53,12 @@ import sys
 def at_least(n, k, p):
     """
     Exercise 1 / Soal 1: Only guessing.
-    EN: You try something n times, and every time it works with the chance p. How big is the chance that it works AT LEAST k
-        times? Calculate it exactly, without a simulation.
-    ID: Kamu mencoba sesuatu n kali, dan setiap kali berhasil dengan peluang p. Seberapa besar peluang berhasil MINIMAL k kali?
-        Hitung dengan tepat, tanpa simulasi.
-    Example / Contoh: 10 questions with 4 choices each, only guessing, at least 5 right / 10 soal dengan 4 pilihan, hanya
+    EN: You try something n times, and every time it works with the chance p. How big is the chance that it
+        works AT LEAST k times? Calculate it exactly, without a simulation.
+    ID: Kamu mencoba sesuatu n kali, dan setiap kali berhasil dengan peluang p. Seberapa besar peluang
+        berhasil MINIMAL k kali? Hitung dengan tepat, tanpa simulasi.
+    Example / Contoh: 10 questions with 4 choices each, only guessing, at least 5 right / 10 soal dengan 4
+    pilihan, hanya
         menebak, minimal 5 benar:  at_least(10, 5, 0.25)   -> 0.0781 (about / sekitar)
     """
     pass
@@ -66,10 +67,12 @@ def at_least(n, k, p):
 def after_alarm(share, found, false_alarm):
     """
     Exercise 2 / Soal 2: The alarm rings. Now what?
-    EN: `share` of all files have a virus. The scanner rings for `found` of the files with a virus, but also for `false_alarm` of
-        the clean files. The scanner rings: how big is the chance that this file really has a virus?
-    ID: Sebanyak `share` dari semua file berisi virus. Scanner berbunyi untuk `found` dari file yang bervirus, tapi juga untuk
-        `false_alarm` dari file yang bersih. Scanner berbunyi: seberapa besar peluang file ini benar-benar bervirus?
+    EN: `share` of all files have a virus. The scanner rings for `found` of the files with a virus, but also
+        for `false_alarm` of the clean files. The scanner rings: how big is the chance that this file really
+        has a virus?
+    ID: Sebanyak `share` dari semua file berisi virus. Scanner berbunyi untuk `found` dari file yang bervirus,
+        tapi juga untuk `false_alarm` dari file yang bersih. Scanner berbunyi: seberapa besar peluang file ini
+        benar-benar bervirus?
     Example / Contoh: after_alarm(0.01, 0.9, 0.05)   -> 0.1538 (about / sekitar)   Surprised? / Kaget?
     """
     pass
@@ -78,12 +81,14 @@ def after_alarm(share, found, false_alarm):
 def update(beliefs, chances):
     """
     Exercise 3 / Soal 3: Change your mind a little.
-    EN: beliefs is a dict: explanation -> how much you believe in it (together 1). Now you see something new. chances says how likely
-        this was under every explanation. Return a new dict with the new beliefs, together 1 again, in the same order.
-    ID: beliefs adalah dict: penjelasan -> seberapa besar kamu memercayainya (totalnya 1). Sekarang kamu melihat hal baru. chances
-        berisi seberapa mungkin hal itu terjadi menurut setiap penjelasan. Kembalikan dict baru berisi keyakinan yang baru, totalnya
-        1 lagi, dengan urutan yang sama.
-    Example / Contoh: update({"fair": 0.5, "trick": 0.5}, {"fair": 0.5, "trick": 1.0})   -> {"fair": 0.333..., "trick": 0.666...}
+    EN: beliefs is a dict: explanation -> how much you believe in it (together 1). Now you see something new.
+        chances says how likely this was under every explanation. Return a new dict with the new beliefs,
+        together 1 again, in the same order.
+    ID: beliefs adalah dict: penjelasan -> seberapa besar kamu memercayainya (totalnya 1). Sekarang kamu
+        melihat hal baru. chances berisi seberapa mungkin hal itu terjadi menurut setiap penjelasan.
+        Kembalikan dict baru berisi keyakinan yang baru, totalnya 1 lagi, dengan urutan yang sama.
+    Example / Contoh: update({"fair": 0.5, "trick": 0.5}, {"fair": 0.5, "trick": 1.0})
+        -> {"fair": 0.333..., "trick": 0.666...}
     """
     pass
 
@@ -95,10 +100,12 @@ def update(beliefs, chances):
 def same_birthday(people, tries, rng):
     """
     Exercise 4 / Soal 4: Two with the same birthday.
-    EN: How big is the chance that at least two of `people` people have the same birthday? Don't calculate it, try it: make `tries`
-        random groups (every person has a random day from 365), and return the share of groups with a double day.
-    ID: Seberapa besar peluang minimal dua dari `people` orang berulang tahun di hari yang sama? Jangan dihitung, coba saja: buat
-        `tries` kelompok acak (setiap orang mendapat hari acak dari 365), dan kembalikan proporsi kelompok yang punya hari kembar.
+    EN: How big is the chance that at least two of `people` people have the same birthday? Don't calculate it,
+        try it: make `tries` random groups (every person has a random day from 365), and return the share of
+        groups with a double day.
+    ID: Seberapa besar peluang minimal dua dari `people` orang berulang tahun di hari yang sama? Jangan
+        dihitung, coba saja: buat `tries` kelompok acak (setiap orang mendapat hari acak dari 365), dan
+        kembalikan proporsi kelompok yang punya hari kembar.
     """
     pass
 
@@ -106,12 +113,12 @@ def same_birthday(people, tries, rng):
 def bootstrap_interval(values, repeats, rng):
     """
     Exercise 5 / Soal 5: How sure is this average?
-    EN: values is a list of measurements. Draw, `repeats` times, a new sample from it: just as many values, with repetition. Take the
-        average of each sample. Return a tuple (low, high): the middle 95% of these averages lie between them (the percentiles 2.5
-        and 97.5).
-    ID: values adalah list hasil pengukuran. Ambil sampel baru darinya sebanyak `repeats` kali: jumlah nilainya sama, dengan
-        pengulangan. Hitung rata-rata setiap sampel. Kembalikan tuple (low, high): 95% bagian tengah dari rata-rata itu ada di
-        antaranya (persentil 2.5 dan 97.5).
+    EN: values is a list of measurements. Draw, `repeats` times, a new sample from it: just as many values,
+        with repetition. Take the average of each sample. Return a tuple (low, high): the middle 95% of these
+        averages lie between them (the percentiles 2.5 and 97.5).
+    ID: values adalah list hasil pengukuran. Ambil sampel baru darinya sebanyak `repeats` kali: jumlah
+        nilainya sama, dengan pengulangan. Hitung rata-rata setiap sampel. Kembalikan tuple (low, high): 95%
+        bagian tengah dari rata-rata itu ada di antaranya (persentil 2.5 dan 97.5).
     """
     pass
 
@@ -119,14 +126,16 @@ def bootstrap_interval(values, repeats, rng):
 def chance_of_difference(a, b, repeats, rng):
     """
     Exercise 6 / Soal 6: Real, or only luck?
-    EN: Two groups, a and b (lists of numbers), have different averages. Suppose the groups mean nothing. Then you could shuffle all numbers
-        and deal them out again. Do that `repeats` times, with groups of the same sizes. Return the share of shuffles in which the
-        distance between the two averages is at least as big as the real one (in either direction). This is the p-value.
-        Tip: compare with the real distance - 0.000001, because decimal numbers are not perfectly exact.
-    ID: Dua kelompok, a dan b (list berisi angka), punya rata-rata yang berbeda. Misalkan pembagian kelompoknya tidak berarti apa-apa. Maka semua
-        angka boleh dikocok dan dibagikan ulang. Lakukan itu `repeats` kali, dengan ukuran kelompok yang sama. Kembalikan proporsi
-        kocokan yang jarak kedua rata-ratanya minimal sebesar jarak yang asli (ke arah mana pun). Inilah p-value.
-        Tips: bandingkan dengan jarak asli - 0.000001, karena angka desimal tidak benar-benar tepat.
+    EN: Two groups, a and b (lists of numbers), have different averages. Suppose the groups mean nothing. Then
+        you could shuffle all numbers and deal them out again. Do that `repeats` times, with groups of the
+        same sizes. Return the share of shuffles in which the distance between the two averages is at least as
+        big as the real one (in either direction). This is the p-value. Tip: compare with the real distance -
+        0.000001, because decimal numbers are not perfectly exact.
+    ID: Dua kelompok, a dan b (list berisi angka), punya rata-rata yang berbeda. Misalkan pembagian
+        kelompoknya tidak berarti apa-apa. Maka semua angka boleh dikocok dan dibagikan ulang. Lakukan itu
+        `repeats` kali, dengan ukuran kelompok yang sama. Kembalikan proporsi kocokan yang jarak kedua
+        rata-ratanya minimal sebesar jarak yang asli (ke arah mana pun). Inilah p-value. Tips: bandingkan
+        dengan jarak asli - 0.000001, karena angka desimal tidak benar-benar tepat.
     """
     pass
 
@@ -139,7 +148,8 @@ def looks_real(clicks_a, clicks_b, n):
             error = square root of ( both * (1 - both) * 2 / n )
             real, if the distance between the two click rates is larger than 1.96 * error
         This is the usual 5% rule: without any real difference, it is wrong about 5 times in 100.
-    ID: Halaman A dan halaman B masing-masing ditampilkan ke n pengunjung. Kembalikan True kalau perbedaannya tampak nyata, selain itu False:
+    ID: Halaman A dan halaman B masing-masing ditampilkan ke n pengunjung. Kembalikan True kalau perbedaannya
+        tampak nyata, selain itu False:
             both  = click rate dari semua 2 * n pengunjung sekaligus
             error = akar dari ( both * (1 - both) * 2 / n )
             nyata, kalau jarak kedua click rate lebih besar dari 1.96 * error
@@ -151,12 +161,14 @@ def looks_real(clicks_a, clicks_b, n):
 def how_often_found(p_a, p_b, n, tries, rng):
     """
     Exercise 8 / Soal 8: Do I have enough visitors?
-    EN: Plan the experiment BEFORE you start it. Pretend that you know the truth: page A is clicked with the chance p_a, page B with p_b. Play the
-        experiment `tries` times, with n visitors for each page, and return the share of experiments in which looks_real says True.
-        (This share is called power. 0.8 is what people usually want.)
-    ID: Rencanakan eksperimennya SEBELUM dimulai. Berpura-puralah tahu kebenarannya: halaman A diklik dengan peluang p_a, halaman B dengan p_b.
-        Mainkan eksperimennya `tries` kali, dengan n pengunjung untuk setiap halaman, dan kembalikan proporsi eksperimen yang membuat
-        looks_real bernilai True. (Proporsi ini disebut power. Biasanya orang menginginkan 0.8.)
+    EN: Plan the experiment BEFORE you start it. Pretend that you know the truth: page A is clicked with the
+        chance p_a, page B with p_b. Play the experiment `tries` times, with n visitors for each page, and
+        return the share of experiments in which looks_real says True. (This share is called power. 0.8 is
+        what people usually want.)
+    ID: Rencanakan eksperimennya SEBELUM dimulai. Berpura-puralah tahu kebenarannya: halaman A diklik dengan
+        peluang p_a, halaman B dengan p_b. Mainkan eksperimennya `tries` kali, dengan n pengunjung untuk
+        setiap halaman, dan kembalikan proporsi eksperimen yang membuat looks_real bernilai True. (Proporsi
+        ini disebut power. Biasanya orang menginginkan 0.8.)
     """
     pass
 
@@ -168,13 +180,15 @@ def how_often_found(p_a, p_b, n, tries, rng):
 def peeking(p, step, looks, tries, rng):
     """
     Exercise 9 / Soal 9 (Challenge): Stop as soon as it looks good.
-    EN: Both pages are the SAME (chance p), so there is nothing to find. But you are impatient: after every `step` new visitors per page, you look at
-        all visitors so far with looks_real. As soon as it says True, you stop and shout "found!". You look at most `looks` times.
-        Play this `tries` times and return the share in which you shouted. With looks = 1 this is about 0.05. And with 20?
-    ID: Kedua halaman SAMA (peluang p), jadi tidak ada yang bisa ditemukan. Tapi kamu tidak sabar: setiap ada `step` pengunjung baru per halaman, kamu
-        memeriksa semua pengunjung sejauh ini dengan looks_real. Begitu hasilnya True, kamu berhenti dan berseru "ketemu!". Kamu
-        memeriksa paling banyak `looks` kali. Mainkan ini `tries` kali dan kembalikan proporsi saat kamu berseru. Dengan looks = 1
-        hasilnya sekitar 0.05. Kalau 20?
+    EN: Both pages are the SAME (chance p), so there is nothing to find. But you are impatient: after every
+        `step` new visitors per page, you look at all visitors so far with looks_real. As soon as it says
+        True, you stop and shout "found!". You look at most `looks` times. Play this `tries` times and return
+        the share in which you shouted. With looks = 1 this is about 0.05. And with 20?
+    ID: Kedua halaman SAMA (peluang p), jadi tidak ada yang bisa ditemukan. Tapi kamu tidak sabar: setiap ada
+        `step` pengunjung baru per halaman, kamu memeriksa semua pengunjung sejauh ini dengan looks_real.
+        Begitu hasilnya True, kamu berhenti dan berseru "ketemu!". Kamu memeriksa paling banyak `looks` kali.
+        Mainkan ini `tries` kali dan kembalikan proporsi saat kamu berseru. Dengan looks = 1 hasilnya sekitar
+        0.05. Kalau 20?
     """
     pass
 
@@ -182,14 +196,17 @@ def peeking(p, step, looks, tries, rng):
 def learn_while_showing(chances, visitors, rng):
     """
     Exercise 10 / Soal 10 (Challenge): Don't waste visitors.
-    EN: There are several posters. Poster i is clicked with the chance chances[i], but your method may only use this to play the click! For every
-        visitor: draw one number per poster with rng.beta(1 + clicks so far, 1 + shown without a click so far), show the poster with the
-        largest number, and then the visitor clicks or not. Return a list: how often each poster was shown.
-        (This is Thompson sampling. A poster that you know little about gets a chance, a bad one is soon left alone.)
-    ID: Ada beberapa poster. Poster i diklik dengan peluang chances[i], tapi metodemu hanya boleh memakainya untuk memainkan kliknya! Untuk setiap
-        pengunjung: ambil satu angka per poster dengan rng.beta(1 + jumlah klik sejauh ini, 1 + jumlah tampil tanpa klik sejauh ini), tampilkan
-        poster dengan angka terbesar, lalu pengunjung mengeklik atau tidak. Kembalikan list: berapa kali setiap poster ditampilkan.
-        (Ini Thompson sampling. Poster yang belum banyak diketahui mendapat kesempatan, yang buruk segera ditinggalkan.)
+    EN: There are several posters. Poster i is clicked with the chance chances[i], but your method may only
+        use this to play the click! For every visitor: draw one number per poster with rng.beta(1 + clicks so
+        far, 1 + shown without a click so far), show the poster with the largest number, and then the visitor
+        clicks or not. Return a list: how often each poster was shown. (This is Thompson sampling. A poster
+        that you know little about gets a chance, a bad one is soon left alone.)
+    ID: Ada beberapa poster. Poster i diklik dengan peluang chances[i], tapi metodemu hanya boleh memakainya
+        untuk memainkan kliknya! Untuk setiap pengunjung: ambil satu angka per poster dengan rng.beta(1 +
+        jumlah klik sejauh ini, 1 + jumlah tampil tanpa klik sejauh ini), tampilkan poster dengan angka
+        terbesar, lalu pengunjung mengeklik atau tidak. Kembalikan list: berapa kali setiap poster
+        ditampilkan. (Ini Thompson sampling. Poster yang belum banyak diketahui mendapat kesempatan, yang
+        buruk segera ditinggalkan.)
     """
     pass
 
@@ -246,7 +263,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

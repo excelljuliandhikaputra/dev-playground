@@ -116,13 +116,15 @@ def neighbours(centered, student):
 def predict_rating(table, student, dish, n):
     """
     Exercise 6 / Soal 6: What would you give?
-    EN: Guess the rating of a student for a dish. Take the n most similar neighbours who HAVE rated this dish. The guess
-        is the average rating of the student, plus the weighted average of the neighbours' centered ratings for the
-        dish, with the similarity as weight. If no neighbour has rated the dish, the guess is only the average of the
-        student. Never below 1 or above 5. Return a float, not rounded.
+    EN: Guess the rating of a student for a dish. Take the n most similar neighbours who HAVE rated this dish.
+        The guess is the average rating of the student, plus the weighted average of the neighbours' centered
+        ratings for the dish, with the similarity as weight. If no neighbour has rated the dish, the guess is
+        only the average of the student. Never below 1 or above 5. Return a float, not rounded.
     ID: Tebak rating seorang mahasiswa untuk sebuah menu. Ambil n tetangga paling mirip yang SUDAH menilai menu ini.
-        Tebakannya adalah rata-rata rating mahasiswa itu, ditambah rata-rata berbobot dari rating centered para tetangga
-        untuk menu itu, dengan similarity sebagai bobot. Kalau tidak ada tetangga yang menilai menunya, tebakannya cukup
+        Tebakannya adalah rata-rata rating mahasiswa itu, ditambah rata-rata berbobot dari rating centered
+        para tetangga
+        untuk menu itu, dengan similarity sebagai bobot. Kalau tidak ada tetangga yang menilai menunya,
+        tebakannya cukup
         rata-rata mahasiswa itu. Tidak pernah di bawah 1 atau di atas 5. Kembalikan float, tanpa pembulatan.
     Example / Contoh:
         average 3.0, neighbours +1.0 (similarity 0.9) and -0.5 (similarity 0.3)
@@ -136,8 +138,8 @@ def recommend(table, student, n, how_many):
     Exercise 7 / Soal 7: You might also like...
     EN: Return a list with the names of the `how_many` dishes with the highest predicted rating (with n neighbours).
         Only dishes that the student has NOT rated yet. Equal guesses: in the order of the alphabet.
-    ID: Kembalikan list berisi nama `how_many` menu dengan tebakan rating tertinggi (dengan n tetangga). Hanya menu yang
-        BELUM dinilai mahasiswa itu. Tebakan yang sama: urut abjad.
+    ID: Kembalikan list berisi nama `how_many` menu dengan tebakan rating tertinggi (dengan n tetangga). Hanya
+        menu yang BELUM dinilai mahasiswa itu. Tebakan yang sama: urut abjad.
     """
     pass
 
@@ -146,11 +148,12 @@ def recommend_anyone(table, student, how_many):
     """
     Exercise 8 / Soal 8: The new student.
     EN: Somebody who isn't in the table, or who has fewer than 3 ratings, has no useful neighbours. Give them popular
-        dishes (with at least 2 ratings) that they haven't rated yet. Everybody else gets recommend with 10 neighbours.
+        dishes (with at least 2 ratings) that they haven't rated yet. Everybody else gets recommend with 10
+        neighbours.
         Return a list with at most `how_many` names.
-    ID: Orang yang tidak ada di tabel, atau punya kurang dari 3 rating, tidak punya tetangga yang berguna. Beri mereka menu
-        populer (dengan minimal 2 rating) yang belum mereka nilai. Yang lain mendapat recommend dengan 10 tetangga.
-        Kembalikan list berisi paling banyak `how_many` nama.
+    ID: Orang yang tidak ada di tabel, atau punya kurang dari 3 rating, tidak punya tetangga yang berguna.
+        Beri mereka menu populer (dengan minimal 2 rating) yang belum mereka nilai. Yang lain mendapat
+        recommend dengan 10 tetangga. Kembalikan list berisi paling banyak `how_many` nama.
     """
     pass
 
@@ -171,7 +174,8 @@ def hide_ratings(df, share, seed):
     ID: Untuk menguji sebuah recommender, sembunyikan beberapa rating dan biarkan ia menebaknya. Kembalikan tuple
         (train, test) berisi DataFrame. Pilih int(share * jumlah baris) baris acak untuk test dengan
             np.random.default_rng(seed).permutation(len(df))
-        Posisi-posisi pertama dari permutasi ini adalah baris test. Tapi rating tersembunyi dari mahasiswa atau menu yang
+        Posisi-posisi pertama dari permutasi ini adalah baris test. Tapi rating tersembunyi dari mahasiswa
+        atau menu yang
         SAMA SEKALI tidak muncul di train tidak bisa ditebak: buang baris itu dari test (tidak masuk bagian mana pun).
         Baris di kedua bagian tetap dalam urutan aslinya.
     """
@@ -182,15 +186,18 @@ def learn_tastes(R, size, rate, steps, seed):
     """
     Exercise 10 / Soal 10 (Challenge): Tastes without names.
     EN: R is a centered table as a 2D array, with NaN for unknown ratings. Give every student and every dish `size`
-        numbers, so that  students @ dishes.T  comes close to the known ratings. Nobody tells the program what the numbers
+        numbers, so that  students @ dishes.T  comes close to the known ratings. Nobody tells the program what
+                          the numbers
         mean, but often one of them turns out to be something like "spicy".
             rng = np.random.default_rng(seed)
             students = rng.normal(0, 0.1, (rows, size)), then dishes = rng.normal(0, 0.1, (columns, size))
         Every step: E = students @ dishes.T - R, but 0 where R is unknown. Then both at the same time:
             students - rate * E @ dishes      dishes - rate * E.T @ students (the OLD students)
         Return the tuple (students, dishes).
-    ID: R adalah tabel centered sebagai array 2D, dengan NaN untuk rating yang tidak diketahui. Beri setiap mahasiswa dan
-        setiap menu `size` angka, supaya  students @ dishes.T  mendekati rating yang diketahui. Tidak ada yang memberi tahu
+    ID: R adalah tabel centered sebagai array 2D, dengan NaN untuk rating yang tidak diketahui. Beri setiap
+        mahasiswa dan
+        setiap menu `size` angka, supaya  students @ dishes.T  mendekati rating yang diketahui. Tidak ada yang
+                                          memberi tahu
         program arti angka-angkanya, tapi sering kali salah satunya ternyata semacam "pedas".
             rng, students, dan dishes dibuat seperti di atas, dengan urutan itu.
         Setiap langkah: E = students @ dishes.T - R, tapi 0 di tempat R tidak diketahui. Lalu ubah keduanya bersamaan,
@@ -258,7 +265,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

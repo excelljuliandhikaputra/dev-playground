@@ -29,14 +29,15 @@ from itertools import permutations, product
 def best_version(available, rule):
     """
     Task 1 / Soal 1
-    EN: Your program needs a library, but not every version works. available is a list of version numbers in any order,
-        with one to three numbers each: "2", "1.10", "1.9.3". Missing numbers are 0, so "1.10" is the same as "1.10.0".
-        rule is a text like ">=1.9, <2, !=1.10": all parts must be true. The signs are >=, <=, >, <, == and !=.
-        Return the newest version that fits, written as in the list, or None.
-    ID: Programmu butuh sebuah library, tapi tidak semua versinya cocok. available adalah list nomor versi dengan urutan
-        bebas, masing-masing satu sampai tiga angka: "2", "1.10", "1.9.3". Angka yang tidak ditulis bernilai 0, jadi
-        "1.10" sama dengan "1.10.0". rule adalah teks seperti ">=1.9, <2, !=1.10": semua bagiannya harus benar. Tandanya
-        >=, <=, >, <, ==, dan !=. Kembalikan versi terbaru yang cocok, ditulis seperti di list, atau None.
+    EN: Your program needs a library, but not every version works. available is a list of version numbers in
+        any order, with one to three numbers each: "2", "1.10", "1.9.3". Missing numbers are 0, so "1.10" is
+        the same as "1.10.0". rule is a text like ">=1.9, <2, !=1.10": all parts must be true. The signs are
+        >=, <=, >, <, == and !=. Return the newest version that fits, written as in the list, or None.
+    ID: Programmu butuh sebuah library, tapi tidak semua versinya cocok. available adalah list nomor versi
+        dengan urutan bebas, masing-masing satu sampai tiga angka: "2", "1.10", "1.9.3". Angka yang tidak
+        ditulis bernilai 0, jadi "1.10" sama dengan "1.10.0". rule adalah teks seperti ">=1.9, <2, !=1.10":
+        semua bagiannya harus benar. Tandanya >=, <=, >, <, ==, dan !=. Kembalikan versi terbaru yang cocok,
+        ditulis seperti di list, atau None.
     Example / Contoh: best_version(["1.9", "1.10", "2.0"], ">=1.9, <2")   -> "1.10"
     """
     pass
@@ -45,9 +46,10 @@ def best_version(available, rule):
 def together_again(ferries):
     """
     Task 2 / Soal 2
-    EN: Every ferry is a tuple (first, every): it is in the harbor in minute `first`, and then again after every `every`
-        minutes. Return the first minute in which all ferries are in the harbor, or None if this never happens. There
-        are up to 5 ferries, `every` is at most 100000, and the answer can have 20 digits.
+    EN: Every ferry is a tuple (first, every): it is in the harbor in minute `first`, and then again after
+        every `every` minutes. Return the first minute in which all ferries are in the harbor, or None if this
+        never happens. There are up to 5 ferries, `every` is at most 100000, and the answer can have 20
+        digits.
     ID: Setiap feri adalah tuple (first, every): ia berada di pelabuhan pada menit `first`, lalu lagi setiap `every`
         menit. Kembalikan menit pertama saat semua feri berada di pelabuhan, atau None kalau itu tidak pernah terjadi.
         Ada maksimal 5 feri, `every` maksimal 100000, dan jawabannya bisa 20 digit.
@@ -60,13 +62,16 @@ def first_difference(one, two, letters):
     """
     Task 3 / Soal 3
     EN: one and two are machines without choices, written as in Topic 56: {"start": ..., "accept": {...}, "moves":
-        {(state, letter): state}}. If there is no move for a letter, the text is refused. Do both accept the same texts?
+        {(state, letter): state}}. If there is no move for a letter, the text is refused. Do both accept the
+        same texts?
         Return the shortest text that is accepted by exactly one of them; if there are several, the first one in the
         alphabet. If there is no such text, return None. letters is a text with all letters, sorted.
     ID: one dan two adalah mesin tanpa pilihan, ditulis seperti di Topik 56: {"start": ..., "accept": {...}, "moves":
-        {(state, huruf): state}}. Kalau tidak ada langkah untuk sebuah huruf, teksnya ditolak. Apakah keduanya menerima
+        {(state, huruf): state}}. Kalau tidak ada langkah untuk sebuah huruf, teksnya ditolak. Apakah keduanya
+        menerima
         teks yang sama? Kembalikan teks terpendek yang diterima tepat salah satu dari keduanya; kalau ada beberapa,
-        yang pertama menurut alfabet. Kalau tidak ada, kembalikan None. letters adalah teks berisi semua huruf, terurut.
+        yang pertama menurut alfabet. Kalau tidak ada, kembalikan None. letters adalah teks berisi semua
+        huruf, terurut.
     """
     pass
 
@@ -75,12 +80,13 @@ def page_of(word):
     """
     Task 4 / Soal 4
     EN: Imagine a book with all different words that you can make from the letters of `word`, sorted like in a
-        dictionary, one word per page. The first page has the number 0. Return the page of `word` itself. The same letter
+        dictionary, one word per page. The first page has the number 0. Return the page of `word` itself. The
+        same letter
         can appear several times, and with 20 letters the book has more pages than you can ever turn.
-    ID: Bayangkan sebuah buku berisi semua kata berbeda yang bisa dibuat dari huruf-huruf di `word`, terurut seperti di
-        kamus, satu kata per halaman. Halaman pertama bernomor 0. Kembalikan halaman dari `word` itu sendiri. Huruf yang
-        sama bisa muncul beberapa kali, dan dengan 20 huruf bukunya punya lebih banyak halaman daripada yang bisa kamu
-        balik.
+    ID: Bayangkan sebuah buku berisi semua kata berbeda yang bisa dibuat dari huruf-huruf di `word`, terurut
+        seperti di kamus, satu kata per halaman. Halaman pertama bernomor 0. Kembalikan halaman dari `word`
+        itu sendiri. Huruf yang sama bisa muncul beberapa kali, dan dengan 20 huruf bukunya punya lebih banyak
+        halaman daripada yang bisa kamu balik.
     Example / Contoh: page_of("baa")   -> 2   ("aab", "aba", "baa")
     """
     pass
@@ -95,12 +101,12 @@ def mirror_program():
         directions are "L", "R" and "S" (stay). If the text is the same backward ("abba", "aba", "a", ""), the machine
         must end in the state "stop". If not, it must also end, because there is no rule, but in any other state. What
         is on the tape at the end doesn't matter.
-    ID: Kali ini kamu tidak menulis mesinnya, tapi programnya. Kembalikan program untuk mesin Turing dari Topik 56, yaitu
-        dict (state, huruf) -> (huruf baru, arah, state baru). Teks di pitanya hanya berisi huruf a dan b, atau kosong.
-        Mesinnya mulai di huruf pertama dengan state "start", kotak kosong adalah "_", arahnya "L", "R", dan "S" (diam).
-        Kalau teksnya sama jika dibaca terbalik ("abba", "aba", "a", ""), mesinnya harus berakhir di state "stop". Kalau
-        tidak, mesinnya juga harus berakhir, karena tidak ada aturan, tapi di state lain. Isi pita di akhir tidak
-        penting.
+    ID: Kali ini kamu tidak menulis mesinnya, tapi programnya. Kembalikan program untuk mesin Turing dari
+        Topik 56, yaitu dict (state, huruf) -> (huruf baru, arah, state baru). Teks di pitanya hanya berisi
+        huruf a dan b, atau kosong. Mesinnya mulai di huruf pertama dengan state "start", kotak kosong adalah
+        "_", arahnya "L", "R", dan "S" (diam). Kalau teksnya sama jika dibaca terbalik ("abba", "aba", "a",
+        ""), mesinnya harus berakhir di state "stop". Kalau tidak, mesinnya juga harus berakhir, karena tidak
+        ada aturan, tapi di state lain. Isi pita di akhir tidak penting.
     """
     pass
 
@@ -108,8 +114,8 @@ def mirror_program():
 def to_delete(names, today, days, weeks):
     """
     Task 6 / Soal 6
-    EN: Your backup tool creates one file per day: "backup-2026-12-26.zip". The disk is almost full. names is a list of
-        all files in the folder, today is a date. Keep
+    EN: Your backup tool creates one file per day: "backup-2026-12-26.zip". The disk is almost full. names is
+        a list of all files in the folder, today is a date. Keep
             - every backup of the last `days` days (today is the first of them)
             - the newest backup of each of the last `weeks` weeks (Monday to Sunday, the current week is the first)
         Return the names of all other backups, sorted. Never put anything else on the list: other files, dates that
@@ -118,7 +124,8 @@ def to_delete(names, today, days, weeks):
         berisi semua file di folder itu, today adalah date. Simpan
             - setiap backup dari `days` hari terakhir (hari ini adalah hari pertamanya)
             - backup terbaru dari setiap `weeks` minggu terakhir (Senin sampai Minggu, minggu ini adalah yang pertama)
-        Kembalikan nama semua backup lainnya, terurut. Jangan pernah memasukkan yang lain: file lain, tanggal yang tidak
+        Kembalikan nama semua backup lainnya, terurut. Jangan pernah memasukkan yang lain: file lain, tanggal
+        yang tidak
         ada (2026-02-30), dan backup dari masa depan harus tetap ada.
     """
     pass
@@ -156,7 +163,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

@@ -255,7 +255,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send(200, "text/html", (HERE / "index.html").read_text(encoding="utf-8"))
             return
         # EN: Other websites in your browser can send a plain POST to localhost, but no JSON. So we insist on JSON.
-        # ID: Website lain di browser-mu bisa mengirim POST biasa ke localhost, tapi bukan JSON. Jadi kita wajibkan JSON.
+        # ID: Website lain di browser-mu bisa mengirim POST biasa ke localhost, tapi bukan JSON. Jadi kita
+        #     wajibkan JSON.
         if self.command == "POST" and self.headers.get("Content-Type") != "application/json":
             self.send(415, "application/json", '{"errors": ["Send JSON."]}')
             return
@@ -315,7 +316,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

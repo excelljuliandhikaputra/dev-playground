@@ -3,9 +3,9 @@ Topic 37 - Git & Terminal Practice / Latihan Git & Terminal
 ===========================================================
 EN: Ten missions in a practice folder next to dev-playground. "GitHub" is only a folder there, so nothing goes online
     and your real repositories can't break. This program never deletes anything: a new try gets a new folder.
-ID: Sepuluh misi di folder latihan di sebelah dev-playground. "GitHub" di sana hanya sebuah folder, jadi tidak ada yang
-    masuk internet dan repo aslimu tidak mungkin rusak. Program ini tidak pernah menghapus apa pun: percobaan baru
-    mendapat folder baru.
+ID: Sepuluh misi di folder latihan di sebelah dev-playground. "GitHub" di sana hanya sebuah folder, jadi tidak
+    ada yang masuk internet dan repo aslimu tidak mungkin rusak. Program ini tidak pernah menghapus apa pun:
+    percobaan baru mendapat folder baru.
 
     python git_practice.py            your progress / kemajuanmu
     python git_practice.py 1          start mission 1 / mulai misi 1

@@ -45,11 +45,12 @@ from collections import deque
 def waiting_times(jobs):
     """
     Exercise 1 / Soal 1: One cook, many orders.
-    EN: jobs is a list of tuples (name, arrives, needs) in the order in which they arrive. There is one processor. It finishes every job before
-        it takes the next one, always the one that has waited longest. Return a dict: name -> how long the job waited before it started.
-    ID: jobs adalah list berisi tuple (nama, tiba, butuh) sesuai urutan kedatangannya. Hanya ada satu prosesor. Ia menyelesaikan setiap
-        pekerjaan sebelum mengambil yang berikutnya, selalu yang paling lama menunggu. Kembalikan dict: nama -> berapa lama pekerjaan itu
-        menunggu sebelum dimulai.
+    EN: jobs is a list of tuples (name, arrives, needs) in the order in which they arrive. There is one
+        processor. It finishes every job before it takes the next one, always the one that has waited longest.
+        Return a dict: name -> how long the job waited before it started.
+    ID: jobs adalah list berisi tuple (nama, tiba, butuh) sesuai urutan kedatangannya. Hanya ada satu
+        prosesor. Ia menyelesaikan setiap pekerjaan sebelum mengambil yang berikutnya, selalu yang paling lama
+        menunggu. Kembalikan dict: nama -> berapa lama pekerjaan itu menunggu sebelum dimulai.
     Example / Contoh: waiting_times([("a", 0, 5), ("b", 1, 2), ("c", 20, 1)])   -> {"a": 0, "b": 4, "c": 0}
     """
     pass
@@ -58,12 +59,14 @@ def waiting_times(jobs):
 def round_robin(jobs, turn):
     """
     Exercise 2 / Soal 2: Everybody gets a turn.
-    EN: This is how your PC runs 200 programs on a few processors. jobs is a list of tuples (name, needs); all are there from the start, in this order.
-        Every job may run for `turn` seconds at most, then it goes to the back of the line, unless it is finished (then the next one starts at
-        once). Return a list of tuples (name, time) in the order in which the jobs finish.
-    ID: Seperti inilah PC-mu menjalankan 200 program di beberapa prosesor. jobs adalah list berisi tuple (nama, butuh); semuanya sudah ada sejak awal,
-        dengan urutan ini. Setiap pekerjaan boleh berjalan paling lama `turn` detik, lalu kembali ke belakang antrean, kecuali sudah selesai
-        (maka yang berikutnya langsung mulai). Kembalikan list berisi tuple (nama, waktu) sesuai urutan selesainya.
+    EN: This is how your PC runs 200 programs on a few processors. jobs is a list of tuples (name, needs); all
+        are there from the start, in this order. Every job may run for `turn` seconds at most, then it goes to
+        the back of the line, unless it is finished (then the next one starts at once). Return a list of
+        tuples (name, time) in the order in which the jobs finish.
+    ID: Seperti inilah PC-mu menjalankan 200 program di beberapa prosesor. jobs adalah list berisi tuple
+        (nama, butuh); semuanya sudah ada sejak awal, dengan urutan ini. Setiap pekerjaan boleh berjalan
+        paling lama `turn` detik, lalu kembali ke belakang antrean, kecuali sudah selesai (maka yang
+        berikutnya langsung mulai). Kembalikan list berisi tuple (nama, waktu) sesuai urutan selesainya.
     Example / Contoh: round_robin([("a", 5), ("b", 2)], 2)   -> [("b", 4), ("a", 7)]
     """
     pass
@@ -72,10 +75,12 @@ def round_robin(jobs, turn):
 def together(functions):
     """
     Exercise 3 / Soal 3: Don't wait one after the other.
-    EN: functions is a list of functions without parameters. Each one waits for something slow and returns a result. Start every function in its own
-        thread, wait until all are finished, and return the list of results, in the order of `functions`.
-    ID: functions adalah list berisi fungsi tanpa parameter. Masing-masing menunggu sesuatu yang lambat, lalu mengembalikan hasil. Jalankan setiap fungsi
-        di thread-nya sendiri, tunggu sampai semuanya selesai, lalu kembalikan list hasilnya, sesuai urutan `functions`.
+    EN: functions is a list of functions without parameters. Each one waits for something slow and returns a
+        result. Start every function in its own thread, wait until all are finished, and return the list of
+        results, in the order of `functions`.
+    ID: functions adalah list berisi fungsi tanpa parameter. Masing-masing menunggu sesuatu yang lambat, lalu
+        mengembalikan hasil. Jalankan setiap fungsi di thread-nya sendiri, tunggu sampai semuanya selesai,
+        lalu kembalikan list hasilnya, sesuai urutan `functions`.
     """
     pass
 
@@ -87,16 +92,19 @@ def together(functions):
 class Account:
     """
     Exercise 4 / Soal 4: Two hands in one wallet.
-    EN: account = Account(balance), with account.balance. Many threads use the same account at the same time, and it must always be right.
+    EN: account = Account(balance), with account.balance. Many threads use the same account at the same time,
+        and it must always be right.
         account.deposit(amount)    adds the amount
-        account.withdraw(amount)   takes the amount out and returns True, or changes nothing and returns False if there is not enough
+        account.withdraw(amount)   takes the amount out and returns True, or changes nothing and returns False
+                                   if there is not enough
         For both: if amount is not larger than 0, raise a ValueError. Afterwards, the account must still work.
-    ID: account = Account(balance), dengan account.balance. Banyak thread memakai rekening yang sama pada saat bersamaan, dan hasilnya harus selalu
-        benar.
+    ID: account = Account(balance), dengan account.balance. Banyak thread memakai rekening yang sama pada saat
+        bersamaan, dan hasilnya harus selalu benar.
         account.deposit(amount)    menambahkan jumlahnya
-        account.withdraw(amount)   mengambil jumlahnya dan mengembalikan True, atau tidak mengubah apa pun dan mengembalikan False kalau tidak
-                                   cukup
-        Untuk keduanya: kalau amount tidak lebih besar dari 0, raise ValueError. Setelah itu, rekeningnya harus tetap bisa dipakai.
+        account.withdraw(amount)   mengambil jumlahnya dan mengembalikan True, atau tidak mengubah apa pun dan
+                                   mengembalikan False kalau tidak cukup
+        Untuk keduanya: kalau amount tidak lebih besar dari 0, raise ValueError. Setelah itu, rekeningnya
+        harus tetap bisa dipakai.
     """
     pass
 
@@ -104,11 +112,13 @@ class Account:
 def work_in_line(items, work, workers):
     """
     Exercise 5 / Soal 5: Four workers, one line.
-    EN: 1000 downloads don't need 1000 threads. Put all items into a queue.Queue and start `workers` threads. Every thread takes an item, calls work(item),
-        and takes the next one, until the queue is empty. Return the results in the order of `items`. Without the finished ThreadPoolExecutor.
-    ID: 1000 unduhan tidak butuh 1000 thread. Masukkan semua item ke queue.Queue dan jalankan `workers` thread. Setiap thread mengambil satu item,
-        memanggil work(item), lalu mengambil yang berikutnya, sampai antreannya kosong. Kembalikan hasilnya sesuai urutan `items`. Tanpa
-        ThreadPoolExecutor yang sudah jadi.
+    EN: 1000 downloads don't need 1000 threads. Put all items into a queue.Queue and start `workers` threads.
+        Every thread takes an item, calls work(item), and takes the next one, until the queue is empty. Return
+        the results in the order of `items`. Without the finished ThreadPoolExecutor.
+    ID: 1000 unduhan tidak butuh 1000 thread. Masukkan semua item ke queue.Queue dan jalankan `workers`
+        thread. Setiap thread mengambil satu item, memanggil work(item), lalu mengambil yang berikutnya,
+        sampai antreannya kosong. Kembalikan hasilnya sesuai urutan `items`. Tanpa ThreadPoolExecutor yang
+        sudah jadi.
     """
     pass
 
@@ -138,12 +148,15 @@ async def fetch_politely(names, fetch, limit):
 def deadlock(waits):
     """
     Exercise 8 / Soal 8: Everybody waits for everybody.
-    EN: waits is a dict: thread -> the thread it waits for. Threads that wait for nobody are not in the keys. If some threads wait for each other in a circle,
-        they wait forever. Return the circle as a list: begin with the alphabetically first name IN the circle and follow the waiting. There is
-        at most one circle. Without one, return [].
-    ID: waits adalah dict: thread -> thread yang ditunggunya. Thread yang tidak menunggu siapa pun tidak ada di key-nya. Kalau beberapa thread saling
-        menunggu dalam lingkaran, mereka menunggu selamanya. Kembalikan lingkarannya sebagai list: mulai dari nama yang secara alfabet paling awal
-        DI DALAM lingkaran, lalu ikuti siapa menunggu siapa. Paling banyak ada satu lingkaran. Kalau tidak ada, kembalikan [].
+    EN: waits is a dict: thread -> the thread it waits for. Threads that wait for nobody are not in the keys.
+        If some threads wait for each other in a circle, they wait forever. Return the circle as a list: begin
+        with the alphabetically first name IN the circle and follow the waiting. There is at most one circle.
+        Without one, return [].
+    ID: waits adalah dict: thread -> thread yang ditunggunya. Thread yang tidak menunggu siapa pun tidak ada
+        di key-nya. Kalau beberapa thread saling menunggu dalam lingkaran, mereka menunggu selamanya.
+        Kembalikan lingkarannya sebagai list: mulai dari nama yang secara alfabet paling awal DI DALAM
+        lingkaran, lalu ikuti siapa menunggu siapa. Paling banyak ada satu lingkaran. Kalau tidak ada,
+        kembalikan [].
     Example / Contoh: deadlock({"x": "b", "b": "c", "c": "a", "a": "b"})   -> ["a", "b", "c"]
     """
     pass
@@ -169,14 +182,16 @@ async def fastest(names, fetch, seconds):
 def run_tasks(tasks):
     """
     Exercise 10 / Soal 10 (Challenge): Build your own asyncio.
-    EN: tasks is a dict: name -> generator. A generator works until its next `yield seconds`, which means "wake me up in so many seconds". Nobody really sleeps:
-        you have a clock that starts at 0 and jumps to the time of the next wake-up. In the beginning, all wake up at 0, in the order of the dict. If
-        two wake up at the same time, the one that went to sleep earlier comes first. Return a list of tuples (time, name) in the order in which
-        the tasks finish.
-    ID: tasks adalah dict: nama -> generator. Sebuah generator bekerja sampai `yield seconds` berikutnya, yang berarti "bangunkan aku sekian detik lagi".
-        Tidak ada yang benar-benar tidur: kamu punya jam yang mulai dari 0 dan melompat ke waktu bangun berikutnya. Di awal, semua bangun pada
-        waktu 0, sesuai urutan dict. Kalau dua bangun pada waktu yang sama, yang lebih dulu tidur didahulukan. Kembalikan list berisi tuple
-        (waktu, nama) sesuai urutan selesainya.
+    EN: tasks is a dict: name -> generator. A generator works until its next `yield seconds`, which means
+        "wake me up in so many seconds". Nobody really sleeps: you have a clock that starts at 0 and jumps to
+        the time of the next wake-up. In the beginning, all wake up at 0, in the order of the dict. If two
+        wake up at the same time, the one that went to sleep earlier comes first. Return a list of tuples
+        (time, name) in the order in which the tasks finish.
+    ID: tasks adalah dict: nama -> generator. Sebuah generator bekerja sampai `yield seconds` berikutnya, yang
+        berarti "bangunkan aku sekian detik lagi". Tidak ada yang benar-benar tidur: kamu punya jam yang mulai
+        dari 0 dan melompat ke waktu bangun berikutnya. Di awal, semua bangun pada waktu 0, sesuai urutan
+        dict. Kalau dua bangun pada waktu yang sama, yang lebih dulu tidur didahulukan. Kembalikan list berisi
+        tuple (waktu, nama) sesuai urutan selesainya.
     """
     pass
 
@@ -249,7 +264,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr
@@ -488,7 +504,8 @@ def _limited(t, label, func, seconds=4):
     thread.join(seconds)
     if thread.is_alive():
         _HUNG.append(label)
-        # EN: stops an endless loop, so that it doesn't slow down the next exercises / ID: menghentikan loop tanpa akhir
+        # EN: stops an endless loop, so that it doesn't slow down the next exercises / ID: menghentikan loop
+        #     tanpa akhir
         ctypes.pythonapi.PyThreadState_SetAsyncExc(ctypes.c_ulong(thread.ident), ctypes.py_object(SystemExit))
         raise RuntimeError(f"it hangs: not finished after {seconds} seconds. Does something wait forever?")
     if "error" in box:

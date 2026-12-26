@@ -30,15 +30,18 @@ import random
 def clicked(shapes, point):
     """
     Task 1 / Soal 1
-    EN: A drawing program has a list of shapes, in the order in which they were drawn, so later ones cover earlier ones:
+    EN: A drawing program has a list of shapes, in the order in which they were drawn, so later ones cover
+        earlier ones:
             ("circle", name, (x, y), radius)
             ("polygon", name, corners)      corners is a list of (x, y), one after the other, and it can have dents
         Somebody clicks at point, a tuple (x, y). Return the name of the shape that you see there, or None if there is
         none. The point is never exactly on an edge.
-    ID: Sebuah program gambar punya list bentuk, sesuai urutan digambarnya, jadi yang belakangan menutupi yang sebelumnya:
+    ID: Sebuah program gambar punya list bentuk, sesuai urutan digambarnya, jadi yang belakangan menutupi yang
+        sebelumnya:
             ("circle", name, (x, y), radius)
             ("polygon", name, corners)      corners adalah list berisi (x, y) secara berurutan, dan bisa punya lekukan
-        Seseorang mengeklik di point, tuple (x, y). Kembalikan nama bentuk yang terlihat di sana, atau None kalau tidak
+        Seseorang mengeklik di point, tuple (x, y). Kembalikan nama bentuk yang terlihat di sana, atau None
+        kalau tidak
         ada. Titiknya tidak pernah tepat di sebuah sisi.
     """
     pass
@@ -55,7 +58,8 @@ def places_on_paper(commands):
             ("back",)              return to the system that was remembered last, and forget it (like brackets)
             ("point", name, x, y)  the pen touches the paper at (x, y) of the system now
         At the beginning, the system is the one of the paper. Return a dict: name -> (x, y) on the paper.
-    ID: Sebuah lengan robot menggambar di kertas. Setiap perintah mengubah sistem koordinat untuk semua yang datang setelahnya:
+    ID: Sebuah lengan robot menggambar di kertas. Setiap perintah mengubah sistem koordinat untuk semua yang
+        datang setelahnya:
             ("move", dx, dy)       titik asal yang baru ada di (dx, dy) dari sistem sebelumnya
             ("turn", degrees)      sistemnya berputar di titik asalnya, berlawanan arah jarum jam
             ("scale", factor)      satu langkah di sistem baru adalah `factor` langkah di sistem sebelumnya
@@ -75,21 +79,25 @@ class Settings:
             Settings()          empty
             get(key)            the value, or None if this key isn't set
             set(key, value)     change it. If it already has this value, nothing at all happens
-            undo()              take back the last change that isn't taken back yet, and return True. Return False if there
-                                is none. If the key wasn't set before this change, it isn't set afterwards
-            listen(func)        from now on, call func(key, old, new) after every real change, also after an undo. old and
-                                new are the values before and after it, None if the key wasn't set. Several functions are
-                                possible; all of them are called, in the order in which they came
+            undo()              take back the last change that isn't taken back yet, and return True. Return
+                                False if there is none. If the key wasn't set before this change, it isn't set
+                                afterwards
+            listen(func)        from now on, call func(key, old, new) after every real change, also after an
+                                undo. old and new are the values before and after it, None if the key wasn't
+                                set. Several functions are possible; all of them are called, in the order in
+                                which they came
         Nobody sets the value None. When func is called, get(key) already gives the new value.
     ID: Pengaturan sebuah aplikasi. Tulis method berikut:
             Settings()          kosong
             get(key)            nilainya, atau None kalau key ini belum diatur
             set(key, value)     ubah nilainya. Kalau nilainya memang sudah itu, tidak terjadi apa-apa sama sekali
-            undo()              batalkan perubahan terakhir yang belum dibatalkan, lalu kembalikan True. Kembalikan False
-                                kalau tidak ada. Kalau key-nya belum diatur sebelum perubahan itu, sesudahnya juga tidak
-            listen(func)        mulai sekarang, panggil func(key, old, new) setelah setiap perubahan nyata, juga setelah undo.
-                                old dan new adalah nilai sebelum dan sesudahnya, None kalau key-nya belum diatur. Bisa ada
-                                beberapa fungsi; semuanya dipanggil, sesuai urutan datangnya
+            undo()              batalkan perubahan terakhir yang belum dibatalkan, lalu kembalikan True.
+                                Kembalikan False kalau tidak ada. Kalau key-nya belum diatur sebelum perubahan
+                                itu, sesudahnya juga tidak
+            listen(func)        mulai sekarang, panggil func(key, old, new) setelah setiap perubahan nyata,
+                                juga setelah undo. old dan new adalah nilai sebelum dan sesudahnya, None kalau
+                                key-nya belum diatur. Bisa ada beberapa fungsi; semuanya dipanggil, sesuai
+                                urutan datangnya
         Tidak ada yang mengatur nilai None. Saat func dipanggil, get(key) sudah memberi nilai yang baru.
     """
     pass
@@ -99,27 +107,28 @@ def rename_note(text, user, notes):
     """
     Task 4 / Soal 4
     EN: A website lets people rename their notes. text is what the browser sent, user is the name of the person who is
-        logged in, or None. notes is a dict: id (a whole number) -> name of the owner. Return a tuple (status, page), and
+        logged in, or None. notes is a dict: id (a whole number) -> name of the owner. Return a tuple (status,
+        page), and
         check in this order:
             (401, "")     nobody is logged in
-            (400, "")     text isn't an object in JSON with exactly the keys "id" and "title", or "id" isn't a whole number
-                          (true isn't one), or "title" isn't a text, or without the spaces around it, the title doesn't have
-                          1 to 40 characters
-            (404, "")     this note doesn't exist, or it belongs to somebody else. (Both give the same answer, so nobody
-                          learns which notes exist.)
-            (200, page)   everything is fine. page is <h1>TITLE</h1>, without the spaces around the title, and safe also if the
-                          title contains HTML (html.escape)
-    ID: Sebuah website membolehkan orang mengganti nama catatannya. text adalah yang dikirim browser, user adalah nama orang
-        yang sedang login, atau None. notes adalah dict: id (bilangan bulat) -> nama pemiliknya. Kembalikan tuple (status, page),
-        dan periksa dalam urutan ini:
+            (400, "")     text isn't an object in JSON with exactly the keys "id" and "title", or "id" isn't a
+                          whole number (true isn't one), or "title" isn't a text, or without the spaces around
+                          it, the title doesn't have 1 to 40 characters
+            (404, "")     this note doesn't exist, or it belongs to somebody else. (Both give the same answer,
+                          so nobody learns which notes exist.)
+            (200, page)   everything is fine. page is <h1>TITLE</h1>, without the spaces around the title, and
+                          safe also if the title contains HTML (html.escape)
+    ID: Sebuah website membolehkan orang mengganti nama catatannya. text adalah yang dikirim browser, user
+        adalah nama orang yang sedang login, atau None. notes adalah dict: id (bilangan bulat) -> nama
+        pemiliknya. Kembalikan tuple (status, page), dan periksa dalam urutan ini:
             (401, "")     tidak ada yang login
-            (400, "")     text bukan objek JSON dengan tepat key "id" dan "title", atau "id" bukan bilangan bulat (true juga
-                          bukan), atau "title" bukan teks, atau tanpa spasi di sekelilingnya, judulnya tidak berisi 1 sampai
-                          40 karakter
-            (404, "")     catatan ini tidak ada, atau milik orang lain. (Keduanya memberi jawaban yang sama, supaya tidak ada
-                          yang tahu catatan mana yang ada.)
-            (200, page)   semuanya baik. page adalah <h1>JUDUL</h1>, tanpa spasi di sekeliling judulnya, dan aman juga kalau
-                          judulnya berisi HTML (html.escape)
+            (400, "")     text bukan objek JSON dengan tepat key "id" dan "title", atau "id" bukan bilangan
+                          bulat (true juga bukan), atau "title" bukan teks, atau tanpa spasi di sekelilingnya,
+                          judulnya tidak berisi 1 sampai 40 karakter
+            (404, "")     catatan ini tidak ada, atau milik orang lain. (Keduanya memberi jawaban yang sama,
+                          supaya tidak ada yang tahu catatan mana yang ada.)
+            (200, page)   semuanya baik. page adalah <h1>JUDUL</h1>, tanpa spasi di sekeliling judulnya, dan
+                          aman juga kalau judulnya berisi HTML (html.escape)
     """
     pass
 
@@ -127,16 +136,18 @@ def rename_note(text, user, notes):
 def in_all(packed):
     """
     Task 5 / Soal 5
-    EN: A search engine saved for every word in which texts it is. packed is a list with one bytes object per word, at least
-        one. Each one contains a sorted list of text numbers, saved like this: only the gaps (the first number, then always the
-        difference to the number before), and every gap in pieces of 7 bits, the lowest piece first. A byte of 128 or more
-        means that this gap goes on in the next byte. Example: the numbers 5, 8, 400 are the bytes 5, 3, 136, 3. Return a
-        sorted list with the numbers that are in ALL of them. There can be a million bytes.
-    ID: Sebuah mesin pencari menyimpan untuk setiap kata di teks mana saja ia ada. packed adalah list berisi satu objek bytes
-        per kata, minimal satu. Masing-masing berisi list terurut berisi nomor teks, disimpan seperti ini: hanya selisihnya
-        (angka pertama, lalu selalu selisih dengan angka sebelumnya), dan setiap selisih dalam potongan 7 bit, potongan terendah
-        dulu. Byte bernilai 128 atau lebih berarti selisih ini berlanjut di byte berikutnya. Contoh: angka 5, 8, 400 menjadi
-        byte 5, 3, 136, 3. Kembalikan list terurut berisi angka yang ada di SEMUANYA. Isinya bisa satu juta byte.
+    EN: A search engine saved for every word in which texts it is. packed is a list with one bytes object per
+        word, at least one. Each one contains a sorted list of text numbers, saved like this: only the gaps
+        (the first number, then always the difference to the number before), and every gap in pieces of 7
+        bits, the lowest piece first. A byte of 128 or more means that this gap goes on in the next byte.
+        Example: the numbers 5, 8, 400 are the bytes 5, 3, 136, 3. Return a sorted list with the numbers that
+        are in ALL of them. There can be a million bytes.
+    ID: Sebuah mesin pencari menyimpan untuk setiap kata di teks mana saja ia ada. packed adalah list berisi
+        satu objek bytes per kata, minimal satu. Masing-masing berisi list terurut berisi nomor teks, disimpan
+        seperti ini: hanya selisihnya (angka pertama, lalu selalu selisih dengan angka sebelumnya), dan setiap
+        selisih dalam potongan 7 bit, potongan terendah dulu. Byte bernilai 128 atau lebih berarti selisih ini
+        berlanjut di byte berikutnya. Contoh: angka 5, 8, 400 menjadi byte 5, 3, 136, 3. Kembalikan list
+        terurut berisi angka yang ada di SEMUANYA. Isinya bisa satu juta byte.
     """
     pass
 
@@ -144,16 +155,19 @@ def in_all(packed):
 def find_texts(texts, typed):
     """
     Task 6 / Soal 6
-    EN: texts is a dict: name -> text. The texts contain only small letters and single spaces. typed is what somebody typed
-        into the search box, parts with one space between them:
-            rice             the text has to contain this word (the whole word, not only a part: "ice" isn't in "rice")
+    EN: texts is a dict: name -> text. The texts contain only small letters and single spaces. typed is what
+        somebody typed into the search box, parts with one space between them:
+            rice             the text has to contain this word (the whole word, not only a part: "ice" isn't
+                             in "rice")
             -spicy           the text must not contain this word
             "fried rice"     the text has to contain these words directly after each other
             -"fried rice"    the text must not contain these words directly after each other
-        Return a sorted list with the names of all texts that fit to every part. If nothing was typed, all of them fit.
-    ID: texts adalah dict: name -> teks. Teksnya hanya berisi huruf kecil dan spasi tunggal. typed adalah yang diketik seseorang
-        di kotak pencarian, bagian-bagian dengan satu spasi di antaranya:
-            rice             teksnya harus mengandung kata ini (kata utuh, bukan hanya sebagian: "ice" tidak ada di "rice")
+        Return a sorted list with the names of all texts that fit to every part. If nothing was typed, all of
+        them fit.
+    ID: texts adalah dict: name -> teks. Teksnya hanya berisi huruf kecil dan spasi tunggal. typed adalah yang
+        diketik seseorang di kotak pencarian, bagian-bagian dengan satu spasi di antaranya:
+            rice             teksnya harus mengandung kata ini (kata utuh, bukan hanya sebagian: "ice" tidak
+                             ada di "rice")
             -spicy           teksnya tidak boleh mengandung kata ini
             "fried rice"     teksnya harus mengandung kata-kata ini langsung berurutan
             -"fried rice"    teksnya tidak boleh mengandung kata-kata ini langsung berurutan
@@ -195,7 +209,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

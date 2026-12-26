@@ -30,12 +30,16 @@ def count_claps(signal, size, limit):
     """
     Task 1 / Soal 1
     EN: Somebody claps to switch on the light. signal is a list of numbers from a microphone. Cut it into blocks of
-        `size` numbers; what is left at the end and doesn't fill a block is ignored. The loudness of a block is the root
-        of the mean of its squares. A block is loud if its loudness is at least `limit`. Loud blocks directly after each
+        `size` numbers; what is left at the end and doesn't fill a block is ignored. The loudness of a block
+        is the root
+        of the mean of its squares. A block is loud if its loudness is at least `limit`. Loud blocks directly
+        after each
         other are one clap. Return the number of claps.
     ID: Seseorang bertepuk tangan untuk menyalakan lampu. signal adalah list angka dari mikrofon. Potong menjadi blok
-        berisi `size` angka; sisa di akhir yang tidak memenuhi satu blok diabaikan. Kerasnya sebuah blok adalah akar dari
-        rata-rata kuadratnya. Sebuah blok keras kalau kerasnya minimal `limit`. Blok keras yang langsung berurutan adalah
+        berisi `size` angka; sisa di akhir yang tidak memenuhi satu blok diabaikan. Kerasnya sebuah blok
+        adalah akar dari
+        rata-rata kuadratnya. Sebuah blok keras kalau kerasnya minimal `limit`. Blok keras yang langsung
+        berurutan adalah
         satu tepukan. Kembalikan jumlah tepukan.
     Example / Contoh: count_claps([0, 0, 5, -5, 4, 4, 0, 1, -6, 6], 2, 3)   -> 2
     """
@@ -49,10 +53,10 @@ def closed_fields(picture):
         "." is paper. Paper belongs together if it touches at a side (not only at a corner). Return how many pieces of
         paper are completely surrounded by ink, so that they don't reach the edge of the picture. The picture can have
         300 x 300 characters.
-    ID: Huruf O punya satu lubang, B punya dua, C tidak punya. picture adalah list berisi string yang sama panjang, "#"
-        adalah tinta dan "." adalah kertas. Kertas termasuk satu bagian kalau bersentuhan di sisinya (bukan hanya di
-        sudutnya). Kembalikan berapa bagian kertas yang sepenuhnya dikelilingi tinta, jadi tidak mencapai tepi gambar.
-        Gambarnya bisa 300 x 300 karakter.
+    ID: Huruf O punya satu lubang, B punya dua, C tidak punya. picture adalah list berisi string yang sama
+        panjang, "#" adalah tinta dan "." adalah kertas. Kertas termasuk satu bagian kalau bersentuhan di
+        sisinya (bukan hanya di sudutnya). Kembalikan berapa bagian kertas yang sepenuhnya dikelilingi tinta,
+        jadi tidak mencapai tepi gambar. Gambarnya bisa 300 x 300 karakter.
     Example / Contoh: closed_fields(["###.", "#.#.", "###."])   -> 1
     """
     pass
@@ -62,16 +66,23 @@ def suggest(baskets, cart, least):
     """
     Task 3 / Soal 3
     EN: baskets is a list of sets: what earlier customers bought together. cart is the set of a new customer. Which
-        product should the shop suggest? Only look at products that are not in the cart and that are in at least `least`
-        baskets together with the WHOLE cart. Return the one with the highest lift: its share among the baskets with the
-        whole cart, divided by its share among all baskets. With equal lift, the first one in the alphabet. None if there
+        product should the shop suggest? Only look at products that are not in the cart and that are in at
+        least `least`
+        baskets together with the WHOLE cart. Return the one with the highest lift: its share among the
+        baskets with the
+        whole cart, divided by its share among all baskets. With equal lift, the first one in the alphabet.
+        None if there
         is no such product.
     ID: baskets adalah list berisi set: apa yang dibeli bersamaan oleh pelanggan sebelumnya. cart adalah set milik
-        pelanggan baru. Produk mana yang sebaiknya disarankan toko? Lihat hanya produk yang tidak ada di cart dan ada di
+        pelanggan baru. Produk mana yang sebaiknya disarankan toko? Lihat hanya produk yang tidak ada di cart
+        dan ada di
         minimal `least` keranjang bersama SELURUH isi cart. Kembalikan yang lift-nya tertinggi: bagiannya di antara
-        keranjang yang berisi seluruh cart, dibagi bagiannya di antara semua keranjang. Kalau lift-nya sama, yang pertama
+        keranjang yang berisi seluruh cart, dibagi bagiannya di antara semua keranjang. Kalau lift-nya sama,
+        yang pertama
         menurut alfabet. None kalau tidak ada produk seperti itu.
-    Example / Contoh: suggest([{"tea", "milk", "rice"}, {"tea", "milk", "rice"}, {"rice"}, {"rice"}], {"tea"}, 2)   -> "milk"
+    Example / Contoh: suggest([{"tea", "milk", "rice"}, {"tea", "milk", "rice"}, {"rice"}, {"rice"}], {"tea"},
+        2)
+        -> "milk"
     """
     pass
 
@@ -79,14 +90,15 @@ def suggest(baskets, cart, least):
 def same_person(accounts):
     """
     Task 4 / Soal 4
-    EN: accounts is a dict: account name -> list of details (phone numbers, addresses, devices). Two accounts belong to
-        the same person if they share at least one detail, also through other accounts: if a and b share a phone, and b
-        and c share an address, then a, b and c are one person. Return all persons with at least two accounts: a sorted
-        list, each person a sorted list of names. There can be 30000 accounts.
-    ID: accounts adalah dict: nama akun -> list detail (nomor telepon, alamat, perangkat). Dua akun milik orang yang sama
-        kalau minimal satu detailnya sama, juga lewat akun lain: kalau a dan b punya telepon yang sama, dan b dan c punya
-        alamat yang sama, maka a, b, dan c adalah satu orang. Kembalikan semua orang dengan minimal dua akun: list
-        terurut, setiap orang adalah list nama yang terurut. Akunnya bisa 30000.
+    EN: accounts is a dict: account name -> list of details (phone numbers, addresses, devices). Two accounts
+        belong to the same person if they share at least one detail, also through other accounts: if a and b
+        share a phone, and b and c share an address, then a, b and c are one person. Return all persons with
+        at least two accounts: a sorted list, each person a sorted list of names. There can be 30000 accounts.
+    ID: accounts adalah dict: nama akun -> list detail (nomor telepon, alamat, perangkat). Dua akun milik
+        orang yang sama kalau minimal satu detailnya sama, juga lewat akun lain: kalau a dan b punya telepon
+        yang sama, dan b dan c punya alamat yang sama, maka a, b, dan c adalah satu orang. Kembalikan semua
+        orang dengan minimal dua akun: list terurut, setiap orang adalah list nama yang terurut. Akunnya bisa
+        30000.
     Example / Contoh: same_person({"x": ["0812"], "a": ["0812", "Jl. Mawar"], "k": ["0857"]})   -> [["a", "x"]]
     """
     pass
@@ -96,11 +108,14 @@ def wrong_bit(table):
     """
     Task 5 / Soal 5
     EN: Before a table of bits was sent, check bits were added: the last bit of every row makes the number of ones in
-        this row even, and the last row does the same for every column. On the way, at most one bit was flipped (it can
-        also be a check bit). Return its place as a tuple (row, column), counted from 0, or None if everything is fine.
+        this row even, and the last row does the same for every column. On the way, at most one bit was
+        flipped (it can
+        also be a check bit). Return its place as a tuple (row, column), counted from 0, or None if everything
+        is fine.
     ID: Sebelum sebuah tabel bit dikirim, bit pemeriksa ditambahkan: bit terakhir di setiap baris membuat jumlah angka
         satu di baris itu genap, dan baris terakhir melakukan hal yang sama untuk setiap kolom. Di perjalanan, paling
-        banyak satu bit terbalik (bisa juga bit pemeriksa). Kembalikan tempatnya sebagai tuple (baris, kolom), dihitung
+        banyak satu bit terbalik (bisa juga bit pemeriksa). Kembalikan tempatnya sebagai tuple (baris, kolom),
+        dihitung
         dari 0, atau None kalau semuanya baik.
     Example / Contoh: wrong_bit([[1, 0, 1], [1, 0, 0], [1, 1, 0]])   -> (1, 0)
     """
@@ -111,12 +126,15 @@ def calmest_rooms(noise):
     """
     Task 6 / Soal 6
     EN: An even number of students share rooms, always two in one room. noise[a][b] says how much a and b disturb each
-        other (the same as noise[b][a]). Return the lowest possible total noise of all rooms. There can be 18 students:
+        other (the same as noise[b][a]). Return the lowest possible total noise of all rooms. There can be 18
+        students:
         that is 34 million ways to put them into rooms, too many to try them all.
-    ID: Sejumlah genap mahasiswa berbagi kamar, selalu dua orang per kamar. noise[a][b] mengatakan seberapa besar a dan b
-        saling mengganggu (sama dengan noise[b][a]). Kembalikan total gangguan terendah yang mungkin dari semua kamar.
-        Mahasiswanya bisa 18: ada 34 juta cara menempatkan mereka, terlalu banyak untuk dicoba semua.
-    Example / Contoh: calmest_rooms([[0, 1, 2, 9], [1, 0, 9, 2], [2, 9, 0, 9], [9, 2, 9, 0]])   -> 4   (0 + 2 and 1 + 3)
+    ID: Sejumlah genap mahasiswa berbagi kamar, selalu dua orang per kamar. noise[a][b] mengatakan seberapa
+        besar a dan b saling mengganggu (sama dengan noise[b][a]). Kembalikan total gangguan terendah yang
+        mungkin dari semua kamar. Mahasiswanya bisa 18: ada 34 juta cara menempatkan mereka, terlalu banyak
+        untuk dicoba semua.
+    Example / Contoh: calmest_rooms([[0, 1, 2, 9], [1, 0, 9, 2], [2, 9, 0, 9], [9, 2, 9, 0]])
+        -> 4   (0 + 2 and 1 + 3)
     """
     pass
 
@@ -153,7 +171,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

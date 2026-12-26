@@ -1,9 +1,10 @@
 """
 Progress / Kemajuan Belajar
 ===========================
-EN: Runs all your *_solved.py files (from Topic 06 on, and the checkpoints) and the JavaScript topics you have started, shows the scores, and tells you what to do next.
-ID: Menjalankan semua file *_solved.py milikmu (mulai Topik 06, dan checkpoint) dan topik JavaScript yang sudah dimulai,
-    menampilkan skornya, dan memberi tahu apa yang harus dikerjakan berikutnya.
+EN: Runs all your *_solved.py files (from Topic 06 on, and the checkpoints) and the JavaScript topics you have
+    started, shows the scores, and tells you what to do next.
+ID: Menjalankan semua file *_solved.py milikmu (mulai Topik 06, dan checkpoint) dan topik JavaScript yang
+    sudah dimulai, menampilkan skornya, dan memberi tahu apa yang harus dikerjakan berikutnya.
 
     python progress.py            all topics / semua topik
     python progress.py --short    the short path of STUDY_PLAN.md / jalur singkat di STUDY_PLAN.md

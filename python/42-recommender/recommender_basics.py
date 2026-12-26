@@ -41,8 +41,9 @@ import pandas as pd
 # 2. From a long list to a table
 # EN: Ratings are stored as a list: who, what, how many stars. pivot_table turns it into a table. Combinations that
 #     don't exist become NaN. That means "unknown", not 0! aggfunc says what to do with double entries.
-# ID: Rating disimpan sebagai daftar: siapa, apa, berapa bintang. pivot_table mengubahnya menjadi tabel. Kombinasi yang
-#     tidak ada menjadi NaN. Artinya "tidak diketahui", bukan 0! aggfunc menentukan nasib data yang ganda.
+# ID: Rating disimpan sebagai daftar: siapa, apa, berapa bintang. pivot_table mengubahnya menjadi tabel.
+#     Kombinasi yang tidak ada menjadi NaN. Artinya "tidak diketahui", bukan 0! aggfunc menentukan nasib data
+#     yang ganda.
 # ---------------------------------------------------------------------------
 ratings = pd.DataFrame({
     "who": ["Rani", "Rani", "Rani", "Tono", "Tono", "Tono", "Umar", "Umar", "Umar"],
@@ -59,10 +60,12 @@ print(films)
 
 # ---------------------------------------------------------------------------
 # 3. Popular is a good start
-# EN: The simplest recommender gives everybody the best film on average. mean() and count() skip NaN by themselves. Look at
-#     the number of ratings too: an average of one rating is only one opinion. A condition with the same index filters.
+# EN: The simplest recommender gives everybody the best film on average. mean() and count() skip NaN by
+#     themselves. Look at the number of ratings too: an average of one rating is only one opinion. A condition
+#     with the same index filters.
 # ID: Recommender paling sederhana memberi semua orang film dengan rata-rata terbaik. mean() dan count() melewati NaN
-#     dengan sendirinya. Lihat juga jumlah rating-nya: rata-rata dari satu rating hanyalah satu pendapat. Syarat dengan
+#     dengan sendirinya. Lihat juga jumlah rating-nya: rata-rata dari satu rating hanyalah satu pendapat.
+#     Syarat dengan
 #     index yang sama bisa menyaring.
 # ---------------------------------------------------------------------------
 print(films.mean().round(2).to_dict())                  # {'Alien': 4.5, 'Coco': 2.67, 'Dilan': 3.0, 'Up': 3.0}
@@ -74,8 +77,9 @@ print(films.mean()[films.count() >= 3].round(2).to_dict())  # {'Coco': 2.67}
 # 4. Strict and friendly people
 # EN: Umar gives high marks, Tono low ones. Subtract from every row its own average: now 0 means "as usual for me".
 #     table - averages would match the names with the COLUMNS. sub(..., axis=0) matches them with the rows.
-# ID: Umar memberi nilai tinggi, Tono rendah. Kurangi setiap baris dengan rata-ratanya sendiri: sekarang 0 berarti "seperti
-#     biasa bagiku". table - averages akan mencocokkan nama dengan KOLOM. sub(..., axis=0) mencocokkannya dengan baris.
+# ID: Umar memberi nilai tinggi, Tono rendah. Kurangi setiap baris dengan rata-ratanya sendiri: sekarang 0
+#     berarti "seperti biasa bagiku". table - averages akan mencocokkan nama dengan KOLOM. sub(..., axis=0)
+#     mencocokkannya dengan baris.
 # ---------------------------------------------------------------------------
 usual = films.mean(axis=1)
 print(usual.round(2).to_dict())                         # {'Rani': 3.0, 'Tono': 2.0, 'Umar': 4.67}
@@ -90,13 +94,14 @@ print(relative.round(1))
 
 # ---------------------------------------------------------------------------
 # 5. Similar, in spite of the holes
-# EN: Cosine similarity (Topic 26 and 32) compares two rows: 1 = same taste, -1 = opposite taste. It can't work with NaN, so
-#     first keep only the films that both have seen. notna() gives True where a value is known. With two rows as
-#     arrays, a @ b is the dot product. If they have too little in common, you know nothing: 0.
-# ID: Cosine similarity (Topik 26 dan 32) membandingkan dua baris: 1 = selera sama, -1 = selera berlawanan. Ia tidak bisa
-#     bekerja dengan NaN, jadi pertahankan dulu film yang ditonton keduanya. notna() memberi True di tempat yang
-#     nilainya diketahui. Dengan dua baris sebagai array, a @ b adalah dot product. Kalau terlalu sedikit yang sama,
-#     kamu tidak tahu apa-apa: 0.
+# EN: Cosine similarity (Topic 26 and 32) compares two rows: 1 = same taste, -1 = opposite taste. It can't
+#     work with NaN, so first keep only the films that both have seen. notna() gives True where a value is
+#     known. With two rows as arrays, a @ b is the dot product. If they have too little in common, you know
+#     nothing: 0.
+# ID: Cosine similarity (Topik 26 dan 32) membandingkan dua baris: 1 = selera sama, -1 = selera berlawanan. Ia
+#     tidak bisa bekerja dengan NaN, jadi pertahankan dulu film yang ditonton keduanya. notna() memberi True
+#     di tempat yang nilainya diketahui. Dengan dua baris sebagai array, a @ b adalah dot product. Kalau
+#     terlalu sedikit yang sama, kamu tidak tahu apa-apa: 0.
 # ---------------------------------------------------------------------------
 rani, tono, umar = relative.loc["Rani"], relative.loc["Tono"], relative.loc["Umar"]
 both = rani.notna() & tono.notna()
@@ -110,10 +115,12 @@ print(round(float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b))), 3), "Rani - 
 
 # ---------------------------------------------------------------------------
 # 6. A weighted average
-# EN: Several people give advice, and you trust some more than others: multiply every opinion by its weight, add, and divide by
-#     the sum of the WEIGHTS (not by the number of people). Afterwards, bring the result into the allowed range.
-# ID: Beberapa orang memberi saran, dan sebagian lebih kamu percaya: kalikan setiap pendapat dengan bobotnya, jumlahkan, lalu
-#     bagi dengan jumlah BOBOTNYA (bukan jumlah orangnya). Setelah itu, masukkan hasilnya ke rentang yang diizinkan.
+# EN: Several people give advice, and you trust some more than others: multiply every opinion by its weight,
+#     add, and divide by the sum of the WEIGHTS (not by the number of people). Afterwards, bring the result
+#     into the allowed range.
+# ID: Beberapa orang memberi saran, dan sebagian lebih kamu percaya: kalikan setiap pendapat dengan bobotnya,
+#     jumlahkan, lalu bagi dengan jumlah BOBOTNYA (bukan jumlah orangnya). Setelah itu, masukkan hasilnya ke
+#     rentang yang diizinkan.
 # ---------------------------------------------------------------------------
 advice = [(2.0, 0.9), (-1.0, 0.1)]
 print(sum(opinion * weight for opinion, weight in advice) / sum(weight for opinion, weight in advice))  # 1.7
@@ -123,11 +130,12 @@ print(pd.notna(films.loc["Rani", "Up"]), pd.notna(films.loc["Rani", "Coco"]))  #
 
 # ---------------------------------------------------------------------------
 # 7. From guesses to a short list
-# EN: Guess a rating for everything the person doesn't know yet, and show the best ones. row.index[row.isna()] gives the names
-#     of the unknown ones. The key (-guess, name) sorts by guess, highest first, and equal guesses by name.
-# ID: Tebak rating untuk semua yang belum dikenal orang itu, lalu tampilkan yang terbaik. row.index[row.isna()] memberi nama
-#     yang belum dikenal. Key (-tebakan, nama) mengurutkan menurut tebakan, tertinggi dulu, dan tebakan yang sama
-#     menurut nama.
+# EN: Guess a rating for everything the person doesn't know yet, and show the best ones. row.index[row.isna()]
+#     gives the names of the unknown ones. The key (-guess, name) sorts by guess, highest first, and equal
+#     guesses by name.
+# ID: Tebak rating untuk semua yang belum dikenal orang itu, lalu tampilkan yang terbaik.
+#     row.index[row.isna()] memberi nama yang belum dikenal. Key (-tebakan, nama) mengurutkan menurut tebakan,
+#     tertinggi dulu, dan tebakan yang sama menurut nama.
 # ---------------------------------------------------------------------------
 row = films.loc["Tono"]
 print(row.index[row.isna()].tolist())                   # ['Dilan']
@@ -137,22 +145,24 @@ print(sorted(guesses, key=lambda film: (-guesses[film], film)))  # ['Alien', 'Co
 
 # ---------------------------------------------------------------------------
 # 8. Nobody knows the new one
-# EN: A new user has no ratings, so no neighbours. This is the "cold start" problem. Real apps start with popular things, or ask
-#     you to choose three favourites first. A new PRODUCT has the same problem: nobody has rated it, so nobody gets it shown.
-# ID: Pengguna baru tidak punya rating, jadi tidak punya tetangga. Ini masalah "cold start". Aplikasi sungguhan mulai dengan yang
-#     populer, atau memintamu memilih tiga favorit dulu. PRODUK baru punya masalah yang sama: belum ada yang menilai, jadi
-#     tidak pernah ditampilkan.
+# EN: A new user has no ratings, so no neighbours. This is the "cold start" problem. Real apps start with
+#     popular things, or ask you to choose three favourites first. A new PRODUCT has the same problem: nobody
+#     has rated it, so nobody gets it shown.
+# ID: Pengguna baru tidak punya rating, jadi tidak punya tetangga. Ini masalah "cold start". Aplikasi
+#     sungguhan mulai dengan yang populer, atau memintamu memilih tiga favorit dulu. PRODUK baru punya masalah
+#     yang sama: belum ada yang menilai, jadi tidak pernah ditampilkan.
 # ---------------------------------------------------------------------------
 print("Wati" in films.index, "Umar" in films.index)     # False True
 
 
 # ---------------------------------------------------------------------------
 # 9. A fair exam
-# EN: Hide some known ratings, let the program guess them, compare. permutation(n) gives the numbers 0 to n - 1 in random order.
-#     The first part is the exam. np.sort brings the chosen rows back into the original order, isin checks many names at once.
-# ID: Sembunyikan beberapa rating yang diketahui, biarkan programnya menebak, lalu bandingkan. permutation(n) memberi angka 0
-#     sampai n - 1 dalam urutan acak. Bagian pertamanya menjadi ujian. np.sort mengembalikan baris terpilih ke urutan asli,
-#     isin memeriksa banyak nama sekaligus.
+# EN: Hide some known ratings, let the program guess them, compare. permutation(n) gives the numbers 0 to n -
+#     1 in random order. The first part is the exam. np.sort brings the chosen rows back into the original
+#     order, isin checks many names at once.
+# ID: Sembunyikan beberapa rating yang diketahui, biarkan programnya menebak, lalu bandingkan. permutation(n)
+#     memberi angka 0 sampai n - 1 dalam urutan acak. Bagian pertamanya menjadi ujian. np.sort mengembalikan
+#     baris terpilih ke urutan asli, isin memeriksa banyak nama sekaligus.
 # ---------------------------------------------------------------------------
 order = np.random.default_rng(5).permutation(len(ratings))
 print(order, "->", np.sort(order[:3]))                  # [1 4 2 3 0 7 5 6 8] -> [1 2 4]
@@ -166,14 +176,16 @@ print(pd.Series(["Rani", "Wati"]).isin(ratings["who"]).tolist())  # [True, False
 
 # ---------------------------------------------------------------------------
 # 10. Tastes without names
-# EN: Suppose every person and every film has one secret number: "how much action". Person x film then gives the rating. With
-#     several numbers per person you get several tastes. We don't know these numbers, but gradient descent can find them:
-#     start with small random numbers, look at the errors of the KNOWN ratings, and improve both sides. Unknown ratings
-#     get the error 0, so they don't pull. This is matrix factorization.
-# ID: Misalkan setiap orang dan setiap film punya satu angka rahasia: "seberapa banyak aksinya". Orang x film memberi rating-nya.
-#     Dengan beberapa angka per orang, kamu mendapat beberapa selera. Kita tidak tahu angka-angka itu, tapi gradient descent bisa
-#     menemukannya: mulai dari angka acak kecil, lihat error dari rating yang DIKETAHUI, lalu perbaiki kedua sisi. Rating yang
-#     tidak diketahui mendapat error 0, jadi tidak menarik ke mana-mana. Ini disebut matrix factorization.
+# EN: Suppose every person and every film has one secret number: "how much action". Person x film then gives
+#     the rating. With several numbers per person you get several tastes. We don't know these numbers, but
+#     gradient descent can find them: start with small random numbers, look at the errors of the KNOWN
+#     ratings, and improve both sides. Unknown ratings get the error 0, so they don't pull. This is matrix
+#     factorization.
+# ID: Misalkan setiap orang dan setiap film punya satu angka rahasia: "seberapa banyak aksinya". Orang x film
+#     memberi rating-nya. Dengan beberapa angka per orang, kamu mendapat beberapa selera. Kita tidak tahu
+#     angka-angka itu, tapi gradient descent bisa menemukannya: mulai dari angka acak kecil, lihat error dari
+#     rating yang DIKETAHUI, lalu perbaiki kedua sisi. Rating yang tidak diketahui mendapat error 0, jadi
+#     tidak menarik ke mana-mana. Ini disebut matrix factorization.
 # ---------------------------------------------------------------------------
 people, movies = np.array([[2.0], [-1.0]]), np.array([[1.0], [0.5], [-1.0]])
 print(people @ movies.T)
@@ -187,13 +199,15 @@ print(np.where(np.isnan(known), 0, 5 - known))
 
 # ---------------------------------------------------------------------------
 # 11. What it does to people
-# EN: A recommender changes what people see, and then learns from what they saw. Popular things become more popular, and you get
-#     more and more of the same: a filter bubble. Many apps don't optimise "are you happy?" but "do you stay longer?". And
-#     ratings say a lot about a person, so treat them as private data. Ask of every recommender: who profits from it?
-# ID: Recommender mengubah apa yang dilihat orang, lalu belajar dari apa yang mereka lihat. Yang populer makin populer, dan kamu
-#     makin sering mendapat hal yang sama: filter bubble. Banyak aplikasi tidak mengejar "apakah kamu senang?", tapi "apakah kamu
-#     bertahan lebih lama?". Dan rating bercerita banyak tentang seseorang, jadi perlakukan sebagai data pribadi. Tanyakan pada
-#     setiap recommender: siapa yang diuntungkan?
+# EN: A recommender changes what people see, and then learns from what they saw. Popular things become more
+#     popular, and you get more and more of the same: a filter bubble. Many apps don't optimise "are you
+#     happy?" but "do you stay longer?". And ratings say a lot about a person, so treat them as private data.
+#     Ask of every recommender: who profits from it?
+# ID: Recommender mengubah apa yang dilihat orang, lalu belajar dari apa yang mereka lihat. Yang populer makin
+#     populer, dan kamu makin sering mendapat hal yang sama: filter bubble. Banyak aplikasi tidak mengejar
+#     "apakah kamu senang?", tapi "apakah kamu bertahan lebih lama?". Dan rating bercerita banyak tentang
+#     seseorang, jadi perlakukan sebagai data pribadi. Tanyakan pada setiap recommender: siapa yang
+#     diuntungkan?
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------

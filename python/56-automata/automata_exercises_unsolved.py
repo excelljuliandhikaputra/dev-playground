@@ -19,14 +19,17 @@ ID - Cara pakai:
 
 A machine is a dict / Sebuah mesin adalah dict:
     {"start": "a", "accept": {"b"}, "moves": {("a", "0"): "a", ("a", "1"): "b"}}
-    EN: In state "a", the letter "1" leads to state "b". The text is accepted if the machine is in an accepting state after the last letter. If there is no move for a letter, the text is refused.
-    ID: Di state "a", huruf "1" membawa ke state "b". Teksnya diterima kalau mesin berada di state penerima setelah huruf terakhir. Kalau tidak ada langkah untuk sebuah huruf, teksnya ditolak.
+    EN: In state "a", the letter "1" leads to state "b". The text is accepted if the machine is in an
+        accepting state after the last letter. If there is no move for a letter, the text is refused.
+    ID: Di state "a", huruf "1" membawa ke state "b". Teksnya diterima kalau mesin berada di state penerima
+        setelah huruf terakhir. Kalau tidak ada langkah untuk sebuah huruf, teksnya ditolak.
 A machine with choices has SETS of states behind the arrow, and "" is a move without reading a letter:
 Mesin dengan pilihan punya SET berisi state di belakang panahnya, dan "" adalah langkah tanpa membaca huruf:
     {"start": "a", "accept": {"c"}, "moves": {("a", "0"): {"a", "b"}, ("b", ""): {"c"}}}
 
 Rules / Aturan:
-    - Only use the standard library and Topic 01-12 and 56 material. / Hanya pakai library standar dan materi Topik 01-12 dan 56.
+    - Only use the standard library and Topic 01-12 and 56 material. / Hanya pakai library standar dan materi
+      Topik 01-12 dan 56.
     - Never change the data you receive, don't rename anything, don't edit the checker.
       Jangan ubah data yang kamu terima, jangan ganti nama apa pun, jangan ubah checker.
 
@@ -56,8 +59,12 @@ def accepts(machine, text):
 def divisible_machine(n):
     """
     Exercise 2 / Soal 2: Dividing without division.
-    EN: Return a machine that reads a binary number from left to right and accepts it if it is divisible by n. The states are the remainders 0 to n - 1 (int), the letters are "0" and "1". The empty text counts as 0. If the number so far has the remainder r, what is the remainder after one more digit?
-    ID: Kembalikan mesin yang membaca bilangan biner dari kiri ke kanan dan menerimanya kalau habis dibagi n. State-nya adalah sisa bagi 0 sampai n - 1 (int), hurufnya "0" dan "1". Teks kosong dianggap 0. Kalau bilangan sejauh ini punya sisa r, berapa sisanya setelah satu digit lagi?
+    EN: Return a machine that reads a binary number from left to right and accepts it if it is divisible by n.
+        The states are the remainders 0 to n - 1 (int), the letters are "0" and "1". The empty text counts as
+        0. If the number so far has the remainder r, what is the remainder after one more digit?
+    ID: Kembalikan mesin yang membaca bilangan biner dari kiri ke kanan dan menerimanya kalau habis dibagi n.
+        State-nya adalah sisa bagi 0 sampai n - 1 (int), hurufnya "0" dan "1". Teks kosong dianggap 0. Kalau
+        bilangan sejauh ini punya sisa r, berapa sisanya setelah satu digit lagi?
     Example / Contoh: divisible_machine(3) accepts / menerima "110" (6), not / bukan "111" (7)
     """
     pass
@@ -66,10 +73,14 @@ def divisible_machine(n):
 def combine(first, second, letters, rule):
     """
     Exercise 3 / Soal 3: Two machines walk side by side.
-    EN: Return one machine whose states are tuples (state of first, state of second). It accepts if rule(first accepts, second accepts) is True, for example rule = lambda a, b: a and not b. letters is a text with all letters. If one of the two has no move, it is stuck: use None as its state, and it stays None.
+    EN: Return one machine whose states are tuples (state of first, state of second). It accepts if rule(first
+        accepts, second accepts) is True, for example rule = lambda a, b: a and not b. letters is a text with
+        all letters. If one of the two has no move, it is stuck: use None as its state, and it stays None.
         Only create states that can be reached from the start.
-    ID: Kembalikan satu mesin yang state-nya berupa tuple (state first, state second). Ia menerima kalau rule(first menerima, second menerima) bernilai True, misalnya rule = lambda a, b: a and not b. letters adalah teks berisi semua huruf. Kalau salah satunya tidak punya langkah, ia macet: pakai None sebagai state-nya, dan tetap None.
-        Hanya buat state yang bisa dicapai dari start.
+    ID: Kembalikan satu mesin yang state-nya berupa tuple (state first, state second). Ia menerima kalau
+        rule(first menerima, second menerima) bernilai True, misalnya rule = lambda a, b: a and not b. letters
+        adalah teks berisi semua huruf. Kalau salah satunya tidak punya langkah, ia macet: pakai None sebagai
+        state-nya, dan tetap None. Hanya buat state yang bisa dicapai dari start.
     """
     pass
 
@@ -81,8 +92,12 @@ def combine(first, second, letters, rule):
 def reachable(machine, states):
     """
     Exercise 4 / Soal 4: Moves for free.
-    EN: machine has choices. Return the set of all states that you can reach from the states in the set `states` without reading a letter (the "" moves, as many as you want). The states themselves belong to it.
-    ID: machine punya pilihan. Kembalikan set berisi semua state yang bisa dicapai dari state di dalam set `states` tanpa membaca huruf (langkah "", sebanyak yang kamu mau). State-state itu sendiri juga termasuk.
+    EN: machine has choices. Return the set of all states that you can reach from the states in the set
+        `states` without reading a letter (the "" moves, as many as you want). The states themselves belong to
+        it.
+    ID: machine punya pilihan. Kembalikan set berisi semua state yang bisa dicapai dari state di dalam set
+        `states` tanpa membaca huruf (langkah "", sebanyak yang kamu mau). State-state itu sendiri juga
+        termasuk.
     """
     pass
 
@@ -90,8 +105,12 @@ def reachable(machine, states):
 def accepts_any(machine, text):
     """
     Exercise 5 / Soal 5: Be in all places at the same time.
-    EN: machine has choices. Return True if there is at least one way through the machine that accepts the text. Trying the ways one after the other takes forever for long texts. Remember the SET of all states where the machine could be now. Use reachable.
-    ID: machine punya pilihan. Kembalikan True kalau ada minimal satu jalan melalui mesin yang menerima teksnya. Mencoba jalannya satu per satu terlalu lama untuk teks yang panjang. Ingat SET berisi semua state tempat mesin mungkin berada sekarang. Pakai reachable.
+    EN: machine has choices. Return True if there is at least one way through the machine that accepts the
+        text. Trying the ways one after the other takes forever for long texts. Remember the SET of all states
+        where the machine could be now. Use reachable.
+    ID: machine punya pilihan. Kembalikan True kalau ada minimal satu jalan melalui mesin yang menerima
+        teksnya. Mencoba jalannya satu per satu terlalu lama untuk teks yang panjang. Ingat SET berisi semua
+        state tempat mesin mungkin berada sekarang. Pakai reachable.
     """
     pass
 
@@ -99,8 +118,12 @@ def accepts_any(machine, text):
 def without_choices(machine, letters):
     """
     Exercise 6 / Soal 6: Choices make machines shorter, not stronger.
-    EN: Turn a machine with choices into one without choices that accepts the same texts. Its states are frozensets of old states: all places where the old machine could be. Only create states that can be reached; an empty frozenset is allowed. letters is a text with all letters.
-    ID: Ubah mesin dengan pilihan menjadi mesin tanpa pilihan yang menerima teks yang sama. State-nya berupa frozenset berisi state lama: semua tempat di mana mesin lama mungkin berada. Hanya buat state yang bisa dicapai; frozenset kosong diperbolehkan. letters adalah teks berisi semua huruf.
+    EN: Turn a machine with choices into one without choices that accepts the same texts. Its states are
+        frozensets of old states: all places where the old machine could be. Only create states that can be
+        reached; an empty frozenset is allowed. letters is a text with all letters.
+    ID: Ubah mesin dengan pilihan menjadi mesin tanpa pilihan yang menerima teks yang sama. State-nya berupa
+        frozenset berisi state lama: semua tempat di mana mesin lama mungkin berada. Hanya buat state yang
+        bisa dicapai; frozenset kosong diperbolehkan. letters adalah teks berisi semua huruf.
     """
     pass
 
@@ -108,8 +131,12 @@ def without_choices(machine, letters):
 def words(grammar, longest):
     """
     Exercise 7 / Soal 7: A few rules, endless sentences.
-    EN: grammar: symbol -> list of texts that may replace it. Symbols are capital letters, everything else is finished. The start is "S". Return the sorted list of all finished words with at most `longest` letters. No rule has an empty text on the right, so words never become shorter.
-    ID: grammar: simbol -> list berisi teks yang boleh menggantikannya. Simbol berupa huruf besar, selain itu sudah jadi. Awalnya "S". Kembalikan list terurut berisi semua kata jadi dengan maksimal `longest` huruf. Tidak ada aturan dengan teks kosong di kanan, jadi kata tidak pernah menjadi lebih pendek.
+    EN: grammar: symbol -> list of texts that may replace it. Symbols are capital letters, everything else is
+        finished. The start is "S". Return the sorted list of all finished words with at most `longest`
+        letters. No rule has an empty text on the right, so words never become shorter.
+    ID: grammar: simbol -> list berisi teks yang boleh menggantikannya. Simbol berupa huruf besar, selain itu
+        sudah jadi. Awalnya "S". Kembalikan list terurut berisi semua kata jadi dengan maksimal `longest`
+        huruf. Tidak ada aturan dengan teks kosong di kanan, jadi kata tidak pernah menjadi lebih pendek.
     Example / Contoh: words({"S": ["ab", "aSb"]}, 6)   -> ["aaabbb", "aabb", "ab"]
     """
     pass
@@ -118,10 +145,17 @@ def words(grammar, longest):
 def run_tape(program, text, limit=10000):
     """
     Exercise 8 / Soal 8: The simplest computer that can do everything.
-    EN: A Turing machine has an endless tape (empty fields are "_"), a head on the first letter of text, and the state "start". program: (state, letter) -> (new letter, direction, new state). Write the new letter, move the head ("L", "R", or "S" = stay), and change the state. Stop in the state "stop", or if there is
-        no rule. Return (state, tape), the tape as a text without the "_" at both ends. If it needs more than `limit` steps, raise a TimeoutError: nobody can know whether it would ever stop.
-    ID: Mesin Turing punya pita tak berujung (kotak kosong adalah "_"), sebuah kepala di huruf pertama text, dan state "start". program: (state, huruf) -> (huruf baru, arah, state baru). Tulis huruf barunya, gerakkan kepalanya ("L", "R", atau "S" = diam), dan ganti state-nya. Berhenti di state "stop", atau kalau tidak
-        ada aturannya. Kembalikan (state, pita), pitanya sebagai teks tanpa "_" di kedua ujung. Kalau butuh lebih dari `limit` langkah, hasilkan TimeoutError: tidak ada yang bisa tahu apakah mesinnya akan berhenti.
+    EN: A Turing machine has an endless tape (empty fields are "_"), a head on the first letter of text, and
+        the state "start". program: (state, letter) -> (new letter, direction, new state). Write the new
+        letter, move the head ("L", "R", or "S" = stay), and change the state. Stop in the state "stop", or if
+        there is no rule. Return (state, tape), the tape as a text without the "_" at both ends. If it needs
+        more than `limit` steps, raise a TimeoutError: nobody can know whether it would ever stop.
+    ID: Mesin Turing punya pita tak berujung (kotak kosong adalah "_"), sebuah kepala di huruf pertama text,
+        dan state "start". program: (state, huruf) -> (huruf baru, arah, state baru). Tulis huruf barunya,
+        gerakkan kepalanya ("L", "R", atau "S" = diam), dan ganti state-nya. Berhenti di state "stop", atau
+        kalau tidak ada aturannya. Kembalikan (state, pita), pitanya sebagai teks tanpa "_" di kedua ujung.
+        Kalau butuh lebih dari `limit` langkah, hasilkan TimeoutError: tidak ada yang bisa tahu apakah
+        mesinnya akan berhenti.
     """
     pass
 
@@ -133,10 +167,14 @@ def run_tape(program, text, limit=10000):
 def smallest(machine, letters):
     """
     Exercise 9 / Soal 9 (Challenge): Which states do the same job?
-    EN: machine has no choices, and there is a move for every state and letter. Return a machine for the same texts with as few states as possible, the names of the states are up to you. Drop the states that can't be reached. Then begin with two groups (accepting or not), and split a group as long as two of its states
-        go into different groups with the same letter.
-    ID: machine tidak punya pilihan, dan ada langkah untuk setiap state dan huruf. Kembalikan mesin untuk teks yang sama dengan state sesedikit mungkin, nama state-nya bebas. Buang state yang tidak bisa dicapai. Lalu mulai dari dua kelompok (penerima atau bukan), dan pecah sebuah kelompok selama dua state-nya menuju
-        kelompok berbeda dengan huruf yang sama.
+    EN: machine has no choices, and there is a move for every state and letter. Return a machine for the same
+        texts with as few states as possible, the names of the states are up to you. Drop the states that
+        can't be reached. Then begin with two groups (accepting or not), and split a group as long as two of
+        its states go into different groups with the same letter.
+    ID: machine tidak punya pilihan, dan ada langkah untuk setiap state dan huruf. Kembalikan mesin untuk teks
+        yang sama dengan state sesedikit mungkin, nama state-nya bebas. Buang state yang tidak bisa dicapai.
+        Lalu mulai dari dua kelompok (penerima atau bukan), dan pecah sebuah kelompok selama dua state-nya
+        menuju kelompok berbeda dengan huruf yang sama.
     """
     pass
 
@@ -144,10 +182,17 @@ def smallest(machine, letters):
 def matches(pattern, text):
     """
     Exercise 10 / Soal 10 (Challenge): Your own regular expressions.
-    EN: Return True if the WHOLE text fits the pattern. The pattern knows letters, "." (any letter), "*" after one letter, "." or group (as often as you want, also never), "|" (or) and groups in ( ). "*" binds the strongest, "|" the weakest: "ab|c*" is "(ab)|((c)*)". Every pattern in the test is correct. Don't use re.
-        One way: write a function that reads the pattern from left to right, like in Topic 50, and returns for a start place the SET of all places where the match can end.
-    ID: Kembalikan True kalau SELURUH teksnya cocok dengan polanya. Polanya mengenal huruf, "." (huruf apa pun), "*" setelah satu huruf, "." atau grup (sebanyak apa pun, boleh juga tidak ada), "|" (atau), dan grup dalam ( ). "*" mengikat paling kuat, "|" paling lemah: "ab|c*" adalah "(ab)|((c)*)". Setiap pola di tes
-        sudah benar. Jangan pakai re. Salah satu cara: tulis fungsi yang membaca polanya dari kiri ke kanan, seperti di Topik 50, dan mengembalikan SET berisi semua tempat di mana kecocokannya bisa berakhir, dari tempat awal tertentu.
+    EN: Return True if the WHOLE text fits the pattern. The pattern knows letters, "." (any letter), "*" after
+        one letter, "." or group (as often as you want, also never), "|" (or) and groups in ( ). "*" binds the
+        strongest, "|" the weakest: "ab|c*" is "(ab)|((c)*)". Every pattern in the test is correct. Don't use
+        re. One way: write a function that reads the pattern from left to right, like in Topic 50, and returns
+        for a start place the SET of all places where the match can end.
+    ID: Kembalikan True kalau SELURUH teksnya cocok dengan polanya. Polanya mengenal huruf, "." (huruf apa
+        pun), "*" setelah satu huruf, "." atau grup (sebanyak apa pun, boleh juga tidak ada), "|" (atau), dan
+        grup dalam ( ). "*" mengikat paling kuat, "|" paling lemah: "ab|c*" adalah "(ab)|((c)*)". Setiap pola
+        di tes sudah benar. Jangan pakai re. Salah satu cara: tulis fungsi yang membaca polanya dari kiri ke
+        kanan, seperti di Topik 50, dan mengembalikan SET berisi semua tempat di mana kecocokannya bisa
+        berakhir, dari tempat awal tertentu.
     Example / Contoh: matches("(ab|c)*d", "abccabd")   -> True      matches("a*", "aab")   -> False
     """
     pass
@@ -210,7 +255,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

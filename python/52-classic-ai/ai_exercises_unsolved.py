@@ -20,7 +20,8 @@ ID - Cara pakai:
        python ai_exercises_solved.py --robot    robot belajar jalan melewati sebuah gedung
 
 Words / Istilah:
-    rng = a finished random generator, random.Random(1). Use it for everything random: rng.random(), rng.sample(...), rng.choice(...).
+    rng = a finished random generator, random.Random(1). Use it for everything random: rng.random(),
+    rng.sample(...), rng.choice(...).
           Generator acak yang sudah jadi. Pakai untuk semua yang acak: rng.random(), rng.sample(...), rng.choice(...).
 
 Rules / Aturan:
@@ -58,10 +59,12 @@ def winner(board):
 def estimate(spot, goals):
     """
     Exercise 1 / Soal 1: A guess that is never too high.
-    EN: You are at spot = (row, column) and can only step up, down, left, right. How many steps do you need at least to the NEAREST of the goals (a list of
-        spots), if no wall is in the way? This is called the Manhattan distance.
-    ID: Kamu berada di spot = (baris, kolom) dan hanya bisa melangkah ke atas, bawah, kiri, kanan. Minimal berapa langkah ke goal TERDEKAT (goals adalah
-        list berisi posisi), kalau tidak ada tembok yang menghalangi? Ini disebut Manhattan distance.
+    EN: You are at spot = (row, column) and can only step up, down, left, right. How many steps do you need at
+        least to the NEAREST of the goals (a list of spots), if no wall is in the way? This is called the
+        Manhattan distance.
+    ID: Kamu berada di spot = (baris, kolom) dan hanya bisa melangkah ke atas, bawah, kiri, kanan. Minimal
+        berapa langkah ke goal TERDEKAT (goals adalah list berisi posisi), kalau tidak ada tembok yang
+        menghalangi? Ini disebut Manhattan distance.
     Example / Contoh: estimate((2, 1), [(0, 5), (4, 0)])   -> 3
     """
     pass
@@ -71,10 +74,12 @@ def degree(x, shape):
     """
     Exercise 2 / Soal 2: Not only true or false (fuzzy logic).
     EN: How true is "the room is warm" at x degrees? shape = (a, b, c, d) with a <= b <= c <= d:
-            0 up to a, then it rises in a straight line to 1 at b, stays 1 until c, and falls in a straight line to 0 at d.
+            0 up to a, then it rises in a straight line to 1 at b, stays 1 until c, and falls in a straight
+            line to 0 at d.
         a == b (it starts with 1) and c == d are allowed. From b to c, both included, the answer is always 1.
-    ID: Seberapa benar kalimat "ruangannya hangat" pada x derajat? shape = (a, b, c, d) dengan a <= b <= c <= d: 0 sampai a, lalu naik lurus menjadi 1 di b, tetap 1
-        sampai c, dan turun lurus menjadi 0 di d. a == b (langsung 1) dan c == d boleh. Dari b sampai c, termasuk keduanya, jawabannya selalu 1.
+    ID: Seberapa benar kalimat "ruangannya hangat" pada x derajat? shape = (a, b, c, d) dengan a <= b <= c <=
+        d: 0 sampai a, lalu naik lurus menjadi 1 di b, tetap 1 sampai c, dan turun lurus menjadi 0 di d. a ==
+        b (langsung 1) dan c == d boleh. Dari b sampai c, termasuk keduanya, jawabannya selalu 1.
     Example / Contoh: degree(21, (18, 24, 27, 30))   -> 0.5
     """
     pass
@@ -83,12 +88,15 @@ def degree(x, shape):
 def conclude(facts, rules):
     """
     Exercise 3 / Soal 3: An expert system (forward chaining).
-    EN: facts is a set of texts. rules is a list of (conditions, conclusion): if ALL conditions are known, the conclusion is a new fact. A new fact can make another
-        rule possible, also one that stands earlier in the list. Repeat until nothing new appears. Return a set with all facts.
-    ID: facts adalah set berisi teks. rules adalah list berisi (conditions, conclusion): kalau SEMUA syaratnya diketahui, kesimpulannya menjadi fakta baru. Fakta baru bisa
-        membuat aturan lain berlaku, juga yang letaknya lebih awal di list. Ulangi sampai tidak ada yang baru. Kembalikan set berisi semua fakta.
+    EN: facts is a set of texts. rules is a list of (conditions, conclusion): if ALL conditions are known, the
+        conclusion is a new fact. A new fact can make another rule possible, also one that stands earlier in
+        the list. Repeat until nothing new appears. Return a set with all facts.
+    ID: facts adalah set berisi teks. rules adalah list berisi (conditions, conclusion): kalau SEMUA syaratnya
+        diketahui, kesimpulannya menjadi fakta baru. Fakta baru bisa membuat aturan lain berlaku, juga yang
+        letaknya lebih awal di list. Ulangi sampai tidak ada yang baru. Kembalikan set berisi semua fakta.
     Example / Contoh:
-        conclude({"no light", "cable ok"}, [(["no power"], "check the socket"), (["no light", "cable ok"], "no power")])
+        conclude({"no light", "cable ok"}, [(["no power"], "check the socket"), (["no light", "cable ok"], "no
+        power")])
         -> {"no light", "cable ok", "no power", "check the socket"}
     """
     pass
@@ -101,18 +109,25 @@ def conclude(facts, rules):
 def diagnose(answers, rules):
     """
     Exercise 4 / Soal 4: How sure is the expert? (certainty factors)
-    EN: What is wrong with the laptop? answers: symptom -> how sure the user is, from -1 (surely not) to 1 (surely). rules: a list of (symptom, problem, weight), the weight
-        of the expert is also from -1 to 1. Every rule whose symptom was answered gives the evidence  answer * weight  for its problem. Combine the evidence
+    EN: What is wrong with the laptop? answers: symptom -> how sure the user is, from -1 (surely not) to 1
+        (surely). rules: a list of (symptom, problem, weight), the weight
+        of the expert is also from -1 to 1. Every rule whose symptom was answered gives the evidence  answer *
+        weight  for its problem. Combine the evidence
         for the same problem one after the other, in the order of the rules:
             both >= 0:   old + new * (1 - old)
             both < 0:    old + new * (1 + old)
             otherwise:   (old + new) / (1 - the smaller one of |old| and |new|)
         Return a dict problem -> certainty, the surest first. Problems without any evidence are left out.
-    ID: Apa yang rusak di laptop ini? answers: gejala -> seberapa yakin pengguna, dari -1 (pasti tidak) sampai 1 (pasti). rules: list berisi (gejala, masalah, bobot), bobot dari
-        pakar juga antara -1 dan 1. Setiap aturan yang gejalanya dijawab memberi bukti  jawaban * bobot  untuk masalahnya. Gabungkan bukti untuk masalah yang
-        sama satu per satu, sesuai urutan aturan, dengan rumus di atas. Kembalikan dict masalah -> kepastian, yang paling yakin lebih dulu. Masalah tanpa
+    ID: Apa yang rusak di laptop ini? answers: gejala -> seberapa yakin pengguna, dari -1 (pasti tidak) sampai
+        1 (pasti). rules: list berisi (gejala, masalah, bobot), bobot dari
+        pakar juga antara -1 dan 1. Setiap aturan yang gejalanya dijawab memberi bukti  jawaban * bobot  untuk
+        masalahnya. Gabungkan bukti untuk masalah yang
+        sama satu per satu, sesuai urutan aturan, dengan rumus di atas. Kembalikan dict masalah -> kepastian,
+        yang paling yakin lebih dulu. Masalah tanpa
         bukti tidak dimasukkan.
-    Example / Contoh: diagnose({"hot": 1, "loud": 0.5}, [("hot", "fan", 0.6), ("loud", "fan", 0.8), ("slow", "disk", 0.7)])   -> {"fan": 0.76}
+    Example / Contoh: diagnose({"hot": 1, "loud": 0.5}, [("hot", "fan", 0.6), ("loud", "fan", 0.8), ("slow",
+        "disk", 0.7)])
+        -> {"fan": 0.76}
     """
     pass
 
@@ -120,15 +135,21 @@ def diagnose(answers, rules):
 def fuzzy_decide(rules, values):
     """
     Exercise 5 / Soal 5: How fast should the fan turn? (Sugeno)
-    EN: values: name -> number, for example {"temperature": 27, "humidity": 60}. rules is a list of (shapes, output), shapes: name -> shape from Exercise 2.
+    EN: values: name -> number, for example {"temperature": 27, "humidity": 60}. rules is a list of (shapes,
+        output), shapes: name -> shape from Exercise 2.
             1. How true is a rule? The SMALLEST degree of its shapes ("and").
-            2. Return the average of all outputs, weighted with how true their rules are: sum of truth * output, divided by the sum of truth.
+            2. Return the average of all outputs, weighted with how true their rules are: sum of truth *
+               output, divided by the sum of truth.
         If no rule is true at all, return None.
-    ID: values: nama -> angka, misalnya {"temperature": 27, "humidity": 60}. rules adalah list berisi (shapes, output), shapes: nama -> shape dari Soal 2.
+    ID: values: nama -> angka, misalnya {"temperature": 27, "humidity": 60}. rules adalah list berisi (shapes,
+        output), shapes: nama -> shape dari Soal 2.
             1. Seberapa benar sebuah aturan? Derajat TERKECIL dari semua shape-nya ("dan").
-            2. Kembalikan rata-rata semua output, dengan kebenaran aturannya sebagai bobot: jumlah dari kebenaran * output, dibagi jumlah kebenaran.
+            2. Kembalikan rata-rata semua output, dengan kebenaran aturannya sebagai bobot: jumlah dari
+               kebenaran * output, dibagi jumlah kebenaran.
         Kalau tidak ada aturan yang benar sedikit pun, kembalikan None.
-    Example / Contoh: fuzzy_decide([({"t": (18, 24, 27, 30)}, 40), ({"t": (24, 30, 50, 50)}, 100)], {"t": 28.5})   -> 76.0
+    Example / Contoh: fuzzy_decide([({"t": (18, 24, 27, 30)}, 40), ({"t": (24, 30, 50, 50)}, 100)], {"t":
+        28.5})
+        -> 76.0
     """
     pass
 
@@ -136,12 +157,18 @@ def fuzzy_decide(rules, values):
 def a_star(start, goal, roads, guess):
     """
     Exercise 6 / Soal 6: Dijkstra with a compass (A*).
-    EN: roads(place) returns a list of (neighbor, cost). guess(place) returns how far it still is to the goal at least (never too high). Always continue with the place with
-        the smallest  cost so far + guess(place). Return a tuple (cost, path), the path is a list from start to goal. If there is no way, return (None, []).
-        The answer must be the cheapest way, and you may only look at as few places as necessary: call roads once per place, and stop at the goal.
-    ID: roads(place) mengembalikan list berisi (tetangga, biaya). guess(place) mengembalikan jarak minimal ke goal (tidak pernah terlalu tinggi). Selalu lanjutkan dari tempat
-        dengan  biaya sejauh ini + guess(place)  terkecil. Kembalikan tuple (biaya, jalur), jalurnya list dari start sampai goal. Kalau tidak ada jalan, kembalikan
-        (None, []). Jawabannya harus jalan termurah, dan kamu hanya boleh melihat tempat seperlunya: panggil roads satu kali per tempat, dan berhenti di goal.
+    EN: roads(place) returns a list of (neighbor, cost). guess(place) returns how far it still is to the goal
+        at least (never too high). Always continue with the place with
+        the smallest  cost so far + guess(place). Return a tuple (cost, path), the path is a list from start
+                      to goal. If there is no way, return (None, []).
+        The answer must be the cheapest way, and you may only look at as few places as necessary: call roads
+        once per place, and stop at the goal.
+    ID: roads(place) mengembalikan list berisi (tetangga, biaya). guess(place) mengembalikan jarak minimal ke
+        goal (tidak pernah terlalu tinggi). Selalu lanjutkan dari tempat
+        dengan  biaya sejauh ini + guess(place)  terkecil. Kembalikan tuple (biaya, jalur), jalurnya list dari
+                start sampai goal. Kalau tidak ada jalan, kembalikan
+        (None, []). Jawabannya harus jalan termurah, dan kamu hanya boleh melihat tempat seperlunya: panggil
+        roads satu kali per tempat, dan berhenti di goal.
     """
     pass
 
@@ -149,13 +176,17 @@ def a_star(start, goal, roads, guess):
 def best_move(board, player):
     """
     Exercise 7 / Soal 7: A player that never loses (minimax).
-    EN: player ("X" or "O") has to move. Think the whole game through to the end: X wants the highest value, O the lowest, and both play perfectly. Return a tuple (value, position):
+    EN: player ("X" or "O") has to move. Think the whole game through to the end: X wants the highest value, O
+        the lowest, and both play perfectly. Return a tuple (value, position):
             value      1 if X will win, -1 if O will win, 0 for a draw
-            position   0 to 8, a move that reaches this value (if there are several: any of them), None if the game is already over
+            position   0 to 8, a move that reaches this value (if there are several: any of them), None if the
+                       game is already over
         Use winner(board) from above and call best_move for the other player.
-    ID: player ("X" atau "O") mendapat giliran. Pikirkan permainannya sampai selesai: X ingin nilai tertinggi, O terendah, dan keduanya bermain sempurna. Kembalikan tuple
-        (nilai, posisi): nilai 1 kalau X akan menang, -1 kalau O akan menang, 0 kalau seri. posisi 0 sampai 8, langkah yang mencapai nilai itu (kalau ada beberapa:
-        bebas), None kalau permainannya sudah selesai. Pakai winner(board) di atas dan panggil best_move untuk pemain lainnya.
+    ID: player ("X" atau "O") mendapat giliran. Pikirkan permainannya sampai selesai: X ingin nilai tertinggi,
+        O terendah, dan keduanya bermain sempurna. Kembalikan tuple (nilai, posisi): nilai 1 kalau X akan
+        menang, -1 kalau O akan menang, 0 kalau seri. posisi 0 sampai 8, langkah yang mencapai nilai itu
+        (kalau ada beberapa: bebas), None kalau permainannya sudah selesai. Pakai winner(board) di atas dan
+        panggil best_move untuk pemain lainnya.
     Example / Contoh: best_move("XX.OO....", "X")   -> (1, 2)
     """
     pass
@@ -164,16 +195,21 @@ def best_move(board, player):
 def alpha_beta(tree, highest, look, low=float("-inf"), high=float("inf")):
     """
     Exercise 8 / Soal 8: Don't think about bad moves (alpha-beta pruning).
-    EN: A tree is a list of smaller trees, or a leaf (a text). look(leaf) returns the value of a leaf, but it is slow, so look as rarely as possible. highest is True if the player who moves now
-        wants the highest value, on the next level it is the other way around. Go through every list from left to right:
+    EN: A tree is a list of smaller trees, or a leaf (a text). look(leaf) returns the value of a leaf, but it
+        is slow, so look as rarely as possible. highest is True if the player who moves now wants the highest
+        value, on the next level it is the other way around. Go through every list from left to right:
             low    the player who wants the highest value already has this for sure
             high   the player who wants the lowest value already has this for sure
-        As soon as low >= high, the rest of this list doesn't matter: the other player will never let it happen. Return the value of the tree.
-    ID: Tree adalah list berisi tree yang lebih kecil, atau sebuah daun (teks). look(leaf) mengembalikan nilai sebuah daun, tapi lambat, jadi lihat sejarang mungkin. highest bernilai True kalau pemain
-        yang mendapat giliran ingin nilai tertinggi, di tingkat berikutnya sebaliknya. Telusuri setiap list dari kiri ke kanan. low: nilai yang sudah pasti didapat pemain yang ingin
-        nilai tertinggi. high: nilai yang sudah pasti didapat pemain yang ingin nilai terendah. Begitu low >= high, sisa list ini tidak penting: pemain lawan tidak akan
-        pernah membiarkannya terjadi. Kembalikan nilai tree-nya.
-    Example / Contoh: with the values a = 3, b = 5, c = 2:  alpha_beta([["a", "b"], ["c", "d"]], True, look)   -> 3   (without looking at d / tanpa melihat d)
+        As soon as low >= high, the rest of this list doesn't matter: the other player will never let it
+        happen. Return the value of the tree.
+    ID: Tree adalah list berisi tree yang lebih kecil, atau sebuah daun (teks). look(leaf) mengembalikan nilai
+        sebuah daun, tapi lambat, jadi lihat sejarang mungkin. highest bernilai True kalau pemain yang
+        mendapat giliran ingin nilai tertinggi, di tingkat berikutnya sebaliknya. Telusuri setiap list dari
+        kiri ke kanan. low: nilai yang sudah pasti didapat pemain yang ingin nilai tertinggi. high: nilai yang
+        sudah pasti didapat pemain yang ingin nilai terendah. Begitu low >= high, sisa list ini tidak penting:
+        pemain lawan tidak akan pernah membiarkannya terjadi. Kembalikan nilai tree-nya.
+    Example / Contoh: with the values a = 3, b = 5, c = 2:  alpha_beta([["a", "b"], ["c", "d"]], True, look)
+        -> 3   (without looking at d / tanpa melihat d)
     """
     pass
 
@@ -185,15 +221,17 @@ def alpha_beta(tree, highest, look, low=float("-inf"), high=float("inf")):
 def evolve(group, score, cross, change, rounds, rng):
     """
     Exercise 9 / Soal 9 (Challenge): Survival of the fittest (genetic algorithm).
-    EN: group is a list of solutions, score(one) says how good one is (higher is better). In every round, build a new group of the same size:
+    EN: group is a list of solutions, score(one) says how good one is (higher is better). In every round,
+        build a new group of the same size:
             1. The two best stay as they are.
-            2. Fill up with children. For each child choose two parents, each of them is the best of 3 random ones: rng.sample(group, 3).
-               The child is change(cross(parent, other)).
+            2. Fill up with children. For each child choose two parents, each of them is the best of 3 random
+               ones: rng.sample(group, 3). The child is change(cross(parent, other)).
         After all rounds, return the best solution of the group.
-    ID: group adalah list berisi solusi, score(one) menyebut seberapa bagus sebuah solusi (lebih tinggi lebih baik). Di setiap ronde, buat group baru yang sama besar:
+    ID: group adalah list berisi solusi, score(one) menyebut seberapa bagus sebuah solusi (lebih tinggi lebih
+        baik). Di setiap ronde, buat group baru yang sama besar:
             1. Dua yang terbaik tetap ada tanpa diubah.
-            2. Sisanya diisi anak. Untuk setiap anak pilih dua orang tua, masing-masing yang terbaik dari 3 solusi acak: rng.sample(group, 3).
-               Anaknya adalah change(cross(parent, other)).
+            2. Sisanya diisi anak. Untuk setiap anak pilih dua orang tua, masing-masing yang terbaik dari 3
+               solusi acak: rng.sample(group, 3). Anaknya adalah change(cross(parent, other)).
         Setelah semua ronde, kembalikan solusi terbaik dari group.
     """
     pass
@@ -202,15 +240,20 @@ def evolve(group, score, cross, change, rounds, rng):
 def learn(step, actions, start, rounds, rng):
     """
     Exercise 10 / Soal 10 (Challenge): Learning from rewards (Q-learning).
-    EN: Nobody tells the robot the way, it only gets rewards. step(place, action) returns (new place, reward, finished). Return a dict: (place, action) -> how good this action is there.
-        Everything that isn't in the dict yet counts as 0. Play `rounds` games, every game begins at `start` and ends when finished is True, or after 100 steps:
-            1. Choose an action: with the chance 0.2 a random one (rng), otherwise the best one for this place (several equally good ones: a random one of them).
+    EN: Nobody tells the robot the way, it only gets rewards. step(place, action) returns (new place, reward,
+        finished). Return a dict: (place, action) -> how good this action is there. Everything that isn't in
+        the dict yet counts as 0. Play `rounds` games, every game begins at `start` and ends when finished is
+        True, or after 100 steps:
+            1. Choose an action: with the chance 0.2 a random one (rng), otherwise the best one for this place
+               (several equally good ones: a random one of them).
             2. target = reward + 0.9 * the best value of the new place   (only the reward, if finished)
             3. Move the old value halfway to the target: value += 0.5 * (target - value)
-    ID: Tidak ada yang memberi tahu robot jalannya, ia hanya mendapat hadiah. step(place, action) mengembalikan (tempat baru, hadiah, finished). Kembalikan dict: (tempat, aksi) -> seberapa bagus
-        aksi itu di sana. Semua yang belum ada di dict dihitung 0. Mainkan `rounds` permainan, setiap permainan dimulai di `start` dan berakhir saat finished bernilai True, atau setelah
-        100 langkah:
-            1. Pilih aksi: dengan peluang 0.2 aksi acak (rng), selain itu yang terbaik untuk tempat ini (kalau ada beberapa yang sama bagus: acak di antara mereka).
+    ID: Tidak ada yang memberi tahu robot jalannya, ia hanya mendapat hadiah. step(place, action)
+        mengembalikan (tempat baru, hadiah, finished). Kembalikan dict: (tempat, aksi) -> seberapa bagus aksi
+        itu di sana. Semua yang belum ada di dict dihitung 0. Mainkan `rounds` permainan, setiap permainan
+        dimulai di `start` dan berakhir saat finished bernilai True, atau setelah 100 langkah:
+            1. Pilih aksi: dengan peluang 0.2 aksi acak (rng), selain itu yang terbaik untuk tempat ini (kalau
+               ada beberapa yang sama bagus: acak di antara mereka).
             2. target = hadiah + 0.9 * nilai terbaik di tempat baru   (hanya hadiahnya, kalau finished)
             3. Geser nilai lama setengah jalan ke target: value += 0.5 * (target - value)
     """
@@ -302,7 +345,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

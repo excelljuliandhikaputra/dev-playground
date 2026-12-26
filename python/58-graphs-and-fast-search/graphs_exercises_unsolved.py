@@ -10,7 +10,8 @@ EN - How to use:
     3. Afterwards:  python graphs_exercises_solved.py --type        suggests words while you type (Exercise 4)
                     python graphs_exercises_solved.py --project     draws the plan of a project (Exercises 1 and 8)
 ID - Cara pakai:
-    1. Ganti setiap `pass` dengan kodemu sendiri. Di dalam class, `pass` mewakili semua method yang ada di deskripsinya.
+    1. Ganti setiap `pass` dengan kodemu sendiri. Di dalam class, `pass` mewakili semua method yang ada di
+       deskripsinya.
     2. Jalankan:  python graphs_exercises_unsolved.py
        [TODO] = belum dikerjakan, [FAIL] = salah, [PASS] = benar,
        [RULE] = jawaban benar, tapi ada aturan yang dilanggar
@@ -18,9 +19,11 @@ ID - Cara pakai:
                      python graphs_exercises_solved.py --project     menggambar rencana sebuah proyek (Soal 1 dan 8)
 
 Rules / Aturan:
-    - Only use the standard library and Topic 01-12 and 58 material. / Hanya pakai library standar dan materi Topik 01-12 dan 58.
-    - Many tests have 50000 or more items. A right answer that looks at all of them every time is too slow, and the checker stops it.
-      Banyak tes punya 50000 item atau lebih. Jawaban benar yang setiap kali melihat semuanya terlalu lambat, dan checker menghentikannya.
+    - Only use the standard library and Topic 01-12 and 58 material. / Hanya pakai library standar dan materi
+      Topik 01-12 dan 58.
+    - Many tests have 50000 or more items. A right answer that looks at all of them every time is too slow,
+      and the checker stops it. Banyak tes punya 50000 item atau lebih. Jawaban benar yang setiap kali melihat
+      semuanya terlalu lambat, dan checker menghentikannya.
     - Never change the data you receive, don't rename anything, don't edit the checker.
       Jangan ubah data yang kamu terima, jangan ganti nama apa pun, jangan ubah checker.
 
@@ -41,10 +44,16 @@ import sys
 def study_order(needs):
     """
     Exercise 1 / Soal 1: First things first.
-    EN: needs: course -> list of the courses that you must finish before it. Some courses only appear in these lists; they need nothing. Return a list with all courses in an order that works. If several courses are possible next, take the first one in the alphabet. If it is impossible because the courses wait for each other in a circle, raise a ValueError.
-    ID: needs: mata kuliah -> list mata kuliah yang harus selesai sebelumnya. Beberapa mata kuliah hanya muncul di dalam list itu; mereka tidak butuh apa-apa. Kembalikan list berisi semua mata kuliah dalam urutan yang bisa dijalani. Kalau ada beberapa yang mungkin berikutnya, ambil yang pertama menurut alfabet. Kalau mustahil karena mata kuliahnya
-        saling menunggu dalam lingkaran, hasilkan ValueError.
-    Example / Contoh: study_order({"ML": ["Stats", "Python"], "Stats": ["Math"]})   -> ["Math", "Python", "Stats", "ML"]
+    EN: needs: course -> list of the courses that you must finish before it. Some courses only appear in these
+        lists; they need nothing. Return a list with all courses in an order that works. If several courses
+        are possible next, take the first one in the alphabet. If it is impossible because the courses wait
+        for each other in a circle, raise a ValueError.
+    ID: needs: mata kuliah -> list mata kuliah yang harus selesai sebelumnya. Beberapa mata kuliah hanya
+        muncul di dalam list itu; mereka tidak butuh apa-apa. Kembalikan list berisi semua mata kuliah dalam
+        urutan yang bisa dijalani. Kalau ada beberapa yang mungkin berikutnya, ambil yang pertama menurut
+        alfabet. Kalau mustahil karena mata kuliahnya saling menunggu dalam lingkaran, hasilkan ValueError.
+    Example / Contoh: study_order({"ML": ["Stats", "Python"], "Stats": ["Math"]})
+        -> ["Math", "Python", "Stats", "ML"]
     """
     pass
 
@@ -54,7 +63,8 @@ class Teams:
     Exercise 2 / Soal 2: Who belongs together?
     EN: At the beginning, everybody is alone, also people whose name you have never heard. Write these methods:
             Teams()         a new object without any joins
-            join(a, b)      the teams of a and b become one team. Return True, or False if they were already in the same team
+            join(a, b)      the teams of a and b become one team. Return True, or False if they were already
+                            in the same team
             same(a, b)      True if a and b are in the same team
             size(a)         how many people are in the team of a (at least 1)
     ID: Awalnya semua orang sendirian, juga orang yang namanya belum pernah kamu dengar. Tulis method berikut:
@@ -69,8 +79,14 @@ class Teams:
 def cheapest_cables(cables):
     """
     Exercise 3 / Soal 3: Internet for the whole campus.
-    EN: cables is a list of tuples (cost, building, building): all cables that could be laid. Choose some of them, so that every building in the list is connected with every other one (directly or through other buildings) and the total cost is as low as possible. Return the chosen cables as a list, cheapest first. If it is impossible, return None.
-    ID: cables adalah list berisi tuple (biaya, gedung, gedung): semua kabel yang bisa dipasang. Pilih sebagian, sehingga setiap gedung di list terhubung dengan semua gedung lain (langsung atau lewat gedung lain) dan total biayanya serendah mungkin. Kembalikan kabel yang dipilih sebagai list, dari yang termurah. Kalau mustahil, kembalikan None.
+    EN: cables is a list of tuples (cost, building, building): all cables that could be laid. Choose some of
+        them, so that every building in the list is connected with every other one (directly or through other
+        buildings) and the total cost is as low as possible. Return the chosen cables as a list, cheapest
+        first. If it is impossible, return None.
+    ID: cables adalah list berisi tuple (biaya, gedung, gedung): semua kabel yang bisa dipasang. Pilih
+        sebagian, sehingga setiap gedung di list terhubung dengan semua gedung lain (langsung atau lewat
+        gedung lain) dan total biayanya serendah mungkin. Kembalikan kabel yang dipilih sebagai list, dari
+        yang termurah. Kalau mustahil, kembalikan None.
     """
     pass
 
@@ -84,12 +100,18 @@ class Autocomplete:
     Exercise 4 / Soal 4: It knows what you want to type.
     EN: Write these methods:
             Autocomplete(words)       words: word -> how often people typed it
-            suggest(start, count)     a list of the `count` most typed words that begin with `start`, most typed first, equal ones in the order of the alphabet. If there are fewer words, return all of them
-        A test has 50000 words and asks 3000 times. Prepare something in __init__, so that suggest doesn't have to look at every word.
+            suggest(start, count)     a list of the `count` most typed words that begin with `start`, most
+                                      typed first, equal ones in the order of the alphabet. If there are fewer
+                                      words, return all of them
+        A test has 50000 words and asks 3000 times. Prepare something in __init__, so that suggest doesn't
+        have to look at every word.
     ID: Tulis method berikut:
             Autocomplete(words)       words: kata -> seberapa sering orang mengetiknya
-            suggest(start, count)     list berisi `count` kata yang paling sering diketik dan diawali `start`, yang tersering dulu, yang sama menurut alfabet. Kalau katanya lebih sedikit, kembalikan semuanya
-        Salah satu tes punya 50000 kata dan bertanya 3000 kali. Siapkan sesuatu di __init__, supaya suggest tidak perlu melihat setiap kata.
+            suggest(start, count)     list berisi `count` kata yang paling sering diketik dan diawali `start`,
+                                      yang tersering dulu, yang sama menurut alfabet. Kalau katanya lebih
+                                      sedikit, kembalikan semuanya
+        Salah satu tes punya 50000 kata dan bertanya 3000 kali. Siapkan sesuatu di __init__, supaya suggest
+        tidak perlu melihat setiap kata.
     """
     pass
 
@@ -97,9 +119,14 @@ class Autocomplete:
 def find_melody(notes, melody):
     """
     Exercise 5 / Soal 5: Where have I heard this before?
-    EN: notes and melody are lists of numbers, melody has at least one. Return a list of all places where melody begins inside notes; they may overlap. Songs can have 100000 notes and melodies 50000, so don't begin again from zero after every wrong note: the notes that you have already compared tell you where to go on (Knuth-Morris-Pratt).
-    ID: notes dan melody adalah list berisi angka, melody minimal punya satu. Kembalikan list berisi semua tempat di mana melody dimulai di dalam notes; boleh tumpang tindih. Lagu bisa punya 100000 nada dan melodi 50000, jadi jangan mulai lagi dari nol setelah setiap nada yang salah: nada yang sudah kamu bandingkan memberi tahu dari mana kamu bisa melanjutkan
-        (Knuth-Morris-Pratt).
+    EN: notes and melody are lists of numbers, melody has at least one. Return a list of all places where
+        melody begins inside notes; they may overlap. Songs can have 100000 notes and melodies 50000, so don't
+        begin again from zero after every wrong note: the notes that you have already compared tell you where
+        to go on (Knuth-Morris-Pratt).
+    ID: notes dan melody adalah list berisi angka, melody minimal punya satu. Kembalikan list berisi semua
+        tempat di mana melody dimulai di dalam notes; boleh tumpang tindih. Lagu bisa punya 100000 nada dan
+        melodi 50000, jadi jangan mulai lagi dari nol setelah setiap nada yang salah: nada yang sudah kamu
+        bandingkan memberi tahu dari mana kamu bisa melanjutkan (Knuth-Morris-Pratt).
     Example / Contoh: find_melody([1, 2, 1, 2, 1], [1, 2, 1])   -> [0, 2]
     """
     pass
@@ -112,12 +139,15 @@ class Sales:
             Sales(days)             a new object, every day has 0
             add(day, amount)        amount (can be negative) is added to this day
             total(first, last)      the sum of all days from first to last, both included
-        A test has 100000 days, 50000 calls of add and 50000 calls of total, mixed. A list makes total slow, a list of running totals makes add slow. You need something in between: sums of blocks.
+        A test has 100000 days, 50000 calls of add and 50000 calls of total, mixed. A list makes total slow, a
+        list of running totals makes add slow. You need something in between: sums of blocks.
     ID: Sebuah toko mencatat penjualannya untuk hari 0, 1, ..., days - 1. Tulis method berikut:
             Sales(days)             objek baru, setiap hari bernilai 0
             add(day, amount)        amount (boleh negatif) ditambahkan ke hari ini
             total(first, last)      jumlah semua hari dari first sampai last, keduanya termasuk
-        Salah satu tes punya 100000 hari, 50000 panggilan add dan 50000 panggilan total, bercampur. List biasa membuat total lambat, list jumlah berjalan membuat add lambat. Kamu butuh sesuatu di tengahnya: jumlah per blok.
+        Salah satu tes punya 100000 hari, 50000 panggilan add dan 50000 panggilan total, bercampur. List biasa
+        membuat total lambat, list jumlah berjalan membuat add lambat. Kamu butuh sesuatu di tengahnya: jumlah
+        per blok.
     """
     pass
 
@@ -127,12 +157,18 @@ class Memory:
     Exercise 7 / Soal 7: Remember only what is still in use (LRU cache).
     EN: load is a slow function, for example one that reads from the internet. Write these methods:
             Memory(size, load)     size: how many answers fit into the memory (at least 1)
-            get(key)               returns load(key), but calls load only if the answer isn't in the memory. If the memory is full, forget the answer that nobody has asked for the longest
-        All steps must be fast, also with 20000 answers in the memory. A dict remembers the order in which the keys were put in.
+            get(key)               returns load(key), but calls load only if the answer isn't in the memory.
+                                   If the memory is full, forget the answer that nobody has asked for the
+                                   longest
+        All steps must be fast, also with 20000 answers in the memory. A dict remembers the order in which the
+        keys were put in.
     ID: load adalah fungsi yang lambat, misalnya yang membaca dari internet. Tulis method berikut:
             Memory(size, load)     size: berapa jawaban yang muat di dalam ingatan (minimal 1)
-            get(key)               mengembalikan load(key), tapi memanggil load hanya kalau jawabannya tidak ada di ingatan. Kalau ingatannya penuh, lupakan jawaban yang paling lama tidak ditanyakan
-        Semua langkahnya harus cepat, juga dengan 20000 jawaban di dalam ingatan. Dict mengingat urutan key dimasukkan.
+            get(key)               mengembalikan load(key), tapi memanggil load hanya kalau jawabannya tidak
+                                   ada di ingatan. Kalau ingatannya penuh, lupakan jawaban yang paling lama
+                                   tidak ditanyakan
+        Semua langkahnya harus cepat, juga dengan 20000 jawaban di dalam ingatan. Dict mengingat urutan key
+        dimasukkan.
     """
     pass
 
@@ -140,11 +176,18 @@ class Memory:
 def critical_path(tasks):
     """
     Exercise 8 / Soal 8: Which delay hurts?
-    EN: tasks: name -> (days, list of the tasks that must be finished before). Tasks that don't wait for each other can run at the same time. Return a tuple (days, critical): how many days the whole project needs at least, and a sorted list of the critical tasks. A task is critical if the whole project takes longer as soon as this task takes one day longer.
-        There are no circles, every name in the lists is also a key, and every task takes at least 1 day.
-    ID: tasks: nama -> (hari, list berisi tugas yang harus selesai sebelumnya). Tugas yang tidak saling menunggu bisa berjalan bersamaan. Kembalikan tuple (hari, kritis): minimal berapa hari seluruh proyeknya, dan list terurut berisi tugas yang kritis. Sebuah tugas kritis kalau seluruh proyek menjadi lebih lama begitu tugas ini lebih lama satu hari.
-        Tidak ada lingkaran, setiap nama di dalam list juga merupakan key, dan setiap tugas butuh minimal 1 hari.
-    Example / Contoh: critical_path({"buy": (2, []), "cook": (3, ["buy"]), "clean": (1, ["buy"])})   -> (5, ["buy", "cook"])
+    EN: tasks: name -> (days, list of the tasks that must be finished before). Tasks that don't wait for each
+        other can run at the same time. Return a tuple (days, critical): how many days the whole project needs
+        at least, and a sorted list of the critical tasks. A task is critical if the whole project takes
+        longer as soon as this task takes one day longer. There are no circles, every name in the lists is
+        also a key, and every task takes at least 1 day.
+    ID: tasks: nama -> (hari, list berisi tugas yang harus selesai sebelumnya). Tugas yang tidak saling
+        menunggu bisa berjalan bersamaan. Kembalikan tuple (hari, kritis): minimal berapa hari seluruh
+        proyeknya, dan list terurut berisi tugas yang kritis. Sebuah tugas kritis kalau seluruh proyek menjadi
+        lebih lama begitu tugas ini lebih lama satu hari. Tidak ada lingkaran, setiap nama di dalam list juga
+        merupakan key, dan setiap tugas butuh minimal 1 hari.
+    Example / Contoh: critical_path({"buy": (2, []), "cook": (3, ["buy"]), "clean": (1, ["buy"])})
+        -> (5, ["buy", "cook"])
     """
     pass
 
@@ -156,8 +199,13 @@ def critical_path(tasks):
 def assign(wishes):
     """
     Exercise 9 / Soal 9 (Challenge): Everybody gets a job, if possible.
-    EN: wishes: person -> list of the jobs that this person can do. Every person gets at most one job, and every job at most one person. Return a dict person -> job with as many persons as possible; every best solution counts. If a job is already taken, ask the one who has it: could you take another one?
-    ID: wishes: orang -> list pekerjaan yang bisa dilakukan orang itu. Setiap orang mendapat maksimal satu pekerjaan, dan setiap pekerjaan maksimal satu orang. Kembalikan dict orang -> pekerjaan dengan orang sebanyak mungkin; setiap solusi terbaik diterima. Kalau sebuah pekerjaan sudah diambil, tanyakan ke yang memilikinya: bisakah kamu mengambil yang lain?
+    EN: wishes: person -> list of the jobs that this person can do. Every person gets at most one job, and
+        every job at most one person. Return a dict person -> job with as many persons as possible; every best
+        solution counts. If a job is already taken, ask the one who has it: could you take another one?
+    ID: wishes: orang -> list pekerjaan yang bisa dilakukan orang itu. Setiap orang mendapat maksimal satu
+        pekerjaan, dan setiap pekerjaan maksimal satu orang. Kembalikan dict orang -> pekerjaan dengan orang
+        sebanyak mungkin; setiap solusi terbaik diterima. Kalau sebuah pekerjaan sudah diambil, tanyakan ke
+        yang memilikinya: bisakah kamu mengambil yang lain?
     Example / Contoh: assign({"Ani": ["lab", "library"], "Budi": ["lab"]})   -> {"Ani": "library", "Budi": "lab"}
     """
     pass
@@ -166,10 +214,18 @@ def assign(wishes):
 def biggest_flow(pipes, source, sink):
     """
     Exercise 10 / Soal 10 (Challenge): How much water fits through the city?
-    EN: pipes: (from, to) -> how many liters per second fit through this pipe, a whole number, only in this direction. Water starts at source and must arrive at sink. In all other places, as much flows in as out. Return how many liters per second can arrive at most.
-        Look for a way with free space, and send as much as fits. This also creates free space BACKWARD in the same pipes: a later way may send water back, which only means that less flows forward. Always take the shortest way, then a few rounds are enough.
-    ID: pipes: (dari, ke) -> berapa liter per detik yang muat di pipa ini, bilangan bulat, hanya ke arah ini. Air mulai dari source dan harus sampai di sink. Di semua tempat lain, yang masuk sama banyak dengan yang keluar. Kembalikan maksimal berapa liter per detik yang bisa sampai.
-        Cari jalan yang masih punya ruang, lalu kirim sebanyak yang muat. Ini juga menciptakan ruang ke arah SEBALIKNYA di pipa yang sama: jalan berikutnya boleh mengirim air kembali, yang hanya berarti lebih sedikit air yang mengalir maju. Selalu ambil jalan terpendek, maka beberapa putaran sudah cukup.
+    EN: pipes: (from, to) -> how many liters per second fit through this pipe, a whole number, only in this
+        direction. Water starts at source and must arrive at sink. In all other places, as much flows in as
+        out. Return how many liters per second can arrive at most. Look for a way with free space, and send as
+        much as fits. This also creates free space BACKWARD in the same pipes: a later way may send water
+        back, which only means that less flows forward. Always take the shortest way, then a few rounds are
+        enough.
+    ID: pipes: (dari, ke) -> berapa liter per detik yang muat di pipa ini, bilangan bulat, hanya ke arah ini.
+        Air mulai dari source dan harus sampai di sink. Di semua tempat lain, yang masuk sama banyak dengan
+        yang keluar. Kembalikan maksimal berapa liter per detik yang bisa sampai. Cari jalan yang masih punya
+        ruang, lalu kirim sebanyak yang muat. Ini juga menciptakan ruang ke arah SEBALIKNYA di pipa yang sama:
+        jalan berikutnya boleh mengirim air kembali, yang hanya berarti lebih sedikit air yang mengalir maju.
+        Selalu ambil jalan terpendek, maka beberapa putaran sudah cukup.
     """
     pass
 
@@ -234,7 +290,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

@@ -144,7 +144,8 @@ print((three.reshape(8, 8) * 9).round().astype(int))
 # EN: You know KNN from Topic 21: find the 5 training images that look most like the new one, and let them
 #     VOTE. It works very well for small images. There is no real training, the model just remembers everything.
 # ID: Kamu sudah kenal KNN dari Topik 21: cari 5 gambar training yang paling mirip dengan gambar baru, lalu
-#     biarkan mereka MEMILIH. Cara ini sangat bagus untuk gambar kecil. Tidak ada training sungguhan, modelnya hanya mengingat semuanya.
+#     biarkan mereka MEMILIH. Cara ini sangat bagus untuk gambar kecil. Tidak ada training sungguhan, modelnya
+#     hanya mengingat semuanya.
 # ---------------------------------------------------------------------------
 model = KNeighborsClassifier(n_neighbors=5)
 model.fit(X_train, y_train)
@@ -154,9 +155,11 @@ print(round(accuracy_score(y_check, model.predict(X_check)), 3))  # 0.992
 # ---------------------------------------------------------------------------
 # 7. How sure is the model?
 # EN: predict_proba gives one column per digit. The highest one is the answer, and its value says how
-#     sure the model is. model.classes_ says which digit belongs to which column. A post office would let a person read the letters below 80%.
+#     sure the model is. model.classes_ says which digit belongs to which column. A post office would let a
+#     person read the letters below 80%.
 # ID: predict_proba memberi satu kolom per angka. Yang tertinggi adalah jawabannya, dan nilainya
-#     menunjukkan seberapa yakin modelnya. model.classes_ menunjukkan kolom mana milik angka mana. Kantor pos akan meminta manusia membaca surat di bawah 80%.
+#     menunjukkan seberapa yakin modelnya. model.classes_ menunjukkan kolom mana milik angka mana. Kantor pos
+#     akan meminta manusia membaca surat di bawah 80%.
 # ---------------------------------------------------------------------------
 chances = model.predict_proba(X_check)
 print(chances.shape, model.classes_.tolist())           # (359, 10) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]

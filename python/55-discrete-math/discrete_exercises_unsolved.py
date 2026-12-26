@@ -18,11 +18,13 @@ ID - Cara pakai:
                      python discrete_exercises_solved.py --puzzle     mencari tahu siapa yang berbohong (Soal 10)
 
 Rules / Aturan:
-    - Only use the standard library and Topic 01-12 and 55 material. / Hanya pakai library standar dan materi Topik 01-12 dan 55.
+    - Only use the standard library and Topic 01-12 and 55 material. / Hanya pakai library standar dan materi
+      Topik 01-12 dan 55.
     - Never change the data you receive, don't rename anything, don't edit the checker.
       Jangan ubah data yang kamu terima, jangan ganti nama apa pun, jangan ubah checker.
-    - The numbers in some tests are huge. If your answer takes too long, look for a shorter way, not for a faster computer.
-      Angka di beberapa tes sangat besar. Kalau jawabanmu terlalu lama, cari jalan yang lebih pendek, bukan komputer yang lebih cepat.
+    - The numbers in some tests are huge. If your answer takes too long, look for a shorter way, not for a
+      faster computer. Angka di beberapa tes sangat besar. Kalau jawabanmu terlalu lama, cari jalan yang lebih
+      pendek, bukan komputer yang lebih cepat.
 
 Stuck? Open HINTS.md. / Buntu? Buka HINTS.md.
 Save your answers as discrete_exercises_solved.py. / Simpan jawabanmu sebagai discrete_exercises_solved.py.
@@ -41,10 +43,14 @@ from itertools import combinations, product
 def counterexample(formula, count):
     """
     Exercise 1 / Soal 1: One case is enough to destroy a claim.
-    EN: formula is a function that takes `count` values (True or False) and returns True or False. Return the first line of the truth table, as a tuple, for which the formula is False. If it is always True (a tautology), return None.
-        The order of the lines: all False first, and the last value changes the fastest.
-    ID: formula adalah fungsi yang menerima `count` nilai (True atau False) dan mengembalikan True atau False. Kembalikan baris pertama tabel kebenaran, sebagai tuple, yang membuat formula bernilai False. Kalau selalu True (tautologi), kembalikan None.
-        Urutan barisnya: semua False dulu, dan nilai terakhir berubah paling cepat.
+    EN: formula is a function that takes `count` values (True or False) and returns True or False. Return the
+        first line of the truth table, as a tuple, for which the formula is False. If it is always True (a
+        tautology), return None. The order of the lines: all False first, and the last value changes the
+        fastest.
+    ID: formula adalah fungsi yang menerima `count` nilai (True atau False) dan mengembalikan True atau False.
+        Kembalikan baris pertama tabel kebenaran, sebagai tuple, yang membuat formula bernilai False. Kalau
+        selalu True (tautologi), kembalikan None. Urutan barisnya: semua False dulu, dan nilai terakhir
+        berubah paling cepat.
     Example / Contoh: counterexample(lambda a, b: a or not b, 2)   -> (False, True)
     """
     pass
@@ -53,12 +59,18 @@ def counterexample(formula, count):
 def relation_kind(pairs, items):
     """
     Exercise 2 / Soal 2: What kind of relation is it?
-    EN: pairs is a set of tuples (a, b), meaning "a is related to b". items is the set of all things. Return the set of the words that are true:
-            "reflexive"        every a is related to itself              "symmetric"     if (a, b) is in it, then (b, a), too
-            "antisymmetric"    (a, b) and (b, a) only if a == b          "transitive"    if (a, b) and (b, c) are in it, then (a, c), too
-    ID: pairs adalah set berisi tuple (a, b), artinya "a berelasi dengan b". items adalah set berisi semua anggotanya. Kembalikan set berisi kata-kata yang benar:
-            "reflexive"        setiap a berelasi dengan dirinya sendiri  "symmetric"     kalau (a, b) ada, maka (b, a) juga ada
-            "antisymmetric"    (a, b) dan (b, a) hanya kalau a == b      "transitive"    kalau (a, b) dan (b, c) ada, maka (a, c) juga ada
+    EN: pairs is a set of tuples (a, b), meaning "a is related to b". items is the set of all things. Return
+        the set of the words that are true:
+            "reflexive"        every a is related to itself              "symmetric"     if (a, b) is in it,
+                               then (b, a), too
+            "antisymmetric"    (a, b) and (b, a) only if a == b          "transitive"    if (a, b) and (b, c)
+                               are in it, then (a, c), too
+    ID: pairs adalah set berisi tuple (a, b), artinya "a berelasi dengan b". items adalah set berisi semua
+        anggotanya. Kembalikan set berisi kata-kata yang benar:
+            "reflexive"        setiap a berelasi dengan dirinya sendiri  "symmetric"     kalau (a, b) ada,
+                               maka (b, a) juga ada
+            "antisymmetric"    (a, b) dan (b, a) hanya kalau a == b      "transitive"    kalau (a, b) dan (b,
+                               c) ada, maka (a, c) juga ada
     """
     pass
 
@@ -66,9 +78,15 @@ def relation_kind(pairs, items):
 def count_divisible(limit, divisors):
     """
     Exercise 3 / Soal 3: Count without counting.
-    EN: How many of the numbers 1, 2, ..., limit are divisible by at least one of the divisors? limit can be 10 ** 15, so a loop over all numbers never ends. Use inclusion-exclusion: add the numbers for every single divisor, subtract them for every pair, add them for every group of three, ...
-    ID: Berapa banyak dari bilangan 1, 2, ..., limit yang habis dibagi minimal satu dari divisors? limit bisa 10 ** 15, jadi loop untuk semua bilangan tidak akan selesai. Pakai inklusi-eksklusi: jumlahkan untuk setiap pembagi, kurangi untuk setiap pasangan, tambahkan untuk setiap kelompok tiga, ...
-    Example / Contoh: count_divisible(10, [2, 3])   -> 7   (2, 3, 4, 6, 8, 9, 10)      count_divisible(12, [4, 6])   -> 4   (4, 6, 8, 12)
+    EN: How many of the numbers 1, 2, ..., limit are divisible by at least one of the divisors? limit can be
+        10 ** 15, so a loop over all numbers never ends. Use inclusion-exclusion: add the numbers for every
+        single divisor, subtract them for every pair, add them for every group of three, ...
+    ID: Berapa banyak dari bilangan 1, 2, ..., limit yang habis dibagi minimal satu dari divisors? limit bisa
+        10 ** 15, jadi loop untuk semua bilangan tidak akan selesai. Pakai inklusi-eksklusi: jumlahkan untuk
+        setiap pembagi, kurangi untuk setiap pasangan, tambahkan untuk setiap kelompok tiga, ...
+    Example / Contoh: count_divisible(10, [2, 3])   -> 7   (2, 3, 4, 6, 8, 9, 10)      count_divisible(12, [4,
+        6])
+        -> 4   (4, 6, 8, 12)
     """
     pass
 
@@ -80,8 +98,12 @@ def count_divisible(limit, divisors):
 def bezout(a, b):
     """
     Exercise 4 / Soal 4: The oldest algorithm that is still in use.
-    EN: a and b are whole numbers >= 0, not both 0. Return a tuple (g, x, y): g is the greatest common divisor, and a * x + b * y == g (x or y can be negative; every correct pair counts). Don't use math.gcd.
-    ID: a dan b adalah bilangan bulat >= 0, tidak keduanya 0. Kembalikan tuple (g, x, y): g adalah faktor persekutuan terbesar, dan a * x + b * y == g (x atau y boleh negatif; setiap pasangan yang benar diterima). Jangan pakai math.gcd.
+    EN: a and b are whole numbers >= 0, not both 0. Return a tuple (g, x, y): g is the greatest common
+        divisor, and a * x + b * y == g (x or y can be negative; every correct pair counts). Don't use
+        math.gcd.
+    ID: a dan b adalah bilangan bulat >= 0, tidak keduanya 0. Kembalikan tuple (g, x, y): g adalah faktor
+        persekutuan terbesar, dan a * x + b * y == g (x atau y boleh negatif; setiap pasangan yang benar
+        diterima). Jangan pakai math.gcd.
     Example / Contoh: bezout(12, 18)   -> (6, -1, 1)   because 12 * -1 + 18 * 1 == 6
     """
     pass
@@ -90,8 +112,12 @@ def bezout(a, b):
 def power_mod(base, exponent, modulus):
     """
     Exercise 5 / Soal 5: A number with a million digits, and nobody writes it down.
-    EN: Return (base ** exponent) % modulus without pow. The exponent can have 30 digits, so you need the trick with the squares: base ** 10 == (base ** 2) ** 5, and base ** 5 == base * base ** 4. Take % modulus after every multiplication, then all numbers stay small.
-    ID: Kembalikan (base ** exponent) % modulus tanpa pow. Eksponennya bisa 30 digit, jadi kamu butuh trik kuadrat: base ** 10 == (base ** 2) ** 5, dan base ** 5 == base * base ** 4. Ambil % modulus setelah setiap perkalian, supaya semua angkanya tetap kecil.
+    EN: Return (base ** exponent) % modulus without pow. The exponent can have 30 digits, so you need the
+        trick with the squares: base ** 10 == (base ** 2) ** 5, and base ** 5 == base * base ** 4. Take %
+        modulus after every multiplication, then all numbers stay small.
+    ID: Kembalikan (base ** exponent) % modulus tanpa pow. Eksponennya bisa 30 digit, jadi kamu butuh trik
+        kuadrat: base ** 10 == (base ** 2) ** 5, dan base ** 5 == base * base ** 4. Ambil % modulus setelah
+        setiap perkalian, supaya semua angkanya tetap kecil.
     """
     pass
 
@@ -99,9 +125,13 @@ def power_mod(base, exponent, modulus):
 def make_keys(p, q, e):
     """
     Exercise 6 / Soal 6: The lock that everybody may see (RSA).
-    EN: p and q are two different primes. Return (n, d) with n = p * q, and d the smallest positive number with (e * d) % ((p - 1) * (q - 1)) == 1. Everybody may know n and e: with them, a message becomes power_mod(message, e, n). Only d turns it back. Use bezout. If there is no such d, raise a ValueError.
-    ID: p dan q adalah dua bilangan prima yang berbeda. Kembalikan (n, d) dengan n = p * q, dan d adalah bilangan positif terkecil dengan (e * d) % ((p - 1) * (q - 1)) == 1. Semua orang boleh tahu n dan e: dengan keduanya, sebuah pesan menjadi power_mod(message, e, n). Hanya d yang bisa mengembalikannya. Pakai bezout.
-        Kalau d seperti itu tidak ada, hasilkan ValueError.
+    EN: p and q are two different primes. Return (n, d) with n = p * q, and d the smallest positive number
+        with (e * d) % ((p - 1) * (q - 1)) == 1. Everybody may know n and e: with them, a message becomes
+        power_mod(message, e, n). Only d turns it back. Use bezout. If there is no such d, raise a ValueError.
+    ID: p dan q adalah dua bilangan prima yang berbeda. Kembalikan (n, d) dengan n = p * q, dan d adalah
+        bilangan positif terkecil dengan (e * d) % ((p - 1) * (q - 1)) == 1. Semua orang boleh tahu n dan e:
+        dengan keduanya, sebuah pesan menjadi power_mod(message, e, n). Hanya d yang bisa mengembalikannya.
+        Pakai bezout. Kalau d seperti itu tidak ada, hasilkan ValueError.
     Example / Contoh: make_keys(3, 11, 7)   -> (33, 3)
     """
     pass
@@ -110,9 +140,13 @@ def make_keys(p, q, e):
 def groups_of(pairs, items):
     """
     Exercise 7 / Soal 7: The friend of my friend belongs to my group.
-    EN: items is a list, pairs a list of tuples (a, b): both belong to the same group. If a and b are in one group, and b and c, too, then all three are. Return all groups as a list of sorted lists, sorted by their first item. Items without a pair are a group of their own. Some tests have 50000 items.
-    ID: items adalah list, pairs adalah list berisi tuple (a, b): keduanya termasuk kelompok yang sama. Kalau a dan b satu kelompok, dan b dan c juga, maka ketiganya satu kelompok. Kembalikan semua kelompok sebagai list berisi list yang terurut, diurutkan berdasarkan anggota pertamanya. Anggota tanpa pasangan menjadi kelompok sendiri.
-        Beberapa tes punya 50000 anggota.
+    EN: items is a list, pairs a list of tuples (a, b): both belong to the same group. If a and b are in one
+        group, and b and c, too, then all three are. Return all groups as a list of sorted lists, sorted by
+        their first item. Items without a pair are a group of their own. Some tests have 50000 items.
+    ID: items adalah list, pairs adalah list berisi tuple (a, b): keduanya termasuk kelompok yang sama. Kalau
+        a dan b satu kelompok, dan b dan c juga, maka ketiganya satu kelompok. Kembalikan semua kelompok
+        sebagai list berisi list yang terurut, diurutkan berdasarkan anggota pertamanya. Anggota tanpa
+        pasangan menjadi kelompok sendiri. Beberapa tes punya 50000 anggota.
     Example / Contoh: groups_of([(1, 2), (5, 2)], [1, 2, 3, 4, 5])   -> [[1, 2, 5], [3], [4]]
     """
     pass
@@ -121,8 +155,12 @@ def groups_of(pairs, items):
 def kth_order(items, k):
     """
     Exercise 8 / Soal 8: The page of a book that is too long to write.
-    EN: Imagine a book with all orders of the items (all different), sorted like in a dictionary: [1, 2, 3], [1, 3, 2], [2, 1, 3], ... Return number k (from 0) as a list. 20 items have 2432902008176640000 orders, so don't create them. How many orders begin with the first item?
-    ID: Bayangkan sebuah buku berisi semua urutan dari items (semuanya berbeda), terurut seperti di kamus: [1, 2, 3], [1, 3, 2], [2, 1, 3], ... Kembalikan nomor k (dari 0) sebagai list. 20 item punya 2432902008176640000 urutan, jadi jangan membuat semuanya. Berapa urutan yang diawali item pertama?
+    EN: Imagine a book with all orders of the items (all different), sorted like in a dictionary: [1, 2, 3],
+        [1, 3, 2], [2, 1, 3], ... Return number k (from 0) as a list. 20 items have 2432902008176640000
+        orders, so don't create them. How many orders begin with the first item?
+    ID: Bayangkan sebuah buku berisi semua urutan dari items (semuanya berbeda), terurut seperti di kamus: [1,
+        2, 3], [1, 3, 2], [2, 1, 3], ... Kembalikan nomor k (dari 0) sebagai list. 20 item punya
+        2432902008176640000 urutan, jadi jangan membuat semuanya. Berapa urutan yang diawali item pertama?
     Example / Contoh: kth_order(["a", "b", "c"], 3)   -> ["b", "c", "a"]
     """
     pass
@@ -135,8 +173,12 @@ def kth_order(items, k):
 def color_map(neighbors):
     """
     Exercise 9 / Soal 9 (Challenge): As few colors as possible.
-    EN: neighbors: name -> list of the names beside it (always in both directions). Give every name a color 0, 1, 2, ..., so that neighbors never have the same color, and use as few colors as possible. Return a dict name -> color; every best solution counts. The maps have up to 12 names.
-    ID: neighbors: nama -> list berisi nama-nama di sebelahnya (selalu dua arah). Beri setiap nama warna 0, 1, 2, ..., sehingga tetangga tidak pernah punya warna yang sama, dan pakai warna sesedikit mungkin. Kembalikan dict nama -> warna; setiap solusi terbaik diterima. Petanya berisi maksimal 12 nama.
+    EN: neighbors: name -> list of the names beside it (always in both directions). Give every name a color 0,
+        1, 2, ..., so that neighbors never have the same color, and use as few colors as possible. Return a
+        dict name -> color; every best solution counts. The maps have up to 12 names.
+    ID: neighbors: nama -> list berisi nama-nama di sebelahnya (selalu dua arah). Beri setiap nama warna 0, 1,
+        2, ..., sehingga tetangga tidak pernah punya warna yang sama, dan pakai warna sesedikit mungkin.
+        Kembalikan dict nama -> warna; setiap solusi terbaik diterima. Petanya berisi maksimal 12 nama.
     """
     pass
 
@@ -144,10 +186,16 @@ def color_map(neighbors):
 def solve(clauses):
     """
     Exercise 10 / Soal 10 (Challenge): One program for a thousand puzzles.
-    EN: The variables are 1, 2, 3, ... A clause is a list like [1, -3], meaning "1 is True or 3 is False". Find values for which every clause is true. Return a dict variable -> True or False with all variables of the clauses, or None if it is impossible. Every solution counts.
-        With 40 variables there are 2 ** 40 cases, so trying all of them never ends. If only one possibility is left in a clause, you already know that it must be true.
-    ID: Variabelnya 1, 2, 3, ... Sebuah klausa adalah list seperti [1, -3], artinya "1 bernilai True atau 3 bernilai False". Cari nilai yang membuat semua klausa benar. Kembalikan dict variabel -> True atau False berisi semua variabel yang ada di klausa, atau None kalau mustahil. Setiap solusi diterima.
-        Dengan 40 variabel ada 2 ** 40 kemungkinan, jadi mencoba semuanya tidak akan selesai. Kalau di sebuah klausa hanya tersisa satu kemungkinan, kamu sudah tahu bahwa itu harus benar.
+    EN: The variables are 1, 2, 3, ... A clause is a list like [1, -3], meaning "1 is True or 3 is False".
+        Find values for which every clause is true. Return a dict variable -> True or False with all variables
+        of the clauses, or None if it is impossible. Every solution counts. With 40 variables there are 2 **
+        40 cases, so trying all of them never ends. If only one possibility is left in a clause, you already
+        know that it must be true.
+    ID: Variabelnya 1, 2, 3, ... Sebuah klausa adalah list seperti [1, -3], artinya "1 bernilai True atau 3
+        bernilai False". Cari nilai yang membuat semua klausa benar. Kembalikan dict variabel -> True atau
+        False berisi semua variabel yang ada di klausa, atau None kalau mustahil. Setiap solusi diterima.
+        Dengan 40 variabel ada 2 ** 40 kemungkinan, jadi mencoba semuanya tidak akan selesai. Kalau di sebuah
+        klausa hanya tersisa satu kemungkinan, kamu sudah tahu bahwa itu harus benar.
     Example / Contoh: solve([[1, 2], [-1]])   -> {1: False, 2: True}      solve([[1], [-1]])   -> None
     """
     pass
@@ -174,10 +222,12 @@ def secret():
 
 
 def puzzle():
-    """Some of the three always lie, the others never do. / Sebagian dari ketiganya selalu berbohong, sisanya tidak pernah."""
+    """Some of the three always lie, the others never do. / Sebagian dari ketiganya selalu berbohong, sisanya
+    tidak pernah."""
     names = {1: "Ani", 2: "Budi", 3: "Citra"}
     print('Ani: "Budi is lying / Budi berbohong."\nBudi: "Ani and Citra are both lying / Ani dan Citra sama-sama berbohong."\nCitra: "Budi tells the truth / Budi jujur."\n')
-    # 1 = Ani tells the truth, ... Her sentence is true exactly if she tells the truth. / Kalimatnya benar tepat kalau ia jujur.
+    # 1 = Ani tells the truth, ... Her sentence is true exactly if she tells the truth. / Kalimatnya benar
+    # tepat kalau ia jujur.
     clauses = [[-1, -2], [1, 2], [-2, -1], [-2, -3], [2, 1, 3], [-3, 2], [3, -2]]
     print(f"clauses / klausa: {clauses}\n")
     for number, honest in sorted(solve(clauses).items()):
@@ -216,7 +266,8 @@ _TOO_LONG = "it took too long and was stopped. Does a loop never end, or is ther
 
 
 def _last_help(seconds):
-    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this ends the program, and prints the line."""
+    """A single line like 9 ** 9 ** 9 or list(permutations(range(20))) blocks all of Python. Then only this
+    ends the program, and prints the line."""
     try:
         faulthandler.dump_traceback_later(seconds, exit=True)
     except (AttributeError, OSError, RuntimeError, ValueError):      # some editors have no real sys.stderr

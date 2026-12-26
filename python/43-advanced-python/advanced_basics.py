@@ -82,11 +82,12 @@ print(len(week), week[0], week[-1], [day for day in week], "TUE" in week)  # 3 M
 
 # ---------------------------------------------------------------------------
 # 3. dataclass: less typing
-# EN: @dataclass writes __init__, __repr__ and __eq__ for you, from the list of fields. A list as default value must be
-#     written as field(default_factory=list), so that every object gets its own (see Topic 36!). __post_init__ runs right
-#     after __init__: the place for checks.
+# EN: @dataclass writes __init__, __repr__ and __eq__ for you, from the list of fields. A list as default
+#     value must be written as field(default_factory=list), so that every object gets its own (see Topic 36!).
+#     __post_init__ runs right after __init__: the place for checks.
 # ID: @dataclass menuliskan __init__, __repr__, dan __eq__ untukmu, dari daftar field-nya. List sebagai nilai default
-#     harus ditulis field(default_factory=list), supaya setiap objek punya list sendiri (lihat Topik 36!). __post_init__
+#     harus ditulis field(default_factory=list), supaya setiap objek punya list sendiri (lihat Topik 36!).
+#     __post_init__
 #     berjalan tepat setelah __init__: tempat untuk pemeriksaan.
 # ---------------------------------------------------------------------------
 @dataclass
@@ -109,12 +110,13 @@ except ValueError as error:
 
 # ---------------------------------------------------------------------------
 # 4. property: attributes that think
-# EN: @property makes a method look like an attribute: circle.area, without ( ). With @name.setter you also decide what happens
-#     at circle.radius = 5. The real value lives in an attribute with an underscore. In __init__ you may already use
-#     self.radius = ..., and then the check of the setter runs there too.
-# ID: @property membuat sebuah method terlihat seperti atribut: circle.area, tanpa ( ). Dengan @nama.setter kamu juga menentukan
-#     apa yang terjadi pada circle.radius = 5. Nilai aslinya disimpan di atribut dengan garis bawah. Di __init__ kamu sudah
-#     boleh menulis self.radius = ..., dan pemeriksaan di setter ikut berjalan.
+# EN: @property makes a method look like an attribute: circle.area, without ( ). With @name.setter you also
+#     decide what happens at circle.radius = 5. The real value lives in an attribute with an underscore. In
+#     __init__ you may already use self.radius = ..., and then the check of the setter runs there too.
+# ID: @property membuat sebuah method terlihat seperti atribut: circle.area, tanpa ( ). Dengan @nama.setter
+#     kamu juga menentukan apa yang terjadi pada circle.radius = 5. Nilai aslinya disimpan di atribut dengan
+#     garis bawah. Di __init__ kamu sudah boleh menulis self.radius = ..., dan pemeriksaan di setter ikut
+#     berjalan.
 # ---------------------------------------------------------------------------
 class Circle:
     def __init__(self, radius):
@@ -146,11 +148,12 @@ except ValueError as error:
 
 # ---------------------------------------------------------------------------
 # 5. yield: one thing at a time
-# EN: A function with yield is a generator. It doesn't run when you call it! It runs until the first yield when somebody asks for
-#     a value, pauses there, and goes on at the next question. So it can handle a file of 50 GB, or a list without an end.
-# ID: Fungsi dengan yield adalah generator. Ia tidak berjalan saat dipanggil! Ia berjalan sampai yield pertama ketika ada yang
-#     meminta nilai, berhenti sejenak di sana, dan lanjut saat diminta lagi. Jadi ia sanggup menangani file 50 GB, atau
-#     deretan yang tidak ada akhirnya.
+# EN: A function with yield is a generator. It doesn't run when you call it! It runs until the first yield
+#     when somebody asks for a value, pauses there, and goes on at the next question. So it can handle a file
+#     of 50 GB, or a list without an end.
+# ID: Fungsi dengan yield adalah generator. Ia tidak berjalan saat dipanggil! Ia berjalan sampai yield pertama
+#     ketika ada yang meminta nilai, berhenti sejenak di sana, dan lanjut saat diminta lagi. Jadi ia sanggup
+#     menangani file 50 GB, atau deretan yang tidak ada akhirnya.
 # ---------------------------------------------------------------------------
 def count_from(number):
     while True:
@@ -173,10 +176,12 @@ print(list(without_empty(["a ", "", " b"])))            # ['a', 'b']
 
 # ---------------------------------------------------------------------------
 # 6. Abstract classes: a promise
-# EN: An abstract class (ABC) lists the methods that every child must have. Python refuses to make an object while one is missing.
-#     So you notice it at once and not three weeks later. Everyone who gets a Shape knows: area() exists.
-# ID: Class abstrak (ABC) berisi daftar method yang harus dimiliki setiap turunannya. Python menolak membuat objek selama masih ada
-#     yang kurang. Jadi kamu langsung tahu, bukan tiga minggu kemudian. Siapa pun yang menerima Shape tahu: area() pasti ada.
+# EN: An abstract class (ABC) lists the methods that every child must have. Python refuses to make an object
+#     while one is missing. So you notice it at once and not three weeks later. Everyone who gets a Shape
+#     knows: area() exists.
+# ID: Class abstrak (ABC) berisi daftar method yang harus dimiliki setiap turunannya. Python menolak membuat
+#     objek selama masih ada yang kurang. Jadi kamu langsung tahu, bukan tiga minggu kemudian. Siapa pun yang
+#     menerima Shape tahu: area() pasti ada.
 # ---------------------------------------------------------------------------
 class Shape(ABC):
     @abstractmethod
@@ -205,12 +210,13 @@ except TypeError as error:
 
 # ---------------------------------------------------------------------------
 # 7. Objects inside objects
-# EN: Inheritance means "is a": a Square is a Shape. Often "has a" is better: a Drawing has shapes. The drawing doesn't need to
-#     know what kind of shapes they are. It only calls area(), and a new shape works without changing the drawing.
-#     A method that returns self can be chained: Drawing().add(a).add(b)
-# ID: Inheritance berarti "adalah": Square adalah Shape. Sering kali "punya" lebih baik: Drawing punya beberapa shape. Drawing tidak
-#     perlu tahu jenis shape-nya. Ia hanya memanggil area(), dan shape baru langsung bisa dipakai tanpa mengubah Drawing.
-#     Method yang mengembalikan self bisa dirangkai: Drawing().add(a).add(b)
+# EN: Inheritance means "is a": a Square is a Shape. Often "has a" is better: a Drawing has shapes. The
+#     drawing doesn't need to know what kind of shapes they are. It only calls area(), and a new shape works
+#     without changing the drawing. A method that returns self can be chained: Drawing().add(a).add(b)
+# ID: Inheritance berarti "adalah": Square adalah Shape. Sering kali "punya" lebih baik: Drawing punya
+#     beberapa shape. Drawing tidak perlu tahu jenis shape-nya. Ia hanya memanggil area(), dan shape baru
+#     langsung bisa dipakai tanpa mengubah Drawing. Method yang mengembalikan self bisa dirangkai:
+#     Drawing().add(a).add(b)
 # ---------------------------------------------------------------------------
 class Drawing:
     def __init__(self):
@@ -229,12 +235,13 @@ print(Drawing().add(Square(2)).add(Square(3)).total())  # 13
 
 # ---------------------------------------------------------------------------
 # 8. Functions that change functions
-# EN: A decorator takes a function and returns a new one that does a little more. @loud above a function means: greet = loud(greet).
-#     *args, **kwargs pass on any arguments. @wraps keeps the name and docstring. A function is an object too, so it can have
-#     attributes: wrapper.last = ...
-# ID: Decorator menerima sebuah fungsi dan mengembalikan fungsi baru yang mengerjakan sedikit lebih banyak. @loud di atas sebuah
-#     fungsi berarti: greet = loud(greet). *args, **kwargs meneruskan argumen apa pun. @wraps mempertahankan nama dan docstring.
-#     Fungsi juga sebuah objek, jadi ia bisa punya atribut: wrapper.last = ...
+# EN: A decorator takes a function and returns a new one that does a little more. @loud above a function
+#     means: greet = loud(greet). *args, **kwargs pass on any arguments. @wraps keeps the name and docstring.
+#     A function is an object too, so it can have attributes: wrapper.last = ...
+# ID: Decorator menerima sebuah fungsi dan mengembalikan fungsi baru yang mengerjakan sedikit lebih banyak.
+#     @loud di atas sebuah fungsi berarti: greet = loud(greet). *args, **kwargs meneruskan argumen apa pun.
+#     @wraps mempertahankan nama dan docstring. Fungsi juga sebuah objek, jadi ia bisa punya atribut:
+#     wrapper.last = ...
 # ---------------------------------------------------------------------------
 def loud(func):
     @wraps(func)
@@ -256,10 +263,12 @@ print(greet.last, greet("Ani", mark="?"), greet.last, greet.__name__)  # None HE
 
 # ---------------------------------------------------------------------------
 # 9. Decorators with settings
-# EN: @repeat(3) is one floor higher: repeat(3) is called first and returns the real decorator. So there are three functions inside
-#     each other: the setting, the function, the arguments. In a loop with try, `return` ends everything at the first success.
-# ID: @repeat(3) satu lantai lebih tinggi: repeat(3) dipanggil dulu dan mengembalikan decorator yang sebenarnya. Jadi ada tiga fungsi
-#     bersarang: pengaturannya, fungsinya, argumennya. Di dalam loop dengan try, `return` mengakhiri semuanya saat pertama berhasil.
+# EN: @repeat(3) is one floor higher: repeat(3) is called first and returns the real decorator. So there are
+#     three functions inside each other: the setting, the function, the arguments. In a loop with try,
+#     `return` ends everything at the first success.
+# ID: @repeat(3) satu lantai lebih tinggi: repeat(3) dipanggil dulu dan mengembalikan decorator yang
+#     sebenarnya. Jadi ada tiga fungsi bersarang: pengaturannya, fungsinya, argumennya. Di dalam loop dengan
+#     try, `return` mengakhiri semuanya saat pertama berhasil.
 # ---------------------------------------------------------------------------
 def repeat(times):
     def decorator(func):
@@ -280,12 +289,13 @@ print(dice())                                           # [4, 4, 4]
 
 # ---------------------------------------------------------------------------
 # 10. with: clean up, always
-# EN: with open(...) closes the file, also after a crash. Your own class can do that: __enter__ runs at the start, and what it returns
-#     comes after `as`. __exit__ ALWAYS runs at the end and hears about the exception. If it returns True, the exception is
-#     swallowed. You almost never want that.
-# ID: with open(...) menutup file-nya, juga setelah crash. Class-mu sendiri bisa melakukannya: __enter__ berjalan di awal, dan yang
-#     dikembalikannya menjadi nama setelah `as`. __exit__ SELALU berjalan di akhir dan diberi tahu soal exception-nya. Kalau ia
-#     mengembalikan True, exception-nya ditelan. Itu hampir tidak pernah kamu inginkan.
+# EN: with open(...) closes the file, also after a crash. Your own class can do that: __enter__ runs at the
+#     start, and what it returns comes after `as`. __exit__ ALWAYS runs at the end and hears about the
+#     exception. If it returns True, the exception is swallowed. You almost never want that.
+# ID: with open(...) menutup file-nya, juga setelah crash. Class-mu sendiri bisa melakukannya: __enter__
+#     berjalan di awal, dan yang dikembalikannya menjadi nama setelah `as`. __exit__ SELALU berjalan di akhir
+#     dan diberi tahu soal exception-nya. Kalau ia mengembalikan True, exception-nya ditelan. Itu hampir tidak
+#     pernah kamu inginkan.
 # ---------------------------------------------------------------------------
 class Door:
     def __init__(self, diary):
@@ -313,12 +323,14 @@ except ZeroDivisionError:
 
 # ---------------------------------------------------------------------------
 # 11. Where you will meet this
-# EN: scikit-learn: every model has fit and predict, and a Pipeline has models. PyTorch: a Dataset has __len__ and __getitem__, and a
-#     DataLoader gives batches one at a time. Flask and FastAPI: @app.get("/") is a decorator with a setting. unittest and
-#     pytest use with and decorators everywhere. In Java: abstract classes, equals() instead of __eq__, toString().
-# ID: scikit-learn: setiap model punya fit dan predict, dan Pipeline berisi model. PyTorch: Dataset punya __len__ dan __getitem__,
-#     dan DataLoader memberi batch satu per satu. Flask dan FastAPI: @app.get("/") adalah decorator dengan pengaturan. unittest dan
-#     pytest memakai with dan decorator di mana-mana. Di Java: class abstrak, equals() sebagai ganti __eq__, toString().
+# EN: scikit-learn: every model has fit and predict, and a Pipeline has models. PyTorch: a Dataset has __len__
+#     and __getitem__, and a DataLoader gives batches one at a time. Flask and FastAPI: @app.get("/") is a
+#     decorator with a setting. unittest and pytest use with and decorators everywhere. In Java: abstract
+#     classes, equals() instead of __eq__, toString().
+# ID: scikit-learn: setiap model punya fit dan predict, dan Pipeline berisi model. PyTorch: Dataset punya
+#     __len__ dan __getitem__, dan DataLoader memberi batch satu per satu. Flask dan FastAPI: @app.get("/")
+#     adalah decorator dengan pengaturan. unittest dan pytest memakai with dan decorator di mana-mana. Di
+#     Java: class abstrak, equals() sebagai ganti __eq__, toString().
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------

@@ -3,8 +3,8 @@ Five-Minute Quiz / Kuis Lima Menit
 ==================================
 EN: Shows a few short programs. You predict what they print. Right answers come back later and later (after 1, 3, 7,
     14, and 30 days), wrong answers come back the next time.
-ID: Menampilkan beberapa program pendek. Kamu menebak apa yang tercetak. Soal yang benar muncul lagi makin lama (setelah
-    1, 3, 7, 14, dan 30 hari), soal yang salah muncul lagi di kuis berikutnya.
+ID: Menampilkan beberapa program pendek. Kamu menebak apa yang tercetak. Soal yang benar muncul lagi makin
+    lama (setelah 1, 3, 7, 14, dan 30 hari), soal yang salah muncul lagi di kuis berikutnya.
 
     python quiz.py          5 questions / 5 soal
     python quiz.py 10       10 questions / 10 soal
