@@ -1,0 +1,692 @@
+# One task = a line "# topic | name", EN, ID, HINT, the code to fill in, and examples: >>> call => result. You can add your own tasks.
+# Satu soal = baris "# topik | nama", EN, ID, HINT, kode yang harus diisi, dan contoh: >>> panggilan => hasil. Kamu boleh menambah soal sendiri.
+
+# 04 | bigger
+EN: Return the larger of the two numbers, without max().
+ID: Kembalikan angka yang lebih besar dari dua angka, tanpa max().
+HINT: Satu `if a > b:` dengan `return a`, lalu `return b` di bawahnya.
+def bigger(a, b):
+    pass
+>>> bigger(3, 7) => 7
+>>> bigger(9, 2) => 9
+>>> bigger(-1, -5) => -1
+>>> bigger(4, 4) => 4
+
+# 04 | ticket_price
+EN: Children under 5 pay 0, everybody under 18 pays 10000, all others pay 25000. Return the price.
+ID: Anak di bawah 5 tahun membayar 0, semua yang di bawah 18 membayar 10000, yang lain membayar 25000. Kembalikan harganya.
+HINT: `if`, `elif`, `else`. Periksa umur yang paling kecil dulu, maka yang kedua cukup `age < 18`.
+def ticket_price(age):
+    pass
+>>> ticket_price(12) => 10000
+>>> ticket_price(4) => 0
+>>> ticket_price(5) => 10000
+>>> ticket_price(17) => 10000
+>>> ticket_price(18) => 25000
+
+# 05 | count_down
+EN: Return a list that counts down from n to 1.
+ID: Kembalikan list yang menghitung mundur dari n sampai 1.
+HINT: `range(n, 0, -1)` menghitung mundur. Angka kedua tidak ikut.
+def count_down(n):
+    pass
+>>> count_down(4) => [4, 3, 2, 1]
+>>> count_down(1) => [1]
+>>> count_down(0) => []
+
+# 07 | initials
+EN: Return the first letter of every word in the name, as capital letters.
+ID: Kembalikan huruf pertama dari setiap kata di nama, sebagai huruf besar.
+HINT: `name.split()` memberi kata-katanya. Kumpulkan `word[0].upper()` di sebuah string.
+def initials(name):
+    pass
+>>> initials("siti nur aini") => "SNA"
+>>> initials("Budi") => "B"
+>>> initials("  Ani   lestari ") => "AL"
+
+# 10 | Dog
+EN: Write a class that stores the name and the age of a dog as attributes.
+ID: Tulis class yang menyimpan nama dan umur seekor anjing sebagai atribut.
+HINT: Di `__init__`: `self.name = name`, dan yang sama untuk age. Nilai di kanan disimpan ke objek di kiri.
+class Dog:
+    def __init__(self, name, age):
+        pass
+>>> Dog("Bobi", 3).name => "Bobi"
+>>> Dog("Bobi", 3).age => 3
+>>> a = Dog("Moli", 5); b = Dog("Kiko", 1); (a.name, b.name, a.age) => ("Moli", "Kiko", 5)
+
+# 05 | sum_even
+EN: Return the sum of all even numbers in the list.
+ID: Kembalikan jumlah semua angka genap di list.
+HINT: Mulai dengan `total = 0`. Angka genap: `number % 2 == 0`.
+def sum_even(numbers):
+    pass
+>>> sum_even([1, 2, 3, 4]) => 6
+>>> sum_even([1, 3]) => 0
+>>> sum_even([]) => 0
+>>> sum_even([-2, 7, 0, 10]) => 8
+
+# 03 | without_doubles
+EN: Return a new list in which every item appears only once, in the original order.
+ID: Kembalikan list baru yang setiap isinya hanya muncul sekali, dengan urutan aslinya.
+HINT: Buat list kosong. Tambahkan sebuah item hanya kalau `item not in result`.
+def without_doubles(items):
+    pass
+>>> without_doubles([3, 1, 3, 2, 1]) => [3, 1, 2]
+>>> without_doubles(["b", "a", "b"]) => ["b", "a"]
+>>> without_doubles([]) => []
+
+# 08 | to_number
+EN: Turn a text into a whole number. If this doesn't work, return None.
+ID: Ubah teks menjadi bilangan bulat. Kalau tidak bisa, kembalikan None.
+HINT: `try:` dengan `return int(text)`, lalu `except ValueError:` dengan `return None`.
+def to_number(text):
+    pass
+>>> to_number("42") => 42
+>>> to_number("empat") => None
+>>> to_number(" -7 ") => -7
+>>> to_number("3.5") => None
+>>> to_number("") => None
+
+# 03 | cheapest
+EN: prices is a dictionary: name -> price. Return the name of the cheapest thing. (All prices are different, and there is at least one.)
+ID: prices adalah dictionary: nama -> harga. Kembalikan nama barang yang termurah. (Semua harga berbeda, dan minimal ada satu.)
+HINT: Jalan melalui `prices.items()` dan ingat nama terbaik sampai sekarang. Atau: `min(prices, key=prices.get)`.
+def cheapest(prices):
+    pass
+>>> cheapest({"rice": 12, "tea": 5, "egg": 8}) => "tea"
+>>> cheapest({"rice": 12}) => "rice"
+>>> cheapest({"z": 1, "a": 2}) => "z"
+
+# 10 | Rectangle
+EN: Store width and height, and write the method area() that returns width times height.
+ID: Simpan width dan height, dan tulis method area() yang mengembalikan width kali height.
+HINT: Di dalam method, atributnya bernama `self.width` dan `self.height`.
+class Rectangle:
+    def __init__(self, width, height):
+        pass
+
+    def area(self):
+        pass
+>>> Rectangle(3, 4).area() => 12
+>>> Rectangle(2, 5).height => 5
+>>> r = Rectangle(1, 1); r.width = 10; r.area() => 10
+
+# 05 | first_negative
+EN: Return the position (index) of the first negative number, or None if there is none.
+ID: Kembalikan posisi (index) angka negatif pertama, atau None kalau tidak ada.
+HINT: `for i in range(len(numbers)):`. Begitu ketemu, langsung `return i`. `return None` baru setelah loop.
+def first_negative(numbers):
+    pass
+>>> first_negative([3, 5, -2, -8]) => 2
+>>> first_negative([-1]) => 0
+>>> first_negative([0, 4]) => None
+>>> first_negative([]) => None
+
+# 07 | rupiah
+EN: Write an amount as text, with "Rp" in front and a dot after every three digits.
+ID: Tulis sebuah jumlah uang sebagai teks, dengan "Rp" di depan dan titik setiap tiga angka.
+HINT: `f"{amount:,}"` memberi koma setiap tiga angka. Ganti komanya dengan `.replace(",", ".")`.
+def rupiah(amount):
+    pass
+>>> rupiah(1250000) => "Rp1.250.000"
+>>> rupiah(500) => "Rp500"
+>>> rupiah(0) => "Rp0"
+>>> rupiah(10000) => "Rp10.000"
+
+# 04 | leap_year
+EN: A year has 366 days if it can be divided by 4. Exception: years that can be divided by 100, but not by 400. Return True or False.
+ID: Sebuah tahun punya 366 hari kalau habis dibagi 4. Kecuali: tahun yang habis dibagi 100, tapi tidak habis dibagi 400. Kembalikan True atau False.
+HINT: Periksa yang paling khusus dulu: 400, lalu 100, lalu 4. `year % 400 == 0` berarti habis dibagi 400.
+def leap_year(year):
+    pass
+>>> leap_year(2028) => True
+>>> leap_year(2026) => False
+>>> leap_year(1900) => False
+>>> leap_year(2000) => True
+
+# 03 | count_items
+EN: Return a dictionary that says how often each item is in the list.
+ID: Kembalikan dictionary yang mengatakan berapa kali setiap item muncul di list.
+HINT: `counts[item] = counts.get(item, 0) + 1` juga berfungsi saat pertama kali.
+def count_items(items):
+    pass
+>>> count_items(["a", "b", "a"]) => {"a": 2, "b": 1}
+>>> count_items([]) => {}
+>>> count_items([5, 5, 5]) => {5: 3}
+
+# 10 | Account
+EN: A new account has an owner and money 0. add(amount) adds money. take(amount) takes money away and returns True, but if there isn't enough, nothing changes and it returns False.
+ID: Akun baru punya owner dan money 0. add(amount) menambah uang. take(amount) mengambil uang dan mengembalikan True, tapi kalau uangnya tidak cukup, tidak ada yang berubah dan hasilnya False.
+HINT: Di `take`, periksa dulu: `if amount > self.money: return False`. Setelah itu baru kurangi.
+class Account:
+    def __init__(self, owner):
+        pass
+
+    def add(self, amount):
+        pass
+
+    def take(self, amount):
+        pass
+>>> a = Account("Ani"); a.add(50); a.add(20); a.money => 70
+>>> Account("Budi").owner => "Budi"
+>>> a = Account("Ani"); a.add(50); (a.take(30), a.money) => (True, 20)
+>>> a = Account("Ani"); a.add(50); (a.take(51), a.money) => (False, 50)
+>>> a = Account("Ani"); a.add(50); (a.take(50), a.money) => (True, 0)
+
+# 06 | greet
+EN: Return "Hi, Ani!" for the name Ani. If polite is True, return "Good morning, Ani." instead.
+ID: Kembalikan "Hi, Ani!" untuk nama Ani. Kalau polite bernilai True, kembalikan "Good morning, Ani.".
+HINT: `polite=False` berarti parameter itu boleh tidak diisi. Cukup `if polite:`.
+def greet(name, polite=False):
+    pass
+>>> greet("Ani") => "Hi, Ani!"
+>>> greet("Budi", True) => "Good morning, Budi."
+>>> greet("Citra", polite=False) => "Hi, Citra!"
+
+# 09 | count_lines
+EN: Return how many lines of the file are not empty. A line with only spaces counts as empty.
+ID: Kembalikan berapa baris file yang tidak kosong. Baris yang hanya berisi spasi dihitung kosong.
+HINT: `with open(path, encoding="utf-8") as file:` lalu `for line in file:`. `line.strip()` kosong berarti baris kosong.
+FILE notes.txt: one\ntwo\n\n   \nthree\n
+FILE empty.txt: \n
+def count_lines(path):
+    pass
+>>> count_lines("notes.txt") => 3
+>>> count_lines("empty.txt") => 0
+
+# 07 | is_palindrome
+EN: Return True if the text is the same from both sides. Capital letters and spaces don't matter.
+ID: Kembalikan True kalau teksnya sama dari kedua arah. Huruf besar dan spasi tidak berpengaruh.
+HINT: Rapikan dulu: `.lower()` dan `.replace(" ", "")`. `text[::-1]` adalah teks dari belakang.
+def is_palindrome(text):
+    pass
+>>> is_palindrome("Kasur rusak") => True
+>>> is_palindrome("python") => False
+>>> is_palindrome("a") => True
+>>> is_palindrome("ab") => False
+
+# 03 | total_price
+EN: cart says how many you buy of each thing, prices says what one of them costs. Return the total price.
+ID: cart mengatakan berapa banyak yang kamu beli dari setiap barang, prices mengatakan harga satuannya. Kembalikan harga totalnya.
+HINT: `for name, amount in cart.items():` lalu tambahkan `amount * prices[name]`.
+def total_price(cart, prices):
+    pass
+>>> total_price({"tea": 2, "rice": 1}, {"tea": 5, "rice": 12, "egg": 8}) => 22
+>>> total_price({}, {"tea": 5}) => 0
+>>> total_price({"egg": 10}, {"tea": 5, "egg": 8}) => 80
+
+# 08 | safe_divide
+EN: Return a divided by b. If b is 0, return None. Use try and except.
+ID: Kembalikan a dibagi b. Kalau b bernilai 0, kembalikan None. Pakai try dan except.
+HINT: Error-nya bernama `ZeroDivisionError`.
+def safe_divide(a, b):
+    pass
+>>> safe_divide(10, 4) => 2.5
+>>> safe_divide(3, 0) => None
+>>> safe_divide(0, 3) => 0
+
+# 05 | stars
+EN: Return a list of n texts: the first one has 1 star, the second one 2 stars, and so on.
+ID: Kembalikan list berisi n teks: yang pertama punya 1 bintang, yang kedua 2 bintang, dan seterusnya.
+HINT: `"*" * 3` adalah `"***"`. Mulai range dari 1: `range(1, n + 1)`.
+def stars(n):
+    pass
+>>> stars(3) => ["*", "**", "***"]
+>>> stars(1) => ["*"]
+>>> stars(0) => []
+
+# 07 | username
+EN: Make a user name from the first and the last word of a name: small letters with a dot between them. If there is only one word, use only this word.
+ID: Buat username dari kata pertama dan terakhir sebuah nama: huruf kecil dengan titik di antaranya. Kalau hanya ada satu kata, pakai kata itu saja.
+HINT: `words = name.lower().split()`. Yang pertama `words[0]`, yang terakhir `words[-1]`.
+def username(name):
+    pass
+>>> username("Siti Nur Aini") => "siti.aini"
+>>> username("Suharto") => "suharto"
+>>> username("Budi Santoso") => "budi.santoso"
+
+# 10 | Book
+EN: Store title and year. If you print a book, or call str(book), the result looks like this: Laskar Pelangi (2005)
+ID: Simpan title dan year. Kalau kamu mencetak sebuah buku, atau memanggil str(book), hasilnya seperti ini: Laskar Pelangi (2005)
+HINT: Method `__str__(self)` harus mengembalikan teks dengan `return`, bukan mencetaknya: `f"{self.title} ({self.year})"`.
+class Book:
+    def __init__(self, title, year):
+        pass
+
+    def __str__(self):
+        pass
+>>> str(Book("Laskar Pelangi", 2005)) => "Laskar Pelangi (2005)"
+>>> f"{Book('Bumi', 2014)}!" => "Bumi (2014)!"
+>>> Book("Bumi", 2014).year => 2014
+
+# 03 | second_largest
+EN: Return the second largest number. The same number counts only once. If there is no second one, return None.
+ID: Kembalikan angka terbesar kedua. Angka yang sama hanya dihitung sekali. Kalau tidak ada yang kedua, kembalikan None.
+HINT: `sorted(set(numbers))` membuang yang dobel dan mengurutkan. Yang kedua dari belakang adalah `[-2]`.
+def second_largest(numbers):
+    pass
+>>> second_largest([4, 9, 7]) => 7
+>>> second_largest([9, 9, 3]) => 3
+>>> second_largest([5, 5]) => None
+>>> second_largest([]) => None
+
+# 09 | read_prices
+EN: Every line of the file has a name and a price, with a comma between them. Return a dictionary: name -> price as a whole number.
+ID: Setiap baris file berisi nama dan harga, dengan koma di antaranya. Kembalikan dictionary: nama -> harga sebagai bilangan bulat.
+HINT: `name, price = line.strip().split(",")`, lalu `prices[name] = int(price)`.
+FILE prices.txt: rice,12000\ntea,5000\n
+FILE one.txt: green tea,7000\n
+def read_prices(path):
+    pass
+>>> read_prices("prices.txt") => {"rice": 12000, "tea": 5000}
+>>> read_prices("one.txt") => {"green tea": 7000}
+
+# 08 | check_pin
+EN: A PIN is a text of exactly 4 digits. Return True if it is right, otherwise raise a ValueError.
+ID: PIN adalah teks berisi tepat 4 angka. Kembalikan True kalau benar, kalau tidak munculkan ValueError.
+HINT: `raise ValueError("...")` memunculkan error. `pin.isdigit()` memeriksa apakah semuanya angka.
+def check_pin(pin):
+    pass
+>>> check_pin("0471") => True
+>>> check_pin("123") => ValueError
+>>> check_pin("12a4") => ValueError
+>>> check_pin("12345") => ValueError
+
+# 07 | longest_word
+EN: Return the longest word of the sentence. If two have the same length, return the first one.
+ID: Kembalikan kata terpanjang di kalimat. Kalau dua kata sama panjang, kembalikan yang pertama.
+HINT: Ingat kata terpanjang sampai sekarang. Ganti hanya kalau `len(word) > len(longest)`.
+def longest_word(sentence):
+    pass
+>>> longest_word("I like chocolate very much") => "chocolate"
+>>> longest_word("aku mau roti dan susu") => "roti"
+>>> longest_word("halo") => "halo"
+
+# 06 | apply_discount
+EN: Return the price after a discount in percent. If no percent is given, it is 10.
+ID: Kembalikan harga setelah diskon dalam persen. Kalau persennya tidak diisi, nilainya 10.
+HINT: Diskonnya `price * percent / 100`. Kurangi dari harga.
+def apply_discount(price, percent=10):
+    pass
+>>> apply_discount(200) => 180.0
+>>> apply_discount(200, 25) => 150.0
+>>> apply_discount(80, percent=0) => 80.0
+
+# 03 | common
+EN: Return a sorted list of the items that are in both lists, each one only once.
+ID: Kembalikan list terurut berisi item yang ada di kedua list, masing-masing hanya sekali.
+HINT: `set(a) & set(b)` berisi yang ada di keduanya. `sorted(...)` membuatnya menjadi list.
+def common(a, b):
+    pass
+>>> common([3, 1, 2, 3], [5, 3, 1]) => [1, 3]
+>>> common(["tea"], ["rice"]) => []
+>>> common([2, 2], [2, 2]) => [2]
+
+# 10 | Clicker
+EN: A counter for visitors. count is 0 at the beginning, press() adds 1, reset() sets it to 0 again.
+ID: Penghitung pengunjung. count bernilai 0 di awal, press() menambah 1, reset() mengembalikannya ke 0.
+HINT: `__init__` tidak butuh parameter selain self: `self.count = 0`. Di press: `self.count += 1`.
+class Clicker:
+    def __init__(self):
+        pass
+
+    def press(self):
+        pass
+
+    def reset(self):
+        pass
+>>> c = Clicker(); c.press(); c.press(); c.count => 2
+>>> Clicker().count => 0
+>>> c = Clicker(); c.press(); c.reset(); c.press(); c.count => 1
+>>> a = Clicker(); b = Clicker(); a.press(); (a.count, b.count) => (1, 0)
+
+# 05 | fizz_buzz
+EN: Return a list for the numbers 1 to n. Write "Fizz" for numbers that can be divided by 3, "Buzz" for 5, "FizzBuzz" for both, and otherwise the number itself.
+ID: Kembalikan list untuk angka 1 sampai n. Tulis "Fizz" untuk angka yang habis dibagi 3, "Buzz" untuk 5, "FizzBuzz" untuk keduanya, dan selain itu angkanya sendiri.
+HINT: Periksa "keduanya" dulu (`number % 15 == 0`), lalu 3, lalu 5.
+def fizz_buzz(n):
+    pass
+>>> fizz_buzz(5) => [1, 2, "Fizz", 4, "Buzz"]
+>>> fizz_buzz(15)[14] => "FizzBuzz"
+>>> fizz_buzz(15)[8:11] => ["Fizz", "Buzz", 11]
+>>> fizz_buzz(0) => []
+
+# 09 | save_list
+EN: Write every item of the list into the file, one per line. Old content is replaced.
+ID: Tulis setiap item di list ke file, satu per baris. Isi lama diganti.
+HINT: `open(path, "w", encoding="utf-8")`, lalu di dalam loop `file.write(item + "\n")`.
+FILE old.txt: something old\n
+def save_list(path, items):
+    pass
+>>> save_list("new.txt", ["rice", "tea"]); open("new.txt").read() => "rice\ntea\n"
+>>> save_list("old.txt", ["egg"]); open("old.txt").read() => "egg\n"
+
+# 07 | table_row
+EN: Return one row of a table: the name on the left in 10 places, then the price on the right in 8 places.
+ID: Kembalikan satu baris tabel: nama rata kiri dalam 10 tempat, lalu harga rata kanan dalam 8 tempat.
+HINT: Di f-string, `{name:<10}` rata kiri dan `{price:>8}` rata kanan.
+def table_row(name, price):
+    pass
+>>> table_row("rice", 12000) => "rice         12000"
+>>> table_row("green tea", 7000) => "green tea     7000"
+>>> len(table_row("a", 1)) => 18
+
+# 08 | read_ages
+EN: Return a list of all ages that are whole numbers from 0 to 120. Ignore all other texts.
+ID: Kembalikan list berisi semua umur yang berupa bilangan bulat dari 0 sampai 120. Abaikan semua teks lain.
+HINT: `try` ada di dalam loop, supaya satu teks yang salah tidak menghentikan semuanya. Di `except ValueError:` pakai `continue`.
+def read_ages(texts):
+    pass
+>>> read_ages(["19", "abc", "20"]) => [19, 20]
+>>> read_ages(["-1", "0", "120", "121"]) => [0, 120]
+>>> read_ages([]) => []
+
+# 03 | swap
+EN: Turn a dictionary around: the values become the keys, and the keys become the values.
+ID: Balik sebuah dictionary: nilainya menjadi key, dan key-nya menjadi nilai.
+HINT: `for key, value in words.items():` lalu `result[value] = key`.
+def swap(words):
+    pass
+>>> swap({"satu": "one", "dua": "two"}) => {"one": "satu", "two": "dua"}
+>>> swap({}) => {}
+
+# 05 | running_total
+EN: Return a list in which every number is the sum of all numbers until there.
+ID: Kembalikan list yang setiap angkanya adalah jumlah semua angka sampai di sana.
+HINT: Satu variabel `total` yang terus bertambah. Tambahkan nilainya ke hasil di setiap putaran.
+def running_total(numbers):
+    pass
+>>> running_total([5, 2, 10]) => [5, 7, 17]
+>>> running_total([]) => []
+>>> running_total([1, -1, 1]) => [1, 0, 1]
+
+# 05 | above
+EN: Return a list of the numbers that are larger than the limit, in the original order.
+ID: Kembalikan list berisi angka yang lebih besar dari limit, dengan urutan aslinya.
+HINT: List kosong, `for`, `if`, `append`. Atau dalam satu baris: `[number for number in numbers if ...]`.
+def above(numbers, limit):
+    pass
+>>> above([4, 9, 5, 7], 5) => [9, 7]
+>>> above([1, 2], 2) => []
+>>> above([], 0) => []
+
+# 10 | Cart
+EN: A shopping cart. items is an empty list at the beginning. add(name, price) appends the tuple (name, price). total() returns the sum of the prices.
+ID: Keranjang belanja. items adalah list kosong di awal. add(name, price) menambahkan tuple (name, price). total() mengembalikan jumlah harganya.
+HINT: Buat list-nya di `__init__`: `self.items = []`. Di total: `for name, price in self.items:`.
+class Cart:
+    def __init__(self):
+        pass
+
+    def add(self, name, price):
+        pass
+
+    def total(self):
+        pass
+>>> c = Cart(); c.add("tea", 5); c.add("rice", 12); c.total() => 17
+>>> Cart().total() => 0
+>>> c = Cart(); c.add("tea", 5); c.items => [("tea", 5)]
+>>> a = Cart(); b = Cart(); a.add("tea", 5); len(b.items) => 0
+
+# 07 | most_common
+EN: Return the letter that appears most often in the text. If several appear equally often, return the one that comes first in the text.
+ID: Kembalikan huruf yang paling sering muncul di teks. Kalau beberapa sama seringnya, kembalikan yang lebih dulu di teks.
+HINT: `text.count(letter)`. Ingat huruf terbaik sampai sekarang, dan ganti hanya kalau jumlahnya lebih besar.
+def most_common(text):
+    pass
+>>> most_common("banana") => "a"
+>>> most_common("xyyx") => "x"
+>>> most_common("q") => "q"
+
+# 09 | add_line
+EN: Add one line of text at the end of the file. What is already there stays.
+ID: Tambahkan satu baris teks di akhir file. Yang sudah ada tetap di sana.
+HINT: Mode `"a"` (append) menulis di akhir. Jangan lupa `"\n"`.
+FILE diary.txt: monday\n
+def add_line(path, text):
+    pass
+>>> add_line("diary.txt", "tuesday"); open("diary.txt").read() => "monday\ntuesday\n"
+>>> add_line("fresh.txt", "a"); add_line("fresh.txt", "b"); open("fresh.txt").read()[-4:] => "a\nb\n"
+
+# 02 | clock_text
+EN: Write seconds as hours:minutes:seconds. Minutes and seconds always have two digits.
+ID: Tulis detik sebagai jam:menit:detik. Menit dan detik selalu dua angka.
+HINT: Jam: `seconds // 3600`. Sisanya: `seconds % 3600`. `f"{minutes:02}"` menulis dua angka.
+def clock_text(seconds):
+    pass
+>>> clock_text(3725) => "1:02:05"
+>>> clock_text(59) => "0:00:59"
+>>> clock_text(36000) => "10:00:00"
+
+# 02 | split_bill
+EN: Some friends share a bill. Everybody pays the same whole number. Return a tuple: how much everybody pays, and how much is left.
+ID: Beberapa teman membagi tagihan. Semua membayar bilangan bulat yang sama. Kembalikan tuple: berapa yang dibayar setiap orang, dan berapa sisanya.
+HINT: `//` membagi tanpa koma, `%` memberi sisanya. Dua nilai dengan koma di antaranya adalah tuple.
+def split_bill(total, people):
+    pass
+>>> split_bill(100, 3) => (33, 1)
+>>> split_bill(90, 3) => (30, 0)
+>>> split_bill(2, 5) => (0, 2)
+
+# 03 | oldest
+EN: people is a list of dictionaries with "name" and "age". Return the name of the oldest person, or None if the list is empty.
+ID: people adalah list berisi dictionary dengan "name" dan "age". Kembalikan nama orang yang paling tua, atau None kalau list-nya kosong.
+HINT: Periksa list kosong dulu. Lalu ingat orang tertua sampai sekarang, mulai dari `people[0]`.
+def oldest(people):
+    pass
+>>> oldest([{"name": "Ani", "age": 19}, {"name": "Budi", "age": 22}]) => "Budi"
+>>> oldest([]) => None
+>>> oldest([{"name": "Citra", "age": 5}]) => "Citra"
+
+# 05 | digit_sum
+EN: Return the sum of the digits of a whole number (0 or larger). Use while, // and %.
+ID: Kembalikan jumlah semua angka dari sebuah bilangan bulat (0 atau lebih besar). Pakai while, // dan %.
+HINT: `n % 10` adalah angka terakhir, `n // 10` membuangnya. Ulangi selama `n > 0`.
+def digit_sum(n):
+    pass
+>>> digit_sum(472) => 13
+>>> digit_sum(0) => 0
+>>> digit_sum(1000) => 1
+
+# 04 | weekend_plan
+EN: If it rains, return "museum". If it doesn't rain and it is warmer than 27 degrees, return "beach". Otherwise return "park".
+ID: Kalau hujan, kembalikan "museum". Kalau tidak hujan dan suhunya lebih dari 27 derajat, kembalikan "beach". Selain itu kembalikan "park".
+HINT: `rain` sudah berisi True atau False, jadi cukup `if rain:`.
+def weekend_plan(temperature, rain):
+    pass
+>>> weekend_plan(31, False) => "beach"
+>>> weekend_plan(31, True) => "museum"
+>>> weekend_plan(27, False) => "park"
+
+# 10 | Playlist
+EN: add(title, seconds) adds a song. count() returns how many songs there are. longest() returns the title of the longest song, or None if there is no song.
+ID: add(title, seconds) menambah lagu. count() mengembalikan jumlah lagunya. longest() mengembalikan judul lagu terpanjang, atau None kalau tidak ada lagu.
+HINT: Simpan tuple di `self.songs`. Di longest, periksa list kosong dulu, lalu ingat lagu terpanjang sampai sekarang.
+class Playlist:
+    def __init__(self):
+        pass
+
+    def add(self, title, seconds):
+        pass
+
+    def count(self):
+        pass
+
+    def longest(self):
+        pass
+>>> p = Playlist(); p.add("A", 200); p.add("B", 340); p.add("C", 90); p.longest() => "B"
+>>> Playlist().longest() => None
+>>> p = Playlist(); p.add("A", 200); p.add("B", 340); p.count() => 2
+>>> Playlist().count() => 0
+
+# 09 | count_word
+EN: Return how often the word is in the file. Capital letters don't matter. Words are separated by spaces and line breaks.
+ID: Kembalikan berapa kali kata itu ada di file. Huruf besar tidak berpengaruh. Kata dipisahkan oleh spasi dan baris baru.
+HINT: `file.read().lower().split()` memberi semua kata. List punya method `.count(...)`.
+FILE story.txt: The cat saw the dog.\nThen the cat ran.\n
+def count_word(path, word):
+    pass
+>>> count_word("story.txt", "the") => 3
+>>> count_word("story.txt", "Cat") => 2
+>>> count_word("story.txt", "bird") => 0
+
+# 08 | add_all
+EN: Return a tuple: the sum of all texts that are whole numbers, and how many texts are not.
+ID: Kembalikan tuple: jumlah semua teks yang berupa bilangan bulat, dan berapa teks yang bukan.
+HINT: Dua variabel. Di `try` tambahkan `int(text)` ke yang pertama, di `except` tambahkan 1 ke yang kedua.
+def add_all(texts):
+    pass
+>>> add_all(["10", "x", "5"]) => (15, 1)
+>>> add_all([]) => (0, 0)
+>>> add_all(["-3", "", "2.5"]) => (-3, 2)
+
+# 07 | secret
+EN: Move every small letter by `shift` places in the alphabet. After z comes a again. Everything else stays.
+ID: Geser setiap huruf kecil sejauh `shift` tempat di alfabet. Setelah z kembali ke a. Yang lain tetap.
+HINT: `letters = "abcdefghijklmnopqrstuvwxyz"`. Posisi baru: `(letters.index(sign) + shift) % 26`.
+def secret(text, shift):
+    pass
+>>> secret("abc", 1) => "bcd"
+>>> secret("xyz!", 3) => "abc!"
+>>> secret("Hi you", 0) => "Hi you"
+
+# 03 | by_city
+EN: people is a list of tuples (name, city). Return a dictionary: city -> list of the names, in the original order.
+ID: people adalah list berisi tuple (name, city). Kembalikan dictionary: kota -> list berisi nama, dengan urutan aslinya.
+HINT: Kalau kotanya belum ada di dictionary, buat list kosong dulu. Lalu `.append(name)`.
+def by_city(people):
+    pass
+>>> by_city([("Ani", "Surabaya"), ("Budi", "Malang"), ("Citra", "Surabaya")]) => {"Surabaya": ["Ani", "Citra"], "Malang": ["Budi"]}
+>>> by_city([]) => {}
+
+# 10 | Temperature
+EN: Store celsius. fahrenheit() returns celsius * 9 / 5 + 32. str(...) gives a text like 25 C.
+ID: Simpan celsius. fahrenheit() mengembalikan celsius * 9 / 5 + 32. str(...) memberi teks seperti 25 C.
+HINT: Method kedua bernama `__str__`. Keduanya memakai `self.celsius`.
+class Temperature:
+    def __init__(self, celsius):
+        pass
+
+    def fahrenheit(self):
+        pass
+
+    def __str__(self):
+        pass
+>>> Temperature(25).fahrenheit() => 77.0
+>>> str(Temperature(25)) => "25 C"
+>>> t = Temperature(0); t.celsius = 100; (t.fahrenheit(), str(t)) => (212.0, "100 C")
+
+# 05 | primes
+EN: Return a list of all prime numbers up to n. A prime number is larger than 1 and can only be divided by 1 and itself.
+ID: Kembalikan list semua bilangan prima sampai n. Bilangan prima lebih besar dari 1 dan hanya habis dibagi 1 dan dirinya sendiri.
+HINT: Dua loop. Untuk setiap angka, coba semua pembagi dari 2 sampai angka itu dikurangi 1. Kalau ada yang habis, itu bukan prima.
+def primes(n):
+    pass
+>>> primes(10) => [2, 3, 5, 7]
+>>> primes(1) => []
+>>> primes(2) => [2]
+>>> primes(30)[-1] => 29
+
+# 03 | sort_by_price
+EN: Return the names, the cheapest thing first. If two cost the same, sort them by name.
+ID: Kembalikan nama-namanya, yang termurah dulu. Kalau dua barang sama harganya, urutkan menurut nama.
+HINT: `sorted(prices, key=lambda name: (prices[name], name))` membandingkan harga dulu, lalu nama.
+def sort_by_price(prices):
+    pass
+>>> sort_by_price({"rice": 12, "tea": 5, "egg": 8}) => ["tea", "egg", "rice"]
+>>> sort_by_price({"b": 1, "a": 1}) => ["a", "b"]
+>>> sort_by_price({}) => []
+
+# 07 | parse_command
+EN: The first word of the text is the command (in small letters), the others are its values. Return a tuple: the command and the list of values. For an empty text, return ("", []).
+ID: Kata pertama di teks adalah perintahnya (dengan huruf kecil), yang lain adalah nilainya. Kembalikan tuple: perintah dan list nilainya. Untuk teks kosong, kembalikan ("", []).
+HINT: `words = text.split()`. Kalau list-nya kosong, `words[0]` membuat error, jadi periksa dulu. Sisanya: `words[1:]`.
+def parse_command(text):
+    pass
+>>> parse_command("ADD tea 5000") => ("add", ["tea", "5000"])
+>>> parse_command("exit") => ("exit", [])
+>>> parse_command("   ") => ("", [])
+
+# 09 | read_settings
+EN: The file has lines like color=blue. Return a dictionary of texts. Ignore empty lines and lines that begin with #.
+ID: File-nya berisi baris seperti color=blue. Kembalikan dictionary berisi teks. Abaikan baris kosong dan baris yang dimulai dengan #.
+HINT: `line = line.strip()`, lalu `if line == "" or line.startswith("#"): continue`. `line.split("=", 1)` memotong hanya sekali.
+FILE settings.txt: # my settings\ncolor=blue\n\nsum=1+1=2\n
+FILE other.txt: size=10\n#size=20\n
+def read_settings(path):
+    pass
+>>> read_settings("settings.txt") => {"color": "blue", "sum": "1+1=2"}
+>>> read_settings("other.txt") => {"size": "10"}
+
+# 10 | Stock
+EN: amount(name) returns how many there are (0 if the thing is unknown). add(name, number) adds some. remove(name, number) takes some away, but raises a ValueError if there aren't enough.
+ID: amount(name) mengembalikan berapa banyak yang ada (0 kalau barangnya tidak dikenal). add(name, number) menambah. remove(name, number) mengurangi, tapi memunculkan ValueError kalau tidak cukup.
+HINT: Simpan dictionary di `self.things`. `self.things.get(name, 0)` memberi 0 kalau belum ada. Pakai `self.amount(name)` di dua method lainnya.
+class Stock:
+    def __init__(self):
+        pass
+
+    def amount(self, name):
+        pass
+
+    def add(self, name, number):
+        pass
+
+    def remove(self, name, number):
+        pass
+>>> s = Stock(); s.add("tea", 5); s.add("tea", 2); s.amount("tea") => 7
+>>> Stock().amount("rice") => 0
+>>> s = Stock(); s.add("tea", 5); s.remove("tea", 5); s.amount("tea") => 0
+>>> s = Stock(); s.add("tea", 5); s.remove("tea", 6) => ValueError
+>>> Stock().remove("rice", 1) => ValueError
+
+# 03 | add_counts
+EN: Two dictionaries say how many things there are in two shops. Return one dictionary with the sums. Don't change the two dictionaries.
+ID: Dua dictionary mengatakan berapa banyak barang di dua toko. Kembalikan satu dictionary berisi jumlahnya. Jangan ubah kedua dictionary itu.
+HINT: `result = dict(a)` membuat salinan. Lalu tambahkan isi b dengan `result.get(name, 0)`.
+def add_counts(a, b):
+    pass
+>>> add_counts({"tea": 2, "rice": 1}, {"tea": 3, "egg": 4}) => {"tea": 5, "rice": 1, "egg": 4}
+>>> add_counts({}, {"tea": 1}) => {"tea": 1}
+>>> x = {"tea": 2}; y = add_counts(x, {"tea": 1}); (x, y) => ({"tea": 2}, {"tea": 3})
+
+# 06 | menu_text
+EN: Return a menu as one text: every option on its own line with a number from 1, and at the end the line 0. Exit
+ID: Kembalikan menu sebagai satu teks: setiap pilihan di baris sendiri dengan nomor mulai dari 1, dan di akhir baris 0. Exit
+HINT: `enumerate(options, start=1)` memberi nomor dan pilihan. Kumpulkan baris di list, lalu `"\n".join(lines)`.
+def menu_text(options):
+    pass
+>>> menu_text(["Add", "Show"]) => "1. Add\n2. Show\n0. Exit"
+>>> menu_text([]) => "0. Exit"
+
+# 03 | best_two
+EN: points is a dictionary: name -> points. Return a list with the names of the two best people, the best one first. (All points are different. If there are fewer than two people, the list is shorter.)
+ID: points adalah dictionary: nama -> poin. Kembalikan list berisi nama dua orang terbaik, yang terbaik dulu. (Semua poin berbeda. Kalau orangnya kurang dari dua, list-nya lebih pendek.)
+HINT: Urutkan dengan `key=points.get` dan `reverse=True`. `[:2]` mengambil paling banyak dua.
+def best_two(points):
+    pass
+>>> best_two({"Ani": 7, "Budi": 9, "Citra": 8}) => ["Budi", "Citra"]
+>>> best_two({"Ani": 7}) => ["Ani"]
+>>> best_two({}) => []
+
+# 10 | Library
+EN: add(title, pages) adds a book. find(title) returns its number of pages, or None if it isn't there; capital letters don't matter. total() returns the number of pages of all books together.
+ID: add(title, pages) menambah buku. find(title) mengembalikan jumlah halamannya, atau None kalau tidak ada; huruf besar tidak berpengaruh. total() mengembalikan jumlah halaman semua buku.
+HINT: Simpan tuple di sebuah list. Di find, bandingkan `book_title.lower() == title.lower()`. `return None` baru setelah loop.
+class Library:
+    def __init__(self):
+        pass
+
+    def add(self, title, pages):
+        pass
+
+    def find(self, title):
+        pass
+
+    def total(self):
+        pass
+>>> l = Library(); l.add("Bumi", 440); l.add("Hujan", 320); l.find("hujan") => 320
+>>> l = Library(); l.add("Bumi", 440); l.find("Bulan") => None
+>>> l = Library(); l.add("Bumi", 440); l.add("Hujan", 320); l.total() => 760
+>>> Library().total() => 0

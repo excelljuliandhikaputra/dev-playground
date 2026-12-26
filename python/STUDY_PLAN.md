@@ -113,6 +113,7 @@ Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya deng
 ## Supaya tidak cepat lupa
 
 - **Mulai setiap sesi dengan kuis 5 menit:** `python $HOME\GitHub\dev-playground\python\quiz.py`. Kamu menebak apa yang dicetak program pendek. Soal yang salah muncul lagi di kuis berikutnya, soal yang benar baru muncul lagi setelah 1, 3, 7, 14, lalu 30 hari. Kemajuan kuis disimpan per komputer dan tidak ikut di-push.
+- **Hanya punya 5 menit hari ini?** `python $HOME\GitHub\dev-playground\python\drill.py`. Kamu menulis satu fungsi kecil di `drill_today.py`, lalu klik tombol Run untuk memeriksanya. Ada 60 soal yang makin sulit dan menuju Python 11. Jawabanmu terkumpul di `drill_answers.py`; file itu boleh di-push, supaya laptop dan PC tahu soal mana yang sudah selesai.
 - **Atau tanpa komputer:** tulis tiga hal dari sesi sebelumnya, lalu periksa di `*_basics.py`.
 - **Checkpoint** di folder [`checkpoints`](checkpoints) adalah ujian campuran 90 menit untuk materi beberapa minggu terakhir. Skornya menunjukkan topik mana yang perlu diulang.
 
@@ -147,6 +148,8 @@ Untuk minggu-minggu yang sibuk. Jalur ini tetap berakhir di program machine lear
 Satu baris di bawah ini adalah satu sesi 30-45 menit. "Materi" berarti bagian di file `*_basics.py`: jalankan, ubah satu angka, tebak hasilnya.
 
 **Topik 11, Student Grade Manager**
+
+Sesi pertama terasa berat? Mulai dengan latihan 5 menit: `python $HOME\GitHub\dev-playground\python\drill.py`. Soal 1 sampai 15 melatih semua yang kamu butuhkan untuk tiga sesi pertama.
 
 - [ ] Check 1 dan 8: `Student.__init__` dan `score_to_grade`
 - [ ] Check 9-11: `grade_points`, `is_passing`, `average`
