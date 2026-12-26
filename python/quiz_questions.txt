@@ -1774,3 +1774,17 @@ print(round(2.5), round(3.5))
 
 # 91 | float menerima teks yang mengejutkan.
 print(float("1_000"))
+
+# 92 | Satu pengunjung menunggu 10 detik, sembilan menunggu 1 detik.
+waits = [1] * 9 + [10]
+print(sum(waits) / 10, sorted(waits)[4])
+
+# 92 | Membulatkan ke atas dengan bilangan bulat.
+print(-(-95 * 10 // 100))
+
+# 92 | Dua salinan, masing-masing berfungsi 90 %.
+print(round(1 - 0.1 * 0.1, 2))
+
+# 92 | Setiap kata yang mengandung digit menjadi #.
+import re
+print(re.sub(r"\w*\d\w*", "#", "user a7 took 10.5"))
