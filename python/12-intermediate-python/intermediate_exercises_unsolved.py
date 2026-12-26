@@ -515,6 +515,20 @@ class _Tester:
         return got
 
 
+def _packing(expected, got):
+    """A hint if only the type is wrong. Both are repr() texts."""
+    if got[:1] in ("'", '"') and got[1:-1] == expected:
+        return "Right value, but it is text: no str(), no quotes. / Nilainya benar, tapi berupa teks: tanpa str(), tanpa tanda kutip."
+    if expected[:1] in ("'", '"') and expected[1:-1] == got:
+        return "Right value, but it must be text: str(...) / Nilainya benar, tapi harus berupa teks: str(...)"
+    if got[:1] in ("[", "(") or expected[:1] in ("[", "("):
+        bare = [text.replace(",)", ")").translate(str.maketrans("", "", "[]()")) for text in (expected, got)]
+        if bare[0] == bare[1]:
+            return ("Right values, wrong brackets: [ ] is a list, ( ) a tuple, and [0] takes out the first value. / "
+                    "Nilainya benar, kurungnya yang salah: [ ] itu list, ( ) itu tuple, dan [0] mengambil nilai pertama.")
+    return ""
+
+
 def _run(number, title, methods, test, rules=()):
     if _is_todo(methods):
         print(f"[TODO] Exercise {number:>2}: {title}")
@@ -537,6 +551,8 @@ def _run(number, title, methods, test, rules=()):
         print(f"         got:      {got}")
         if str(got) == "None" and str(expected) != "None":
             print("         Did you forget `return`? / Lupa `return`?")
+        elif _packing(expected, got):
+            print(f"         {_packing(expected, got)}")
         return 0
     if crash is not None:
         print(f"[FAIL] Exercise {number:>2}: {title}")

@@ -327,6 +327,20 @@ def _is_number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
+def _packing(expected, got):
+    """A hint if only the type is wrong. Both are repr() texts."""
+    if got[:1] in ("'", '"') and got[1:-1] == expected:
+        return "Right value, but it is text: no str(), no quotes. / Nilainya benar, tapi berupa teks: tanpa str(), tanpa tanda kutip."
+    if expected[:1] in ("'", '"') and expected[1:-1] == got:
+        return "Right value, but it must be text: str(...) / Nilainya benar, tapi harus berupa teks: str(...)"
+    if got[:1] in ("[", "(") or expected[:1] in ("[", "("):
+        bare = [text.replace(",)", ")").translate(str.maketrans("", "", "[]()")) for text in (expected, got)]
+        if bare[0] == bare[1]:
+            return ("Right values, wrong brackets: [ ] is a list, ( ) a tuple, and [0] takes out the first value. / "
+                    "Nilainya benar, kurungnya yang salah: [ ] itu list, ( ) itu tuple, dan [0] mengambil nilai pertama.")
+    return ""
+
+
 def _difference(expected, got, tol=1e-6):
     """None if got matches expected, otherwise a short explanation."""
     expected, got = _plain(expected), _plain(got)
@@ -378,7 +392,7 @@ def _difference(expected, got, tol=1e-6):
         return None
     if _is_number(expected):
         if not _is_number(got):
-            return f"expected {expected!r}, got {got!r}"
+            return f"expected {expected!r}, got {got!r}. {_packing(repr(expected), repr(got))}".rstrip(". ")
         if math.isnan(expected) and math.isnan(got):
             return None
         if math.isclose(expected, got, rel_tol=1e-9, abs_tol=tol):
@@ -388,7 +402,7 @@ def _difference(expected, got, tol=1e-6):
             return f"expected {round(expected, digits)!r}, got {got!r} (rounded to {digits} decimals?)"
         return f"expected {expected!r}, got {got!r}"
     if type(expected) is not type(got) or expected != got:
-        return f"expected {expected!r}, got {got!r}"
+        return f"expected {expected!r}, got {got!r}. {_packing(repr(expected), repr(got))}".rstrip(". ")
     return None
 
 
