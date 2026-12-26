@@ -1516,3 +1516,12 @@ print([10, 20, 30, 40][max(0, 0 - 2):2], [10, 20, 30, 40][0 - 2:2])
 
 # 74 | "home/" punya dua bagian: "home" dan teks kosong.
 print("home/".split("/"))
+
+# 75 | Sebagai teks, "1" datang sebelum "9". Sebagai list angka, 10 lebih besar dari 9.
+print("1.10" < "1.9", [1, 10] < [1, 9])
+
+# 75 | List yang lebih pendek datang dulu kalau semua bagian awalnya sama.
+print(sorted([[1, 0, 2], [1, 0], [1]]))
+
+# 75 | Minus dua kali dengan // membulatkan ke atas, tanpa math.ceil.
+print(7 // 2, -(-7 // 2))
