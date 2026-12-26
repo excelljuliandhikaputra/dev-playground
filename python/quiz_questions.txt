@@ -1643,3 +1643,18 @@ except Exception as error:
 space = {}
 exec("def small(n):\n    return n <= 5", space)
 print(space["small"](5))
+
+# 84 | re.sub bisa memanggil fungsi untuk setiap match.
+import re
+print(re.sub(r"\d", lambda found: str(int(found[0]) * 2), "a1b4"))
+
+# 84 | Titik ribuan dibuang, koma menjadi titik.
+print(float("1.250,5".replace(".", "").replace(",", ".")))
+
+# 84 | Memotong akhiran dari belakang.
+word = "bukunya"
+print(word[:-len("nya")])
+
+# 84 | Yang panjang ditulis dulu di polanya.
+import re
+print(re.findall(r"ng|\w", "bunga"))

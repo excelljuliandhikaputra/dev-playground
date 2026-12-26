@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F100-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F101-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-83 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-84 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and sixteen mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -129,6 +129,7 @@ and sixteen mixed [checkpoint exams](python/checkpoints).
 | 81 | [Fair for Everyone?](python/81-fair-for-everyone) | Deciding together from scratch: plurality, Borda, Condorcet, instant runoff, Sainte-Lague seats, Elo rating, Nash equilibrium, stable matching, Shapley value, repeated prisoner's dilemma | 📘 |
 | 82 | [Time Is Complicated](python/82-time-is-complicated) | Dates and times: leap years, ages, day numbers, the Javanese weton, adding months, working days, time zones, nth weekday, finding free time | 📘 |
 | 83 | [Break It First](python/83-break-it-first) | Software testing beyond examples: boundary values, combinations, flaky tests, property-based testing, regression tests, shrinking, coverage, model checking, mutation testing | 📘 |
+| 84 | [Indonesian for Computers](python/84-indonesian-for-computers) | Processing Indonesian text: chat spelling, prices, sentence splitting, syllables, numbers as words and back, the prefix me-, stemming, language detection with trigrams | 📘 |
 
 ### ☕ Java
 
