@@ -390,8 +390,6 @@ def _packing(expected, got):
 
 def _difference(expected, got, tol=1e-6):
     """None if got matches expected, otherwise a short explanation."""
-    if got is None and expected is not None:
-        return "your function returned None (did you forget `return`?)"
     if isinstance(expected, dict):
         if not isinstance(got, dict):
             return f"expected a dict, got a {type(got).__name__}"
@@ -448,7 +446,8 @@ class _Tester:
 
     def case(self, label, func, args, expected, tol=1e-6):
         if self.problem is None:
-            problem = _difference(expected, self.call(label, func, *args), tol)
+            got = self.call(label, func, *args)
+            problem = "your function returned None (did you forget `return`?)" if got is None and expected is not None else _difference(expected, got, tol)
             if problem:
                 self.fail(label, problem)
 

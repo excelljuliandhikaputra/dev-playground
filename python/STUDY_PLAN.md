@@ -1,13 +1,13 @@
-# Study Plan: Python 11-77 / Jadwal Belajar: Python 11-77
+# Study Plan: Python 11-78 / Jadwal Belajar: Python 11-78
 
-EN: A sixty-two-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A sixty-three-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 67 modul (7 di antaranya proyek), 62 tantangan mingguan, dan 15 ujian campuran, dalam dua bagian.
+- **Isi:** 68 modul (7 di antaranya proyek), 63 tantangan mingguan, dan 15 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-62 (Topik 23-35 dan 38-77):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, dan program untuk toko, kira-kira 471 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 72 minggu; dengan 15 jam per minggu, dalam 36 minggu.
+- **Bagian 2, minggu 10-63 (Topik 23-35 dan 38-78):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, dan pemodelan dan simulasi, kira-kira 479 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 73 minggu; dengan 15 jam per minggu, dalam 37 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
@@ -108,6 +108,7 @@ Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu
 | Kuliah Rekayasa Perangkat Lunak (kerja tim, versi) atau Manajemen Proyek | 75 | 12 |
 | Kuliah Metodologi Penelitian, PKM, atau Tugas Akhir | 76 | 12 (17 dan 46 membantu) |
 | Kuliah Sistem Informasi, Akuntansi dasar, atau program kasir | 77 | 12 (41 membantu) |
+| Kuliah Pemodelan dan Simulasi, atau Riset Operasi | 78 | 12 (38 membantu) |
 
 Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
@@ -860,6 +861,17 @@ Beberapa hari kemudian:
 - [ ] Sesi 7: `shop_basics.py`, bagian 11 dan 12, lalu Soal 10 (memilih pemasok, tantangan)
 - [ ] Tantangan 62
 
+### Minggu 63: Topik 78, pemodelan dan simulasi (±8 jam)
+
+- [ ] Sesi 1: `simulation_basics.py`, bagian 1-4
+- [ ] Sesi 2: Soal 1, 2, dan 3 (dadu, roda, epidemi)
+- [ ] Sesi 3: `simulation_basics.py`, bagian 5, lalu Soal 4 dan 6 (Game of Life, lalu lintas)
+- [ ] Sesi 4: `simulation_basics.py`, bagian 6, lalu Soal 5 dan 8 (antrean, stok) dan `--world`
+- [ ] Sesi 5: `simulation_basics.py`, bagian 9 dan 10, lalu Soal 7 dan 9 (Markov chain, mencari putaran)
+- [ ] Sesi 6: `simulation_basics.py`, bagian 7 dan 8, lalu Soal 10 (ruang gawat darurat, tantangan)
+- [ ] Sesi 7: `simulation_basics.py`, bagian 11 dan 12, lalu mulai tantangan minggu ini
+- [ ] Tantangan 63
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -930,6 +942,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 60 | `rilis.py`: program yang membaca `git log` sebuah repo dan menulis `CHANGELOG.md`: nomor versi berikutnya, lalu daftar fitur baru dan bug yang diperbaiki | menjalankannya di repo-mu sendiri menghasilkan versi yang benar, dan commit yang tidak mengikuti format masuk ke bagian 'Lainnya' tanpa error |
 | 61 | `survei.py`: buat survei singkat (5 pertanyaan skala 1-5, satu di antaranya negatif) tentang aplikasi kampus yang kamu pakai, minta minimal 20 orang mengisinya tanpa nama, lalu olah file CSV-nya | program mencetak berapa formulir yang dibuang dan alasannya, alpha, dan rata-rata setiap pertanyaan, dan tidak ada data pribadi di file CSV |
 | 62 | `warung.py`: program kasir dengan menu untuk warung kecil: jual, beli stok, dan tutup hari. Harga dan stok dibaca dari file CSV dan disimpan kembali | semua uang berupa int, menjual lebih dari stok ditolak, dan saat tutup hari jumlah semua akun adalah 0, juga setelah program dibuka lagi |
+| 63 | `kantin.py`: simulasikan kantin kampusmu saat jam makan siang. Catat sendiri selama 15 menit berapa orang datang dan berapa lama satu orang dilayani, lalu bandingkan 1, 2, dan 3 kasir dengan 100 seed yang berbeda | program mencetak rata-rata dan 90% terbawah dari waktu menunggu untuk setiap jumlah kasir, dan hasil untuk jumlah kasir yang sebenarnya mirip dengan catatanmu |
 
 ## Git
 
@@ -959,7 +972,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F94` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F95` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|

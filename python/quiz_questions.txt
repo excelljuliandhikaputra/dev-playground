@@ -1550,3 +1550,20 @@ print(stock.pop(0) + stock.pop(0), stock)
 
 # 77 | int() membuang nol di depan.
 print(int("0012") == int("12"), "0012" == "12")
+
+# 78 | Seed yang sama memberi angka yang sama.
+import random
+print(random.Random(4).random() == random.Random(4).random())
+
+# 78 | Semua dihitung dari nilai lama, karena sisi kanan dihitung dulu.
+a, b = 1, 2
+a, b = a + b, a * b
+print(a, b)
+
+# 78 | Pelanggan mulai kalau sudah datang DAN kasirnya kosong.
+arrival, free = 4, 9
+print(max(arrival, free) - arrival)
+
+# 78 | Index -1 adalah tempat terakhir, jadi daftar ini melingkar ke kiri.
+road = ["A", "B", "C"]
+print(road[0 - 1], road[(2 + 1) % 3])
