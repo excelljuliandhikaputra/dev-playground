@@ -1255,3 +1255,17 @@ print(list(dict.fromkeys(names)))
 # 53 | split() tanpa argumen juga membuang spasi di pinggir dan spasi ganda.
 name = "  budi   SANTOSO "
 print(" ".join(name.lower().split()))
+
+# 54 | Hanya teks kosong yang dianggap False, jadi kata "false" dianggap True.
+print(bool("false"), bool(""), bool("0"))
+
+# 54 | Teks dibandingkan huruf demi huruf, tuple dibandingkan angka demi angka.
+print(max("1.9", "1.10"), max((1, 9), (1, 10)))
+
+# 54 | finally selalu berjalan, juga kalau return sudah tercapai.
+def save():
+    try:
+        return "saved"
+    finally:
+        print("cleaned up", end=", ")
+print(save())
