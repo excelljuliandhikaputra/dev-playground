@@ -105,6 +105,61 @@ async function firstProblem(func, cases) {
   return null;
 }
 
+// An endless loop blocks this thread completely. So a second thread waits for a sign of life, and if there is none for
+// 5 seconds, it asks the debugger for the line, prints the problem, and ends the program.
+// Loop tanpa akhir memblokir thread ini. Jadi thread kedua menunggu tanda kehidupan, dan kalau 5 detik tidak ada, ia
+// menanyakan barisnya ke debugger, mencetak masalahnya, lalu mengakhiri program.
+const WATCHER = `
+const { parentPort } = require("node:worker_threads");
+const { Session } = require("node:inspector");
+const files = new Map();
+let silent = 0, now = null;
+parentPort.on("message", (message) => { silent = 0; now = message ?? now; });
+function stop(line) {
+  const score = now.total ? "=".repeat(52) + "\\n  Score: " + now.score + " / " + now.total + "\\n" + "=".repeat(52) + "\\n" : "";
+  require("node:fs").writeSync(1, "[FAIL] " + now.name + "\\n         problem: it took too long and was stopped" + line + ". Does a loop never end?"
+    + "\\n                  terlalu lama, jadi dihentikan. Apakah loop-nya tidak pernah selesai?"
+    + "\\n         The exercises after this one were not checked. / Soal setelah ini belum diperiksa.\\n" + score);
+  process.kill(process.pid, "SIGKILL");
+}
+const timer = setInterval(() => {
+  silent += 1;
+  if (silent < 20 || now === null) return;
+  clearInterval(timer);
+  setTimeout(stop, 1000, "");
+  const session = new Session();
+  session.connectToMainThread();
+  session.on("Debugger.scriptParsed", ({ params }) => files.set(params.scriptId, params.url));
+  session.on("Debugger.paused", ({ params }) => {
+    const step = params.callFrames.find(({ location }) => !/checker\\.js$|^node:|^$/.test(files.get(location.scriptId) ?? ""));
+    stop(step ? " (line " + (step.location.lineNumber + 1) + ")" : "");
+  });
+  session.post("Debugger.enable");
+  session.post("Debugger.pause");
+}, 250);`;
+
+/** Starts the second thread. Returns { exercise(message), stop() }. Does nothing on a page or while you debug. */
+async function watch() {
+  const nothing = { exercise() {}, stop() {} };
+  if (!globalThis.process?.versions?.node) return nothing;
+  const { url } = await import("node:inspector");
+  if (url() || process.env.VSCODE_INSPECTOR_OPTIONS) return nothing;
+  const { Worker } = await import("node:worker_threads");
+  const worker = new Worker(WATCHER, { eval: true });
+  worker.unref();
+  const timer = setInterval(() => worker.postMessage(null), 500);
+  return {
+    async exercise(message) {
+      await new Promise((resolve) => process.stdout.write("", resolve));
+      worker.postMessage(message);
+    },
+    stop() {
+      clearInterval(timer);
+      return worker.terminate();
+    },
+  };
+}
+
 // In the terminal the report is printed, on a page it goes into the element with id="report".
 function printLine(line) {
   const report = globalThis.document?.querySelector("#report");
@@ -119,12 +174,14 @@ function printLine(line) {
 export async function check(title, exercises, print = printLine) {
   print("=".repeat(52) + `\n  ${title}\n` + "=".repeat(52));
   let score = 0;
+  const watcher = exercises.every(([func]) => isTodo(func)) ? null : await watch();
   for (const [index, [func, cases, rules = {}]] of exercises.entries()) {
     const name = `${String(index + 1).padStart(2)}. ${func.name}`;
     if (isTodo(func)) {
       print(`[TODO] ${name}`);
       continue;
     }
+    await watcher?.exercise({ name, score, total: title ? exercises.length : 0 });
     const problem = await firstProblem(func, cases);
     const words = new Set(source(func).match(/[A-Za-z_$][\w$]*|=>|===?|\?\?|\?\.|\.\.\.|`/g));
     const bad = (rules.avoid ?? []).find((word) => words.has(word));
@@ -140,6 +197,7 @@ export async function check(title, exercises, print = printLine) {
       score += 1;
     }
   }
+  await watcher?.stop();
   print("=".repeat(52) + `\n  Score: ${score} / ${exercises.length}\n` + "=".repeat(52));
   return score;
 }

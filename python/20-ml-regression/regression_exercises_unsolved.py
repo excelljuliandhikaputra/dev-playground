@@ -253,7 +253,7 @@ def _watch(title):
     thread, finished, seconds = threading.get_ident(), threading.Event(), _SECONDS[0]
 
     def wait():
-        if finished.wait(seconds):
+        if finished.wait(seconds) or {"pdb", "debugpy"} & set(sys.modules):      # in a debugger you may take your time
             return
         _SECONDS[0] = max(1.5, seconds / 5)      # the next exercises may use the same endless function
         ctypes.pythonapi.PyThreadState_SetAsyncExc(ctypes.c_ulong(thread), ctypes.py_object(_Endless))

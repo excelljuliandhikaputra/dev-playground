@@ -354,6 +354,7 @@ import ast
 import ctypes
 import inspect
 import os
+import sys
 import textwrap
 import threading
 import traceback
@@ -379,7 +380,7 @@ def _watch(title):
     thread, finished, seconds = threading.get_ident(), threading.Event(), _SECONDS[0]
 
     def wait():
-        if finished.wait(seconds):
+        if finished.wait(seconds) or {"pdb", "debugpy"} & set(sys.modules):      # in a debugger you may take your time
             return
         _SECONDS[0] = max(0.2, seconds / 10)      # the next exercises may use the same endless function
         ctypes.pythonapi.PyThreadState_SetAsyncExc(ctypes.c_ulong(thread), ctypes.py_object(_Endless))
