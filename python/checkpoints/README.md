@@ -251,7 +251,7 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 
 | Task / Soal | Repeat / Ulangi |
 |:---:|---|
-| 1 | Topic 77 (bookkeeping, who has paid?), Topic 03 (strings) |
+| 1 | Topic 77 (bookkeeping, who has paid?), Topic 07 (cutting text) |
 | 2 | Topic 78 (one more cash desk, the emergency room), Topic 58 (heap) |
 | 3 | Topic 78 (the Game of Life, haven't we been here before?) |
 | 4 | Topic 79 (SAW, normalizing "more" and "less") |

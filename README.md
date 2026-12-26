@@ -7,7 +7,7 @@ Every lesson, exercise, and mistake along the way, all in one place.
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F97-2ea44f?style=for-the-badge)](#-progress)
+[![Modules Completed](https://img.shields.io/badge/Modules_Completed-18%2F98-2ea44f?style=for-the-badge)](#-progress)
 [![Last Commit](https://img.shields.io/github/last-commit/excelljuliandhikaputra/dev-playground?style=for-the-badge&color=orange)](https://github.com/excelljuliandhikaputra/dev-playground/commits/main)
 
 *"Every expert was once a beginner."*
@@ -30,7 +30,7 @@ Each topic has three parts (topics 14-22, 25-28, and 30-33 also need `python -m 
 | ✍️ **Unsolved** | Practice exercises with an empty space for my own code |
 | ✅ **Solved** | My own answers, checked against the expected output |
 
-Python topics 11-80 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
+Python topics 11-81 also have a `HINTS.md` with graded hints, a week-by-week [study plan](python/STUDY_PLAN.md),
 and sixteen mixed [checkpoint exams](python/checkpoints).
 
 > [!NOTE]
@@ -126,6 +126,7 @@ and sixteen mixed [checkpoint exams](python/checkpoints).
 | 78 | [Simulate the World](python/78-simulate-the-world) | Modelling and simulation: pseudo-random numbers, weighted choice, SIR epidemic, Game of Life, queues, traffic jams, Markov chains, inventory, loops, event simulation with a heap | 📘 |
 | 79 | [Help Me Decide](python/79-help-me-decide) | Decision support systems from scratch: Pareto, SAW, weighted product, TOPSIS, AHP with consistency ratio, minimax regret, decision trees, sensitivity analysis, knapsack | 📘 |
 | 80 | [Typos, Copies, and DNA](python/80-typos-copies-dna) | Comparing texts from scratch: Hamming and edit distance, search with mistakes, spelling correction, codons, plagiarism with shingles, longest common piece, your own diff, genome assembly | 📘 |
+| 81 | [Fair for Everyone?](python/81-fair-for-everyone) | Deciding together from scratch: plurality, Borda, Condorcet, instant runoff, Sainte-Lague seats, Elo rating, Nash equilibrium, stable matching, Shapley value, repeated prisoner's dilemma | 📘 |
 
 ### ☕ Java
 

@@ -1596,3 +1596,18 @@ print("AACG"[::-1])
 # 80 | & = di keduanya, | = di minimal satu.
 a, b = {1, 2, 3}, {2, 3, 4}
 print(len(a & b), "/", len(a | b))
+
+# 81 | enumerate(reversed(...)): yang terakhir mendapat 0.
+print(list(enumerate(reversed(["Tea", "Milk", "Juice"]))))
+
+# 81 | Terbanyak dulu, kalau sama menurut alfabet.
+count = {"b": 2, "c": 1, "a": 2}
+print(min(count, key=lambda name: (-count[name], name)))
+
+# 81 | next: yang pertama yang cocok.
+ballot, out = ["Soto", "Sate", "Pecel"], ["Soto"]
+print(next(option for option in ballot if option not in out))
+
+# 81 | Fungsi bisa disimpan di dictionary.
+players = {"nice": lambda other: "C", "copy": lambda other: other[-1]}
+print(players["copy"](["C", "D"]), players["nice"](["D"]))

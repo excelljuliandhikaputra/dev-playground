@@ -1,13 +1,13 @@
-# Study Plan: Python 11-80 / Jadwal Belajar: Python 11-80
+# Study Plan: Python 11-81 / Jadwal Belajar: Python 11-81
 
-EN: A sixty-five-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
+EN: A sixty-six-week, self-paced plan in Indonesian. Every module has a lesson, exercises with an automatic checker, and hints.
 
 Rencana ini dibuat supaya kamu bisa belajar sendiri dari awal sampai akhir. Setiap modul punya materi, soal dengan checker otomatis, dan `HINTS.md` berisi petunjuk bertingkat.
 
-- **Isi:** 70 modul (7 di antaranya proyek), 65 tantangan mingguan, dan 16 ujian campuran, dalam dua bagian.
+- **Isi:** 71 modul (7 di antaranya proyek), 66 tantangan mingguan, dan 16 ujian campuran, dalam dua bagian.
 - **Bagian 1, minggu 1-9 (Topik 11-22):** dari Python menengah sampai program machine learning yang utuh, kira-kira 70 jam.
-- **Bagian 2, minggu 10-65 (Topik 23-35 dan 38-80):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, pemodelan dan simulasi, sistem pendukung keputusan, dan perbandingan teks dan DNA, kira-kira 495 jam.
-- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 75 minggu; dengan 15 jam per minggu, dalam 38 minggu.
+- **Bagian 2, minggu 10-66 (Topik 23-35 dan 38-81):** testing, algoritma, clustering, teks, neural network, gambar, web app, CNN, matematika, attention, proyek sentimen, desain database, pohon keputusan, struktur data, otomasi, aplikasi web utuh, data waktu, sistem rekomendasi, Python tingkat lanjut, autograd dari nol, pola algoritma, peluang dan pengujian, bit dan byte, jaringan dan keamanan, banyak hal sekaligus, bahasa pemrograman buatanmu, memeriksa model, kecerdasan buatan klasik, data yang berantakan, dari skrip menjadi alat, matematika diskrit, automata, metode numerik, graf dan pencarian cepat, model yang lebih baik, belajar dari percobaan (reinforcement learning), suara dan gambar, data mining, isi komputer, optimasi, grafika komputer, program design, keamanan program, search engine, database engine, geometry and maps, distributed systems, human-computer interaction, game programming, sensors and IoT, software projects, research methods, program untuk toko, pemodelan dan simulasi, sistem pendukung keputusan, perbandingan teks dan DNA, dan keputusan bersama yang adil, kira-kira 503 jam.
+- **Waktu:** angka jam itu perkiraan, bukan target. Dengan 7-8 jam per minggu, semuanya selesai dalam kira-kira 76 minggu; dengan 15 jam per minggu, dalam 38 minggu.
 - **Dua topik penolong, setelah Topik 11:** Topik 36 (debugging) dan Topik 37 (git & terminal), bersama kira-kira 7 jam. Keduanya menghemat waktu di semua topik berikutnya, karena kamu lebih jarang tersangkut.
 - **Boleh berhenti setelah Topik 22.** Bagian 1 sudah utuh. Setelah itu tidak perlu berurutan: pilih dari [peta topik](#topik-mana-untuk-apa).
 - **Sedang sibuk?** Pakai [jalur singkat](#jalur-singkat): 8 topik, setengah dari soalnya, dengan sesi 30-45 menit.
@@ -111,6 +111,7 @@ Jadwal di bawah hanyalah satu urutan yang aman. Kalau kamu punya tujuan tertentu
 | Kuliah Pemodelan dan Simulasi, atau Riset Operasi | 78 | 12 (38 membantu) |
 | Kuliah Sistem Pendukung Keputusan (SAW, TOPSIS, AHP) | 79 | 12 |
 | Membandingkan teks: koreksi ejaan, plagiarisme, atau Bioinformatika | 80 | 12 (45 membantu) |
+| Memilih bersama secara adil, atau kuliah Teori Permainan | 81 | 12 |
 
 Bagian "Before You Start" di `README.md` setiap topik menyebutkan syaratnya dengan lebih tepat.
 
@@ -897,6 +898,17 @@ Beberapa hari kemudian:
 - [ ] Tantangan 65
 - [ ] Checkpoint 16 (Topik 77-80, 90 menit)
 
+### Minggu 66: Topik 81, keputusan bersama yang adil (±8 jam)
+
+- [ ] Sesi 1: `fair_basics.py`, bagian 1-3, lalu Soal 1 dan 2 (cara biasa, poin)
+- [ ] Sesi 2: `fair_basics.py`, bagian 8, lalu Soal 3 (Nash equilibrium)
+- [ ] Sesi 3: `fair_basics.py`, bagian 4 dan 5, lalu Soal 4 dan 5 (duel, satu per satu)
+- [ ] Sesi 4: `fair_basics.py`, bagian 6 dan 7, lalu Soal 6 dan 7 (kursi, Elo)
+- [ ] Sesi 5: `fair_basics.py`, bagian 9, lalu Soal 8 (pasangan yang stabil)
+- [ ] Sesi 6: `fair_basics.py`, bagian 10, lalu Soal 9 (patungan taksi, tantangan)
+- [ ] Sesi 7: `fair_basics.py`, bagian 11 dan 12, lalu Soal 10 (turnamen, tantangan) dan `--lunch`
+- [ ] Tantangan 66
+
 ## Tantangan mingguan: dari file kosong
 
 Checker melatih fungsi per fungsi. Tantangan ini melatih hal lain: membuat program utuh dari nol. Simpan di folder baru `python/challenges`, mulai dari file kosong, dan jangan membuka jawaban lama. Waktu: 45-60 menit per tantangan.
@@ -970,6 +982,7 @@ Sebelum menulis kode, tulis dulu 3-6 komentar berisi langkah-langkahnya.
 | 63 | `kantin.py`: simulasikan kantin kampusmu saat jam makan siang. Catat sendiri selama 15 menit berapa orang datang dan berapa lama satu orang dilayani, lalu bandingkan 1, 2, dan 3 kasir dengan 100 seed yang berbeda | program mencetak rata-rata dan 90% terbawah dari waktu menunggu untuk setiap jumlah kasir, dan hasil untuk jumlah kasir yang sebenarnya mirip dengan catatanmu |
 | 64 | `pilih.py`: program SPK untuk keputusanmu yang sebenarnya (laptop, kos, atau tempat magang). Data dibaca dari file CSV, bobot ditanyakan sebagai perbandingan berpasangan (AHP) | program menolak jawaban dengan rasio konsistensi di atas 0,1, menampilkan urutan dari SAW dan TOPSIS, dan mengatakan seberapa kecil perubahan bobot yang mengubah pemenangnya |
 | 65 | `mirip.py`: bandingkan semua file .txt di sebuah folder satu sama lain dan tampilkan pasangan yang paling mirip, dengan potongan yang sama ditandai | program mencetak pasangan dari yang paling mirip, mengabaikan huruf besar dan tanda baca, dan dua file yang kamu buat sama dengan satu kalimat berbeda muncul di urutan pertama |
+| 66 | `pilih_bareng.py`: program untuk memilih bersama teman-temanmu. Setiap orang mengurutkan pilihannya secara bergantian tanpa melihat jawaban orang lain, lalu program menampilkan pemenang menurut empat cara menghitung | program menolak urutan yang tidak lengkap atau berisi pilihan ganda, menampilkan keempat pemenang, dan mengatakan dengan jelas kalau hasilnya berbeda |
 
 ## Git
 
@@ -999,7 +1012,7 @@ git push
 
 Jangan pakai `git add .`, supaya pengaturan VS Code di komputermu tidak ikut.
 
-Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F97` naik satu. Lalu tambahkan `README.md` ke `git add`.
+Kalau satu modul selesai, ubah juga `README.md` utama: 📘 menjadi ✅ di baris modul itu, dan angka di badge `Modules_Completed-18%2F98` naik satu. Lalu tambahkan `README.md` ke `git add`.
 
 | Pesan git | Yang dilakukan |
 |---|---|
