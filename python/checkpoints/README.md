@@ -1,7 +1,7 @@
 # Checkpoints / Ujian Campuran
 
-EN: Six exams for yourself. Each one mixes several topics, and the tasks don't say which topic they need, just like in real work.
-ID: Enam ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan soalnya tidak menyebutkan topik mana yang dibutuhkan, sama seperti pekerjaan sungguhan.
+EN: Nine exams for yourself. Each one mixes several topics, and the tasks don't say which topic they need, just like in real work.
+ID: Sembilan ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan soalnya tidak menyebutkan topik mana yang dibutuhkan, sama seperti pekerjaan sungguhan.
 
 ## Files / File
 
@@ -15,6 +15,7 @@ ID: Enam ujian untuk dirimu sendiri. Setiap ujian mencampur beberapa topik, dan 
 | `checkpoint_6_unsolved.py` | 6 tasks, after topics 41-44 | 6 soal, setelah Topik 41-44 |
 | `checkpoint_7_unsolved.py` | 6 tasks, after topics 45-47 | 6 soal, setelah Topik 45-47 |
 | `checkpoint_8_unsolved.py` | 6 tasks, after topics 48-50 | 6 soal, setelah Topik 48-50 |
+| `checkpoint_9_unsolved.py` | 6 tasks, after topics 51-53 | 6 soal, setelah Topik 51-53 |
 | `checkpoint_*_solved.py` | My own solutions | Jawaban buatan saya sendiri |
 | `ice_tea_sales.csv` | Made-up data for checkpoint 2, with mistakes in it | Data rekaan untuk checkpoint 2, sengaja ada yang salah |
 
@@ -145,5 +146,18 @@ ID: Buka tabel ini hanya setelah 90 menit: isinya membocorkan topik yang dibutuh
 | 4 | Topic 49 (locks, deadlock) |
 | 5 | Topic 48 (tickets, `compare_digest`) |
 | 6 | Topic 50 (one function per level) |
+
+</details>
+
+<details><summary>Checkpoint 9</summary>
+
+| Task / Soal | Repeat / Ulangi |
+|:---:|---|
+| 1 | Topic 51 (who comes first, costs) |
+| 2 | Topic 53 (`melt`, texts in a cell), Topic 39 (regular expressions) |
+| 3 | Topic 52 (A*, a guess that is never too high) |
+| 4 | Topic 52 (two players), Topic 24 (recursion) |
+| 5 | Topic 51 (errors of a chance), Topic 46 (drawing again) |
+| 6 | Topic 53 (typos, dates, numbers in texts) |
 
 </details>
