@@ -1229,3 +1229,17 @@ for limit in (0.3, 0.7):
 # 51 | Rata-rata keseluruhan terlihat bagus karena kelompok besarnya menutupi kelompok kecil.
 right = {"siang": (90, 100), "malam": (5, 10)}
 print(round(sum(r for r, n in right.values()) / sum(n for r, n in right.values()), 2), right["malam"][0] / right["malam"][1])
+
+# 52 | Lawan memilih yang terburuk untukku, jadi nilai setiap langkah adalah nilai terkecilnya.
+moves = {"kiri": [3, 9], "tengah": [5, 4], "kanan": [8, 1]}
+print(max(moves, key=lambda move: min(moves[move])))
+
+# 52 | A* mengurutkan berdasarkan biaya sejauh ini + tebakan sisa jarak, bukan hanya biayanya.
+places = [(2, 9, "A"), (4, 3, "B"), (6, 2, "C")]
+print(min(places, key=lambda p: p[0])[2], min(places, key=lambda p: p[0] + p[1])[2])
+
+# 52 | Bukti kedua hanya mengisi sebagian dari celah yang masih tersisa, jadi hasilnya tidak pernah melebihi 1.
+sure = 0
+for new in (0.5, 0.5, 0.5):
+    sure = sure + new * (1 - sure)
+print(sure)
